@@ -6,10 +6,10 @@
   <!-- Balanced Header -->
   <header class="grid gap-6 lg:grid-cols-12 items-end pb-8 border-b border-[#94b8e8]/15">
     <div class="lg:col-span-8">
-      <p class="text-xs font-mono text-[#829ab8] mb-3">
-        <a href="/" class="hover:text-[#eef3fa] transition-colors">Beranda</a>
+      <p class="text-[13px] text-[#8ea5c4] mb-3">
+        <a href="/" class="hover:text-[#eaf0f8] transition-colors">Beranda</a>
         <span class="mx-2 text-[#4b6588]">/</span>
-        <span class="text-[#dfb255]">Cari Target</span>
+        <span class="text-[#dfb255] font-medium">Cari Target</span>
       </p>
       <h1 class="text-3xl sm:text-4xl lg:text-[2.7rem] font-display-hero text-[#eef3fa]">
         Pencarian Target Lintas Misi
@@ -31,7 +31,7 @@
       <input type="hidden" name="_models_submitted" value="1" />
       <div class="grid gap-4 md:grid-cols-12">
         <div class="md:col-span-5">
-          <label for="query" class="block text-xs font-mono uppercase tracking-wider text-slate-300/90 mb-2">
+          <label for="query" class="obs-label">
             Kata Kunci / ID Target
           </label>
           <input
@@ -44,7 +44,7 @@
           />
         </div>
         <div class="md:col-span-4">
-          <label for="dataset_key" class="block text-xs font-mono uppercase tracking-wider text-slate-300/90 mb-2">
+          <label for="dataset_key" class="obs-label">
             Cakupan Katalog
           </label>
           <select id="dataset_key" name="dataset_key" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
@@ -54,7 +54,7 @@
           </select>
         </div>
         <div class="md:col-span-3">
-          <label for="operating_mode" class="block text-xs font-mono uppercase tracking-wider text-slate-300/90 mb-2">
+          <label for="operating_mode" class="obs-label">
             Mode Ambang
           </label>
           <select id="operating_mode" name="operating_mode" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
@@ -92,7 +92,7 @@
           {% for sample in ['Kepler-1 b', 'Kepler-22 b', 'TOI 700', 'KOI 752', 'K2-18 b'] %}
           <a
             href="{{ url_for('search', q=sample, dataset='all', mode=operating_mode, models=selected_models) }}"
-            class="font-mono text-[11px] text-sky-300 hover:text-sky-200 underline decoration-sky-500/35 underline-offset-4 transition"
+            class="font-mono text-xs text-[#7db2f0] hover:text-[#eaf0f8] underline decoration-[#7db2f0]/40 underline-offset-4 transition-colors"
           >
             {{ sample }}
           </a>
@@ -128,7 +128,7 @@
     <!-- Identity Header + Open Consensus Readout -->
     <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 pb-8 border-b border-slate-800/80">
       <div class="space-y-3">
-        <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono">
+        <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
           <span class="px-2.5 py-0.5 rounded-full font-semibold bg-sky-500/15 text-sky-300">{{ spotlight.mission }}</span>
           <span class="px-2.5 py-0.5 rounded-full font-semibold {% if spotlight.disposition == 'CONFIRMED' %}bg-emerald-500/15 text-emerald-300{% elif spotlight.disposition == 'CANDIDATE' %}bg-amber-500/15 text-amber-300{% else %}bg-red-500/15 text-red-300{% endif %}">
             NASA: {{ spotlight.disposition }}
@@ -187,7 +187,7 @@
           <span class="text-4xl font-bold text-white font-mono num-tabular leading-none">
             {{ '%.1f'|format(spotlight.consensus.consensus_probability * 100) }}%
           </span>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase {% if spotlight.consensus.verdict == 'confirmed' %}bg-emerald-500/15 text-emerald-300{% else %}bg-red-500/15 text-red-300{% endif %}">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide {% if spotlight.consensus.verdict == 'confirmed' %}bg-[#58c295]/15 text-[#58c295]{% else %}bg-[#e06f78]/15 text-[#e06f78]{% endif %}">
             {{ spotlight.consensus.verdict }}
           </span>
         </div>
@@ -256,7 +256,7 @@
           ("Bintang Induk", "text-amber-300", ["stellar_teff_k", "stellar_radius_rsun", "stellar_logg_cgs", "magnitude"])
         ] %}
         <div class="space-y-4">
-          <h4 class="text-xs font-mono uppercase tracking-wider {{ grp_col }}">{{ grp_title }}</h4>
+          <h4 class="obs-eyebrow {{ grp_col }}">{{ grp_title }}</h4>
           <div class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {% for key in grp_keys %}
             {% set fp = fp_by_name.get(key) %}
@@ -266,14 +266,14 @@
               <div class="flex justify-between items-baseline text-xs gap-2">
                 <span class="font-medium text-slate-200" title="{{ fp.feature }}">{{ f_title }}</span>
                 <span class="font-mono text-white font-semibold shrink-0">
-                  {% if fp.is_missing %}<em class="text-amber-300 font-normal">NaN (imputed)</em>{% else %}{{ '%.4g'|format(fp.value) }} <span class="text-[10.5px] font-normal text-slate-400">{{ f_unit }}</span>{% endif %}
+                  {% if fp.is_missing %}<em class="text-[#dfb255] font-normal">NaN (imputed)</em>{% else %}{{ '%.4g'|format(fp.value) }}<span class="obs-unit">{{ f_unit }}</span>{% endif %}
                 </span>
               </div>
               {% if not fp.is_missing %}
               <div class="w-full h-1.5 bg-slate-800/90 rounded-full overflow-hidden">
-                <div class="h-full bg-sky-400 rounded-full" style="width: {{ fp.percentile }}%;"></div>
+                <div class="h-full bg-[#7db2f0] rounded-full" style="width: {{ fp.percentile }}%;"></div>
               </div>
-              <div class="flex justify-between text-[11px] font-mono text-slate-400">
+              <div class="flex justify-between text-xs font-mono text-[#8ea5c4]">
                 <span>P{{ fp.percentile }}%</span>
                 <span>Median {{ '%.4g'|format(fp.catalog_median) }}</span>
               </div>
@@ -340,7 +340,7 @@
     <h3 class="text-lg font-bold text-white font-display">Kecocokan Lainnya ({{ candidates|length }} target ditemukan)</h3>
     <div class="overflow-x-auto">
       <table class="w-full text-xs sm:text-sm text-left text-slate-200">
-        <thead class="text-[11px] font-mono uppercase tracking-wider text-slate-400 border-b border-slate-800/80">
+        <thead class="text-xs uppercase tracking-[0.06em] text-[#8ea5c4] border-b border-[#94b8e8]/15">
           <tr>
             <th class="px-3 py-3 font-medium">Target ID</th>
             <th class="px-3 py-3 font-medium">Misi</th>
@@ -361,7 +361,7 @@
             <td class="px-3 py-3.5 font-mono text-xs text-slate-400">{{ c.disposition }}</td>
             <td class="px-3 py-3.5 font-mono text-sky-300">{{ '%.1f'|format(c.consensus.consensus_probability * 100) }}%</td>
             <td class="px-3 py-3.5">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono {% if c.consensus.verdict == 'confirmed' %}bg-emerald-500/15 text-emerald-300{% else %}bg-red-500/15 text-red-300{% endif %}">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono {% if c.consensus.verdict == 'confirmed' %}bg-[#58c295]/15 text-[#58c295]{% else %}bg-[#e06f78]/15 text-[#e06f78]{% endif %}">
                 {{ c.consensus.verdict }}
               </span>
             </td>

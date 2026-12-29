@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
@@ -33,16 +33,16 @@
               class="w-7 h-7 object-contain -translate-y-[1px] shrink-0"
             />
             <div class="leading-none whitespace-nowrap">
-              <span class="block text-base sm:text-[17px] font-semibold text-[#eef3fa] tracking-tight group-hover:text-[#dfb255] transition-colors">
-                ExoPlanTropy <span class="text-[#829ab8] text-xs font-mono font-normal ml-0.5">v2</span>
+              <span class="block text-base sm:text-[17px] font-semibold text-[#eaf0f8] tracking-tight group-hover:text-[#dfb255] transition-colors">
+                ExoPlanTropy <span class="text-[#8ea5c4] text-xs font-mono font-medium ml-0.5">v2</span>
               </span>
-              <span class="hidden sm:block text-[10.5px] font-mono uppercase tracking-[0.13em] text-[#829ab8] mt-1">
+              <span class="hidden sm:block text-xs font-medium tracking-[0.06em] text-[#8ea5c4] mt-1">
                 Kepler &middot; K2 &middot; TESS
               </span>
             </div>
           </a>
 
-          <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[13px] xl:text-[13.5px]" aria-label="Navigasi utama">
+          <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-sm" aria-label="Navigasi utama">
             {% set nav_items = [
               ('/', 'Beranda'),
               ('/manual', 'Lab Manual'),
@@ -115,7 +115,7 @@
         <div
           class="flex items-start gap-3 px-4 py-3.5 rounded-r-lg border-l-2 text-sm leading-relaxed {% if category == 'error' %}bg-[#2a1220] border-[#e06f78] text-[#f9dfe2]{% elif category == 'warning' %}bg-[#241d12] border-[#dfb255] text-[#f6e8c8]{% elif category == 'success' %}bg-[#0d2727] border-[#58c295] text-[#d7f3e7]{% else %}bg-[#0f2344] border-[#7db2f0] text-[#dceafb]{% endif %}"
         >
-          <span class="font-mono text-xs uppercase tracking-wider font-semibold opacity-85 shrink-0 mt-0.5">{{ category }}</span>
+          <span class="obs-eyebrow opacity-90 shrink-0 mt-0.5">{{ category }}</span>
           <span>{{ message }}</span>
         </div>
         {% endfor %}
@@ -130,17 +130,17 @@
 
       <!-- Dignified Editorial Footer -->
       <footer class="w-full border-t border-[#94b8e8]/15 bg-[#040812]">
-        <div class="w-full {{ self.shell_max_w() }} mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 text-[13px] text-[#829ab8] leading-relaxed">
+        <div class="w-full {{ self.shell_max_w() }} mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 text-[13.5px] text-[#8ea5c4] leading-relaxed">
           <div class="space-y-1.5 text-pretty">
-            <p class="text-[#eef3fa] font-medium">
+            <p class="text-[#eaf0f8] font-medium">
               ExoPlanTropy v2 &middot; Team Syntropy (Universitas Negeri Semarang &amp; Universitas Bina Nusantara)
             </p>
             <p>
-              Pendampingan <strong class="text-[#b4c6de] font-medium">BRIN</strong> &middot; Arsip terbuka <strong class="text-[#b4c6de] font-medium">NASA Exoplanet Archive</strong> (Kepler KOI, K2, TESS TOI).
+              Pendampingan BRIN &middot; Arsip terbuka NASA Exoplanet Archive (Kepler KOI, K2, TESS TOI).
             </p>
           </div>
-          <div class="lg:text-right space-y-1.5 max-w-2xl text-pretty">
-            <p>Kurva cahaya simulasi bersifat <span class="text-[#b4c6de]">sintetis ilustratif</span>, bukan data fotometri mentah.</p>
+          <div class="lg:text-right space-y-1.5 max-w-xl text-pretty">
+            <p>Kurva cahaya simulasi bersifat sintetis ilustratif, bukan data fotometri mentah.</p>
             <p>Skor machine learning berfungsi untuk triage awal; konfirmasi planet memerlukan observasi lanjutan.</p>
           </div>
         </div>

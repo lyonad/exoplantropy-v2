@@ -52,18 +52,18 @@
         left.className = "flex items-center gap-2 min-w-0";
 
         const rank = document.createElement("span");
-        rank.className = "font-mono text-[10.5px] text-slate-400 w-5";
+        rank.className = "font-mono text-xs text-[#8ea5c4] w-6 shrink-0";
         rank.textContent = `#${idx + 1}`;
         left.appendChild(rank);
 
         const fname = document.createElement("code");
-        fname.className = "text-slate-200 truncate";
+        fname.className = "text-[#eaf0f8] truncate";
         fname.textContent = item.feature;
         left.appendChild(fname);
 
         if (isPhys) {
           const badge = document.createElement("span");
-          badge.className = "px-1.5 py-0.5 rounded text-[10px] font-mono uppercase bg-[#dfb255]/15 text-[#dfb255] border border-[#dfb255]/35 shrink-0";
+          badge.className = "px-1.5 py-0.5 rounded text-xs font-medium bg-[#dfb255]/15 text-[#dfb255] border border-[#dfb255]/35 shrink-0";
           badge.textContent = "Fisika";
           left.appendChild(badge);
         }

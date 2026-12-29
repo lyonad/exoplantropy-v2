@@ -93,8 +93,8 @@
 
       const anchor = (role, label, extra) => `
         <div class="min-w-0">
-          <dt class="text-[10.5px] font-mono uppercase tracking-[0.11em] text-[#829ab8] truncate">${label}</dt>
-          <dd data-role="${role}" class="mt-1 text-[13.5px] 2xl:text-[15px] leading-tight font-mono font-semibold whitespace-nowrap ${extra || "text-[#eef3fa]"}">—</dd>
+          <dt class="text-xs font-medium text-[#8ea5c4] truncate">${label}</dt>
+          <dd data-role="${role}" class="mt-0.5 text-[14px] 2xl:text-[15px] leading-tight font-mono font-semibold whitespace-nowrap ${extra || "text-[#eaf0f8]"}">—</dd>
         </div>`;
 
       this.root.innerHTML = `
@@ -111,16 +111,16 @@
 
             <div data-role="hud-top" class="pointer-events-none absolute inset-x-0 top-0 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4 px-4 sm:px-5 pt-3.5 pb-8 bg-gradient-to-b from-[#040812]/90 via-[#040812]/45 to-transparent">
               <div class="min-w-0 max-w-full sm:max-w-[60%]">
-                <p class="text-[10.5px] font-mono uppercase tracking-[0.13em] text-[#829ab8]">
+                <p class="obs-eyebrow text-[#8ea5c4]">
                   <span class="text-[#dfb255]">Instrumen Observatorium</span>
                   <span class="mx-1.5 text-[#4b6588]" aria-hidden="true">&middot;</span>Simulasi sintetis
                 </p>
-                <h3 data-role="instrument-title" class="mt-0.5 text-sm sm:text-[15px] font-semibold text-[#eef3fa] leading-snug break-words"></h3>
+                <h3 data-role="instrument-title" class="mt-0.5 text-sm sm:text-[15px] font-semibold text-[#eaf0f8] leading-snug break-words"></h3>
               </div>
               <div class="sm:text-right min-w-0 max-w-full flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 sm:block sm:space-y-0.5">
-                <p data-role="spectral-badge" class="text-[11.5px] sm:text-xs font-mono text-[#eef3fa]">—</p>
-                <p data-role="stage-readout" class="text-[11.5px] sm:text-xs font-mono text-[#7db2f0]">Mid-Transit</p>
-                <p data-role="flux-readout" class="text-[11px] font-mono text-[#829ab8]">F 1.00000</p>
+                <p data-role="spectral-badge" class="text-xs font-mono text-[#eaf0f8]">—</p>
+                <p data-role="stage-readout" class="text-xs font-medium text-[#7db2f0]">Mid-Transit</p>
+                <p data-role="flux-readout" class="text-xs font-mono text-[#8ea5c4]">F 1.00000</p>
               </div>
             </div>
 
@@ -131,7 +131,7 @@
                 ${anchor("tel-depth", "Kedalaman", "text-[#7db2f0]")}
                 ${anchor("tel-k", "R<sub>p</sub> / R<sub>*</sub>")}
                 ${anchor("tel-ars", "a / R<sub>*</sub>")}
-                ${anchor("tel-b", "Impact (b)")}
+                ${anchor("tel-b", "Impak (b)")}
               </dl>
             </div>
           </section>
@@ -141,11 +141,11 @@
           <!-- ============ Wide synthetic light curve ============ -->
           <section data-role="curve-shell" class="relative overflow-hidden rounded-2xl bg-[#050b17] border border-[#94b8e8]/15">
             <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 sm:px-5 pt-3.5">
-              <h4 class="text-sm font-semibold text-[#eef3fa]">Kurva Cahaya Sintetis</h4>
-              <div data-role="curve-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-[#829ab8]">
+              <h4 class="text-sm font-semibold text-[#eaf0f8]">Kurva Cahaya Sintetis</h4>
+              <div data-role="curve-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#8ea5c4]">
                 <span class="inline-flex items-center gap-1.5"><span class="inline-block w-4 h-0.5 rounded bg-[#7db2f0]"></span>Model (limb darkening)</span>
                 <span data-role="legend-geom" class="hidden items-center gap-1.5 text-[#dfb255]"><span class="inline-block w-4 border-t border-dashed border-[#dfb255]"></span>Geometri (R<sub>p</sub>/R<sub>*</sub>)&sup2;</span>
-                <span data-role="legend-noise" class="hidden items-center gap-1.5 text-[#b4c6de]"><span class="inline-block w-1.5 h-1.5 rounded-full bg-[#b4c6de]/70"></span><span data-role="legend-noise-text">Noise sintetis</span></span>
+                <span data-role="legend-noise" class="hidden items-center gap-1.5 text-[#b8c8df]"><span class="inline-block w-1.5 h-1.5 rounded-full bg-[#b8c8df]/70"></span><span data-role="legend-noise-text">Noise sintetis</span></span>
               </div>
             </div>
             <canvas
@@ -161,7 +161,7 @@
             ></canvas>
             <div
               data-role="curve-tooltip"
-              class="pointer-events-none hidden absolute z-20 min-w-[184px] space-y-1 rounded-xl bg-[#060c1a]/95 px-3.5 py-3 text-[11.5px] font-mono text-[#eef3fa] shadow-2xl border border-[#94b8e8]/25"
+              class="pointer-events-none hidden absolute z-20 min-w-[184px] space-y-1 rounded-xl bg-[#060c1a]/95 px-3.5 py-3 text-xs font-mono text-[#eaf0f8] shadow-2xl border border-[#94b8e8]/25"
             ></div>
           </section>
 
@@ -221,7 +221,7 @@
                     <span data-role="tilt-readout" class="w-8 text-right font-mono text-slate-300">${DEFAULT_TILT}°</span>
                   </label>
                   <button data-role="btn-observer" type="button" class="rounded-lg px-3 py-1.5 text-xs font-medium text-sky-200 transition hover:bg-sky-400/10" title="Kembalikan kamera ke garis pandang pengamat sejati (0°)">Pandangan Pengamat</button>
-                  <p data-role="scale-note" class="min-w-0 text-[11px] leading-relaxed text-slate-400"></p>
+                  <p data-role="scale-note" class="min-w-0 text-xs leading-relaxed text-[#8ea5c4]"></p>
                 </div>
               </div>
             </div>
@@ -552,12 +552,12 @@
       const m = this.model;
       const e = this.els;
       e.spectralBadge.textContent = `${m.starStyle.spectral.split(" (")[0]} · ${Math.round(m.stTeff)} K`;
-      e.telPeriod.textContent = `${formatCompact(m.periodDays, 2)} d`;
-      e.telDur.textContent = `${formatCompact(m.durationHr, 2)} / ${formatCompact(m.tMaxHr, 2)} j`;
-      e.telDepth.textContent = `${Math.round(m.depthPpm).toLocaleString("id-ID")} ppm`;
+      e.telPeriod.innerHTML = `${formatCompact(m.periodDays, 2)}<span class="obs-unit">hari</span>`;
+      e.telDur.innerHTML = `${formatCompact(m.durationHr, 2)} / ${formatCompact(m.tMaxHr, 2)}<span class="obs-unit">jam</span>`;
+      e.telDepth.innerHTML = `${Math.round(m.depthPpm).toLocaleString("id-ID")}<span class="obs-unit">ppm</span>`;
       e.telK.textContent = m.kGeom.toFixed(4);
       e.telArs.textContent = formatCompact(m.aOverRs, 2);
-      e.telB.textContent = `${m.impactParameter.toFixed(2)}${m.isGrazing ? " · V" : ""}`;
+      e.telB.innerHTML = `${m.impactParameter.toFixed(2)}${m.isGrazing ? '<span class="obs-unit">· V</span>' : ""}`;
 
       e.legendGeom.classList.toggle("hidden", !m.hasDepthMismatch);
       e.legendGeom.classList.toggle("inline-flex", m.hasDepthMismatch);
@@ -573,7 +573,7 @@
               ? "text-xs pl-3.5 py-1.5 border-l-2 border-amber-400/80 text-amber-100/95 leading-relaxed"
               : "text-xs pl-3.5 py-1.5 border-l-2 border-sky-400/70 text-sky-100/90 leading-relaxed";
           const code = document.createElement("strong");
-          code.className = "font-mono text-[11px] mr-2 " + (n.level === "warning" ? "text-amber-300" : "text-sky-300");
+          code.className = "font-mono text-xs mr-2 " + (n.level === "warning" ? "text-[#dfb255]" : "text-[#7db2f0]");
           code.textContent = n.code;
           div.appendChild(code);
           div.appendChild(document.createTextNode(n.text));
@@ -779,39 +779,39 @@
         zones.push({ a: m.t1Phase, b: m.t4Phase, name: "Transit (V)" });
       }
       ctx.textAlign = "center";
-      ctx.font = "9.5px 'JetBrains Mono', ui-monospace, monospace";
+      ctx.font = "600 10.5px 'IBM Plex Sans', system-ui, sans-serif";
       zones.forEach((z, i) => {
         const x0 = toX(Math.max(-hw, z.a));
         const x1 = toX(Math.min(hw, z.b));
         if (x1 <= x0) return;
         const mid = zones.length === 3 && i === 1;
         const active = inZone(z.a, z.b);
-        ctx.fillStyle = `rgba(56,189,248,${(mid ? 0.075 : 0.04) + (active ? 0.06 : 0)})`;
+        ctx.fillStyle = `rgba(125,178,240,${(mid ? 0.08 : 0.04) + (active ? 0.06 : 0)})`;
         ctx.fillRect(x0, pad.top, Math.max(1.5, x1 - x0), plotH);
         if (x1 - x0 >= 64) {
-          ctx.fillStyle = active ? "rgba(186,230,253,0.9)" : "rgba(148,163,184,0.55)";
+          ctx.fillStyle = active ? "rgba(219,234,254,0.92)" : "rgba(142,165,196,0.65)";
           ctx.fillText(z.name.toUpperCase(), (x0 + x1) / 2, pad.top + 14);
         }
       });
 
       // ---- Horizontal grid & flux ticks ----
       const decimals = span < 0.001 ? 5 : span < 0.01 ? 4 : 3;
-      ctx.font = "10.5px 'JetBrains Mono', ui-monospace, monospace";
+      ctx.font = "11px 'IBM Plex Mono', ui-monospace, monospace";
       ctx.textAlign = "right";
       for (let i = 0; i <= 4; i++) {
         const val = yMax - (i / 4) * (yMax - yMin);
         const y = toY(val);
-        ctx.strokeStyle = "rgba(148,163,184,0.07)";
+        ctx.strokeStyle = "rgba(148,184,232,0.08)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(pad.left, y);
         ctx.lineTo(w - pad.right, y);
         ctx.stroke();
-        ctx.fillStyle = "#94a3b8";
+        ctx.fillStyle = "#9cb3cf";
         ctx.fillText(val.toFixed(decimals), pad.left - 12, y + 3.5);
       }
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "10px 'JetBrains Mono', ui-monospace, monospace";
+      ctx.fillStyle = "#9cb3cf";
+      ctx.font = "11px 'IBM Plex Mono', ui-monospace, monospace";
       ctx.textAlign = "left";
       ctx.fillText("F / F₀", 14, pad.top - 16);
 
@@ -838,7 +838,7 @@
         const lineXs = [];
         const lblXs = [];
         ctx.textAlign = "center";
-        ctx.font = "10px 'JetBrains Mono', ui-monospace, monospace";
+        ctx.font = "11px 'IBM Plex Mono', ui-monospace, monospace";
         for (const ln of lines) {
           const x = toX(ln.ph);
           if (x < pad.left + 3 || x > w - pad.right - 3) continue;
@@ -974,7 +974,7 @@
 
       // ---- X axis: phase (top) + elapsed time (bottom) ----
       const ticks = plotW < 300 ? [-hw, 0, hw] : [-hw, -hw / 2, 0, hw / 2, hw];
-      ctx.font = "10px 'JetBrains Mono', ui-monospace, monospace";
+      ctx.font = "11px 'IBM Plex Mono', ui-monospace, monospace";
       ticks.forEach((t, idx) => {
         const tx = toX(t);
         ctx.textAlign = idx === 0 ? "left" : idx === ticks.length - 1 ? "right" : "center";
@@ -987,7 +987,7 @@
       });
       ctx.textAlign = "center";
       ctx.fillStyle = "#94a3b8";
-      ctx.font = "10.5px Inter, system-ui, sans-serif";
+      ctx.font = "11.5px 'IBM Plex Sans', system-ui, sans-serif";
       const xTitle =
         hw >= 0.49
           ? `Fase orbit penuh φ (P = ${formatCompact(m.periodDays, 2)} hari)`

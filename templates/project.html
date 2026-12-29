@@ -6,16 +6,16 @@
   <!-- Header -->
   <header class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-8 border-b border-[#94b8e8]/15">
     <div>
-      <p class="text-xs font-mono text-[#829ab8] mb-3">
-        <a href="/" class="hover:text-[#eef3fa] transition-colors">Beranda</a>
+      <p class="text-[13px] text-[#8ea5c4] mb-3">
+        <a href="/" class="hover:text-[#eaf0f8] transition-colors">Beranda</a>
         <span class="mx-2 text-[#4b6588]">/</span>
-        <span class="text-[#dfb255]">Model &amp; Evaluasi</span>
+        <span class="text-[#dfb255] font-medium">Model &amp; Evaluasi</span>
       </p>
-      <h1 class="text-3xl sm:text-4xl lg:text-[2.7rem] font-display-hero text-[#eef3fa]">
+      <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-display-hero text-[#eaf0f8]">
         Model Card, Diagnostik &amp; Lab Pelatihan Ulang
       </h1>
-      <p class="obs-prose mt-3 text-sm sm:text-base">
-        Audit performa terverifikasi 7 algoritma + <strong class="text-[#eef3fa] font-medium">Consensus Ensemble</strong> dengan split bebas kebocoran bintang induk (<code class="text-[#eef3fa]">StratifiedGroupKFold</code>), uji lintas misi (<em>Leave-One-Mission-Out</em>), penjelajah <em>feature importance</em>, serta lab pelatihan ulang kustom.
+      <p class="obs-prose mt-3 text-[15px] sm:text-base">
+        Audit performa terverifikasi 7 algoritma dan Consensus Ensemble dengan split bebas kebocoran bintang induk (<code class="text-[#eaf0f8]">StratifiedGroupKFold</code>), uji lintas misi (<em>Leave-One-Mission-Out</em>), penjelajah <em>feature importance</em>, serta lab pelatihan ulang kustom.
       </p>
     </div>
     <button
@@ -32,27 +32,27 @@
   <section class="py-9 border-b border-[#94b8e8]/15" aria-label="Provenance data dan harmonisasi">
     <div class="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
       <div>
-        <span class="block obs-eyebrow text-[#7db2f0]">Training Set Terverifikasi</span>
-        <p class="text-3xl font-bold text-[#eef3fa] font-mono num-tabular mt-2.5">{{ '{:,}'.format(provenance.get('vetted_rows', 10977)) }}</p>
-        <p class="text-[13px] text-[#829ab8] mt-2 leading-relaxed text-pretty">Hanya CONFIRMED vs FALSE_POSITIVE (8.096 CANDIDATE dipisah untuk triage)</p>
+        <span class="block obs-eyebrow text-[#7db2f0]">Data Latih Terverifikasi</span>
+        <p class="text-3xl font-bold text-[#eaf0f8] font-mono num-tabular mt-2.5">{{ '{:,}'.format(provenance.get('vetted_rows', 10977)) }}</p>
+        <p class="text-[13px] text-[#8ea5c4] mt-2 leading-relaxed text-pretty">Hanya CONFIRMED vs FALSE_POSITIVE (8.096 CANDIDATE dipisah untuk triage)</p>
       </div>
       <div>
         <span class="block obs-eyebrow text-[#58c295]">Grup Bintang Induk</span>
-        <p class="text-3xl font-bold text-[#eef3fa] font-mono num-tabular mt-2.5">{{ '{:,}'.format(provenance.get('star_grouping', {}).get('unique_star_groups', 16675)) }}</p>
-        <p class="text-[13px] text-[#829ab8] mt-2 leading-relaxed text-pretty">0 kebocoran bintang antara train &amp; test (termasuk &lt;10&Prime; lintas misi)</p>
+        <p class="text-3xl font-bold text-[#eaf0f8] font-mono num-tabular mt-2.5">{{ '{:,}'.format(provenance.get('star_grouping', {}).get('unique_star_groups', 16675)) }}</p>
+        <p class="text-[13px] text-[#8ea5c4] mt-2 leading-relaxed text-pretty">0 kebocoran bintang antara latih &amp; uji (termasuk &lt;10&Prime; lintas misi)</p>
       </div>
       <div>
         <span class="block obs-eyebrow text-[#dfb255]">Keselarasan Kedalaman</span>
-        <p class="text-2xl sm:text-[1.7rem] font-bold text-[#eef3fa] font-mono num-tabular mt-3">
+        <p class="text-xl sm:text-2xl xl:text-[1.6rem] font-bold text-[#eaf0f8] font-mono num-tabular whitespace-nowrap mt-3">
           {% set dr = provenance.get('median_observed_to_geometric_depth_ratio', {}) %}
-          {{ '%.2f'|format(dr.get('K2', 1.07)|float) }} &middot; {{ '%.2f'|format(dr.get('KEPLER', 1.11)|float) }} &middot; {{ '%.2f'|format(dr.get('TESS', 1.12)|float) }}
+          {{ '%.2f'|format(dr.get('K2', 1.07)|float) }}&thinsp;&middot;&thinsp;{{ '%.2f'|format(dr.get('KEPLER', 1.11)|float) }}&thinsp;&middot;&thinsp;{{ '%.2f'|format(dr.get('TESS', 1.12)|float) }}
         </p>
-        <p class="text-[13px] text-[#829ab8] mt-2 leading-relaxed text-pretty">K2 &middot; Kepler &middot; TESS — rasio &delta;<sub>obs</sub>/(R<sub>p</sub>/R<sub>*</sub>)&sup2; selaras ~1,1&times; pasca konversi %&rarr;ppm</p>
+        <p class="text-[13px] text-[#8ea5c4] mt-2 leading-relaxed text-pretty">K2 &middot; Kepler &middot; TESS — rasio &delta;<sub>obs</sub>/(R<sub>p</sub>/R<sub>*</sub>)&sup2; selaras ~1,1&times; pasca konversi %&rarr;ppm</p>
       </div>
       <div>
-        <span class="block obs-eyebrow text-[#829ab8]">Pipeline Fisika</span>
-        <p class="text-3xl font-bold text-[#eef3fa] font-mono num-tabular mt-2.5">10 &rarr; 25 fitur</p>
-        <p class="text-[13px] text-[#829ab8] mt-2 leading-relaxed text-pretty">TransitPhysicsTransformer tertanam di setiap pipeline (zero train-serve skew)</p>
+        <span class="block obs-eyebrow text-[#8ea5c4]">Pipeline Fisika</span>
+        <p class="text-3xl font-bold text-[#eaf0f8] font-mono num-tabular mt-2.5">10 &rarr; 25<span class="obs-unit">fitur</span></p>
+        <p class="text-[13px] text-[#8ea5c4] mt-2 leading-relaxed text-pretty">TransitPhysicsTransformer tertanam di setiap pipeline (zero train-serve skew)</p>
       </div>
     </div>
   </section>
@@ -62,16 +62,16 @@
   {% if benchmark and benchmark.get('models') %}
   <section class="mt-14 space-y-6">
     <div>
-      <span class="obs-eyebrow text-sky-400">Hold-out &amp; Cross-Mission Benchmark</span>
-      <h2 class="text-2xl font-bold text-white font-display mt-2">Leaderboard Evaluasi (Grouped Hold-out &amp; LOMO)</h2>
-      <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
-        Klik judul kolom untuk mengurutkan. <strong class="text-slate-200 font-medium">Brier</strong> &amp; <strong class="text-slate-200 font-medium">ECE</strong> lebih kecil berarti probabilitas semakin terkalibrasi.
+      <span class="obs-eyebrow text-sky-400">Evaluasi Hold-Out &amp; Lintas Misi</span>
+      <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Peringkat Evaluasi (Grouped Hold-Out &amp; LOMO)</h2>
+      <p class="text-[13px] sm:text-sm text-[#8ea5c4] mt-1.5">
+        Klik judul kolom untuk mengurutkan. Nilai Brier dan ECE yang lebih kecil menandakan probabilitas yang semakin terkalibrasi.
       </p>
     </div>
 
     <div class="overflow-x-auto border-y border-slate-800/80">
-      <table data-sortable-table class="w-full text-xs sm:text-sm text-left text-slate-200">
-        <thead class="text-[11px] font-mono uppercase tracking-wider text-slate-400 border-b border-slate-800/80">
+      <table data-sortable-table class="w-full text-[13px] sm:text-sm text-left text-[#eaf0f8]">
+        <thead class="text-xs uppercase tracking-[0.06em] text-[#8ea5c4] border-b border-[#94b8e8]/20">
           <tr>
             <th class="px-3 py-3.5 font-medium">Model</th>
             <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="acc" data-sort-type="num">Accuracy</th>
@@ -163,9 +163,9 @@
     {% if feature_importances %}
     <div class="lg:col-span-7 space-y-5">
       <div>
-        <span class="obs-eyebrow text-sky-400">Interpretability Explorer</span>
-        <h2 class="text-xl font-bold text-white font-display mt-2">Feature Importance 7 Algoritma</h2>
-        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+        <span class="obs-eyebrow text-sky-400">Eksplorasi Interpretabilitas</span>
+        <h2 class="text-xl font-semibold text-[#eaf0f8] font-display mt-2">Kepentingan Fitur 7 Algoritma</h2>
+        <p class="text-[13px] text-[#8ea5c4] mt-1.5 leading-relaxed">
           Label <span class="font-mono text-sky-300">PHYSICS</span> menandai fitur turunan astrofisika transit yang dihitung otomatis di dalam pipeline.
         </p>
       </div>
@@ -200,9 +200,9 @@
     {% if cm_charts %}
     <div class="lg:col-span-5 pt-10 border-t border-slate-800/75 lg:pt-0 lg:border-t-0 lg:border-l lg:pl-10 space-y-5">
       <div>
-        <span class="obs-eyebrow text-sky-400">Error Breakdown</span>
-        <h2 class="text-xl font-bold text-white font-display mt-2">Confusion Matrix Hold-out</h2>
-        <p class="text-xs text-slate-400 mt-1.5">Pilih model untuk memeriksa perbandingan True/False Positive &amp; Negative.</p>
+        <span class="obs-eyebrow text-sky-400">Rincian Galat</span>
+        <h2 class="text-xl font-semibold text-[#eaf0f8] font-display mt-2">Confusion Matrix Hold-Out</h2>
+        <p class="text-[13px] text-[#8ea5c4] mt-1.5">Pilih model untuk memeriksa perbandingan True/False Positive &amp; Negative.</p>
       </div>
 
       <div class="flex flex-wrap gap-2">
@@ -245,8 +245,8 @@
   } %}
   <section class="mt-20 pt-12 border-t border-slate-800/80 space-y-8">
     <div>
-      <span class="obs-eyebrow text-sky-400">Visual Evaluation Suite</span>
-      <h2 class="text-2xl font-bold text-white font-display mt-2">Kalibrasi, Trade-off PR, &amp; Generalisasi LOMO</h2>
+      <span class="obs-eyebrow text-sky-400">Grafik Evaluasi Diagnostik</span>
+      <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Kalibrasi, Trade-off PR, &amp; Generalisasi LOMO</h2>
     </div>
     <div class="grid gap-x-8 gap-y-12 md:grid-cols-2">
       {% for chart in eval_charts %}
@@ -271,17 +271,17 @@
   <section class="mt-20 pt-12 border-t border-slate-800/80">
     <div class="obs-panel rounded-2xl p-6 sm:p-8 space-y-7">
       <div>
-        <span class="obs-eyebrow text-sky-400">Experimentation Sandbox</span>
-        <h2 class="text-2xl font-bold text-white font-display mt-2">Custom Model Retraining Lab</h2>
-        <p class="obs-prose text-xs sm:text-sm text-slate-300 mt-2">
-          Latih ulang <strong class="text-white font-medium">Random Forest</strong>, <strong class="text-white font-medium">Gradient Boosting</strong>, atau <strong class="text-white font-medium">MLP</strong> dengan hiperparameter kustom dan (opsional) CSV berlabel tambahan (<code class="text-slate-200">CONFIRMED</code> / <code class="text-slate-200">FALSE_POSITIVE</code>) memakai split <code class="text-slate-200">StratifiedGroupKFold</code> bebas kebocoran bintang induk.
+        <span class="obs-eyebrow text-sky-400">Sandbox Eksperimen</span>
+        <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Pelatihan Ulang Model Kustom</h2>
+        <p class="obs-prose text-[13px] sm:text-sm text-[#b8c8df] mt-2">
+          Latih ulang Random Forest, Gradient Boosting, atau MLP dengan hiperparameter kustom dan (opsional) CSV berlabel tambahan (<code class="text-[#eaf0f8]">CONFIRMED</code> / <code class="text-[#eaf0f8]">FALSE_POSITIVE</code>) memakai split <code class="text-[#eaf0f8]">StratifiedGroupKFold</code> bebas kebocoran bintang induk.
         </p>
       </div>
 
       {% if not web_retrain_enabled %}
-      <div class="border-l-2 border-amber-400 bg-amber-500/[0.07] pl-4 pr-4 py-3 rounded-r-lg text-xs sm:text-sm text-amber-100 leading-relaxed">
-        <strong class="text-amber-300 font-mono uppercase tracking-wider text-[11px] block mb-1">Proteksi Artefak Produksi Aktif</strong>
-        Eksekusi retraining via web dikunci secara bawaan agar artefak model produksi tidak dapat ditimpa tanpa otorisasi. Untuk mengaktifkan mode eksperimen lokal (tersimpan aman di <code class="text-white">models/custom/</code>), jalankan server dengan <code class="text-sky-300">EXOPLANTROPY_ALLOW_WEB_RETRAIN=1</code>.
+      <div class="border-l-2 border-[#dfb255] bg-[#dfb255]/[0.07] pl-4 pr-4 py-3 rounded-r-lg text-[13px] sm:text-sm text-[#f2dfb4] leading-relaxed">
+        <strong class="obs-eyebrow text-[#dfb255] block mb-1">Proteksi Artefak Produksi Aktif</strong>
+        Eksekusi retraining via web dikunci secara bawaan agar artefak model produksi tidak dapat ditimpa tanpa otorisasi. Untuk mengaktifkan mode eksperimen lokal (tersimpan aman di <code class="text-[#eaf0f8]">models/custom/</code>), jalankan server dengan <code class="text-[#7db2f0]">EXOPLANTROPY_ALLOW_WEB_RETRAIN=1</code>.
       </div>
       {% endif %}
 
@@ -289,7 +289,7 @@
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label for="retrain_dataset" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Cakupan Data Latih</label>
+            <label for="retrain_dataset" class="obs-label">Cakupan Data Latih</label>
             <select id="retrain_dataset" name="dataset_key" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
               {% for opt in dataset_options %}
               <option value="{{ opt.key }}" {% if opt.key == dataset_key %}selected{% endif %}>{{ opt.label }}</option>
@@ -297,7 +297,7 @@
             </select>
           </div>
           <div>
-            <label for="retrain_algo" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Algoritme</label>
+            <label for="retrain_algo" class="obs-label">Algoritme</label>
             <select id="retrain_algo" name="algorithm" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
               {% for alg in available_algorithms %}
               <option value="{{ alg }}" {% if alg == algorithm %}selected{% endif %}>{{ alg }}</option>
@@ -305,11 +305,11 @@
             </select>
           </div>
           <div>
-            <label for="cv_splits" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Grouped CV Folds</label>
+            <label for="cv_splits" class="obs-label">Grouped CV Folds</label>
             <input id="cv_splits" type="number" name="cv_splits" min="2" max="5" value="5" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm font-mono" />
           </div>
           <div>
-            <label for="save_target" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Target Penyimpanan</label>
+            <label for="save_target" class="obs-label">Target Penyimpanan</label>
             <select id="save_target" name="save_target" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
               <option value="sandbox" selected>Sandbox (models/custom/ — Aman)</option>
               {% if prod_overwrite_enabled %}
@@ -381,16 +381,16 @@
           </div>
         </div>
 
-        <div class="pt-6 border-t border-slate-800/70 grid gap-5 {% if admin_token_required %}md:grid-cols-2{% endif %}">
+        <div class="pt-6 border-t border-[#94b8e8]/15 grid gap-5 {% if admin_token_required %}md:grid-cols-2{% endif %}">
           <div>
-            <label for="extra_training" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+            <label for="extra_training" class="obs-label">
               CSV Latih Tambahan Berlabel (Opsional)
             </label>
-            <input id="extra_training" type="file" name="extra_training" accept=".csv" class="w-full text-xs text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-400 file:text-slate-950 hover:file:bg-sky-300" />
+            <input id="extra_training" type="file" name="extra_training" accept=".csv" class="w-full text-xs text-[#b8c8df] file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#dfb255] file:text-[#060c1a] hover:file:bg-[#ebc572]" />
           </div>
           {% if admin_token_required %}
           <div>
-            <label for="admin_token" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+            <label for="admin_token" class="obs-label">
               Token Administrator Retraining
             </label>
             <input id="admin_token" type="password" name="admin_token" autocomplete="off" placeholder="Masukkan EXOPLANTROPY_ADMIN_TOKEN" class="obs-input w-full rounded-lg px-3.5 py-2 text-sm font-mono" />

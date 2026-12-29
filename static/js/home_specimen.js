@@ -83,7 +83,7 @@
           model.depthPpm >= 10000
             ? `${(model.depthPpm / 10000).toFixed(1)}%`
             : `${Math.round(model.depthPpm).toLocaleString("id-ID")} ppm`;
-        readoutMeta.textContent = `P ${model.periodDays.toFixed(model.periodDays >= 10 ? 1 : 2)} hri · δ ${depthStr} · ${model.starStyle.spectral.split(" ")[0]} ${Math.round(model.stTeff)} K`;
+        readoutMeta.textContent = `P ${model.periodDays.toFixed(model.periodDays >= 10 ? 1 : 2)} hari · δ ${depthStr} · ${model.starStyle.spectral.split(" ")[0]} ${Math.round(model.stTeff)} K`;
       }
       if (readoutShape) {
         const isFP =
@@ -213,9 +213,9 @@
         ctx.stroke();
       }
 
-      // Quiet T1 / T0 / T4 axis ticks
-      ctx.fillStyle = "rgba(130, 154, 184, 0.85)";
-      ctx.font = '10px "JetBrains Mono", monospace';
+      // Quiet T1 / T0 / T4 axis ticks (IBM Plex Mono, crisp readable contrast)
+      ctx.fillStyle = "rgba(158, 178, 206, 0.92)";
+      ctx.font = '11px "IBM Plex Mono", ui-monospace, monospace';
       ctx.textAlign = "center";
       ctx.fillText("T1", xT1, h - 5);
       ctx.fillText("T0", xOf(0), h - 5);

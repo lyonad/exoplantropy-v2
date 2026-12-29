@@ -858,7 +858,7 @@
       const drawnLabels = [];
       ctx.save();
       ctx.textAlign = "center";
-      ctx.font = "9.5px 'JetBrains Mono', ui-monospace, monospace";
+      ctx.font = "11px 'IBM Plex Mono', ui-monospace, monospace";
       for (const it of items) {
         if (drawnTicks.some((x) => Math.abs(x - it.sx) < 3.2)) continue;
         drawnTicks.push(it.sx);

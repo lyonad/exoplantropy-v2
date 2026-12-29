@@ -6,19 +6,17 @@
   <!-- Editorial Opening: Mission Narrative + Institutional Colophon -->
   <header class="grid gap-10 lg:gap-16 lg:grid-cols-12 items-end pb-14 border-b border-[#94b8e8]/15">
     <div class="lg:col-span-7">
-      <nav aria-label="Breadcrumb" class="text-xs font-mono text-[#829ab8] mb-5">
-        <a href="/" class="hover:text-[#eef3fa] transition-colors">Beranda</a>
+      <nav aria-label="Breadcrumb" class="text-[13px] text-[#8ea5c4] mb-5">
+        <a href="/" class="hover:text-[#eaf0f8] transition-colors">Beranda</a>
         <span class="mx-2 text-[#4b6588]">/</span>
-        <span class="text-[#dfb255]">Tentang Kami</span>
+        <span class="text-[#dfb255] font-medium">Tentang Kami</span>
       </nav>
       <span class="obs-eyebrow text-[#dfb255]">Misi Riset &middot; Team Syntropy</span>
-      <h1 class="text-4xl sm:text-5xl lg:text-[3.45rem] font-display-hero text-[#eef3fa] mt-4">
+      <h1 class="text-3xl sm:text-5xl lg:text-[3.15rem] font-display-hero text-[#eaf0f8] mt-3.5">
         Mendemokratisasi Analisis Fotometri Transit Eksoplanet
       </h1>
-      <p class="obs-prose text-base sm:text-[17px] mt-6">
-        <strong class="text-[#eef3fa] font-medium">ExoPlanTropy</strong> dikembangkan oleh
-        <strong class="text-[#eef3fa] font-medium">Team Syntropy</strong> (Universitas Negeri Semarang &amp; Universitas Bina Nusantara)
-        bersama pendampingan <strong class="text-[#eef3fa] font-medium">BRIN</strong>. Kami membangun instrumen sains data terbuka yang transparan secara fisik dan statistik agar peneliti, mahasiswa, maupun pegiat astronomi dapat mengevaluasi kandidat eksoplanet dari arsip NASA Kepler, K2, dan TESS secara bertanggung jawab.
+      <p class="obs-prose text-base sm:text-[17px] mt-5">
+        ExoPlanTropy dikembangkan oleh Team Syntropy (Universitas Negeri Semarang dan Universitas Bina Nusantara) bersama pendampingan BRIN. Kami membangun instrumen sains data terbuka yang transparan secara fisik dan statistik agar peneliti, mahasiswa, maupun pegiat astronomi dapat mengevaluasi kandidat eksoplanet dari arsip NASA Kepler, K2, dan TESS secara bertanggung jawab.
       </p>
     </div>
 
@@ -64,10 +62,10 @@
       </div>
       <div class="lg:col-span-8 space-y-3.5">
         <span class="obs-eyebrow text-[#dfb255]">Pendampingan Institusi &middot; Pembimbing Riset</span>
-        <h2 class="text-2xl sm:text-3xl font-display text-[#eef3fa]">
+        <h2 class="text-2xl sm:text-3xl font-display text-[#eaf0f8]">
           {{ supervisor.name }}
         </h2>
-        <p class="text-sm font-mono text-[#b4c6de]">{{ supervisor.title }}</p>
+        <p class="text-sm font-medium text-[#b8c8df]">{{ supervisor.title }}</p>
         <p class="obs-prose text-base pt-1">{{ supervisor.intro }}</p>
       </div>
     </div>
@@ -105,8 +103,8 @@
           />
         </a>
         <div class="mt-5 space-y-2">
-          <p class="text-[13px] font-mono text-[#7db2f0]">{{ supporter.caption }}</p>
-          <h3 class="text-xl sm:text-2xl font-display text-[#eef3fa]">
+          <p class="text-[13px] font-medium text-[#7db2f0]">{{ supporter.caption }}</p>
+          <h3 class="text-xl sm:text-2xl font-display text-[#eaf0f8]">
             <a href="{{ supporter.link }}" target="_blank" rel="noopener noreferrer" class="hover:text-[#dfb255] transition-colors">
               {{ supporter.name }}
             </a>

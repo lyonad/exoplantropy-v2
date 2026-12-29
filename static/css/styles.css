@@ -1,8 +1,8 @@
 /* ============================================================================
-   ExoPlanTropy v2 — Architectural Deep-Blue Observatory Design System
-   Anchor: Layered Midnight Prussian Navy (#08152b) with Warm-Ivory Ink (#eef3fa),
-   Misty Slate-Blue Secondary (#b4c6de), and Disciplined Starlight Brass (#dfb255).
-   Zero AI slop: no aimless neon blobs, no gradient headlines, no fake glass blur.
+   ExoPlanTropy v2 — Deep Nocturnal Observatory Design & Typography System
+   Type Superfamily: IBM Plex Sans (ALL display, UI, labels & prose — ZERO serif)
+                     + IBM Plex Mono (strictly data, metrics, IDs & code tokens).
+   Anchor: Deep Midnight Blue (#060c1a) · Soft Ivory Ink (#eaf0f8) · Brass (#dfb255).
    ============================================================================ */
 
 :root {
@@ -19,23 +19,22 @@
   --rule-subtle: rgba(148, 184, 232, 0.14);
   --rule-strong: rgba(148, 184, 232, 0.28);
 
-  /* Ink Hierarchy (WCAG-Verified on Deep Navy) */
-  --ink-primary: #eef3fa;
-  --ink-secondary: #b4c6de;
-  --ink-muted: #829ab8;
+  /* Optical Ink Hierarchy (Zero Halation on Deep Midnight Blue) */
+  --ink-primary: #eaf0f8;
+  --ink-secondary: #b8c8df;
+  --ink-muted: #8ea5c4;
 
   /* Strictly Disciplined Functional Accents */
   --accent-brass: #dfb255;
   --accent-brass-hover: #ebc572;
-  --accent-brass-ink: #071224;
+  --accent-brass-ink: #060c1a;
   --telemetry-blue: #7db2f0;
   --status-confirmed: #58c295;
   --status-fp: #e06f78;
 
-  /* Typography Families */
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Unified Type Superfamily — Identical x-height & Stroke DNA */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
 }
 
 html {
@@ -47,48 +46,66 @@ body {
   font-family: var(--font-sans);
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
-  /* Pure nocturnal deep-blue zenith-to-abyss gradient — zero floating neon blobs */
   background-image: linear-gradient(180deg, #081124 0%, #060c1a 46%, #040812 100%);
   background-attachment: fixed;
   min-height: 100vh;
-  line-height: 1.64;
+  line-height: 1.65;
+  font-feature-settings: "cv01" 1, "ss01" 1;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Scholarly Observatory Editorial Typography */
+/* Sculpted Neo-Grotesk Display Hierarchy (100% Sans-Serif — Zero Serif) */
 h1, .font-display-hero {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  letter-spacing: -0.024em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.032em;
   line-height: 1.07;
   color: var(--ink-primary);
   text-wrap: balance;
 }
 
 h2, .font-display {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  letter-spacing: -0.016em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.022em;
   line-height: 1.18;
   color: var(--ink-primary);
+  text-wrap: balance;
 }
 
 h3, h4 {
   font-family: var(--font-sans);
-  letter-spacing: -0.012em;
+  font-weight: 600;
+  letter-spacing: -0.014em;
   line-height: 1.3;
+  color: var(--ink-primary);
+  text-wrap: balance;
 }
 
+/* Section Eyebrow — Clean Semibold Sans (NEVER fake-technical monospace) */
 .obs-eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   line-height: 1.35;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
 }
 
+/* Crisp Form Field Label — Natural Sentence Case Sans at Comfortable Reading Scale */
+.obs-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #c5d4e8;
+  margin-bottom: 0.45rem;
+}
+
+/* Comfortable Reading Measure — Prevents Eye Fatigue on Wide Displays */
 .obs-prose {
   max-width: 60ch;
   line-height: 1.72;
@@ -96,6 +113,16 @@ h3, h4 {
   text-wrap: pretty;
 }
 
+/* Subtle Unit Separation Next to Primary Numeric Readouts */
+.obs-unit {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: max(0.75rem, 0.82em);
+  color: var(--ink-muted);
+  margin-left: 0.25rem;
+}
+
+/* Strictly Technical / Tabular Data Typography */
 code, pre, .font-mono, .num-tabular {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -105,7 +132,7 @@ table td, table th {
   font-variant-numeric: tabular-nums;
 }
 
-/* Elevated Architectural Surfaces (Opaque Deep-Blue Craft, No Cheap Glass Slop) */
+/* Elevated Architectural Surfaces (Opaque Deep-Blue Craft, Zero Cheap Glass Slop) */
 .obs-panel {
   background-color: var(--bg-surface-1);
   border: 1px solid var(--rule-subtle);
@@ -129,10 +156,12 @@ table td, table th {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   background-color: var(--accent-brass);
   color: var(--accent-brass-ink);
+  font-family: var(--font-sans);
   font-weight: 600;
+  letter-spacing: -0.005em;
   border: 1px solid rgba(255, 232, 180, 0.35);
   transition: background-color 150ms ease, transform 150ms ease;
 }
@@ -152,6 +181,7 @@ table td, table th {
   gap: 0.5rem;
   background-color: var(--bg-surface-2);
   color: var(--ink-primary);
+  font-family: var(--font-sans);
   font-weight: 500;
   border: 1px solid var(--rule-strong);
   transition: background-color 150ms ease, border-color 150ms ease;
@@ -347,8 +377,8 @@ th.obs-sortable:hover {
 
 th.obs-sortable::after {
   content: " ↕";
-  opacity: 0.42;
-  font-size: 0.72em;
+  opacity: 0.45;
+  font-size: 0.78em;
 }
 
 th.obs-sortable[data-sort-dir="asc"]::after {

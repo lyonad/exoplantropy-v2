@@ -41,14 +41,14 @@
       <h1 class="text-xl sm:text-2xl font-display text-[#eef3fa] tracking-tight whitespace-nowrap">
         Lab Manual
       </h1>
-      <span class="hidden 2xl:inline text-xs font-mono text-[#829ab8] whitespace-nowrap">
+      <span class="hidden 2xl:inline text-xs font-medium text-[#8ea5c4] whitespace-nowrap">
         Observatorium Transit Semi 3D
       </span>
     </div>
 
     <!-- Slim Scannable Preset Selector Strip + Parameter Drawer Toggle -->
     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Preset kandidat NASA dan panel kontrol">
-      <span class="hidden 2xl:inline text-[11px] font-mono uppercase tracking-[0.14em] text-[#829ab8] mr-1">
+      <span class="hidden 2xl:inline obs-eyebrow text-[#8ea5c4] mr-1">
         Preset
       </span>
       {% for preset in presets %}
@@ -62,7 +62,7 @@
       >
         <span class="h-1.5 w-1.5 rounded-full shrink-0 {% if is_fp %}bg-[#e06f78]{% else %}bg-[#58c295]{% endif %}" aria-hidden="true"></span>
         <span>{{ short_name }}</span>
-        <span class="text-[10.5px] font-mono {% if is_fp %}text-[#e06f78]{% else %}text-[#829ab8]{% endif %}">{{ mission_badge }}</span>
+        <span class="text-xs font-normal {% if is_fp %}text-[#e06f78]{% else %}text-[#8ea5c4]{% endif %}">{{ mission_badge }}</span>
       </button>
       {% endfor %}
 
@@ -111,8 +111,8 @@
           <div class="md:col-span-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="obs-eyebrow text-slate-400">Konsensus Multi-Model</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase {% if consensus.verdict == 'confirmed' %}bg-emerald-500/15 text-emerald-300{% else %}bg-red-500/15 text-red-300{% endif %}">
+                <span class="obs-eyebrow text-[#8ea5c4]">Konsensus Multi-Model</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide {% if consensus.verdict == 'confirmed' %}bg-emerald-500/15 text-emerald-300{% else %}bg-red-500/15 text-red-300{% endif %}">
                   {{ consensus.verdict }}
                 </span>
               </div>
@@ -134,22 +134,22 @@
 
             <div class="grid grid-cols-2 gap-x-4 gap-y-4 mt-6 pt-5 border-t border-white/[0.06] text-xs">
               <div>
-                <span class="text-slate-400 block text-[11px]">Kesepakatan</span>
+                <span class="text-[#8ea5c4] block">Kesepakatan</span>
                 <span class="font-semibold mt-0.5 block {% if consensus.agreement_code == 'high' %}text-emerald-300{% elif consensus.agreement_code == 'medium' %}text-amber-300{% else %}text-red-300{% endif %}">
                   {{ consensus.agreement_level }}
                 </span>
               </div>
               <div>
-                <span class="text-slate-400 block text-[11px]">Sebaran &amp; Voting</span>
-                <span class="font-mono text-white mt-0.5 block">&sigma;={{ '%.3f'|format(consensus.std_spread) }} &middot; {{ consensus.votes_confirmed }}/{{ consensus.total_models }}</span>
+                <span class="text-[#8ea5c4] block">Sebaran &amp; Voting</span>
+                <span class="font-mono text-[#eaf0f8] mt-0.5 block">&sigma;={{ '%.3f'|format(consensus.std_spread) }} &middot; {{ consensus.votes_confirmed }}/{{ consensus.total_models }}</span>
               </div>
               <div>
-                <span class="text-slate-400 block text-[11px]">Ambang ({{ operating_mode }})</span>
-                <span class="font-mono text-sky-300 mt-0.5 block">t = {{ '%.3f'|format(consensus.threshold_used) }}</span>
+                <span class="text-[#8ea5c4] block">Ambang ({{ operating_mode }})</span>
+                <span class="font-mono text-[#7db2f0] mt-0.5 block">t = {{ '%.3f'|format(consensus.threshold_used) }}</span>
               </div>
               <div>
-                <span class="text-slate-400 block text-[11px]">Rentang Skor</span>
-                <span class="font-mono text-slate-200 mt-0.5 block">{{ '%.1f'|format(consensus.min_probability * 100) }}%&ndash;{{ '%.1f'|format(consensus.max_probability * 100) }}%</span>
+                <span class="text-[#8ea5c4] block">Rentang Skor</span>
+                <span class="font-mono text-[#b8c8df] mt-0.5 block">{{ '%.1f'|format(consensus.min_probability * 100) }}%&ndash;{{ '%.1f'|format(consensus.max_probability * 100) }}%</span>
               </div>
             </div>
           </div>
@@ -158,8 +158,8 @@
           {% if ood %}
           <div class="md:col-span-6 pt-7 border-t border-white/[0.06] md:pt-0 md:border-t-0 md:border-l md:pl-8 space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="obs-eyebrow text-[#829ab8]">Audit Domain (OOD) &amp; Fisika</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold {% if ood.status == 'in_distribution' %}bg-[#58c295]/15 text-[#58c295]{% elif ood.status == 'borderline' %}bg-[#dfb255]/15 text-[#dfb255]{% else %}bg-[#e06f78]/15 text-[#e06f78]{% endif %}">
+              <span class="obs-eyebrow text-[#8ea5c4]">Audit Domain (OOD) &amp; Fisika</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold {% if ood.status == 'in_distribution' %}bg-[#58c295]/15 text-[#58c295]{% elif ood.status == 'borderline' %}bg-[#dfb255]/15 text-[#dfb255]{% else %}bg-[#e06f78]/15 text-[#e06f78]{% endif %}">
                 {{ ood.status }} (d={{ ood.distance }})
               </span>
             </div>
@@ -205,28 +205,28 @@
                 Acuan: <strong class="text-sky-300 font-medium">{{ explanation.model }}</strong> &middot; {{ explanation.method }}
               </p>
             </div>
-            <div class="flex items-center gap-4 text-[11px] font-mono">
-              <span class="text-emerald-300">&#9632; Confirmed (+)</span>
-              <span class="text-red-300">&#9632; False Positive (&minus;)</span>
+            <div class="flex items-center gap-4 text-xs font-medium">
+              <span class="text-[#58c295]">&#9632; Confirmed (+)</span>
+              <span class="text-[#e06f78]">&#9632; False Positive (&minus;)</span>
             </div>
           </div>
 
           <div class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {% for item in explanation.concepts %}
             <div class="space-y-1.5">
-              <div class="flex items-baseline justify-between gap-2 text-xs">
-                <span class="font-medium text-slate-200">{{ item.concept }}</span>
-                <span class="font-mono font-semibold {% if item.direction == 'confirmed' %}text-emerald-300{% else %}text-red-300{% endif %}">
+              <div class="flex items-baseline justify-between gap-2 text-[13px]">
+                <span class="font-medium text-[#eaf0f8]">{{ item.concept }}</span>
+                <span class="font-mono font-semibold {% if item.direction == 'confirmed' %}text-[#58c295]{% else %}text-[#e06f78]{% endif %}">
                   {% if item.impact >= 0 %}+{% endif %}{{ '%.3f'|format(item.impact) }}
                 </span>
               </div>
               <div class="w-full h-1.5 bg-white/[0.07] rounded-full overflow-hidden">
                 <div
-                  class="h-full rounded-full {% if item.direction == 'confirmed' %}bg-emerald-400{% else %}bg-red-400{% endif %}"
+                  class="h-full rounded-full {% if item.direction == 'confirmed' %}bg-[#58c295]{% else %}bg-[#e06f78]{% endif %}"
                   style="width: {{ item.bar_pct }}%;"
                 ></div>
               </div>
-              <p class="text-[11px] text-slate-400 leading-relaxed">{{ item.summary }}</p>
+              <p class="text-xs text-[#8ea5c4] leading-relaxed">{{ item.summary }}</p>
             </div>
             {% endfor %}
           </div>
@@ -235,35 +235,35 @@
 
         <!-- Per-Model Comparison Table -->
         <div class="pt-8 border-t border-white/[0.06] space-y-4">
-          <h2 class="text-lg font-bold text-white font-display">Perbandingan Probabilitas Antar-Model</h2>
+          <h2 class="text-lg font-semibold text-[#eaf0f8] font-display">Perbandingan Probabilitas Antar-Model</h2>
           <div class="overflow-x-auto">
-            <table class="w-full text-xs sm:text-sm text-left text-slate-200">
-              <thead class="text-[11px] font-mono uppercase tracking-wider text-slate-400 border-b border-white/[0.07]">
+            <table class="w-full text-[13px] sm:text-sm text-left text-[#eaf0f8]">
+              <thead class="text-xs uppercase tracking-[0.06em] text-[#8ea5c4] border-b border-white/[0.08]">
                 <tr>
-                  <th class="py-3 pr-4 font-medium">Model</th>
-                  <th class="py-3 px-3 font-medium">Skor Probabilitas</th>
-                  <th class="py-3 px-3 text-right font-medium">Ambang</th>
-                  <th class="py-3 pl-3 text-right font-medium">Keputusan</th>
+                  <th class="py-3 pr-4 font-semibold">Model</th>
+                  <th class="py-3 px-3 font-semibold">Skor Probabilitas</th>
+                  <th class="py-3 px-3 text-right font-semibold">Ambang</th>
+                  <th class="py-3 pl-3 text-right font-semibold">Keputusan</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-white/[0.05]">
+              <tbody class="divide-y divide-white/[0.06]">
                 {% for item in predictions %}
                 <tr class="hover:bg-white/[0.025] transition-colors">
-                  <td class="py-3.5 pr-4 font-medium text-white">{{ item.model }}</td>
+                  <td class="py-3.5 pr-4 font-medium text-[#eaf0f8]">{{ item.model }}</td>
                   <td class="py-3.5 px-3">
                     <div class="flex items-center gap-3">
                       <div class="w-24 sm:w-32 h-1.5 bg-white/[0.07] rounded-full overflow-hidden shrink-0">
                         <div
-                          class="h-full rounded-full {% if item.label == 'confirmed' %}bg-emerald-400{% else %}bg-red-400{% endif %}"
+                          class="h-full rounded-full {% if item.label == 'confirmed' %}bg-[#58c295]{% else %}bg-[#e06f78]{% endif %}"
                           style="width: {{ (item.probability * 100)|round(1) }}%;"
                         ></div>
                       </div>
-                      <span class="font-mono text-xs text-slate-200">{{ '%.1f'|format(item.probability * 100) }}%</span>
+                      <span class="font-mono text-[13px] text-[#eaf0f8]">{{ '%.1f'|format(item.probability * 100) }}%</span>
                     </div>
                   </td>
-                  <td class="py-3.5 px-3 text-right font-mono text-slate-400">{{ '%.3f'|format(item.threshold) }}</td>
+                  <td class="py-3.5 px-3 text-right font-mono text-[#8ea5c4]">{{ '%.3f'|format(item.threshold) }}</td>
                   <td class="py-3.5 pl-3 text-right">
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold {% if item.label == 'confirmed' %}bg-emerald-500/15 text-emerald-300{% else %}bg-red-500/15 text-red-300{% endif %}">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold {% if item.label == 'confirmed' %}bg-[#58c295]/15 text-[#58c295]{% else %}bg-[#e06f78]/15 text-[#e06f78]{% endif %}">
                       {{ item.label }}
                     </span>
                   </td>
@@ -295,7 +295,7 @@
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#94b8e8]/15 shrink-0">
         <div>
           <span class="obs-eyebrow text-[#dfb255]">Parameter Kontrol</span>
-          <p class="text-[11.5px] text-[#829ab8] mt-0.5">Geser nilai — bintang &amp; kurva bereaksi seketika</p>
+          <p class="text-xs text-[#8ea5c4] mt-0.5">Geser nilai — bintang &amp; kurva bereaksi seketika</p>
         </div>
         <button
           id="close-param-panel"
@@ -313,26 +313,26 @@
       <form id="manual-form" method="post" data-loading-form class="flex flex-col flex-1 min-h-0">
         <input type="hidden" name="_models_submitted" value="1" />
         <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
-          <!-- Baseline & Operating Mode (Full-Width Clean Selects) -->
-          <div class="space-y-3 pb-4 border-b border-white/[0.06]">
+          <!-- Baseline & Operating Mode (Clean Sans Form Labels, Zero Microscopic Text) -->
+          <div class="space-y-3.5 pb-4 border-b border-[#94b8e8]/15">
             <div>
-              <label for="dataset_key" class="block text-[10.5px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+              <label for="dataset_key" class="obs-label text-xs">
                 Baseline Median Katalog
               </label>
-              <select id="dataset_key" name="dataset_key" class="obs-input w-full rounded-lg px-2.5 py-2 text-xs">
+              <select id="dataset_key" name="dataset_key" class="obs-input w-full rounded-lg px-2.5 py-2 text-[13px]">
                 {% for opt in dataset_options %}
                 <option value="{{ opt.key }}" {% if opt.key == dataset_key %}selected{% endif %}>{{ opt.label }}</option>
                 {% endfor %}
               </select>
-              <p class="text-[10.5px] text-slate-400/90 mt-1.5 leading-snug">
-                Mengubah distribusi referensi &amp; median; seluruh katalog dinilai oleh 7 model terpadu lintas misi.
+              <p class="text-xs text-[#8ea5c4] mt-1.5 leading-snug">
+                Mengubah distribusi referensi; seluruh katalog dinilai oleh 7 model terpadu lintas misi.
               </p>
             </div>
             <div>
-              <label for="operating_mode" class="block text-[10.5px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+              <label for="operating_mode" class="obs-label text-xs">
                 Mode Ambang Keputusan
               </label>
-              <select id="operating_mode" name="operating_mode" class="obs-input w-full rounded-lg px-2.5 py-2 text-xs">
+              <select id="operating_mode" name="operating_mode" class="obs-input w-full rounded-lg px-2.5 py-2 text-[13px]">
                 {% for mkey, minfo in operating_modes.items() %}
                 <option value="{{ mkey }}" {% if mkey == operating_mode %}selected{% endif %}>{{ minfo.label }}</option>
                 {% endfor %}
@@ -359,13 +359,13 @@
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5 min-w-0">
-                    <label for="feature_{{ f.name }}" class="text-xs font-medium text-slate-200 leading-snug truncate" title="{{ f.description }}">
+                    <label for="feature_{{ f.name }}" class="text-[13px] font-medium text-[#eaf0f8] leading-snug truncate" title="{{ f.description }}">
                       {{ flabel }}
                     </label>
                     <span
                       data-missing-badge-for="{{ f.name }}"
                       title="Tidak teramati — kosongkan untuk memakai imputasi median latih"
-                      class="{% if not is_unobserved %}hidden {% endif %}px-1.5 py-0.5 rounded text-[9.5px] font-mono bg-amber-500/15 text-amber-300 shrink-0"
+                      class="{% if not is_unobserved %}hidden {% endif %}px-1.5 py-0.5 rounded text-xs font-mono bg-[#dfb255]/15 text-[#dfb255] shrink-0"
                     >
                       NaN
                     </span>
@@ -382,7 +382,7 @@
                       placeholder="NaN"
                       class="feature-input obs-input w-24 rounded-md px-2 py-1 text-right text-xs font-mono"
                     />
-                    <span class="text-[10.5px] font-mono text-slate-400 w-7">{{ funit }}</span>
+                    <span class="text-xs text-[#8ea5c4] w-8">{{ funit }}</span>
                   </div>
                 </div>
                 <input
@@ -394,7 +394,7 @@
                   aria-label="Geser {{ flabel }}"
                   class="obs-param-slider w-full"
                 />
-                <div class="flex items-center justify-between text-[10px] font-mono text-slate-400/85">
+                <div class="flex items-center justify-between text-xs font-mono text-[#8ea5c4]">
                   <span data-stat-med="{{ f.name }}">Med {{ '%.4g'|format(f.median) }}</span>
                   <span data-stat-range="{{ f.name }}">P5&ndash;95: {{ '%.3g'|format(f.p05) }}&ndash;{{ '%.3g'|format(f.p95) }}</span>
                 </div>
@@ -409,21 +409,21 @@
           <details id="models-disclosure" class="obs-group pt-4 border-t border-white/[0.06]">
             <summary class="flex items-center justify-between cursor-pointer select-none py-0.5 mb-3">
               <div class="flex items-center gap-2">
-                <span class="obs-eyebrow text-slate-300 font-semibold">Model Klasifikasi</span>
-                <span id="selected-models-count" class="text-[10.5px] font-mono text-sky-300">{{ selected_models|length }}/{{ models|length }}</span>
+                <span class="obs-eyebrow text-[#b8c8df]">Model Klasifikasi</span>
+                <span id="selected-models-count" class="text-xs font-mono text-[#7db2f0]">{{ selected_models|length }}/{{ models|length }}</span>
               </div>
-              <svg class="obs-chevron w-3.5 h-3.5 text-slate-400 transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="obs-chevron w-3.5 h-3.5 text-[#8ea5c4] transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </summary>
 
             <div class="space-y-2.5 pt-1">
               <div class="flex justify-end">
-                <button id="toggle-all-models-btn" type="button" class="text-[11px] text-sky-400 hover:text-sky-300 transition">
+                <button id="toggle-all-models-btn" type="button" class="text-xs font-medium text-[#dfb255] hover:text-[#ebc572] transition-colors">
                   Kosongkan
                 </button>
               </div>
-              <p id="models-empty-warning" class="hidden text-[11px] text-amber-300 bg-amber-500/10 border-l-2 border-amber-400 px-2.5 py-1.5 rounded-r">
+              <p id="models-empty-warning" class="hidden text-xs text-[#f2dfb4] bg-[#dfb255]/10 border-l-2 border-[#dfb255] px-2.5 py-1.5 rounded-r">
                 Pilih minimal 1 model untuk menjalankan klasifikasi.
               </p>
               <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
@@ -450,7 +450,7 @@
             id="manual-submit-btn"
             type="submit"
             data-loading-text="Inferensi & SHAP..."
-            class="obs-btn-primary flex-1 rounded-lg px-4 py-2.5 text-xs sm:text-sm"
+            class="obs-btn-primary flex-1 rounded-lg px-3 py-2.5 text-[13px] whitespace-nowrap"
           >
             Jalankan Prediksi Multi-Model
           </button>
