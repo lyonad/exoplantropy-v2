@@ -2,8 +2,8 @@
 
 Exposes routes for manual scoring & transit simulation (`/manual`), batch CSV
 predictions & export (`/batch`, `/download/<token>`), candidate search
-(`/search`), Gemini AI assistance (`/ai`), custom model retraining (`/project`),
-and project/team information (`/`, `/about`).
+(`/search`), custom model retraining (`/project`), and project/team information
+(`/`, `/about`).
 """
 from __future__ import annotations
 
@@ -33,8 +33,6 @@ from services.exoplanet_service import (
     FEATURE_DISPLAY_ORDER,
     UPLOAD_OPTION_LABEL,
     available_models,
-    build_context_for_ai,
-    configure_gemini,
     dataset_feature_statistics,
     generate_transit_simulation,
     default_models,
@@ -44,7 +42,6 @@ from services.exoplanet_service import (
     load_dataset_metadata,
     load_metrics_for_models,
     load_models,
-    call_gemini,
     preprocess_uploaded_file,
     run_predictions,
     save_trained_model,
@@ -472,62 +469,6 @@ def create_app() -> Flask:
             results=results,
             models=models_available,
             selected_models=selected_models,
-        )
-
-    @app.route("/ai", methods=["GET", "POST"])
-    def ai():
-        dataset_key = _resolve_dataset_key(
-            request.form.get("dataset_key") or request.args.get("dataset")
-        )
-        top_k = int(request.form.get("top_k", DEFAULT_TOP_K))
-        prompt = request.form.get("prompt", "")
-        model_choice = request.form.get("llm_model", "models/gemini-2.5-flash")
-        response_text = None
-        context_preview = None
-        error_message = None
-
-        if request.method == "POST":
-            try:
-                bundle = load_dataset_bundle(dataset_key)
-                selected_models = list(default_models(dataset_key))
-                model_map, missing = load_models(dataset_key, selected_models)
-                if missing:
-                    flash(
-                        "Beberapa model default belum tersedia. Pertimbangkan untuk melatih ulang terlebih dahulu.",
-                        "warning",
-                    )
-                if not model_map:
-                    flash("Tidak ada model yang tersedia untuk membuat konteks AI.", "error")
-                else:
-                    predictions = run_predictions(model_map, bundle.features, bundle.metadata)
-                    identifier_priority = DATASET_CONFIG[dataset_key]["identifier_priority"]  # type: ignore[index]
-                    context_preview = build_context_for_ai(
-                        predictions,
-                        top_k,
-                        DATASET_CONFIG[dataset_key]["label"],
-                        identifier_priority,
-                    )
-                    if not prompt:
-                        flash("Masukkan pertanyaan terlebih dahulu sebelum menghubungi Gemini.", "info")
-                    else:
-                        api_key = configure_gemini()
-                        if not api_key:
-                            error_message = "GEMINI_API_KEY belum diatur di environment."
-                        else:
-                            response_text = call_gemini(model_choice, prompt, context_preview)
-            except Exception as exc:  # pragma: no cover - runtime guard
-                error_message = str(exc)
-
-        return render_template(
-            "ai.html",
-            dataset_key=dataset_key,
-            dataset_label=DATASET_CONFIG[dataset_key]["label"],
-            top_k=top_k,
-            prompt=prompt,
-            llm_model=model_choice,
-            response_text=response_text,
-            context_preview=context_preview,
-            error_message=error_message,
         )
 
     @app.route("/project", methods=["GET", "POST"])

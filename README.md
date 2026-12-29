@@ -15,8 +15,7 @@ for classifying and ranking exoplanet candidates from NASA's **Kepler (KOI)**,
   importance/coefficient reports (`reports/`).
 - **Interactive Flask web app (`app.py`):** Supports manual single-target
   scoring with a 2D transit orbit simulation, batch CSV prediction & export,
-  candidate ID search, and **Entropy** — an AI assistant powered by Gemini
-  function calling (including NASA Target Pixel File inspection via `lightkurve`).
+  and candidate ID search.
 
 ---
 
@@ -37,27 +36,10 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-> **Note for AI Assistant (`/ai`) features:**
-> The Gemini integration in `services/exoplanet_service.py` uses the
-> `google-genai` SDK (`from google import genai`) and optionally `lightkurve`
-> for the `plot_pixelfile` Target Pixel File tool. Install them if you want full
-> `/ai` functionality:
->
-> ```powershell
-> pip install google-genai lightkurve
-> ```
-
 ### Environment Configuration
 
-1. **Gemini API key (for `/ai`):**
-   - Copy `config/gemini.env.example` to `config/gemini.env`.
-   - Set `GEMINI_API_KEY` to your key from Google AI Studio.
-   - `services/exoplanet_service.py` loads `config/gemini.env` automatically via
-     `python-dotenv` (standard environment variables also work).
-2. **Optional Flask settings:**
-   - Copy `.env.example` to `.env` if you want to override `FLASK_SECRET_KEY`.
-   - Never commit `config/gemini.env` or `.env` (both secrets are excluded via
-     `.gitignore`).
+- Copy `.env.example` to `.env` if you want to override `FLASK_SECRET_KEY`.
+- Never commit `.env` (excluded via `.gitignore`).
 
 ---
 
@@ -78,7 +60,6 @@ The Flask development server starts at `http://127.0.0.1:5000`.
 | `/batch` | `GET`, `POST` | Run multi-model predictions on the bundled catalogue or an uploaded CSV (set `top_k` to `0` for all rows) |
 | `/download/<token>` | `GET` | Download the combined CSV exported from the latest `/batch` run |
 | `/search` | `GET`, `POST` | Search candidates across identifier columns (`unified_id`, `stellar_id`, etc.) with prefix normalization |
-| `/ai` | `GET`, `POST` | **Entropy** AI assistant (`models/gemini-2.5-flash`) with function-calling tools (`search_exoplanet_candidates`, `get_top_candidate_predictions`, `get_model_performance_metrics`, `plot_pixelfile`) |
 | `/project` | `GET`, `POST` | Project overview page; backend `POST` handler supports retraining Random Forest, Gradient Boosting, or MLP with custom hyperparameters and optional extra CSV data |
 | `/about` | `GET` | Team Syntropy profiles, BRIN mentorship, and NASA/BRIN acknowledgements |
 
@@ -183,8 +164,6 @@ Exploration and modelling notebooks are ordered under `notebooks/`:
 Exoplantropy-v2/
 ├── app.py                        # Flask web application entry point
 ├── common.py                     # Compatibility shim for unpickling models/*.joblib
-├── config/
-│   └── gemini.env.example        # Template for local config/gemini.env (gitignored)
 ├── data/
 │   ├── raw/                      # Raw NASA catalogues (kepler_koi.csv, k2_candidates.csv, tess_toi.csv)
 │   ├── processed/                # Unified & cleaned datasets (combined_exoplanets.csv, cleaned_exoplanets.csv)
@@ -200,12 +179,12 @@ Exoplantropy-v2/
 │   ├── confusion_matrices/       # Confusion matrix heatmaps (PNG)
 │   └── feature_importance/       # Feature importances / coefficients (CSV)
 ├── scripts/                      # Shared dataset loader (common.py) & 8 CLI trainers
-├── services/                     # Reusable ML inference, transit sim & Gemini tools
+├── services/                     # Reusable ML inference, transit sim & retraining helpers
 ├── static/
 │   ├── css/                      # styles.css (Tailwind input + custom starfield CSS)
 │   ├── img/                      # logo.png, starry_bg.png, partners/, samples/, team/
 │   └── js/                       # parallax.js
-├── templates/                    # Jinja2 HTML views (index, manual, batch, search, ai, project, about)
+├── templates/                    # Jinja2 HTML views (index, manual, batch, search, project, about)
 ├── .env.example                  # Optional Flask environment overrides
 ├── .gitattributes                # Git LFS rule for models/*.joblib
 ├── package.json                  # Optional Tailwind CSS build scripts

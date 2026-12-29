@@ -17,12 +17,12 @@ data/processed/combined_exoplanets.csv  (19,073 rows, 10 features + 4 metadata c
         ├───────────────────────────────┐
         ▼                               ▼
 scripts/train_*.py              services/exoplanet_service.py
-(CLI training & evaluation)     (Inference, transit sim, retraining, Gemini tools)
+(CLI training & evaluation)     (Inference, transit sim, custom retraining)
         │                               │
         ▼                               ▼
 models/*.joblib                 app.py + templates/*.html + static/
 reports/{metrics,               (Flask web dashboard: /, /manual, /batch,
- confusion_matrices,             /search, /ai, /project, /about)
+ confusion_matrices,             /search, /project, /about)
  feature_importance}/
 ```
 
@@ -43,10 +43,6 @@ reports/{metrics,               (Flask web dashboard: /, /manual, /batch,
   - Heuristic transit light-curve & orbital geometry generator
     (`generate_transit_simulation`).
   - Custom retraining pipeline (`train_custom_model`, `save_trained_model`).
-  - Gemini AI function-calling loop (`configure_gemini`, `call_gemini`,
-    `get_gemini_tools`) exposing 4 tools: `search_exoplanet_candidates`,
-    `get_top_candidate_predictions`, `get_model_performance_metrics`, and
-    `plot_pixelfile`.
 - **`app.py`** — Flask application factory (`create_app()`) binding routes,
   template rendering, in-memory CSV download caching (`/download/<token>`), and
   team/institution metadata.

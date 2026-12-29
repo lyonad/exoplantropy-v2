@@ -36,7 +36,6 @@
             <nav class="hidden sm:flex items-center space-x-8 text-sm font-medium">
                 <a href="/" class="text-white border-b-2 border-white pb-1">Home</a>
                 <a href="/about" class="text-gray-300 hover:text-white transition-colors duration-300">About Us</a>
-                <a href="/ai" class="text-gray-300 hover:text-white transition-colors duration-300">AI</a>
             </nav>
             </header>
 
@@ -49,10 +48,8 @@
                     <a href="#mission" class="block py-2 text-gray-200">Mission</a>
                     <a href="#datasets" class="block py-2 text-gray-200">Datasets</a>
                     <a href="#workflow" class="block py-2 text-gray-200">Workflow</a>
-                    <a href="#ai" class="block py-2 text-gray-200">AI Assistant</a>
                     <a href="#learn" class="block py-2 text-gray-200">Learn</a>
                     <a href="/manual" class="block py-2 text-sky-200">Try Manual Lab</a>
-                    <a href="/ai" class="block py-2 text-sky-200">Launch AI</a>
                 </div>
             </div>
 
@@ -69,7 +66,7 @@
                                             ExoPlanTropy
                                         </h1>
                                         <p class="text-base sm:text-lg text-gray-300">
-                                            Follow a simple workflow to get acquainted with Kepler, K2, and TESS data, run trained models, then ask the AI Entropy to help interpret the results.
+                                            Follow a simple workflow to get acquainted with Kepler, K2, and TESS data, run trained models, and compare exoplanet candidate predictions.
                                         </p>
                                         <div class="flex flex-wrap justify-start gap-3">
                                             <a
@@ -109,9 +106,9 @@
                                                 </p>
                                             </article>
                                             <article class="rounded-2xl border border-white/10 bg-[#1e293b]/70 p-4">
-                                                <h2 class="text-lg font-semibold text-white">Share the story</h2>
+                                                <h2 class="text-lg font-semibold text-white">Compare &amp; export</h2>
                                                 <p class="mt-2 text-sm text-gray-300">
-                                                    AI Entropy turns numbers into stories you can share with research teams or the community.
+                                                    Compare probabilities across seven trained models and export results to share with research teams or the community.
                                                 </p>
                                             </article>
                                         </div>
@@ -120,7 +117,7 @@
                                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-2 text-center sm:text-left">
                                                 <span>1. Choose your models</span>
                                                 <span>2. Fill in values manually or upload your CSV.</span>
-                                                <span>3. Compare probabilities and request an AI summary.</span>
+                                                <span>3. Compare probabilities and inspect or export candidates.</span>
                                             </div>
                                         </div>
                                     </div>
@@ -177,7 +174,7 @@
                         <h2 class="text-3xl font-bold text-white max-w-3xl">
                             choose your preferred way to explore exoplanet data
                         </h2>
-                        <div class="grid gap-6 md:grid-cols-2">
+                        <div class="grid gap-6 md:grid-cols-3">
                             <article class="rounded-3xl border border-white/10 bg-[#1e293b]/70 p-6">
                                 <h3 class="mt-2 text-2xl font-semibold text-white">Manual Input</h3>
                                 <p class="mt-3 text-sm text-gray-300">
@@ -213,19 +210,6 @@
                                     class="mt-4 inline-flex items-center rounded-lg border border-white/40 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
                                 >
                                     Explore model results
-                                </a>
-                            </article>
-                            <article class="rounded-3xl border border-white/10 bg-[#1e293b]/70 p-6">
-                                <h3 class="mt-2 text-2xl font-semibold text-white">Entropy</h3>
-                                <p class="mt-3 text-sm text-gray-300">
-                                    AI models that you can ask to predict and interpret exoplanet data.
-                                </p>
-                                <a
-                                    href="/ai"
-                                    class="mt-4 inline-flex items-center rounded-lg border border-white/40 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
-                                >
-                                    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="ExoPlanTropy Logo" class="w-7 h-7 object-contain mr-2">
-                                    ask and let entropy do the work.
                                 </a>
                             </article>
                         </div>
