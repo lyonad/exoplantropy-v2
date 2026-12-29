@@ -1,73 +1,239 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project - ExoPlanet Classification</title>
-       <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style> body { font-family: 'Inter', sans-serif; } </style>
-</head>
-<body class="bg-[#2d2a4c] text-gray-200 antialiased">
-    
-    <div class="min-h-screen bg-gradient-to-b from-[#e87b3a] via-[#c05981] to-[#2d2a4c]">
-        <div class="min-h-screen bg-black/10">
-            <!-- Header Navigation -->
-            <header class="w-full max-w-7xl mx-auto flex justify-between items-center p-6 text-white">
-                <h1 class="text-2xl font-bold tracking-wider">Syntropy</h1>
-                <nav class="hidden sm:flex items-center space-x-8 text-sm font-medium">
-                    <a href="/" class="text-gray-300 hover:text-white transition-colors duration-300">Home</a>
-                    <a href="/about" class="text-gray-300 hover:text-white transition-colors duration-300">About</a>
-                    <a href="/project" class="text-white border-b-2 border-green-400 pb-1">Project</a>
-                </nav>
-            </header>
+{% extends "base.html" %}
+{% block title %}Model Card, Benchmarks &amp; Retraining Lab — ExoPlanTropy{% endblock %}
 
-            <!-- Main Content -->
-            <main class="flex-grow flex flex-col items-center w-full max-w-4xl mx-auto text-center p-6 pt-18">
-                 <!-- Main Content Box with Glassmorphism -->
-                 <div class="w-full bg-black/25 backdrop-blur-xl rounded-2xl p-10 shadow-2xl border border-white/10">
-                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-8">Project Details</h2>
-                    
-                    <div class="grid md:grid-cols-2 gap-8 text-left">
-                        <!-- Methodology Card with Glassmorphism -->
-                        <div class="bg-black/20 backdrop-blur-sm p-6 rounded-lg border border-white/10">
-                            <h3 class="text-2xl font-semibold text-white mb-3">Methodology</h3>
-                            <p class="text-gray-300">
-                                We rely on a curated portfolio of tabular ML pipelines—tree ensembles (LightGBM, XGBoost, CatBoost, Gradient Boosting) and a calibrated Multilayer Perceptron—to score each candidate. Every pipeline shares a consistent preprocessing stack, cross-validation protocol, and explainability reports so their outputs can be compared side by side.
-                            </p>
-                        </div>
-                        
-                        <!-- Data Source Card with Glassmorphism -->
-                        <div class="bg-black/20 backdrop-blur-sm p-6 rounded-lg border border-white/10">
-                            <h3 class="text-2xl font-semibold text-white mb-3">Data Source</h3>
-                            <p class="text-gray-300">
-                                We aggregate the latest public catalogues from NASA's TESS TOI archive, the Kepler KOI list, and the extended K2 mission. Each catalogue ships with harmonised feature schemas, metadata lookups, and clean training splits to make retraining or experimentation frictionless.
-                            </p>
-                        </div>
+{% block content %}
+<div class="w-full max-w-7xl mx-auto px-4 pt-8 pb-16 space-y-10">
+  <div>
+    <p class="text-sm text-gray-400 mb-2">
+      <a href="/" class="hover:text-white transition">Home</a>
+      <span class="mx-2">&gt;</span>
+      <span class="text-gray-200">Models &amp; Lab</span>
+    </p>
+    <h1 class="text-4xl lg:text-5xl font-bold text-white tracking-wider font-[Orbitron]">
+      Model Card &amp; Evaluation Lab
+    </h1>
+    <p class="text-gray-300 mt-2 max-w-3xl text-sm sm:text-base">
+      Transparansi ilmiah lengkap Exoplantropy-v2: protokol validasi bebas kebocoran bintang induk (<code>StratifiedGroupKFold</code>),
+      kalibrasi probabilitas, uji generalisasi lintas misi (<em>Leave-One-Mission-Out</em>), serta portal pelatihan ulang kustom.
+    </p>
+  </div>
 
-                        <!-- Supported Models Card -->
-                        <div class="bg-black/20 backdrop-blur-sm p-6 rounded-lg border border-white/10 md:col-span-2">
-                            <h3 class="text-2xl font-semibold text-white mb-3">Available Production Models</h3>
-                            <p class="text-gray-300">
-                                The web experience exposes the following pre-trained models for instant inference and comparison:
-                            </p>
-                            <ul class="mt-4 grid gap-2 text-gray-200 md:grid-cols-2">
-                                <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-green-400"></span> TESS&nbsp;— LightGBM, XGBoost, CatBoost, Gradient Boosting, Random Forest, MLP</li>
-                                <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-green-400"></span> Kepler&nbsp;— LightGBM, XGBoost, CatBoost, Gradient Boosting, Random Forest, MLP</li>
-                                <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-green-400"></span> K2&nbsp;— LightGBM, XGBoost, CatBoost, Gradient Boosting, Random Forest, MLP</li>
-                                <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-green-400"></span> Manual retraining portal — {{ available_algorithms | default(["Random Forest", "Gradient Boosting", "MLP"]) | join(", ") }}</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <button class="mt-10 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition transform hover:scale-105">
-                        View Research Paper
-                    </button>
-                 </div>
-            </main>
-        </div>
+  <!-- Scientific Methodology & Provenance Summary -->
+  {% if provenance %}
+  <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5">
+      <span class="text-xs uppercase text-sky-300">Dataset Terverifikasi (Training)</span>
+      <p class="text-2xl font-bold text-white font-[Orbitron] mt-1">{{ '{:,}'.format(provenance.get('vetted_rows', 10977)) }}</p>
+      <p class="text-xs text-gray-400 mt-1">Hanya CONFIRMED vs FALSE_POSITIVE (kandidat tak mencemari label 0)</p>
     </div>
-    <script src="{{ url_for('static', filename='js/parallax.js') }}" defer></script>
-</body>
-</html>
+    <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5">
+      <span class="text-xs uppercase text-emerald-300">Grup Bintang Induk</span>
+      <p class="text-2xl font-bold text-white font-[Orbitron] mt-1">{{ '{:,}'.format(provenance.get('star_grouping', {}).get('unique_star_groups', 16675)) }}</p>
+      <p class="text-xs text-gray-400 mt-1">0 kebocoran bintang antar train/test &amp; lintas misi (&lt;10&Prime;)</p>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5">
+      <span class="text-xs uppercase text-amber-300">Keselarasan Kedalaman Transit</span>
+      <p class="text-lg font-bold text-white font-mono mt-1">
+        {% set dr = provenance.get('median_observed_to_geometric_depth_ratio', {}) %}
+        K2 {{ dr.get('K2', '1.07') }} &middot; Kep {{ dr.get('KEPLER', '1.11') }} &middot; TESS {{ dr.get('TESS', '1.12') }}
+      </p>
+      <p class="text-xs text-gray-400 mt-1">Rasio &delta;<sub>obs</sub>/(R<sub>p</sub>/R<sub>*</sub>)&sup2; seragam ~1,1&times; usai konversi K2 %&rarr;ppm</p>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5">
+      <span class="text-xs uppercase text-purple-300">Fitur Fisika Transit</span>
+      <p class="text-2xl font-bold text-white font-[Orbitron] mt-1">10 &rarr; 25</p>
+      <p class="text-xs text-gray-400 mt-1">Tertanam di dalam Pipeline scikit-learn (zero train-serve skew)</p>
+    </div>
+  </section>
+  {% endif %}
 
+  <!-- Main Model Leaderboard -->
+  {% if benchmark and benchmark.get('models') %}
+  <section class="rounded-2xl border border-white/10 bg-slate-900/75 backdrop-blur-md p-6 space-y-4 shadow-xl">
+    <div>
+      <h2 class="text-xl font-bold text-white font-[Orbitron]">Leaderboard Evaluasi (Grouped Hold-out &amp; LOMO)</h2>
+      <p class="text-xs text-gray-400 mt-1">
+        Dievaluasi pada 20% hold-out terpisah berdasarkan <code>star_group_id</code> (tanpa kebocoran bintang induk), ditambah <em>Leave-One-Mission-Out</em> (latih di 2 misi, uji zero-shot di misi ke-3).
+      </p>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-xs sm:text-sm text-left text-gray-200">
+        <thead class="uppercase text-[11px] text-gray-400 bg-white/5">
+          <tr>
+            <th class="px-3 py-3">Model</th>
+            <th class="px-3 py-3 text-right">Accuracy</th>
+            <th class="px-3 py-3 text-right">Precision</th>
+            <th class="px-3 py-3 text-right">Recall</th>
+            <th class="px-3 py-3 text-right">F1</th>
+            <th class="px-3 py-3 text-right">ROC-AUC</th>
+            <th class="px-3 py-3 text-right">PR-AUC</th>
+            <th class="px-3 py-3 text-right">Brier &darr;</th>
+            <th class="px-3 py-3 text-right">ECE &darr;</th>
+            <th class="px-3 py-3 text-right">LOMO AUC</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/5 font-mono">
+          {% set ens = benchmark.get('consensus_ensemble') %}
+          {% if ens %}
+          <tr class="bg-sky-500/10 text-sky-100 font-semibold">
+            <td class="px-3 py-3 font-sans">{{ ens.model_name }}</td>
+            <td class="px-3 py-3 text-right">{{ '%.4f'|format(ens.accuracy) }}</td>
+            <td class="px-3 py-3 text-right">{{ '%.4f'|format(ens.precision) }}</td>
+            <td class="px-3 py-3 text-right">{{ '%.4f'|format(ens.recall) }}</td>
+            <td class="px-3 py-3 text-right text-emerald-300">{{ '%.4f'|format(ens.f1) }}</td>
+            <td class="px-3 py-3 text-right text-sky-300">{{ '%.4f'|format(ens.roc_auc) }}</td>
+            <td class="px-3 py-3 text-right">{{ '%.4f'|format(ens.pr_auc) }}</td>
+            <td class="px-3 py-3 text-right">{{ '%.4f'|format(ens.brier_score) }}</td>
+            <td class="px-3 py-3 text-right">{{ '%.4f'|format(ens.ece) }}</td>
+            <td class="px-3 py-3 text-right text-gray-400">&mdash;</td>
+          </tr>
+          {% endif %}
+          {% for slug in ['catboost', 'xgboost', 'lightgbm', 'gradient_boosting', 'random_forest', 'mlp', 'logistic_regression'] %}
+          {% set m = benchmark.models.get(slug) %}
+          {% if m %}
+          <tr class="hover:bg-white/5">
+            <td class="px-3 py-2.5 font-sans font-medium text-white">{{ m.model_name }}</td>
+            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.accuracy) }}</td>
+            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.precision) }}</td>
+            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.recall) }}</td>
+            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.f1) }}</td>
+            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.roc_auc) }}</td>
+            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.pr_auc) }}</td>
+            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.brier_score) }}</td>
+            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.ece) }}</td>
+            <td class="px-3 py-2.5 text-right text-amber-200">
+              {% if m.lomo %}{{ '%.4f'|format(m.lomo.mean_roc_auc) }}{% else %}&mdash;{% endif %}
+            </td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Evaluation Charts -->
+  {% if eval_charts %}
+  <section class="space-y-4">
+    <h2 class="text-xl font-bold text-white font-[Orbitron]">Diagnostik Visual: Kalibrasi, PR-Curve, &amp; Generalisasi LOMO</h2>
+    <div class="grid gap-6 md:grid-cols-2">
+      {% for chart in eval_charts %}
+      <figure class="rounded-2xl border border-white/10 bg-slate-900/75 p-4 space-y-2">
+        <img
+          src="{{ url_for('serve_eval_report', filename=chart) }}"
+          alt="{{ chart }}"
+          class="w-full rounded-xl bg-white"
+          loading="lazy"
+        />
+        <figcaption class="text-xs text-gray-400 text-center font-mono">{{ chart }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Confusion Matrices Gallery -->
+  {% if cm_charts %}
+  <details class="rounded-2xl border border-white/10 bg-slate-900/70 p-6">
+    <summary class="cursor-pointer text-base font-semibold text-white">
+      Galeri Confusion Matrix Seluruh Model ({{ cm_charts|length }} grafik)
+    </summary>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mt-4">
+      {% for cm in cm_charts %}
+      <figure class="rounded-xl border border-white/10 bg-slate-950/60 p-3 space-y-1.5">
+        <img
+          src="{{ url_for('serve_confusion_matrix', filename=cm.file) }}"
+          alt="{{ cm.name }} confusion matrix"
+          class="w-full rounded-lg bg-white"
+          loading="lazy"
+        />
+        <figcaption class="text-xs text-gray-300 text-center font-medium">{{ cm.name }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+
+  <!-- Interactive Custom Retraining Lab -->
+  <section class="rounded-2xl border border-white/10 bg-slate-900/75 backdrop-blur-md p-6 sm:p-8 shadow-2xl space-y-6">
+    <div>
+      <span class="text-xs uppercase tracking-[0.25em] text-sky-300">Experimentation Sandbox</span>
+      <h2 class="text-2xl font-bold text-white font-[Orbitron] mt-1">Custom Model Retraining Lab</h2>
+      <p class="text-xs sm:text-sm text-gray-300 mt-1">
+        Latih ulang <strong>Random Forest</strong>, <strong>Gradient Boosting</strong>, atau <strong>MLP</strong> dengan hiperparameter kustom
+        dan (opsional) berkas CSV berlabel tambahan (<code>CONFIRMED</code> / <code>FALSE_POSITIVE</code>) memakai split <code>StratifiedGroupKFold</code> bebas kebocoran.
+      </p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="space-y-5">
+      <div class="grid gap-4 md:grid-cols-3">
+        <div>
+          <label for="retrain_dataset" class="block text-xs uppercase text-gray-300 mb-1.5">Cakupan Data Latih</label>
+          <select id="retrain_dataset" name="dataset_key" class="w-full bg-slate-800/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+            {% for opt in dataset_options %}
+            <option value="{{ opt.key }}" {% if opt.key == dataset_key %}selected{% endif %}>{{ opt.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="retrain_algo" class="block text-xs uppercase text-gray-300 mb-1.5">Algoritme</label>
+          <select id="retrain_algo" name="algorithm" class="w-full bg-slate-800/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+            {% for alg in available_algorithms %}
+            <option value="{{ alg }}" {% if alg == algorithm %}selected{% endif %}>{{ alg }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="cv_splits" class="block text-xs uppercase text-gray-300 mb-1.5">Grouped CV Folds</label>
+          <input id="cv_splits" type="number" name="cv_splits" min="2" max="10" value="5" class="w-full bg-slate-800/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        </div>
+      </div>
+
+      <!-- Hyperparameter Controls -->
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">n_estimators (RF / GBM)</label>
+          <input type="number" name="n_estimators" value="300" min="50" max="1000" class="w-full bg-slate-800/80 border border-white/15 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">max_depth (RF / GBM)</label>
+          <input type="text" name="max_depth" value="18" class="w-full bg-slate-800/80 border border-white/15 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">learning_rate (GBM)</label>
+          <input type="number" step="0.005" name="learning_rate" value="0.05" class="w-full bg-slate-800/80 border border-white/15 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">hidden_layer_sizes (MLP)</label>
+          <input type="text" name="hidden_layer_sizes" value="128,64,32" class="w-full bg-slate-800/80 border border-white/15 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs uppercase text-gray-300 mb-1.5">CSV Latih Tambahan Berlabel (Opsional)</label>
+        <input type="file" name="extra_training" accept=".csv" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-400 file:text-slate-950" />
+      </div>
+
+      <button type="submit" class="bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold rounded-xl px-7 py-3 text-sm transition">
+        Latih Ulang &amp; Simpan Model
+      </button>
+    </form>
+
+    {% if metrics %}
+    <div class="rounded-xl border border-emerald-400/35 bg-emerald-950/30 p-5 text-sm space-y-2">
+      <p class="font-semibold text-emerald-200">
+        Hasil Retraining {{ metrics.model_name }} (disimpan ke <code>models/{{ saved_filename }}</code>, tambahan data: {{ metrics.extra_rows_added }} baris):
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono text-xs pt-2">
+        <div>Acc: <strong class="text-white">{{ '%.4f'|format(metrics.accuracy) }}</strong></div>
+        <div>F1: <strong class="text-white">{{ '%.4f'|format(metrics.f1) }}</strong></div>
+        <div>ROC-AUC: <strong class="text-sky-300">{{ '%.4f'|format(metrics.roc_auc) }}</strong></div>
+        <div>PR-AUC: <strong class="text-white">{{ '%.4f'|format(metrics.pr_auc) }}</strong></div>
+        <div>Brier / ECE: <strong class="text-white">{{ '%.4f'|format(metrics.brier_score) }} / {{ '%.4f'|format(metrics.ece) }}</strong></div>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

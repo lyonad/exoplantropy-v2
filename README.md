@@ -1,32 +1,64 @@
 # Exoplantropy-v2
 
-Machine-learning pipelines, data-processing notebooks, and a Flask web platform
-for classifying and ranking exoplanet candidates from NASA's **Kepler (KOI)**,
-**K2**, and **TESS (TOI)** catalogues.
+Reproducible transit-photometry astrophysics pipelines, calibrated cross-mission
+machine-learning models, and an interactive Flask web platform for vetting and
+prioritizing exoplanet candidates from NASA's **Kepler (KOI)**, **K2**, and
+**TESS (TOI)** archives.
 
-## Highlights
-
-- **Cross-mission unified dataset:** Combines 19,073 records from Kepler, K2,
-  and TESS into a harmonized 10-feature schema (`data/processed/combined_exoplanets.csv`).
-- **Seven trained ML models:** Unified CLI trainers and pre-trained pipelines
-  for **LightGBM**, **XGBoost**, **CatBoost**, **Random Forest**, **Gradient
-  Boosting**, **MLP**, and **Logistic Regression**, each exporting a serialized
-  pipeline (`models/`), metrics JSON, confusion matrix, and feature
-  importance/coefficient reports (`reports/`).
-- **Interactive Flask web app (`app.py`):** Supports manual single-target
-  scoring with a 2D transit orbit simulation, batch CSV prediction & export,
-  and candidate ID search.
+Developed by **Team Syntropy** (Universitas Negeri Semarang & Universitas Bina
+Nusantara) with mentorship from **BRIN** (National Research and Innovation
+Agency).
 
 ---
 
-## Getting Started
+## Key Capabilities
+
+- **Auditable Cross-Mission Data Harmonization (`scripts/prepare_data.py`):**
+  Unifies **19,073** NASA Exoplanet Archive records (**9,564** Kepler + **7,703**
+  TESS + **1,806** coalesced K2) with K2 `% -> ppm` transit depth alignment
+  ($\times 10{,}000$), physical-bounds sanitization, sky cross-matching
+  ($<10^{\prime\prime}$ connecting **259** cross-mission star systems / **636**
+  linked rows), and machine-readable provenance (`data/processed/data_provenance.json`).
+- **Embedded Transit Physics Engineering (`scripts/physics.py`):**
+  Transforms the 10 standardized input observables into **25** features inside
+  every scikit-learn `Pipeline` (including $R_p / R_\star$, transit depth
+  consistency $\log_{10}(\delta_{\text{obs}} / \delta_{\text{geom}})$,
+  Keplerian semi-major axis $a / R_\star$, duration-to-Keplerian-limit ratio
+  $T_{\text{obs}} / T_{\text{max}}$, stellar density $\rho_\star$, and
+  radiative equilibrium consistency) with **zero train–serve skew**.
+- **Leak-Free Multi-Model Portfolio + Consensus Ensemble:**
+  Seven classifiers (**CatBoost**, **XGBoost**, **LightGBM**, **Gradient
+  Boosting**, **Random Forest**, **MLP**, **Logistic Regression**) plus a
+  validated **3-GBDT Consensus Ensemble** (`ROC-AUC 0.9667`, `PR-AUC 0.9423`,
+  `F1 0.8932`, `ECE 0.0114`), trained strictly on vetted labels (`CONFIRMED` vs
+  `FALSE_POSITIVE`) with host-star-grouped `StratifiedGroupKFold` and audited
+  via **Leave-One-Mission-Out (LOMO)** cross-mission generalization.
+- **Interactive Scientific Flask Web App (`app.py`):**
+  - **Manual Lab (`/manual`):** Authentic NASA presets (*Kepler-22 b*, *TOI-700 d*,
+    *K2-18 b*, *Eclipsing Binary FP*), synchronized **2D Orbital Transit +
+    Limb-Darkened Phase-Folded Light Curve**, operating-mode thresholds
+    (*Discovery / Balanced / Follow-up*), OOD & physical plausibility alerts,
+    and **local SHAP explanations**.
+  - **Batch Analysis & Triage (`/batch`):** Mission-filtered catalogues,
+    one-click **8,096 unvetted `CANDIDATE` prioritization**, tolerant CSV uploads
+    (accepts both standard 10-feature and raw NASA Kepler/K2/TESS schemas),
+    interactive filtering, consensus/spread/OOD badges, and CSV-injection-safe export.
+  - **Cross-Mission Search (`/search`):** Cached, typo-tolerant search across
+    popular names and IDs (`Kepler-1 b`, `KOI 752`, `TOI 700`, `K2-18 b`,
+    `KIC`/`TIC`/`EPIC`) with catalog percentile bars, cross-mission sibling links,
+    and local SHAP attribution.
+  - **Model Card & Retraining Lab (`/project`):** Live grouped-CV & LOMO
+    leaderboards, calibration/PR/LOMO charts, confusion matrices, and a working
+    leak-free custom retraining portal.
+
+---
+
+## Quick Start
 
 ### Prerequisites
 
 - Python 3.10+ (verified on Python 3.13)
-- [Git LFS](https://git-lfs.com/) (required to download the `models/*.joblib`
-  artefacts when cloning the repository)
-- *(Optional)* Node.js / npm if rebuilding Tailwind CSS locally
+- [Git LFS](https://git-lfs.com/) (for downloading `models/*.joblib` when cloning)
 
 ### Installation
 
@@ -36,125 +68,65 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### Environment Configuration
+Optional Flask environment override: copy `.env.example` to `.env` to set
+`FLASK_SECRET_KEY`. Never commit `.env`.
 
-- Copy `.env.example` to `.env` if you want to override `FLASK_SECRET_KEY`.
-- Never commit `.env` (excluded via `.gitignore`).
+### Reproducing the Full Scientific Pipeline
+
+```powershell
+# 1. Rebuild harmonized catalog & provenance from data/raw/*.csv
+python scripts/prepare_data.py
+
+# 2. Retrain all 7 models, Consensus Ensemble, registry.json & evaluation charts
+python scripts/train_all.py
+
+# 3. Run the automated verification suite (physics, anti-leakage, security, web)
+python -m pytest -v
+
+# 4. Launch the Flask web application
+python app.py
+```
+
+The web server starts at `http://127.0.0.1:5000`.
 
 ---
 
-## Running the Web Application
-
-```powershell
-.venv\Scripts\python.exe app.py
-```
-
-The Flask development server starts at `http://127.0.0.1:5000`.
-
-### Available Routes
+## Web Routes
 
 | Route | Method | Description |
 |---|---|---|
-| `/` | `GET` | Landing page, mission overview, and navigation to exploration modes |
-| `/manual` | `GET`, `POST` | Score custom values for the 10 standard features (pre-filled with dataset medians) and play a Canvas transit simulation |
-| `/batch` | `GET`, `POST` | Run multi-model predictions on the bundled catalogue or an uploaded CSV (set `top_k` to `0` for all rows) |
-| `/download/<token>` | `GET` | Download the combined CSV exported from the latest `/batch` run |
-| `/search` | `GET`, `POST` | Search candidates across identifier columns (`unified_id`, `stellar_id`, etc.) with prefix normalization |
-| `/project` | `GET`, `POST` | Project overview page; backend `POST` handler supports retraining Random Forest, Gradient Boosting, or MLP with custom hyperparameters and optional extra CSV data |
+| `/` | `GET` | Scientific landing page with live catalog telemetry & ensemble metrics |
+| `/manual` | `GET`, `POST` | Manual 10-feature scoring, NASA presets, synchronized 2D orbit + limb-darkened light curve, OOD/physics checks & local SHAP |
+| `/api/simulate` | `POST` | JSON endpoint returning live physical transit curve & plausibility checks |
+| `/batch` | `GET`, `POST` | Multi-model consensus batch ranking (bundled missions, `CANDIDATE`-only triage, or tolerant CSV upload) |
+| `/download/<token>` | `GET` | Formula-injection-safe CSV export from bounded TTL cache |
+| `/search` | `GET`, `POST` | Fast cached typo-tolerant candidate search with feature percentiles, cross-mission links & SHAP |
+| `/project` | `GET`, `POST` | Model card, grouped-CV/LOMO benchmarks, evaluation charts, and custom retraining lab |
 | `/about` | `GET` | Team Syntropy profiles, BRIN mentorship, and NASA/BRIN acknowledgements |
 
 ---
 
-## Dataset Overview
+## Evaluation Summary (Grouped Hold-out & LOMO)
 
-Raw NASA Exoplanet Archive exports (2 October 2025) are stored in `data/raw/`
-and unified via `notebooks/04_data_unification.ipynb`:
+Evaluated on strictly vetted labels (`10,977` targets: `4,593 CONFIRMED` vs
+`6,384 FALSE_POSITIVE`; `8,096` unvetted `CANDIDATE` rows excluded from
+training and reserved for triage) using **host-star-grouped `StratifiedGroupKFold`**
+(zero shared `star_group_id` between train and test):
 
-| File | Scope | Rows |
-|---|---|---:|
-| `data/raw/kepler_koi.csv` | Kepler Objects of Interest (KOI) | 9,564 |
-| `data/raw/tess_toi.csv` | TESS Objects of Interest (TOI) | 7,703 |
-| `data/raw/k2_candidates.csv` | K2 Planets and Candidates (raw, multi-release) | 4,004 |
-| `data/processed/combined_exoplanets.csv` | Active unified dataset (Kepler 9,564 + TESS 7,703 + deduplicated K2 1,806) | 19,073 |
-| `data/processed/cleaned_exoplanets.csv` | Imputed variant generated by `04_data_unification.ipynb` (used in `05_model_experiments.ipynb`) | 19,072 |
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC | PR-AUC | Brier ↓ | ECE ↓ | LOMO Mean AUC |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Consensus Ensemble (Cat+XGB+LGBM)** | **0.9111** | 0.8730 | **0.9143** | **0.8932** | **0.9667** | **0.9423** | **0.0671** | **0.0114** | — |
+| CatBoost | 0.9106 | 0.8755 | 0.9109 | 0.8928 | 0.9656 | 0.9376 | 0.0672 | 0.0162 | 0.8724 |
+| LightGBM | 0.9106 | 0.8794 | 0.9053 | 0.8921 | 0.9660 | 0.9422 | 0.0680 | 0.0131 | 0.8813 |
+| XGBoost | 0.9060 | 0.8728 | 0.9019 | 0.8874 | 0.9655 | 0.9408 | 0.0687 | 0.0177 | **0.8846** |
+| Gradient Boosting | 0.9005 | 0.8692 | 0.8929 | 0.8808 | 0.9614 | 0.9317 | 0.0723 | 0.0175 | 0.8662 |
+| Random Forest | 0.8973 | 0.8630 | 0.8906 | 0.8765 | 0.9588 | 0.9240 | 0.0753 | 0.0332 | 0.8751 |
+| MLP | 0.8937 | 0.8589 | 0.8850 | 0.8720 | 0.9548 | 0.9122 | 0.0793 | 0.0192 | 0.7755 |
+| Logistic Regression | 0.8318 | 0.7859 | 0.8320 | 0.8084 | 0.9077 | 0.8328 | 0.1190 | 0.0335 | 0.7616 |
 
-### Standardized 10 Model Features
-
-All models and uploaded CSV files expect these 10 numeric feature columns (full
-column definitions live in `data/schemas/combined_schema.txt`):
-
-1. `orbital_period_days` — Orbital period (days)
-2. `transit_duration_hr` — Transit duration (hours)
-3. `transit_depth_ppm` — Transit depth (parts per million)
-4. `planet_radius_rearth` — Planet radius ($R_\oplus$)
-5. `equilibrium_temp_k` — Planet equilibrium temperature (K)
-6. `insolation_flux_earth` — Insolation flux (Earth flux units)
-7. `stellar_teff_k` — Stellar effective temperature (K)
-8. `stellar_radius_rsun` — Stellar radius ($R_\odot$)
-9. `stellar_logg_cgs` — Stellar surface gravity ($\log g$, cgs)
-10. `magnitude` — Mission photometric magnitude (Kepler / TESS / K2)
-
-Metadata/identifier columns in the unified dataset: `unified_id`, `stellar_id`,
-`disposition` (`CONFIRMED`, `CANDIDATE`, `FALSE_POSITIVE`), and `mission`
-(`KEPLER`, `K2`, `TESS`).
-
----
-
-## Models & Training
-
-### Running Trainers
-
-Train all 7 models sequentially:
-
-```powershell
-.venv\Scripts\python.exe scripts/train_all.py
-```
-
-Or run any individual trainer (each accepts `--test-size`, `--cv-splits`,
-`--random-state`, and where applicable `--top-features`):
-
-```powershell
-.venv\Scripts\python.exe scripts/train_logistic_regression.py
-.venv\Scripts\python.exe scripts/train_random_forest.py
-.venv\Scripts\python.exe scripts/train_gradient_boosting.py
-.venv\Scripts\python.exe scripts/train_xgboost.py
-.venv\Scripts\python.exe scripts/train_lightgbm.py
-.venv\Scripts\python.exe scripts/train_catboost.py
-.venv\Scripts\python.exe scripts/train_mlp.py
-```
-
-Each trainer exports its artefacts directly to:
-- `models/<model_slug>.joblib`
-- `reports/metrics/<model_slug>.json`
-- `reports/confusion_matrices/<model_slug>.png` *(tree/ensemble & MLP models)*
-- `reports/feature_importance/<model_slug>.csv`
-
-### Current Evaluation Summary
-
-Snapshot from `reports/metrics/*.json` (80/20 stratified hold-out split on
-`combined_exoplanets.csv`, 5-fold CV recorded per JSON):
-
-| Model | Slug | Accuracy | Precision | Recall | F1 | ROC-AUC |
-|---|---|---:|---:|---:|---:|---:|
-| LightGBM | `lightgbm` | 0.8650 | 0.7032 | 0.7606 | 0.7308 | 0.9216 |
-| Random Forest | `random_forest` | 0.8655 | 0.7623 | 0.6420 | 0.6970 | 0.9161 |
-| XGBoost | `xgboost` | 0.8663 | 0.7738 | 0.6289 | 0.6939 | 0.9217 |
-| CatBoost | `catboost` | 0.8666 | 0.7847 | 0.6148 | 0.6894 | 0.9201 |
-| Gradient Boosting | `gradient_boosting` | 0.8401 | 0.7529 | 0.5005 | 0.6013 | 0.8859 |
-| MLP | `mlp` | 0.8273 | 0.6890 | 0.5158 | 0.5899 | 0.8667 |
-| Logistic Regression | `logistic_regression` | 0.6469 | 0.3888 | 0.8139 | 0.5262 | 0.7681 |
-
----
-
-## Notebooks
-
-Exploration and modelling notebooks are ordered under `notebooks/`:
-
-1. `notebooks/01_eda_kepler.ipynb` — Kepler KOI exploratory analysis
-2. `notebooks/02_eda_k2.ipynb` — K2 deduplication, cleaning, and baseline RF experiment
-3. `notebooks/03_eda_tess.ipynb` — TESS TOI inspection
-4. `notebooks/04_data_unification.ipynb` — Cross-mission harmonization (`combined_exoplanets.csv`, `cleaned_exoplanets.csv`)
-5. `notebooks/05_model_experiments.ipynb` — Multi-model validation on `cleaned_exoplanets.csv` (`CONFIRMED` vs `FALSE_POSITIVE`)
+See [docs/MODEL_CARD.md](docs/MODEL_CARD.md) for full per-mission scores,
+before-vs-after comparisons, ablation results (including rejected experiments),
+operating thresholds, and scientific limitations.
 
 ---
 
@@ -162,61 +134,46 @@ Exploration and modelling notebooks are ordered under `notebooks/`:
 
 ```text
 Exoplantropy-v2/
-├── app.py                        # Flask web application entry point
-├── common.py                     # Compatibility shim for unpickling models/*.joblib
+├── app.py                         # Flask application factory & web routes
+├── common.py                      # Legacy unpickle compatibility shim
 ├── data/
-│   ├── raw/                      # Raw NASA catalogues (kepler_koi.csv, k2_candidates.csv, tess_toi.csv)
-│   ├── processed/                # Unified & cleaned datasets (combined_exoplanets.csv, cleaned_exoplanets.csv)
-│   └── schemas/                  # Column dictionaries for raw and combined datasets
+│   ├── raw/                       # Raw NASA catalogues (kepler_koi.csv, k2_candidates.csv, tess_toi.csv)
+│   ├── processed/                 # combined_exoplanets.csv, data_provenance.json, cleaned_exoplanets.csv
+│   └── schemas/                   # Column dictionaries for raw and unified catalogs
 ├── docs/
-│   ├── README.md                 # Architecture overview, CSV contracts & paper summaries
+│   ├── README.md                  # Technical architecture, physics equations & CSV contracts
+│   ├── MODEL_CARD.md              # Full scientific model card, ablations & limitations
 │   ├── luz_2024_ensemble_ml_exoplanet_identification.pdf
 │   └── malik_2022_exoplanet_detection_ml.pdf
-├── models/                       # Pre-trained scikit-learn/GBDT pipelines (*.joblib via Git LFS)
-├── notebooks/                    # Ordered EDA, unification, and experiment notebooks
+├── models/                        # Compressed pipelines (*.joblib via Git LFS) & registry.json
+├── notebooks/                     # Historical EDA, unification & experiment notebooks (01..05)
 ├── reports/
-│   ├── metrics/                  # Evaluation metrics JSON per model
-│   ├── confusion_matrices/       # Confusion matrix heatmaps (PNG)
-│   └── feature_importance/       # Feature importances / coefficients (CSV)
-├── scripts/                      # Shared dataset loader (common.py) & 8 CLI trainers
-├── services/                     # Reusable ML inference, transit sim & retraining helpers
-├── static/
-│   ├── css/                      # styles.css (Tailwind input + custom starfield CSS)
-│   ├── img/                      # logo.png, starry_bg.png, partners/, samples/, team/
-│   └── js/                       # parallax.js
-├── templates/                    # Jinja2 HTML views (index, manual, batch, search, project, about)
-├── .env.example                  # Optional Flask environment overrides
-├── .gitattributes                # Git LFS rule for models/*.joblib
-├── package.json                  # Optional Tailwind CSS build scripts
-├── tailwind.config.js            # Tailwind scan paths
-├── requirements.txt              # Core Python dependencies
-└── LICENSE                       # MIT License
+│   ├── metrics/                   # Per-model & consensus ensemble metrics JSON
+│   ├── confusion_matrices/        # Hold-out confusion matrix heatmaps (PNG)
+│   ├── feature_importance/        # Feature importance / coefficient tables (CSV)
+│   └── evaluation/                # benchmark_summary.json & diagnostic plots (PR, calibration, LOMO)
+├── scripts/
+│   ├── physics.py                 # Transit physics transformer, light-curve synthesis & plausibility
+│   ├── prepare_data.py            # Reproducible harmonization & provenance builder
+│   ├── common.py                  # Shared paths, dataset loaders, aliases & OOD detector
+│   ├── training_core.py           # Leak-free grouped-CV, LOMO & visual evaluation core
+│   ├── train_all.py               # Orchestrator for all 7 models + Consensus Ensemble + registry
+│   └── train_*.py                 # Individual CLI trainers (7 models)
+├── services/
+│   ├── exoplanet_service.py       # Cached inference, consensus, simulation & retraining facade
+│   ├── catalog_service.py         # Tolerant CSV mapping, search normalization & percentiles
+│   ├── explain_service.py         # Local TreeSHAP / linear / perturbation explanations
+│   └── security_utils.py          # CSV injection escaping, upload limits & TTL cache
+├── static/                        # CSS, parallax JS, logos, team & partner assets
+├── templates/                     # Unified Jinja2 views extending base.html
+├── tests/                         # Automated pytest suite (physics, ML parity, security, Flask)
+└── requirements.txt               # Reproducible Python dependencies
 ```
-
----
-
-## Technical Notes
-
-- **Unpickle shim (`common.py`):** Existing `.joblib` pipelines reference
-  `common.DataFrameSimpleImputer` (from running scripts directly inside
-  `scripts/`). Keep root `common.py` in place unless all models are retrained
-  using `scripts.common`.
-- **Unified dataset loader:** `scripts/common.py` currently loads
-  `data/processed/combined_exoplanets.csv` across all three dataset keys
-  (`tess`, `kepler`, `k2`) and treats `CONFIRMED` as positive (`1`) and
-  `FALSE_POSITIVE`/`CANDIDATE` as `0`. See `docs/README.md` for architecture
-  details and data caveats.
-- **Tailwind CSS:** Templates currently load Tailwind via CDN alongside
-  `static/css/styles.css`. If you prefer a local Tailwind build, run
-  `npm install` and `npm run build` (which compiles to `static/css/output.css`).
 
 ---
 
 ## Acknowledgements & License
 
 Created by **Team Syntropy** (Universitas Negeri Semarang & Universitas Bina
-Nusantara) with mentorship from **BRIN** (National Research and Innovation
-Agency) and open data from **NASA's Exoplanet Archive** (Kepler, K2, and TESS).
-
-See `docs/README.md` for the referenced scientific literature and [LICENSE](LICENSE)
-for MIT license terms.
+Nusantara) with mentorship from **BRIN** and open archives from **NASA's
+Exoplanet Archive**. Released under the [MIT License](LICENSE).

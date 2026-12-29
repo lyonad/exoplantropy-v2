@@ -1,5 +1,6 @@
 pandas
 numpy
+scipy
 scikit-learn
 matplotlib
 seaborn
@@ -8,5 +9,7 @@ imbalanced-learn
 xgboost
 lightgbm
 catboost
+shap
 Flask
 python-dotenv
+pytest

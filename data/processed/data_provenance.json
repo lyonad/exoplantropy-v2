@@ -1,0 +1,121 @@
+{
+  "generated_at_utc": "2026-12-29T15:30:40.576355+00:00",
+  "pipeline_script": "scripts/prepare_data.py",
+  "output_file": "data/processed/combined_exoplanets.csv",
+  "total_rows": 19073,
+  "vetted_rows": 10977,
+  "unvetted_candidate_rows": 8096,
+  "sources": {
+    "kepler": {
+      "source_file": "data/raw/kepler_koi.csv",
+      "sha256": "1c6b7cab89c5cedf470eba57a081605b59503233c078045069a21bea863a9bd3",
+      "raw_rows": 9564,
+      "harmonized_rows": 9564,
+      "named_planets": 2747
+    },
+    "tess": {
+      "source_file": "data/raw/tess_toi.csv",
+      "sha256": "ffcbeb45f07d0d508928c2cf073a48e38a76eb30e53e829f2adad8d2855fa343",
+      "raw_rows": 7703,
+      "harmonized_rows": 7703
+    },
+    "k2": {
+      "source_file": "data/raw/k2_candidates.csv",
+      "sha256": "6016dc2ceb933b4855d9740855a1c80d1367997b427e9d751a2f964c5d5ae79b",
+      "raw_rows": 4004,
+      "harmonized_rows": 1806,
+      "dedup_strategy": "sort(default_flag DESC, releasedate DESC) -> coalesce per pl_name",
+      "unit_conversion": "pl_trandep [%] * 10000 -> transit_depth_ppm [ppm]",
+      "measurements_recovered_by_coalescing": {
+        "pl_orbper": 1,
+        "pl_trandur": 297,
+        "pl_trandep": 382,
+        "pl_rade": 29,
+        "pl_eqt": 117,
+        "pl_insol": 180,
+        "st_teff": 214,
+        "st_rad": 13,
+        "st_logg": 235
+      }
+    }
+  },
+  "sanitized_physical_anomalies": {
+    "orbital_period_days": 0,
+    "transit_duration_hr": 6,
+    "transit_depth_ppm": 3,
+    "planet_radius_rearth": 0,
+    "equilibrium_temp_k": 0,
+    "insolation_flux_earth": 1,
+    "stellar_teff_k": 0,
+    "stellar_radius_rsun": 0,
+    "stellar_logg_cgs": 0,
+    "magnitude": 0
+  },
+  "star_grouping": {
+    "unique_star_groups": 16675,
+    "multi_object_star_groups": 1745,
+    "cross_mission_star_groups": 259,
+    "cross_mission_linked_rows": 636,
+    "sky_match_tolerance_arcsec": 10.0
+  },
+  "mission_x_disposition": {
+    "K2": {
+      "CANDIDATE": 976,
+      "CONFIRMED": 580,
+      "FALSE_POSITIVE": 250
+    },
+    "KEPLER": {
+      "CANDIDATE": 1979,
+      "CONFIRMED": 2746,
+      "FALSE_POSITIVE": 4839
+    },
+    "TESS": {
+      "CANDIDATE": 5141,
+      "CONFIRMED": 1267,
+      "FALSE_POSITIVE": 1295
+    }
+  },
+  "missing_percent_by_mission": {
+    "K2": {
+      "orbital_period_days": 1.16,
+      "transit_duration_hr": 10.19,
+      "transit_depth_ppm": 21.26,
+      "planet_radius_rearth": 18.38,
+      "equilibrium_temp_k": 72.76,
+      "insolation_flux_earth": 79.68,
+      "stellar_teff_k": 20.93,
+      "stellar_radius_rsun": 2.44,
+      "stellar_logg_cgs": 29.18,
+      "magnitude": 0.17
+    },
+    "KEPLER": {
+      "orbital_period_days": 0.0,
+      "transit_duration_hr": 0.0,
+      "transit_depth_ppm": 3.82,
+      "planet_radius_rearth": 3.8,
+      "equilibrium_temp_k": 3.8,
+      "insolation_flux_earth": 3.37,
+      "stellar_teff_k": 3.8,
+      "stellar_radius_rsun": 3.8,
+      "stellar_logg_cgs": 3.8,
+      "magnitude": 0.01
+    },
+    "TESS": {
+      "orbital_period_days": 1.39,
+      "transit_duration_hr": 0.0,
+      "transit_depth_ppm": 0.0,
+      "planet_radius_rearth": 6.57,
+      "equilibrium_temp_k": 4.04,
+      "insolation_flux_earth": 2.28,
+      "stellar_teff_k": 2.09,
+      "stellar_radius_rsun": 6.58,
+      "stellar_logg_cgs": 11.11,
+      "magnitude": 0.0
+    }
+  },
+  "median_observed_to_geometric_depth_ratio": {
+    "K2": 1.0716,
+    "KEPLER": 1.107,
+    "TESS": 1.124
+  }
+}

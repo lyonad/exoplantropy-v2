@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}ExoPlanTropy — Cross-Mission Exoplanet Vetting{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Oxanium:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <style>
+      body {
+        font-family: "Oxanium", sans-serif;
+        background-color: #0f172a;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+      }
+    </style>
+    {% block head_extra %}{% endblock %}
+  </head>
+  <body
+    class="text-gray-200 antialiased overflow-x-hidden"
+    style="background-image: url('{{ url_for('static', filename='img/starry_bg.png') }}');"
+  >
+    <div class="relative z-10 min-h-screen flex flex-col w-full bg-slate-950/60">
+      <header
+        class="sticky top-3 z-50 w-[calc(100%-1.5rem)] max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3 bg-slate-900/85 backdrop-blur-md rounded-2xl border border-white/10 shadow-xl"
+      >
+        <a href="/" class="flex items-center space-x-3 focus:outline-none focus:ring-2 focus:ring-sky-400/70 rounded-lg">
+          <img
+            src="{{ url_for('static', filename='img/logo.png') }}"
+            alt="ExoPlanTropy Logo"
+            class="w-7 h-7 object-contain"
+          />
+          <span class="text-lg sm:text-xl font-bold text-white tracking-wider font-[Orbitron]">
+            ExoPlanTropy
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-6 text-sm font-medium" aria-label="Primary navigation">
+          <a href="/" class="{% if active_path == '/' %}text-white border-b-2 border-sky-400 pb-1{% else %}text-gray-300 hover:text-white transition{% endif %}">Home</a>
+          <a href="/manual" class="{% if active_path == '/manual' %}text-white border-b-2 border-sky-400 pb-1{% else %}text-gray-300 hover:text-white transition{% endif %}">Manual Lab</a>
+          <a href="/batch" class="{% if active_path == '/batch' %}text-white border-b-2 border-sky-400 pb-1{% else %}text-gray-300 hover:text-white transition{% endif %}">Batch Analysis</a>
+          <a href="/search" class="{% if active_path == '/search' %}text-white border-b-2 border-sky-400 pb-1{% else %}text-gray-300 hover:text-white transition{% endif %}">Search ID</a>
+          <a href="/project" class="{% if active_path == '/project' %}text-white border-b-2 border-sky-400 pb-1{% else %}text-gray-300 hover:text-white transition{% endif %}">Models &amp; Lab</a>
+          <a href="/about" class="{% if active_path == '/about' %}text-white border-b-2 border-sky-400 pb-1{% else %}text-gray-300 hover:text-white transition{% endif %}">About Us</a>
+        </nav>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-sky-400"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </header>
+
+      <div id="mobile-menu" class="md:hidden hidden w-[calc(100%-1.5rem)] max-w-7xl mx-auto mt-2">
+        <nav class="space-y-1 rounded-2xl border border-white/10 bg-slate-900/95 p-4 text-sm shadow-xl" aria-label="Mobile navigation">
+          <a href="/" class="block py-2 px-3 rounded-lg {% if active_path == '/' %}bg-sky-500/20 text-white{% else %}text-gray-200 hover:bg-white/10{% endif %}">Home</a>
+          <a href="/manual" class="block py-2 px-3 rounded-lg {% if active_path == '/manual' %}bg-sky-500/20 text-white{% else %}text-gray-200 hover:bg-white/10{% endif %}">Manual Lab</a>
+          <a href="/batch" class="block py-2 px-3 rounded-lg {% if active_path == '/batch' %}bg-sky-500/20 text-white{% else %}text-gray-200 hover:bg-white/10{% endif %}">Batch Analysis</a>
+          <a href="/search" class="block py-2 px-3 rounded-lg {% if active_path == '/search' %}bg-sky-500/20 text-white{% else %}text-gray-200 hover:bg-white/10{% endif %}">Search ID</a>
+          <a href="/project" class="block py-2 px-3 rounded-lg {% if active_path == '/project' %}bg-sky-500/20 text-white{% else %}text-gray-200 hover:bg-white/10{% endif %}">Models &amp; Lab</a>
+          <a href="/about" class="block py-2 px-3 rounded-lg {% if active_path == '/about' %}bg-sky-500/20 text-white{% else %}text-gray-200 hover:bg-white/10{% endif %}">About Us</a>
+        </nav>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="w-full max-w-7xl mx-auto px-4 mt-4 space-y-2" role="status" aria-live="polite">
+        {% for category, message in messages %}
+        <div
+          class="px-4 py-3 rounded-xl border text-sm {% if category == 'error' %}bg-red-500/20 border-red-400/40 text-red-100{% elif category == 'warning' %}bg-amber-500/20 border-amber-400/40 text-amber-100{% elif category == 'success' %}bg-emerald-500/20 border-emerald-400/40 text-emerald-100{% else %}bg-sky-500/15 border-sky-400/30 text-sky-100{% endif %}"
+        >
+          {{ message }}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endwith %}
+
+      <div class="flex-grow w-full">
+        {% block content %}{% endblock %}
+      </div>
+
+      <footer class="w-full max-w-7xl mx-auto px-4 py-8 mt-12 border-t border-white/10 text-xs text-gray-400 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <p>
+          Exoplantropy-v2 &middot; Team Syntropy (UNNES &amp; BINUS) with BRIN mentorship &middot; NASA Kepler, K2, &amp; TESS Open Archives.
+        </p>
+        <p class="text-gray-500">
+          For scientific vetting triage &amp; education &mdash; confirm discoveries via spectroscopic / imaging follow-up.
+        </p>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/parallax.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

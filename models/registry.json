@@ -1,0 +1,517 @@
+{
+  "schema_version": "2.0",
+  "generated_at_utc": "2026-12-29T15:47:15.444186+00:00",
+  "data_provenance_generated_at": "2026-12-29T15:30:40.576355+00:00",
+  "ensemble": {
+    "slug": "consensus_ensemble",
+    "display_name": "Consensus Ensemble",
+    "members": [
+      "CatBoost",
+      "XGBoost",
+      "LightGBM"
+    ],
+    "member_slugs": [
+      "catboost",
+      "xgboost",
+      "lightgbm"
+    ],
+    "operating_thresholds": {
+      "discovery": {
+        "threshold": 0.4688,
+        "oof_precision": 0.8741,
+        "oof_recall": 0.9201,
+        "oof_f1": 0.8965,
+        "description": "High-recall screening (Recall >= 92%) for discovering new candidates",
+        "test_precision": 0.8655,
+        "test_recall": 0.9211,
+        "test_f1": 0.8924
+      },
+      "balanced": {
+        "threshold": 0.4275,
+        "oof_precision": 0.8675,
+        "oof_recall": 0.929,
+        "oof_f1": 0.8972,
+        "description": "Balanced F1-optimal threshold for general exoplanet vetting",
+        "test_precision": 0.8565,
+        "test_recall": 0.929,
+        "test_f1": 0.8913
+      },
+      "followup": {
+        "threshold": 0.6202,
+        "oof_precision": 0.9002,
+        "oof_recall": 0.8759,
+        "oof_f1": 0.8879,
+        "description": "High-precision triage (Precision >= 90%) for scarce telescope follow-up",
+        "test_precision": 0.8932,
+        "test_recall": 0.8771,
+        "test_f1": 0.8851
+      }
+    },
+    "summary_metrics": {
+      "accuracy": 0.9111,
+      "f1": 0.8932,
+      "roc_auc": 0.9667,
+      "pr_auc": 0.9423,
+      "brier_score": 0.0671,
+      "ece": 0.0114
+    }
+  },
+  "models": {
+    "CatBoost": {
+      "slug": "catboost",
+      "filename": "catboost.joblib",
+      "metrics_file": "catboost.json",
+      "confusion_matrix_file": "catboost.png",
+      "feature_importance_file": "catboost.csv",
+      "operating_thresholds": {
+        "discovery": {
+          "threshold": 0.4644,
+          "oof_precision": 0.8704,
+          "oof_recall": 0.9209,
+          "oof_f1": 0.895,
+          "description": "High-recall screening (Recall >= 92%) for discovering new candidates",
+          "test_precision": 0.8651,
+          "test_recall": 0.9256,
+          "test_f1": 0.8943
+        },
+        "balanced": {
+          "threshold": 0.4746,
+          "oof_precision": 0.8725,
+          "oof_recall": 0.9196,
+          "oof_f1": 0.8954,
+          "description": "Balanced F1-optimal threshold for general exoplanet vetting",
+          "test_precision": 0.8679,
+          "test_recall": 0.9256,
+          "test_f1": 0.8958
+        },
+        "followup": {
+          "threshold": 0.6318,
+          "oof_precision": 0.9002,
+          "oof_recall": 0.8667,
+          "oof_f1": 0.8831,
+          "description": "High-precision triage (Precision >= 90%) for scarce telescope follow-up",
+          "test_precision": 0.8921,
+          "test_recall": 0.867,
+          "test_f1": 0.8794
+        }
+      },
+      "summary_metrics": {
+        "accuracy": 0.9106,
+        "precision": 0.8712,
+        "recall": 0.9154,
+        "f1": 0.8928,
+        "roc_auc": 0.9656,
+        "pr_auc": 0.9376,
+        "brier_score": 0.0672,
+        "ece": 0.0162,
+        "lomo_mean_roc_auc": 0.8724
+      }
+    },
+    "XGBoost": {
+      "slug": "xgboost",
+      "filename": "xgboost.joblib",
+      "metrics_file": "xgboost.json",
+      "confusion_matrix_file": "xgboost.png",
+      "feature_importance_file": "xgboost.csv",
+      "operating_thresholds": {
+        "discovery": {
+          "threshold": 0.4687,
+          "oof_precision": 0.8708,
+          "oof_recall": 0.9204,
+          "oof_f1": 0.8949,
+          "description": "High-recall screening (Recall >= 92%) for discovering new candidates",
+          "test_precision": 0.8603,
+          "test_recall": 0.9166,
+          "test_f1": 0.8876
+        },
+        "balanced": {
+          "threshold": 0.4564,
+          "oof_precision": 0.8694,
+          "oof_recall": 0.9234,
+          "oof_f1": 0.8956,
+          "description": "Balanced F1-optimal threshold for general exoplanet vetting",
+          "test_precision": 0.8596,
+          "test_recall": 0.9177,
+          "test_f1": 0.8877
+        },
+        "followup": {
+          "threshold": 0.6267,
+          "oof_precision": 0.9001,
+          "oof_recall": 0.8702,
+          "oof_f1": 0.8849,
+          "description": "High-precision triage (Precision >= 90%) for scarce telescope follow-up",
+          "test_precision": 0.8944,
+          "test_recall": 0.8782,
+          "test_f1": 0.8862
+        }
+      },
+      "summary_metrics": {
+        "accuracy": 0.906,
+        "precision": 0.8651,
+        "recall": 0.9109,
+        "f1": 0.8874,
+        "roc_auc": 0.9655,
+        "pr_auc": 0.9408,
+        "brier_score": 0.0687,
+        "ece": 0.0177,
+        "lomo_mean_roc_auc": 0.8846
+      }
+    },
+    "LightGBM": {
+      "slug": "lightgbm",
+      "filename": "lightgbm.joblib",
+      "metrics_file": "lightgbm.json",
+      "confusion_matrix_file": "lightgbm.png",
+      "feature_importance_file": "lightgbm.csv",
+      "operating_thresholds": {
+        "discovery": {
+          "threshold": 0.4334,
+          "oof_precision": 0.8683,
+          "oof_recall": 0.9201,
+          "oof_f1": 0.8935,
+          "description": "High-recall screening (Recall >= 92%) for discovering new candidates",
+          "test_precision": 0.8633,
+          "test_recall": 0.9188,
+          "test_f1": 0.8902
+        },
+        "balanced": {
+          "threshold": 0.4645,
+          "oof_precision": 0.8773,
+          "oof_recall": 0.9161,
+          "oof_f1": 0.8963,
+          "description": "Balanced F1-optimal threshold for general exoplanet vetting",
+          "test_precision": 0.8699,
+          "test_recall": 0.9121,
+          "test_f1": 0.8905
+        },
+        "followup": {
+          "threshold": 0.6105,
+          "oof_precision": 0.9002,
+          "oof_recall": 0.8737,
+          "oof_f1": 0.8868,
+          "description": "High-precision triage (Precision >= 90%) for scarce telescope follow-up",
+          "test_precision": 0.8926,
+          "test_recall": 0.8805,
+          "test_f1": 0.8865
+        }
+      },
+      "summary_metrics": {
+        "accuracy": 0.9106,
+        "precision": 0.8761,
+        "recall": 0.9087,
+        "f1": 0.8921,
+        "roc_auc": 0.966,
+        "pr_auc": 0.9422,
+        "brier_score": 0.068,
+        "ece": 0.0131,
+        "lomo_mean_roc_auc": 0.8813
+      }
+    },
+    "Gradient Boosting": {
+      "slug": "gradient_boosting",
+      "filename": "gradient_boosting.joblib",
+      "metrics_file": "gradient_boosting.json",
+      "confusion_matrix_file": "gradient_boosting.png",
+      "feature_importance_file": "gradient_boosting.csv",
+      "operating_thresholds": {
+        "discovery": {
+          "threshold": 0.4385,
+          "oof_precision": 0.8532,
+          "oof_recall": 0.9204,
+          "oof_f1": 0.8855,
+          "description": "High-recall screening (Recall >= 92%) for discovering new candidates",
+          "test_precision": 0.8416,
+          "test_recall": 0.9222,
+          "test_f1": 0.88
+        },
+        "balanced": {
+          "threshold": 0.5038,
+          "oof_precision": 0.8703,
+          "oof_recall": 0.905,
+          "oof_f1": 0.8873,
+          "description": "Balanced F1-optimal threshold for general exoplanet vetting",
+          "test_precision": 0.8584,
+          "test_recall": 0.9019,
+          "test_f1": 0.8796
+        },
+        "followup": {
+          "threshold": 0.65,
+          "oof_precision": 0.9002,
+          "oof_recall": 0.847,
+          "oof_f1": 0.8728,
+          "description": "High-precision triage (Precision >= 90%) for scarce telescope follow-up",
+          "test_precision": 0.8921,
+          "test_recall": 0.8579,
+          "test_f1": 0.8747
+        }
+      },
+      "summary_metrics": {
+        "accuracy": 0.9005,
+        "precision": 0.8587,
+        "recall": 0.9042,
+        "f1": 0.8808,
+        "roc_auc": 0.9614,
+        "pr_auc": 0.9317,
+        "brier_score": 0.0723,
+        "ece": 0.0175,
+        "lomo_mean_roc_auc": 0.8662
+      }
+    },
+    "Random Forest": {
+      "slug": "random_forest",
+      "filename": "random_forest.joblib",
+      "metrics_file": "random_forest.json",
+      "confusion_matrix_file": "random_forest.png",
+      "feature_importance_file": "random_forest.csv",
+      "operating_thresholds": {
+        "discovery": {
+          "threshold": 0.4297,
+          "oof_precision": 0.8458,
+          "oof_recall": 0.9204,
+          "oof_f1": 0.8815,
+          "description": "High-recall screening (Recall >= 92%) for discovering new candidates",
+          "test_precision": 0.8364,
+          "test_recall": 0.9222,
+          "test_f1": 0.8772
+        },
+        "balanced": {
+          "threshold": 0.3985,
+          "oof_precision": 0.8389,
+          "oof_recall": 0.9328,
+          "oof_f1": 0.8834,
+          "description": "Balanced F1-optimal threshold for general exoplanet vetting",
+          "test_precision": 0.8253,
+          "test_recall": 0.9324,
+          "test_f1": 0.8756
+        },
+        "followup": {
+          "threshold": 0.621,
+          "oof_precision": 0.9001,
+          "oof_recall": 0.8214,
+          "oof_f1": 0.8589,
+          "description": "High-precision triage (Precision >= 90%) for scarce telescope follow-up",
+          "test_precision": 0.8914,
+          "test_recall": 0.8512,
+          "test_f1": 0.8708
+        }
+      },
+      "summary_metrics": {
+        "accuracy": 0.8973,
+        "precision": 0.8576,
+        "recall": 0.8963,
+        "f1": 0.8765,
+        "roc_auc": 0.9588,
+        "pr_auc": 0.924,
+        "brier_score": 0.0753,
+        "ece": 0.0332,
+        "lomo_mean_roc_auc": 0.8751
+      }
+    },
+    "MLP": {
+      "slug": "mlp",
+      "filename": "mlp.joblib",
+      "metrics_file": "mlp.json",
+      "confusion_matrix_file": "mlp.png",
+      "feature_importance_file": "mlp.csv",
+      "operating_thresholds": {
+        "discovery": {
+          "threshold": 0.3896,
+          "oof_precision": 0.8157,
+          "oof_recall": 0.9207,
+          "oof_f1": 0.865,
+          "description": "High-recall screening (Recall >= 92%) for discovering new candidates",
+          "test_precision": 0.8238,
+          "test_recall": 0.9222,
+          "test_f1": 0.8702
+        },
+        "balanced": {
+          "threshold": 0.4165,
+          "oof_precision": 0.8213,
+          "oof_recall": 0.9153,
+          "oof_f1": 0.8657,
+          "description": "Balanced F1-optimal threshold for general exoplanet vetting",
+          "test_precision": 0.8363,
+          "test_recall": 0.9154,
+          "test_f1": 0.8741
+        },
+        "followup": {
+          "threshold": 0.771,
+          "oof_precision": 0.9001,
+          "oof_recall": 0.7169,
+          "oof_f1": 0.7981,
+          "description": "High-precision triage (Precision >= 90%) for scarce telescope follow-up",
+          "test_precision": 0.9095,
+          "test_recall": 0.7362,
+          "test_f1": 0.8137
+        }
+      },
+      "summary_metrics": {
+        "accuracy": 0.8937,
+        "precision": 0.8541,
+        "recall": 0.8906,
+        "f1": 0.872,
+        "roc_auc": 0.9548,
+        "pr_auc": 0.9122,
+        "brier_score": 0.0793,
+        "ece": 0.0192,
+        "lomo_mean_roc_auc": 0.7755
+      }
+    },
+    "Logistic Regression": {
+      "slug": "logistic_regression",
+      "filename": "logistic_regression.joblib",
+      "metrics_file": "logistic_regression.json",
+      "confusion_matrix_file": "logistic_regression.png",
+      "feature_importance_file": "logistic_regression.csv",
+      "operating_thresholds": {
+        "discovery": {
+          "threshold": 0.4024,
+          "oof_precision": 0.7349,
+          "oof_recall": 0.9201,
+          "oof_f1": 0.8172,
+          "description": "High-recall screening (Recall >= 92%) for discovering new candidates",
+          "test_precision": 0.7153,
+          "test_recall": 0.9121,
+          "test_f1": 0.8018
+        },
+        "balanced": {
+          "threshold": 0.4877,
+          "oof_precision": 0.7709,
+          "oof_recall": 0.8872,
+          "oof_f1": 0.825,
+          "description": "Balanced F1-optimal threshold for general exoplanet vetting",
+          "test_precision": 0.7481,
+          "test_recall": 0.8805,
+          "test_f1": 0.8089
+        },
+        "followup": {
+          "threshold": 0.8529,
+          "oof_precision": 0.8974,
+          "oof_recall": 0.2078,
+          "oof_f1": 0.3374,
+          "description": "High-precision triage (Precision >= 90%) for scarce telescope follow-up",
+          "test_precision": 0.8531,
+          "test_recall": 0.1702,
+          "test_f1": 0.2838
+        }
+      },
+      "summary_metrics": {
+        "accuracy": 0.8318,
+        "precision": 0.7529,
+        "recall": 0.8726,
+        "f1": 0.8084,
+        "roc_auc": 0.9077,
+        "pr_auc": 0.8328,
+        "brier_score": 0.119,
+        "ece": 0.0335,
+        "lomo_mean_roc_auc": 0.7616
+      }
+    }
+  },
+  "ood_reference": {
+    "features": {
+      "orbital_period_days": {
+        "use_log": true,
+        "raw_p01": 0.50438080225,
+        "raw_p05": 0.6659279725,
+        "raw_p50": 5.8711317945,
+        "raw_p95": 274.33661992500004,
+        "raw_p99": 499.5242585645009,
+        "t_median": 0.768721770280969,
+        "t_iqr": 0.9534121383996684
+      },
+      "transit_duration_hr": {
+        "use_log": true,
+        "raw_p01": 0.75118,
+        "raw_p05": 1.18827,
+        "raw_p50": 3.377,
+        "raw_p95": 13.540999999999986,
+        "raw_p99": 25.928199999999997,
+        "t_median": 0.5285310606354114,
+        "t_iqr": 0.3761988351218809
+      },
+      "transit_depth_ppm": {
+        "use_log": true,
+        "raw_p01": 27.752000000000002,
+        "raw_p05": 60.9,
+        "raw_p50": 859.3,
+        "raw_p95": 164875.99999999997,
+        "raw_p99": 416883.9999999999,
+        "t_median": 2.934144811792477,
+        "t_iqr": 1.364452428586266
+      },
+      "planet_radius_rearth": {
+        "use_log": true,
+        "raw_p01": 0.55075216,
+        "raw_p05": 0.85,
+        "raw_p50": 3.20531,
+        "raw_p95": 75.39,
+        "raw_p99": 271.7020000000018,
+        "t_median": 0.5058700384660001,
+        "t_iqr": 0.9512516743552932
+      },
+      "equilibrium_temp_k": {
+        "use_log": true,
+        "raw_p01": 210.0,
+        "raw_p05": 291.0,
+        "raw_p50": 1000.0,
+        "raw_p95": 2714.0,
+        "raw_p99": 4194.0,
+        "t_median": 3.0,
+        "t_iqr": 0.39219592442366213
+      },
+      "insolation_flux_earth": {
+        "use_log": true,
+        "raw_p01": 0.45619855,
+        "raw_p05": 1.66,
+        "raw_p50": 230.045,
+        "raw_p95": 12779.279999999999,
+        "raw_p99": 65081.835,
+        "t_median": 2.3618127983658326,
+        "t_iqr": 1.554960525373724
+      },
+      "stellar_teff_k": {
+        "use_log": true,
+        "raw_p01": 3292.0,
+        "raw_p05": 3804.0,
+        "raw_p50": 5757.0,
+        "raw_p95": 6994.609999999999,
+        "raw_p99": 9170.22,
+        "t_median": 3.760196229455134,
+        "t_iqr": 0.0688829529674253
+      },
+      "stellar_radius_rsun": {
+        "use_log": true,
+        "raw_p01": 0.2978932,
+        "raw_p05": 0.530115,
+        "raw_p50": 1.01,
+        "raw_p95": 3.035065,
+        "raw_p99": 9.445899999999968,
+        "t_median": 0.004321373782642578,
+        "t_iqr": 0.24243528039813386
+      },
+      "stellar_logg_cgs": {
+        "use_log": false,
+        "raw_p01": 2.71157,
+        "raw_p05": 3.68055,
+        "raw_p50": 4.431,
+        "raw_p95": 4.722,
+        "raw_p99": 4.94957,
+        "t_median": 4.431,
+        "t_iqr": 0.34825000000000017
+      },
+      "magnitude": {
+        "use_log": false,
+        "raw_p01": 8.02902131,
+        "raw_p05": 9.5364545,
+        "raw_p50": 13.762,
+        "raw_p95": 15.855559999999999,
+        "raw_p99": 16.70999,
+        "t_median": 13.762,
+        "t_iqr": 2.8545749999999988
+      }
+    },
+    "distance_p95": 1.9822,
+    "distance_p99": 3.0316
+  }
+}

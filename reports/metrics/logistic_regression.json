@@ -1,71 +1,255 @@
 {
-  "dataset": "Kepler KOI",
-  "model": "Logistic Regression",
-  "accuracy": 0.6469200524246396,
-  "precision": 0.3887733887733888,
-  "recall": 0.8139281828073993,
-  "f1": 0.5262047133309884,
-  "roc_auc": 0.7680918185152009,
+  "model_slug": "logistic_regression",
+  "model_name": "Logistic Regression",
+  "trained_at_utc": "2026-12-29T15:42:03.342266+00:00",
+  "protocol": {
+    "labels": "CONFIRMED (1) vs FALSE_POSITIVE (0); unvetted CANDIDATE excluded from supervised training",
+    "split_strategy": "StratifiedGroupKFold grouped by star_group_id (zero host-star/cross-mission leakage)",
+    "feature_pipeline": "10 standard inputs -> TransitPhysicsTransformer (25 features) -> median imputer",
+    "n_train": 8795,
+    "n_test": 2182,
+    "unique_train_star_groups": 7478,
+    "unique_test_star_groups": 1870
+  },
+  "accuracy": 0.8318056828597616,
+  "precision": 0.7529182879377432,
+  "recall": 0.8726042841037204,
+  "f1": 0.808355091383812,
+  "roc_auc": 0.907727666464983,
+  "pr_auc": 0.8327507987588251,
+  "brier_score": 0.11898445393162893,
+  "log_loss": 0.380699876980107,
+  "ece": 0.033527840720339416,
+  "confusion_matrix": [
+    [
+      1041,
+      254
+    ],
+    [
+      113,
+      774
+    ]
+  ],
+  "classification_report": {
+    "false_positive": {
+      "precision": 0.9020797227036396,
+      "recall": 0.8038610038610039,
+      "f1-score": 0.8501429154757044,
+      "support": 1295.0
+    },
+    "confirmed": {
+      "precision": 0.7529182879377432,
+      "recall": 0.8726042841037204,
+      "f1-score": 0.808355091383812,
+      "support": 887.0
+    },
+    "accuracy": 0.8318056828597616,
+    "macro avg": {
+      "precision": 0.8274990053206914,
+      "recall": 0.8382326439823622,
+      "f1-score": 0.8292490034297582,
+      "support": 2182.0
+    },
+    "weighted avg": {
+      "precision": 0.8414444373519667,
+      "recall": 0.8318056828597616,
+      "f1-score": 0.8331558394126849,
+      "support": 2182.0
+    }
+  },
+  "per_mission": {
+    "KEPLER": {
+      "accuracy": 0.8738,
+      "precision": 0.7702,
+      "recall": 0.9014,
+      "f1": 0.8307,
+      "roc_auc": 0.9404,
+      "pr_auc": 0.8488,
+      "brier_score": 0.0921,
+      "ece": 0.0399,
+      "support": 1506
+    },
+    "K2": {
+      "accuracy": 0.8951,
+      "precision": 0.9211,
+      "recall": 0.9292,
+      "f1": 0.9251,
+      "roc_auc": 0.9041,
+      "pr_auc": 0.9327,
+      "brier_score": 0.1008,
+      "ece": 0.1208,
+      "support": 162
+    },
+    "TESS": {
+      "accuracy": 0.6887,
+      "precision": 0.657,
+      "recall": 0.7899,
+      "f1": 0.7173,
+      "roc_auc": 0.7687,
+      "pr_auc": 0.7574,
+      "brier_score": 0.2034,
+      "ece": 0.0821,
+      "support": 514
+    }
+  },
+  "operating_thresholds": {
+    "discovery": {
+      "threshold": 0.4024,
+      "oof_precision": 0.7349,
+      "oof_recall": 0.9201,
+      "oof_f1": 0.8172,
+      "description": "High-recall screening (Recall >= 92%) for discovering new candidates",
+      "test_precision": 0.7153,
+      "test_recall": 0.9121,
+      "test_f1": 0.8018
+    },
+    "balanced": {
+      "threshold": 0.4877,
+      "oof_precision": 0.7709,
+      "oof_recall": 0.8872,
+      "oof_f1": 0.825,
+      "description": "Balanced F1-optimal threshold for general exoplanet vetting",
+      "test_precision": 0.7481,
+      "test_recall": 0.8805,
+      "test_f1": 0.8089
+    },
+    "followup": {
+      "threshold": 0.8529,
+      "oof_precision": 0.8974,
+      "oof_recall": 0.2078,
+      "oof_f1": 0.3374,
+      "description": "High-precision triage (Precision >= 90%) for scarce telescope follow-up",
+      "test_precision": 0.8531,
+      "test_recall": 0.1702,
+      "test_f1": 0.2838
+    }
+  },
   "cross_validation": {
     "accuracy": {
-      "mean": 0.6363221907347912,
-      "std": 0.010629226902872003,
+      "mean": 0.8416173165888093,
+      "std": 0.00715815014531239,
       "all_scores": [
-        0.6176277850589778,
-        0.6503931847968545,
-        0.6369593709043251,
-        0.6404457554900033,
-        0.6361848574237955
+        0.844769,
+        0.842254,
+        0.827822,
+        0.844966,
+        0.848276
       ]
     },
     "roc_auc": {
-      "mean": 0.7585524902771115,
-      "std": 0.009200104430453946,
+      "mean": 0.9115807809239616,
+      "std": 0.005619429542460533,
       "all_scores": [
-        0.7436980143805473,
-        0.7708131850064152,
-        0.7578654077081847,
-        0.7553775611844218,
-        0.7650082831059885
+        0.913728,
+        0.909899,
+        0.902107,
+        0.912912,
+        0.919258
+      ]
+    },
+    "pr_auc": {
+      "mean": 0.8362464035801371,
+      "std": 0.015839998905065468,
+      "all_scores": [
+        0.844931,
+        0.832159,
+        0.814453,
+        0.82842,
+        0.86127
       ]
     },
     "f1": {
-      "mean": 0.5125011149835442,
-      "std": 0.010412161872736773,
+      "mean": 0.8239429596718889,
+      "std": 0.009559789229643336,
       "all_scores": [
-        0.4963314630988347,
-        0.5289183222958057,
-        0.5101679929266136,
-        0.5122276567363273,
-        0.5148601398601399
+        0.826851,
+        0.826087,
+        0.807152,
+        0.822992,
+        0.836634
+      ]
+    },
+    "brier_score": {
+      "mean": 0.11693768268338312,
+      "std": 0.003983390286160266,
+      "all_scores": [
+        0.117144,
+        0.116791,
+        0.123377,
+        0.116576,
+        0.1108
+      ]
+    },
+    "ece": {
+      "mean": 0.04031869683674111,
+      "std": 0.005257252846650626,
+      "all_scores": [
+        0.047865,
+        0.039273,
+        0.03899,
+        0.043434,
+        0.032031
       ]
     }
   },
-  "classification_report": {
-    "false_positive": {
-      "precision": 0.9095716552088842,
-      "recall": 0.5939226519337016,
-      "f1-score": 0.7186129099644871,
-      "support": 2896.0
+  "lomo": {
+    "per_mission_unseen": {
+      "KEPLER": {
+        "accuracy": 0.778,
+        "precision": 0.6366,
+        "recall": 0.9013,
+        "f1": 0.7462,
+        "roc_auc": 0.8494,
+        "pr_auc": 0.6525,
+        "brier_score": 0.153,
+        "ece": 0.0619,
+        "support": 7585,
+        "train_support": 3296
+      },
+      "K2": {
+        "accuracy": 0.8506,
+        "precision": 0.9043,
+        "recall": 0.8793,
+        "f1": 0.8916,
+        "roc_auc": 0.8417,
+        "pr_auc": 0.8511,
+        "brier_score": 0.1303,
+        "ece": 0.1574,
+        "support": 830,
+        "train_support": 10036
+      },
+      "TESS": {
+        "accuracy": 0.5913,
+        "precision": 0.5746,
+        "recall": 0.6685,
+        "f1": 0.618,
+        "roc_auc": 0.5938,
+        "pr_auc": 0.5122,
+        "brier_score": 0.3362,
+        "ece": 0.2986,
+        "support": 2562,
+        "train_support": 8118
+      }
     },
-    "confirmed": {
-      "precision": 0.3887733887733888,
-      "recall": 0.8139281828073993,
-      "f1-score": 0.5262047133309884,
-      "support": 919.0
-    },
-    "accuracy": 0.6469200524246396,
-    "macro avg": {
-      "precision": 0.6491725219911365,
-      "recall": 0.7039254173705505,
-      "f1-score": 0.6224088116477378,
-      "support": 3815.0
-    },
-    "weighted avg": {
-      "precision": 0.7841159260203598,
-      "recall": 0.6469200524246396,
-      "f1-score": 0.6722634649563128,
-      "support": 3815.0
-    }
+    "mean_roc_auc": 0.7616,
+    "mean_f1": 0.7519,
+    "mean_brier_score": 0.2065
+  },
+  "model_params": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": null,
+    "max_iter": 1000,
+    "multi_class": "deprecated",
+    "n_jobs": null,
+    "penalty": "l2",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
   }
 }

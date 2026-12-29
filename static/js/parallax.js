@@ -70,11 +70,13 @@
 
     if (toggle && menu) {
       toggle.addEventListener("click", () => {
-        menu.classList.toggle("hidden");
+        const nowHidden = menu.classList.toggle("hidden");
+        toggle.setAttribute("aria-expanded", String(!nowHidden));
       });
       menu.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
           menu.classList.add("hidden");
+          toggle.setAttribute("aria-expanded", "false");
         });
       });
     }

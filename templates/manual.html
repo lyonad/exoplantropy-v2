@@ -1,469 +1,737 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Manual Input - ExoPlanTropy</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Oxanium:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/styles.css') }}"
-    />
-    <style>
-      body {
-        font-family: "Oxanium", sans-serif;
-        background-color: #0f172a;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-      }
-    </style>
-  </head>
-  <body
-    class="text-gray-200 antialiased overflow-x-hidden"
-    style="background-image: url('{{ url_for('static', filename='img/starry_bg.png') }}');"
-  >
-    <div class="relative min-h-screen flex flex-col w-full bg-black/30">
-      <!-- Header Navigation -->
-      <div class="relative min-h-screen flex flex-col w-full bg-black/40">
-            <header
-                class="sticky top-4 z-50 w-full max-w-7xl mx-auto flex items-center justify-between px-4 py-3 bg-[#1e293b]/80 backdrop-blur-md rounded-2xl border border-white/10 shadow-xl"
-            >
-                <a href="/" class="flex items-center space-x-3">
-                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="ExoPlanTropy Logo" class="w-7 h-7 object-contain">
-                <h1 class="text-xl font-bold text-white tracking-wider">ExoPlanTropy</h1>
-            </a>
-            <nav class="hidden sm:flex items-center space-x-8 text-sm font-medium">
-                <a href="/" class="text-gray-300 hover:text-white transition-colors duration-300">Home</a>
-                <a href="/about" class="text-gray-300 hover:text-white transition-colors duration-300">About Us</a>
-            </nav>
-            </header>
-      <!-- Breadcrumb & Title -->
-      <div class="w-full max-w-7xl mx-auto px-4 pt-8">
-        <p class="text-sm mb-4">
-          <a
-            href="/"
-            class="text-gray-400 hover:text-white transition-colors duration-300"
-            >Home</a
+{% extends "base.html" %}
+{% block title %}Manual Lab &amp; Transit Simulation — ExoPlanTropy{% endblock %}
+
+{% block content %}
+<div class="w-full max-w-7xl mx-auto px-4 pt-8 pb-16 space-y-8">
+  <!-- Header -->
+  <div>
+    <p class="text-sm text-gray-400 mb-2">
+      <a href="/" class="hover:text-white transition">Home</a>
+      <span class="mx-2">&gt;</span>
+      <span class="text-gray-200">Manual Lab</span>
+    </p>
+    <h1 class="text-4xl lg:text-5xl font-bold text-white tracking-wider font-[Orbitron]">
+      Manual Analysis &amp; Transit Lab
+    </h1>
+    <p class="text-gray-300 mt-2 max-w-3xl text-sm sm:text-base">
+      Uji 10 parameter astrofisika transit secara langsung, bandingkan skor konsensus multi-model,
+      audit kewajaran fisika &amp; OOD, pahami faktor SHAP, serta amati animasi orbit 2D yang tersinkronisasi dengan kurva cahaya limb-darkened.
+    </p>
+  </div>
+
+  <!-- Quick NASA Educational Presets -->
+  <section class="rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md p-5 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-sm uppercase tracking-[0.2em] text-sky-300 font-semibold">Preset Contoh Astrofisika Nyata</h2>
+      <span class="text-xs text-gray-400">Klik preset untuk mengisi otomatis 10 parameter &amp; memperbarui simulasi</span>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {% for preset in presets %}
+      <button
+        type="button"
+        data-preset-id="{{ preset.id }}"
+        class="preset-btn text-left rounded-xl border border-white/10 bg-white/5 hover:bg-sky-500/15 hover:border-sky-400/50 p-3.5 transition group"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-semibold text-white group-hover:text-sky-200">{{ preset.name }}</span>
+        </div>
+        <span class="inline-block mt-1 text-[11px] px-2 py-0.5 rounded-full {% if 'False' in preset.tag %}bg-red-500/20 text-red-200{% else %}bg-emerald-500/20 text-emerald-200{% endif %}">
+          {{ preset.tag }}
+        </span>
+        <p class="text-xs text-gray-400 mt-2 leading-snug">{{ preset.description }}</p>
+      </button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Input Form -->
+  <section class="rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md p-6 sm:p-8 shadow-2xl">
+    <form id="manual-form" class="space-y-6" method="post">
+      <div class="grid gap-4 md:grid-cols-2">
+        <div>
+          <label for="dataset_key" class="block text-xs uppercase tracking-wider text-gray-300 mb-2">
+            Baseline Statistik Katalog (Median Referensi)
+          </label>
+          <select
+            id="dataset_key"
+            name="dataset_key"
+            class="w-full bg-slate-800/80 border border-white/15 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400"
           >
-          <span class="text-gray-400">></span>
-          <span class="text-gray-300">Analysis</span>
-        </p>
-        <h2
-          class="text-6xl lg:text-7xl font-bold text-white tracking-wider font-[Orbitron] mb-8"
-        >
-          Analysis
-        </h2>
+            {% for opt in dataset_options %}
+            <option value="{{ opt.key }}" {% if opt.key == dataset_key %}selected{% endif %}>{{ opt.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="operating_mode" class="block text-xs uppercase tracking-wider text-gray-300 mb-2">
+            Mode Ambang Keputusan (Operating Threshold)
+          </label>
+          <select
+            id="operating_mode"
+            name="operating_mode"
+            class="w-full bg-slate-800/80 border border-white/15 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400"
+          >
+            {% for mkey, minfo in operating_modes.items() %}
+            <option value="{{ mkey }}" {% if mkey == operating_mode %}selected{% endif %}>{{ minfo.label }}</option>
+            {% endfor %}
+          </select>
+          <p class="text-xs text-gray-400 mt-1">{{ operating_modes[operating_mode].help }}</p>
+        </div>
       </div>
 
-      <!-- Main Content -->
-      <main
-        class="flex-grow flex items-center justify-center w-full max-w-7xl mx-auto px-4"
-      >
-        <div
-          class="w-full max-w-4xl bg-[#1e293b]/50 backdrop-blur-md rounded-2xl p-8 shadow-2xl border border-white/10"
-        >
-          <h3 class="text-2xl font-semibold text-white mb-6">Manual Input</h3>
-
-          {% with messages = get_flashed_messages(with_categories=true) %}
-          {% if messages %}
-          <div class="space-y-3 mb-6">
-            {% for category, message in messages %}
-            <div
-              class="px-4 py-3 rounded-lg border border-white/10 {% if category == 'error' %}bg-red-500/20 text-red-200{% elif category == 'warning' %}bg-yellow-500/20 text-yellow-100{% elif category == 'success' %}bg-emerald-500/20 text-emerald-100{% else %}bg-white/10 text-gray-100{% endif %}"
-            >
-              {{ message }}
-            </div>
-            {% endfor %}
-          </div>
-          {% endif %}
-          {% endwith %}
-
-          {% if missing_models %}
-          <div class="mb-4 bg-yellow-500/20 border border-yellow-400/50 text-yellow-100 px-4 py-3 rounded-lg">
-            The following models are unavailable: {{ missing_models|join(', ') }}.
-          </div>
-          {% endif %}
-
-          <form class="space-y-6" method="post">
-            <div>
-              <label class="block text-sm uppercase tracking-wide text-gray-300 mb-2"
-                >Models to run</label
-              >
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-40 overflow-y-auto bg-gray-700/30 rounded-lg p-3 border border-white/10">
-                {% for model_name in models %}
-                <label class="flex items-center space-x-2 text-sm">
-                  <input
-                    type="checkbox"
-                    name="models"
-                    value="{{ model_name }}"
-                    class="rounded"
-                    {% if model_name in selected_models %}checked{% endif %}
-                  />
-                  <span>{{ model_name }}</span>
-                </label>
-                {% endfor %}
-              </div>
-            </div>
-
-            <div class="grid gap-4 md:grid-cols-2">
-              {% for feature in features %}
-              <div>
-                <label class="block text-sm text-gray-200 font-medium mb-2">{{ feature.description or feature.name }}</label>
-                <input
-                  type="number"
-                  step="any"
-                  name="feature_{{ feature.name }}"
-                  value="{{ request.form.get('feature_' ~ feature.name, '%.6f'|format(feature.median)) }}"
-                  class="w-full bg-gray-700/50 text-white placeholder-gray-400 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-white/25"
-                />
-                <p class="text-xs text-gray-500 mt-1">Median: {{ '%.4f'|format(feature.median) }} | σ ≈ {{ '%.4f'|format(feature.std) }}</p>
-              </div>
-              {% endfor %}
-            </div>
-
-            <div class="flex justify-between items-center">
-              <button
-                type="submit"
-                class="bg-white hover:bg-gray-200 text-gray-900 font-semibold rounded-lg px-8 py-3 transition-colors duration-300"
-              >
-                Run prediction
-              </button>
-
-              <div class="flex items-center space-x-4 text-sm text-gray-300">
-                <span>Default values are filled using feature medians from the {{ dataset_label }} dataset.</span>
-              </div>
-            </div>
-          </form>
-
-          {% if predictions %}
-          <div class="mt-10">
-            <h4 class="text-xl font-semibold text-white mb-4">Prediction results</h4>
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm text-left text-gray-200">
-                <thead class="uppercase text-xs text-gray-400 bg-white/5">
-                  <tr>
-                    <th class="px-4 py-3">Model</th>
-                    <th class="px-4 py-3">Candidate probability</th>
-                    <th class="px-4 py-3">Prediction</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-white/5">
-                  {% for item in predictions %}
-                  <tr>
-                    <td class="px-4 py-3 font-medium">{{ item.model }}</td>
-                    <td class="px-4 py-3">{{ '%.3f'|format(item.probability) }}</td>
-                    <td class="px-4 py-3">
-                      <span
-                        class="px-3 py-1 rounded-full text-xs font-semibold {% if item.label == 'confirmed' %}bg-emerald-500/20 text-emerald-200{% else %}bg-red-500/20 text-red-200{% endif %}"
-                        >{{ item.label }}</span
-                      >
-                    </td>
-                  </tr>
-                  {% endfor %}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          {% if transit_data %}
-          <div class="mt-12 space-y-6">
-            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
-              <h4 class="text-xl font-semibold text-white">Exoplanet transit simulation</h4>
-              <div class="text-sm text-gray-300 space-x-2 whitespace-nowrap">
-                <span>Orbital period ≈ {{ (transit_data.period_hours / 24)|round(2) }} days</span>
-                <span>•</span>
-                <span>Transit duration ≈ {{ transit_data.duration_hours|round(2) }} hours</span>
-                <span>•</span>
-                <span>Depth ≈ {{ (transit_data.depth * 100)|round(2) }}%</span>
-              </div>
-            </div>
-            <p class="text-sm text-gray-400">
-              This animation shows a side-on view of the planet orbiting its star. When the planet moves in front, it appears larger and casts a shadow across the stellar disk. As it swings behind the star, it dims and shrinks.
-            </p>
-            <div class="bg-[#0f172a]/60 border border-white/10 rounded-2xl p-6 backdrop-blur-md shadow-xl">
-              <canvas
-                id="transit-canvas"
-                width="900"
-                height="540"
-                class="w-full rounded-xl border border-white/10 bg-[#020617]"
-              ></canvas>
-            </div>
-            <div class="bg-[#0f172a]/60 border border-white/10 rounded-2xl p-6 backdrop-blur-md shadow-xl">
-              <div class="flex flex-col gap-4">
-                <div class="flex flex-wrap items-center gap-3">
-                  <button
-                    id="transit-play"
-                    type="button"
-                    class="flex items-center gap-2 bg-sky-500/80 hover:bg-sky-400 text-white font-semibold rounded-lg px-5 py-2 transition"
-                  >
-                    Pause
-                  </button>
-                  <button
-                    id="transit-reset"
-                    type="button"
-                    class="flex items-center gap-2 bg-slate-700/80 hover:bg-slate-600 text-white font-semibold rounded-lg px-5 py-2 transition"
-                  >
-                    Reset
-                  </button>
-                  <span class="text-sm text-gray-300">Playback speed:</span>
-                  <input
-                    id="transit-speed"
-                    type="range"
-                    min="0.2"
-                    max="3"
-                    step="0.1"
-                    value="1"
-                    class="w-48 accent-sky-400"
-                  />
-                  <span id="transit-speed-label" class="text-sm text-gray-300">1.0×</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <script>
-            document.addEventListener("DOMContentLoaded", function () {
-              const transitData = {{ transit_data | tojson }};
-              if (!transitData) {
-                return;
-              }
-
-              const canvas = document.getElementById("transit-canvas");
-              const playButton = document.getElementById("transit-play");
-              const resetButton = document.getElementById("transit-reset");
-              const speedSlider = document.getElementById("transit-speed");
-              const speedLabel = document.getElementById("transit-speed-label");
-              if (!canvas || !playButton || !resetButton || !speedSlider || !speedLabel) {
-                return;
-              }
-
-              const ctx = canvas.getContext("2d");
-              const backgroundStars = Array.from({ length: 70 }).map((_, index) => {
-                const offset = (index * 137) % canvas.width;
-                const offsetY = (index * 199 + 37) % canvas.height;
-                const size = (index % 4) * 0.4 + 0.4;
-                return { x: offset, y: offsetY, size };
-              });
-
-              // Base configuration derived from transit data, scaled to canvas.
-              const starRadiusBase = Math.min(canvas.height, canvas.width) * 0.12;
-              const starRadius = Math.max(60, starRadiusBase);
-              const planetRadiusBase = Math.max(14, starRadius * (transitData.radius_ratio || 0.12) * 0.95);
-              const orbitRadius = Math.max(
-                starRadius * 2.2,
-                starRadius * (transitData.semi_major_ratio ? transitData.semi_major_ratio * 0.35 : 2.8)
-              );
-              const impactFactor = Math.min(0.9, Math.max(0.0, transitData.impact_parameter || 0));
-
-              const config = {
-                width: canvas.width,
-                height: canvas.height,
-                starX: canvas.width / 2,
-                starY: canvas.height / 2,
-                starRadius,
-                planetRadius: planetRadiusBase,
-                orbitRadius,
-                baseSpeed: (Math.PI * 2) / 12, // one full orbit every 12 seconds of simulation time
-                impactFactor,
-              };
-
-              let playing = true;
-              let angle = 0;
-              let speedMultiplier = 1;
-              let lastTimestamp = null;
-              let animationFrameId = null;
-
-              function drawBackground() {
-                const gradient = ctx.createLinearGradient(0, 0, 0, config.height);
-                gradient.addColorStop(0, "#0a0e27");
-                gradient.addColorStop(1, "#141b41");
-                ctx.fillStyle = gradient;
-                ctx.fillRect(0, 0, config.width, config.height);
-
-                ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
-                backgroundStars.forEach(({ x, y, size }) => {
-                  ctx.beginPath();
-                  ctx.arc(x, y, size, 0, Math.PI * 2);
-                  ctx.fill();
-                });
-              }
-
-              function drawStar() {
-                // outer glow
-                const glow = ctx.createRadialGradient(
-                  config.starX,
-                  config.starY,
-                  0,
-                  config.starX,
-                  config.starY,
-                  config.starRadius * 2.2
-                );
-                glow.addColorStop(0, "rgba(255, 255, 255, 0.8)");
-                glow.addColorStop(0.25, "rgba(255, 215, 0, 0.5)");
-                glow.addColorStop(1, "rgba(255, 165, 0, 0)");
-                ctx.fillStyle = glow;
-                ctx.beginPath();
-                ctx.arc(config.starX, config.starY, config.starRadius * 2.2, 0, Math.PI * 2);
-                ctx.fill();
-
-                const starGradient = ctx.createRadialGradient(
-                  config.starX,
-                  config.starY,
-                  0,
-                  config.starX,
-                  config.starY,
-                  config.starRadius
-                );
-                starGradient.addColorStop(0, "#ffffff");
-                starGradient.addColorStop(0.4, "#ffe17a");
-                starGradient.addColorStop(1, "#ff9d3f");
-                ctx.fillStyle = starGradient;
-                ctx.beginPath();
-                ctx.arc(config.starX, config.starY, config.starRadius, 0, Math.PI * 2);
-                ctx.fill();
-
-                const highlight = ctx.createRadialGradient(
-                  config.starX - config.starRadius * 0.3,
-                  config.starY - config.starRadius * 0.3,
-                  0,
-                  config.starX,
-                  config.starY,
-                  config.starRadius * 0.8
-                );
-                highlight.addColorStop(0, "rgba(255, 255, 255, 0.85)");
-                highlight.addColorStop(1, "rgba(255, 255, 255, 0)");
-                ctx.fillStyle = highlight;
-                ctx.beginPath();
-                ctx.arc(config.starX, config.starY, config.starRadius, 0, Math.PI * 2);
-                ctx.fill();
-              }
-
-              function drawPlanet(positionAngle) {
-                const planetDepth = Math.sin(positionAngle);
-                const isInFront = planetDepth >= 0;
-                const baseScale = isInFront ? 0.55 + planetDepth * 0.45 : 0.55 + planetDepth * 0.2;
-                const scaledRadius = config.planetRadius * Math.max(0.25, baseScale);
-                const planetX = config.starX + Math.cos(positionAngle) * config.orbitRadius;
-                const verticalTilt = config.orbitRadius * 0.12 * (config.impactFactor || 0);
-                const planetY = config.starY + Math.sin(positionAngle) * verticalTilt;
-
-                const drawPlanetBody = (alphaScale) => {
-                  const planetGlow = ctx.createRadialGradient(
-                    planetX,
-                    planetY,
-                    0,
-                    planetX,
-                    planetY,
-                    scaledRadius * 1.6
-                  );
-                  planetGlow.addColorStop(0, `rgba(74, 144, 226, ${0.65 * alphaScale})`);
-                  planetGlow.addColorStop(1, "rgba(74, 144, 226, 0)");
-
-                  ctx.fillStyle = planetGlow;
-                  ctx.beginPath();
-                  ctx.arc(planetX, planetY, scaledRadius * 1.6, 0, Math.PI * 2);
-                  ctx.fill();
-
-                  const planetGradient = ctx.createRadialGradient(
-                    planetX - scaledRadius * 0.3,
-                    planetY - scaledRadius * 0.3,
-                    0,
-                    planetX,
-                    planetY,
-                    scaledRadius
-                  );
-                  planetGradient.addColorStop(0, `rgba(132, 190, 255, ${0.85 * alphaScale})`);
-                  planetGradient.addColorStop(0.45, `rgba(78, 137, 220, ${0.9 * alphaScale})`);
-                  planetGradient.addColorStop(1, `rgba(30, 74, 106, ${0.95 * alphaScale})`);
-
-                  ctx.fillStyle = planetGradient;
-                  ctx.beginPath();
-                  ctx.arc(planetX, planetY, scaledRadius, 0, Math.PI * 2);
-                  ctx.fill();
-                };
-
-                const overlapDistance = Math.abs(planetX - config.starX);
-                const overlapping = overlapDistance < config.starRadius + scaledRadius && isInFront;
-
-                if (!isInFront) {
-                  drawPlanetBody(0.4);
-                }
-
-                drawStar();
-
-                if (overlapping) {
-                  ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
-                  ctx.beginPath();
-                  ctx.arc(planetX, planetY, scaledRadius * 0.92, 0, Math.PI * 2);
-                  ctx.fill();
-                }
-
-                if (isInFront) {
-                  drawPlanetBody(1.0);
-                }
-              }
-
-              function drawScene() {
-                ctx.clearRect(0, 0, config.width, config.height);
-                drawBackground();
-                drawPlanet(angle);
-              }
-
-              function animate(timestamp) {
-                if (lastTimestamp === null) {
-                  lastTimestamp = timestamp;
-                }
-                const delta = (timestamp - lastTimestamp) / 1000;
-                lastTimestamp = timestamp;
-
-                if (playing) {
-                  const depth = Math.sin(angle);
-                  const depthSpeed = 0.9 + depth * 0.3;
-                  angle = (angle + config.baseSpeed * speedMultiplier * depthSpeed * delta) % (Math.PI * 2);
-                }
-
-                drawScene();
-                animationFrameId = window.requestAnimationFrame(animate);
-              }
-
-              playButton.addEventListener("click", () => {
-                playing = !playing;
-                playButton.textContent = playing ? "Pause" : "Play";
-              });
-
-              resetButton.addEventListener("click", () => {
-                angle = 0;
-                playing = false;
-                lastTimestamp = null;
-                playButton.textContent = "Play";
-                drawScene();
-              });
-
-              speedSlider.addEventListener("input", (event) => {
-                const value = Number.parseFloat(event.target.value) || 1;
-                speedMultiplier = value;
-                speedLabel.textContent = `${value.toFixed(1)}×`;
-              });
-
-              window.addEventListener("beforeunload", () => {
-                if (animationFrameId) {
-                  window.cancelAnimationFrame(animationFrameId);
-                }
-              });
-
-              drawScene();
-              animationFrameId = window.requestAnimationFrame(animate);
-            });
-          </script>
-          {% endif %}
-          {% endif %}
+      <!-- Models Selection -->
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-gray-300 mb-2">Model yang Dijalankan</label>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-800/40 rounded-xl p-3 border border-white/10">
+          {% for model_name in models %}
+          <label class="flex items-center space-x-2 text-sm text-gray-200 cursor-pointer">
+            <input
+              type="checkbox"
+              name="models"
+              value="{{ model_name }}"
+              class="rounded accent-sky-400"
+              {% if model_name in selected_models %}checked{% endif %}
+            />
+            <span>{{ model_name }}</span>
+          </label>
+          {% endfor %}
         </div>
-      </main>
+      </div>
+
+      <!-- 10 Feature Inputs -->
+      <div class="grid gap-4 md:grid-cols-2">
+        {% for feature in features %}
+        <div class="rounded-xl border border-white/10 bg-slate-950/40 p-4">
+          <label for="feature_{{ feature.name }}" class="block text-sm text-white font-semibold mb-1">
+            {{ feature.name }}
+          </label>
+          <p class="text-xs text-gray-400 mb-2">{{ feature.description }}</p>
+          <input
+            id="feature_{{ feature.name }}"
+            type="number"
+            step="any"
+            name="feature_{{ feature.name }}"
+            data-feature-name="{{ feature.name }}"
+            data-median="{{ '%.6f'|format(feature.median) }}"
+            value="{{ request.form.get('feature_' ~ feature.name, '%.6f'|format(input_values.get(feature.name, feature.median))) }}"
+            class="feature-input w-full bg-slate-800/80 border border-white/15 text-white rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400"
+          />
+          <p class="text-[11px] text-gray-400 mt-1.5">
+            Median: <span class="text-gray-200">{{ '%.4g'|format(feature.median) }}</span>
+            &middot; P5&ndash;P95: <span class="text-gray-200">{{ '%.4g'|format(feature.p05) }} &ndash; {{ '%.4g'|format(feature.p95) }}</span>
+          </p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <div class="flex flex-wrap gap-3">
+          <button
+            type="submit"
+            class="bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold rounded-xl px-8 py-3 transition shadow-lg shadow-sky-500/20"
+          >
+            Jalankan Prediksi &amp; Analisis SHAP
+          </button>
+          <button
+            id="preview-sim-btn"
+            type="button"
+            class="border border-sky-400/50 bg-sky-500/10 hover:bg-sky-500/20 text-sky-200 font-semibold rounded-xl px-5 py-3 text-sm transition"
+          >
+            Perbarui Simulasi Saja
+          </button>
+          <button
+            id="reset-medians-btn"
+            type="button"
+            class="border border-white/20 hover:bg-white/10 text-gray-300 rounded-xl px-4 py-3 text-sm transition"
+          >
+            Reset Median
+          </button>
+        </div>
+        <span class="text-xs text-gray-400">Baseline median dari: {{ dataset_label }}</span>
+      </div>
+    </form>
+  </section>
+
+  {% if missing_models %}
+  <div class="bg-amber-500/20 border border-amber-400/40 text-amber-100 px-4 py-3 rounded-xl text-sm">
+    Model tidak tersedia: {{ missing_models|join(', ') }}.
+  </div>
+  {% endif %}
+
+  <!-- Predictions + Consensus + OOD + Local SHAP -->
+  {% if predictions %}
+  <section class="grid gap-6 lg:grid-cols-12">
+    <!-- Consensus & Diagnostics -->
+    <div class="lg:col-span-5 space-y-5">
+      {% if consensus %}
+      <div class="rounded-2xl border {% if consensus.verdict == 'confirmed' %}border-emerald-400/40 bg-emerald-950/30{% else %}border-red-400/40 bg-red-950/25{% endif %} p-6 shadow-xl space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs uppercase tracking-[0.2em] text-gray-300">Konsensus Multi-Model</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase {% if consensus.verdict == 'confirmed' %}bg-emerald-500/25 text-emerald-200 border border-emerald-400/40{% else %}bg-red-500/25 text-red-200 border border-red-400/40{% endif %}">
+            {{ consensus.verdict }}
+          </span>
+        </div>
+
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-5xl font-bold text-white font-[Orbitron]">
+              {{ '%.1f'|format(consensus.consensus_probability * 100) }}%
+            </span>
+            <span class="text-xs text-gray-300">probabilitas planet terkonfirmasi</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-800 rounded-full mt-3 overflow-hidden">
+            <div
+              class="h-full rounded-full {% if consensus.verdict == 'confirmed' %}bg-emerald-400{% else %}bg-red-400{% endif %}"
+              style="width: {{ (consensus.consensus_probability * 100)|round(1) }}%;"
+            ></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-white/10">
+          <div>
+            <span class="text-gray-400 block">Tingkat Kesepakatan</span>
+            <span class="font-semibold {% if consensus.agreement_code == 'high' %}text-emerald-300{% elif consensus.agreement_code == 'medium' %}text-amber-300{% else %}text-red-300{% endif %}">
+              {{ consensus.agreement_level }}
+            </span>
+          </div>
+          <div>
+            <span class="text-gray-400 block">Sebaran &sigma; / Voting</span>
+            <span class="text-white font-semibold">&sigma;={{ '%.3f'|format(consensus.std_spread) }} &middot; {{ consensus.votes_confirmed }}/{{ consensus.total_models }} Confirmed</span>
+          </div>
+          <div>
+            <span class="text-gray-400 block">Ambang Mode ({{ operating_mode }})</span>
+            <span class="text-sky-200 font-semibold">t = {{ '%.3f'|format(consensus.threshold_used) }}</span>
+          </div>
+          <div>
+            <span class="text-gray-400 block">Rentang Antar-Model</span>
+            <span class="text-white font-semibold">{{ '%.1f'|format(consensus.min_probability * 100) }}% &ndash; {{ '%.1f'|format(consensus.max_probability * 100) }}%</span>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- OOD & Physical Plausibility -->
+      {% if ood %}
+      <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-200">Audit Domain (OOD) &amp; Fisika</h3>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold {% if ood.status == 'in_distribution' %}bg-emerald-500/20 text-emerald-200{% elif ood.status == 'borderline' %}bg-amber-500/20 text-amber-200{% else %}bg-red-500/25 text-red-200{% endif %}">
+            {% if ood.status == 'in_distribution' %}In-Distribution{% elif ood.status == 'borderline' %}Borderline{% else %}Out-of-Distribution{% endif %}
+            (d={{ ood.distance }})
+          </span>
+        </div>
+        <p class="text-xs text-gray-400">
+          Jarak robust terhadap distribusi latih NASA (batas P95={{ ood.p95_threshold }}, P99={{ ood.p99_threshold }}).
+        </p>
+        {% if ood.flags %}
+        <ul class="space-y-1.5 text-xs text-amber-200 bg-amber-500/10 border border-amber-400/30 rounded-xl p-3 list-disc list-inside">
+          {% for fl in ood.flags %}
+          <li>{{ fl }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if physics_warnings %}
+        <div class="space-y-2">
+          {% for pw in physics_warnings %}
+          <div class="text-xs text-amber-100 bg-amber-500/15 border border-amber-400/35 rounded-xl p-3">
+            <strong class="text-amber-300">[{{ pw.code }}]</strong> {{ pw.message }}
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-xs text-emerald-300">Tidak terdeteksi pelanggaran kewajaran fisika transit dasar.</p>
+        {% endif %}
+      </div>
+      {% endif %}
     </div>
-    <script src="{{ url_for('static', filename='js/parallax.js') }}" defer></script>
-  </body>
-</html>
+
+    <!-- Local Explainability (SHAP) + Per-Model Table -->
+    <div class="lg:col-span-7 space-y-6">
+      {% if explanation %}
+      <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-semibold text-white">Penjelasan Prediksi Lokal (Mengapa Skor Ini?)</h3>
+            <p class="text-xs text-gray-400">
+              Model acuan: <span class="text-sky-200">{{ explanation.model }}</span> &middot; Metode: {{ explanation.method }}
+            </p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          {% for item in explanation.concepts %}
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-medium text-gray-200">{{ item.concept }}</span>
+              <span class="font-mono {% if item.direction == 'confirmed' %}text-emerald-300{% else %}text-red-300{% endif %}">
+                {% if item.impact >= 0 %}+{% endif %}{{ '%.3f'|format(item.impact) }}
+              </span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div
+                class="h-full rounded-full {% if item.direction == 'confirmed' %}bg-emerald-400{% else %}bg-red-400{% endif %}"
+                style="width: {{ item.bar_pct }}%;"
+              ></div>
+            </div>
+            <p class="text-[11px] text-gray-400">{{ item.summary }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-6">
+        <h3 class="text-lg font-semibold text-white mb-4">Perbandingan Semua Model</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left text-gray-200">
+            <thead class="uppercase text-xs text-gray-400 bg-white/5">
+              <tr>
+                <th class="px-4 py-3">Model</th>
+                <th class="px-4 py-3">Probabilitas</th>
+                <th class="px-4 py-3">Ambang</th>
+                <th class="px-4 py-3">Keputusan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5">
+              {% for item in predictions %}
+              <tr>
+                <td class="px-4 py-3 font-medium text-white">{{ item.model }}</td>
+                <td class="px-4 py-3 font-mono">{{ '%.4f'|format(item.probability) }} ({{ '%.1f'|format(item.probability * 100) }}%)</td>
+                <td class="px-4 py-3 font-mono text-gray-400">{{ '%.3f'|format(item.threshold) }}</td>
+                <td class="px-4 py-3">
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold {% if item.label == 'confirmed' %}bg-emerald-500/20 text-emerald-200{% else %}bg-red-500/20 text-red-200{% endif %}">
+                    {{ item.label }}
+                  </span>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Synchronized 2D Orbit + Phase-Folded Light Curve Simulation -->
+  {% if transit_data %}
+  <section id="transit-section" class="rounded-2xl border border-white/10 bg-slate-900/75 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-2xl">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-[0.25em] text-sky-300">Synchronized Astrophysics Simulation</span>
+        <h2 class="text-2xl font-bold text-white font-[Orbitron] mt-1">
+          Simulasi Orbit 2D &amp; Kurva Cahaya Transit (Limb-Darkened)
+        </h2>
+      </div>
+      <div id="sim-metrics-bar" class="flex flex-wrap gap-2 text-xs">
+        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-200">
+          Periode: <strong id="sim-period">{{ transit_data.period_days }}</strong> d
+        </span>
+        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-200">
+          Durasi: <strong id="sim-duration">{{ transit_data.duration_hours }}</strong> h
+          (T<sub>max</sub>: <strong id="sim-tmax">{{ transit_data.tmax_hours }}</strong> h)
+        </span>
+        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-200">
+          Kedalaman: <strong id="sim-depth">{{ '%.0f'|format(transit_data.depth_ppm) }}</strong> ppm ({{ '%.3f'|format(transit_data.depth * 100) }}%)
+        </span>
+        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-200">
+          a/R<sub>*</sub>: <strong id="sim-ars">{{ transit_data.semi_major_ratio }}</strong> &middot; b: <strong id="sim-impact">{{ transit_data.impact_parameter }}</strong>
+        </span>
+        <span id="sim-spectral" class="px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-200">
+          {{ transit_data.star_color.spectral }}
+        </span>
+      </div>
+    </div>
+
+    <div id="live-physics-warnings" class="space-y-2 hidden"></div>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+      <!-- Orbit Canvas -->
+      <div class="rounded-2xl border border-white/10 bg-[#020617] p-4 space-y-2">
+        <div class="flex items-center justify-between text-xs text-gray-400">
+          <span>Tampilan Samping Orbit Planet &amp; Piringan Bintang</span>
+          <span id="sim-phase-readout" class="font-mono text-sky-300">Phase: 0.000</span>
+        </div>
+        <canvas id="transit-canvas" width="600" height="380" class="w-full rounded-xl bg-[#020617]"></canvas>
+      </div>
+
+      <!-- Phase-Folded Light Curve Canvas -->
+      <div class="rounded-2xl border border-white/10 bg-[#020617] p-4 space-y-2">
+        <div class="flex items-center justify-between text-xs text-gray-400">
+          <span>Kurva Cahaya Terlipat Fase (Quadratic Limb Darkening)</span>
+          <span id="sim-flux-readout" class="font-mono text-emerald-300">Flux: 1.00000</span>
+        </div>
+        <canvas id="lightcurve-canvas" width="600" height="380" class="w-full rounded-xl bg-[#020617]"></canvas>
+      </div>
+    </div>
+
+    <!-- Playback Controls -->
+    <div class="flex flex-wrap items-center gap-3 pt-2">
+      <button id="transit-play" type="button" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold rounded-lg px-5 py-2 text-sm transition">
+        Pause
+      </button>
+      <button id="transit-reset" type="button" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-5 py-2 text-sm transition">
+        Reset ke Tengah Transit
+      </button>
+      <label for="transit-speed" class="text-sm text-gray-300 ml-2">Kecepatan:</label>
+      <input id="transit-speed" type="range" min="0.2" max="3" step="0.1" value="1" class="w-40 accent-sky-400" />
+      <span id="transit-speed-label" class="text-sm font-mono text-sky-200">1.0&times;</span>
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const presets = {{ presets | tojson }};
+  let transitData = {{ transit_data | tojson }};
+
+  // Preset buttons fill all 10 inputs and refresh live simulation via /api/simulate
+  document.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.presetId;
+      const preset = presets.find((p) => p.id === id);
+      if (!preset) return;
+      Object.entries(preset.values).forEach(([feat, val]) => {
+        const input = document.getElementById("feature_" + feat);
+        if (input) input.value = val;
+      });
+      refreshLiveSimulation();
+    });
+  });
+
+  const resetMediansBtn = document.getElementById("reset-medians-btn");
+  if (resetMediansBtn) {
+    resetMediansBtn.addEventListener("click", () => {
+      document.querySelectorAll(".feature-input").forEach((inp) => {
+        inp.value = inp.dataset.median || "";
+      });
+      refreshLiveSimulation();
+    });
+  }
+
+  const previewBtn = document.getElementById("preview-sim-btn");
+  if (previewBtn) {
+    previewBtn.addEventListener("click", refreshLiveSimulation);
+  }
+
+  async function refreshLiveSimulation() {
+    const features = {};
+    document.querySelectorAll(".feature-input").forEach((inp) => {
+      if (inp.value !== "") features[inp.dataset.featureName] = Number(inp.value);
+    });
+    const datasetKey = document.getElementById("dataset_key")?.value || "all";
+    try {
+      const res = await fetch("/api/simulate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ dataset_key: datasetKey, features }),
+      });
+      const data = await res.json();
+      if (data.ok && data.transit_data) {
+        transitData = data.transit_data;
+        updateMetricsBadges(transitData, data.physics_warnings || []);
+      }
+    } catch (err) {
+      console.error("Simulation refresh failed:", err);
+    }
+  }
+
+  function updateMetricsBadges(td, warnings) {
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setText("sim-period", td.period_days);
+    setText("sim-duration", td.duration_hours);
+    setText("sim-tmax", td.tmax_hours);
+    setText("sim-depth", Math.round(td.depth_ppm));
+    setText("sim-ars", td.semi_major_ratio);
+    setText("sim-impact", td.impact_parameter);
+    if (td.star_color) setText("sim-spectral", td.star_color.spectral);
+
+    const warnBox = document.getElementById("live-physics-warnings");
+    if (warnBox) {
+      warnBox.innerHTML = "";
+      if (warnings.length > 0) {
+        warnBox.classList.remove("hidden");
+        warnings.forEach((w) => {
+          const div = document.createElement("div");
+          div.className = "text-xs text-amber-100 bg-amber-500/15 border border-amber-400/35 rounded-xl px-4 py-2.5";
+          div.textContent = `[${w.code}] ${w.message}`;
+          warnBox.appendChild(div);
+        });
+      } else {
+        warnBox.classList.add("hidden");
+      }
+    }
+  }
+
+  // Synchronized Dual Canvas Animation (Orbit + Phase-Folded Light Curve)
+  const orbitCanvas = document.getElementById("transit-canvas");
+  const lcCanvas = document.getElementById("lightcurve-canvas");
+  if (!orbitCanvas || !lcCanvas || !transitData) return;
+
+  const octx = orbitCanvas.getContext("2d");
+  const lctx = lcCanvas.getContext("2d");
+  const playBtn = document.getElementById("transit-play");
+  const resetBtn = document.getElementById("transit-reset");
+  const speedSlider = document.getElementById("transit-speed");
+  const speedLabel = document.getElementById("transit-speed-label");
+  const phaseReadout = document.getElementById("sim-phase-readout");
+  const fluxReadout = document.getElementById("sim-flux-readout");
+
+  const bgStars = Array.from({ length: 65 }).map((_, i) => ({
+    x: (i * 137 + 23) % orbitCanvas.width,
+    y: (i * 199 + 41) % orbitCanvas.height,
+    r: (i % 3) * 0.45 + 0.45,
+  }));
+
+  let playing = true;
+  let speedMultiplier = 1.0;
+  // Normalized animation phase t in [-half_window, +half_window] looping across transit window
+  let animPhase = 0.0;
+  let lastTs = null;
+
+  function interpolateFlux(phaseVal) {
+    const phases = transitData.phase || [];
+    const fluxes = transitData.flux || [];
+    if (!phases.length) return 1.0;
+    if (phaseVal <= phases[0]) return fluxes[0];
+    if (phaseVal >= phases[phases.length - 1]) return fluxes[fluxes.length - 1];
+    const frac = (phaseVal - phases[0]) / (phases[phases.length - 1] - phases[0]);
+    const idx = Math.min(phases.length - 2, Math.max(0, Math.floor(frac * (phases.length - 1))));
+    const localT = (phaseVal - phases[idx]) / Math.max(phases[idx + 1] - phases[idx], 1e-9);
+    return fluxes[idx] + localT * (fluxes[idx + 1] - fluxes[idx]);
+  }
+
+  function drawOrbit(phaseVal) {
+    const W = orbitCanvas.width, H = orbitCanvas.height;
+    const cx = W / 2, cy = H / 2;
+    const starR = 76;
+    const k = Math.min(0.45, Math.max(0.05, transitData.radius_ratio || 0.1));
+    const planetR = Math.max(7, starR * k);
+    const impact = Math.min(0.95, Math.max(0.0, transitData.impact_parameter || 0));
+    const halfWin = transitData.half_window || 0.06;
+    const colors = transitData.star_color || { core: "#ffffff", mid: "#ffe484", edge: "#ff9f3f" };
+
+    // Deep space background
+    const bg = octx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#050a1c");
+    bg.addColorStop(1, "#0d1633");
+    octx.fillStyle = bg;
+    octx.fillRect(0, 0, W, H);
+
+    octx.fillStyle = "rgba(255,255,255,0.6)";
+    bgStars.forEach((s) => {
+      octx.beginPath();
+      octx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      octx.fill();
+    });
+
+    // Subtle orbit track line
+    const yTrack = cy + impact * starR;
+    octx.strokeStyle = "rgba(56, 189, 248, 0.22)";
+    octx.setLineDash([5, 5]);
+    octx.beginPath();
+    octx.moveTo(28, yTrack);
+    octx.lineTo(W - 28, yTrack);
+    octx.stroke();
+    octx.setLineDash([]);
+
+    // Outer stellar glow
+    const glow = octx.createRadialGradient(cx, cy, starR * 0.6, cx, cy, starR * 2.1);
+    glow.addColorStop(0, colors.mid + "99");
+    glow.addColorStop(0.5, colors.edge + "33");
+    glow.addColorStop(1, "rgba(0,0,0,0)");
+    octx.fillStyle = glow;
+    octx.beginPath();
+    octx.arc(cx, cy, starR * 2.1, 0, Math.PI * 2);
+    octx.fill();
+
+    // Limb-darkened stellar disk
+    const starGrad = octx.createRadialGradient(cx, cy, 0, cx, cy, starR);
+    starGrad.addColorStop(0, colors.core);
+    starGrad.addColorStop(0.65, colors.mid);
+    starGrad.addColorStop(1, colors.edge);
+    octx.fillStyle = starGrad;
+    octx.beginPath();
+    octx.arc(cx, cy, starR, 0, Math.PI * 2);
+    octx.fill();
+
+    // Map phaseVal in [-halfWin, +halfWin] -> x across canvas such that transit edge aligns with +/- duration_fraction/2
+    const durFrac = Math.max(transitData.duration_fraction || 0.02, 0.002);
+    const halfChordPx = Math.sqrt(Math.max(100, Math.pow(starR + planetR, 2) - Math.pow(impact * starR, 2)));
+    const pxPerPhase = halfChordPx / (durFrac / 2);
+    const planetX = cx + phaseVal * pxPerPhase;
+    const planetY = yTrack;
+
+    // Draw planet silhouette / illuminated body
+    const distCenter = Math.hypot(planetX - cx, planetY - cy);
+    const transiting = distCenter < starR + planetR;
+
+    const pGrad = octx.createRadialGradient(
+      planetX - planetR * 0.3,
+      planetY - planetR * 0.3,
+      planetR * 0.1,
+      planetX,
+      planetY,
+      planetR
+    );
+    if (transiting) {
+      pGrad.addColorStop(0, "#1e293b");
+      pGrad.addColorStop(1, "#020617");
+    } else {
+      pGrad.addColorStop(0, "#7dd3fc");
+      pGrad.addColorStop(0.5, "#2563eb");
+      pGrad.addColorStop(1, "#0f172a");
+    }
+    octx.fillStyle = pGrad;
+    octx.beginPath();
+    octx.arc(planetX, planetY, planetR, 0, Math.PI * 2);
+    octx.fill();
+
+    // Subtle atmospheric rim around planet
+    octx.strokeStyle = transiting ? "rgba(255, 220, 140, 0.55)" : "rgba(125, 211, 252, 0.5)";
+    octx.lineWidth = 1.5;
+    octx.stroke();
+
+    // Axis annotation
+    octx.fillStyle = "rgba(148, 163, 184, 0.85)";
+    octx.font = "11px Oxanium, sans-serif";
+    octx.fillText(`R_p/R_* = ${k.toFixed(3)}   |   b = ${impact.toFixed(2)}`, 14, H - 14);
+  }
+
+  function drawLightCurve(phaseVal) {
+    const W = lcCanvas.width, H = lcCanvas.height;
+    const pad = { top: 28, right: 24, bottom: 44, left: 66 };
+    const plotW = W - pad.left - pad.right;
+    const plotH = H - pad.top - pad.bottom;
+
+    lctx.fillStyle = "#050a1c";
+    lctx.fillRect(0, 0, W, H);
+
+    const phases = transitData.phase || [];
+    const fluxes = transitData.flux || [];
+    if (!phases.length) return;
+
+    const pMin = phases[0], pMax = phases[phases.length - 1];
+    const fMinData = Math.min(...fluxes);
+    const depth = Math.max(1e-5, 1.0 - fMinData);
+    const yMin = 1.0 - depth * 1.25;
+    const yMax = 1.0 + depth * 0.22;
+
+    const toX = (p) => pad.left + ((p - pMin) / Math.max(pMax - pMin, 1e-9)) * plotW;
+    const toY = (f) => pad.top + ((yMax - f) / Math.max(yMax - yMin, 1e-9)) * plotH;
+
+    // Horizontal grid & Y labels
+    lctx.strokeStyle = "rgba(255,255,255,0.08)";
+    lctx.lineWidth = 1;
+    lctx.fillStyle = "#94a3b8";
+    lctx.font = "11px monospace";
+    for (let i = 0; i <= 4; i++) {
+      const fTick = yMax - (i / 4) * (yMax - yMin);
+      const y = toY(fTick);
+      lctx.beginPath();
+      lctx.moveTo(pad.left, y);
+      lctx.lineTo(W - pad.right, y);
+      lctx.stroke();
+      lctx.fillText(fTick.toFixed(depth < 0.002 ? 5 : 4), 6, y + 4);
+    }
+
+    // Baseline flux = 1.0 dashed line
+    lctx.strokeStyle = "rgba(148,163,184,0.35)";
+    lctx.setLineDash([4, 4]);
+    lctx.beginPath();
+    lctx.moveTo(pad.left, toY(1.0));
+    lctx.lineTo(W - pad.right, toY(1.0));
+    lctx.stroke();
+    lctx.setLineDash([]);
+
+    // Shaded area under curve dip
+    lctx.fillStyle = "rgba(56, 189, 248, 0.12)";
+    lctx.beginPath();
+    lctx.moveTo(toX(phases[0]), toY(1.0));
+    for (let i = 0; i < phases.length; i++) {
+      lctx.lineTo(toX(phases[i]), toY(fluxes[i]));
+    }
+    lctx.lineTo(toX(phases[phases.length - 1]), toY(1.0));
+    lctx.closePath();
+    lctx.fill();
+
+    // Main light-curve line
+    lctx.strokeStyle = "#38bdf8";
+    lctx.lineWidth = 2.4;
+    lctx.beginPath();
+    for (let i = 0; i < phases.length; i++) {
+      const x = toX(phases[i]), y = toY(fluxes[i]);
+      if (i === 0) lctx.moveTo(x, y);
+      else lctx.lineTo(x, y);
+    }
+    lctx.stroke();
+
+    // Live synchronized phase cursor
+    const curFlux = interpolateFlux(phaseVal);
+    const cx = toX(phaseVal), cy = toY(curFlux);
+    lctx.strokeStyle = "rgba(52, 211, 153, 0.45)";
+    lctx.lineWidth = 1.2;
+    lctx.beginPath();
+    lctx.moveTo(cx, pad.top);
+    lctx.lineTo(cx, H - pad.bottom);
+    lctx.stroke();
+
+    lctx.fillStyle = "#34d399";
+    lctx.beginPath();
+    lctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+    lctx.fill();
+    lctx.strokeStyle = "#ffffff";
+    lctx.lineWidth = 1.5;
+    lctx.stroke();
+
+    // X-axis label
+    lctx.fillStyle = "#94a3b8";
+    lctx.font = "11px Oxanium, sans-serif";
+    lctx.fillText("Orbital Phase (0 = Mid-Transit)", pad.left + plotW / 2 - 75, H - 12);
+
+    if (phaseReadout) phaseReadout.textContent = `Phase: ${phaseVal >= 0 ? "+" : ""}${phaseVal.toFixed(4)}`;
+    if (fluxReadout) fluxReadout.textContent = `Flux: ${curFlux.toFixed(depth < 0.002 ? 6 : 5)}`;
+  }
+
+  function animate(ts) {
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min(0.1, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    const halfWin = transitData.half_window || 0.06;
+    if (playing) {
+      // Traverse full [-halfWin, +halfWin] window in ~7 seconds at 1.0x
+      animPhase += ((2 * halfWin) / 7.0) * speedMultiplier * dt;
+      if (animPhase > halfWin) animPhase = -halfWin;
+    }
+
+    drawOrbit(animPhase);
+    drawLightCurve(animPhase);
+    window.requestAnimationFrame(animate);
+  }
+
+  playBtn?.addEventListener("click", () => {
+    playing = !playing;
+    playBtn.textContent = playing ? "Pause" : "Play";
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    animPhase = 0.0;
+    playing = false;
+    playBtn.textContent = "Play";
+    drawOrbit(animPhase);
+    drawLightCurve(animPhase);
+  });
+
+  speedSlider?.addEventListener("input", (e) => {
+    speedMultiplier = Number.parseFloat(e.target.value) || 1.0;
+    if (speedLabel) speedLabel.textContent = `${speedMultiplier.toFixed(1)}×`;
+  });
+
+  window.requestAnimationFrame(animate);
+});
+</script>
+{% endblock %}

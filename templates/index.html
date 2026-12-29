@@ -1,292 +1,193 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>ExoPlanTropy Explorer</title>
-        <script src="https://cdn.tailwindcss.com"></script>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Oxanium:wght@300;400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
-        <style>
-            body {
-                font-family: "Oxanium", sans-serif;
-                background-color: #0f172a;
-                background-size: cover;
-                background-position: center;
-                background-repeat: no-repeat;
-                background-attachment: fixed;
-            }
-        </style>
-    </head>
-    <body
-        class="text-gray-200 antialiased overflow-x-hidden"
-        style="background-image: url('{{ url_for('static', filename='img/starry_bg.png') }}');"
-    >
-        <div class="relative min-h-screen flex flex-col w-full bg-black/40">
-            <header
-                class="sticky top-4 z-50 w-full max-w-7xl mx-auto flex items-center justify-between px-4 py-3 bg-[#1e293b]/80 backdrop-blur-md rounded-2xl border border-white/10 shadow-xl"
-            >
-                <a href="/" class="flex items-center space-x-3">
-                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="ExoPlanTropy Logo" class="w-7 h-7 object-contain">
-                <h1 class="text-xl font-bold text-white tracking-wider">ExoPlanTropy</h1>
-            </a>
-            <nav class="hidden sm:flex items-center space-x-8 text-sm font-medium">
-                <a href="/" class="text-white border-b-2 border-white pb-1">Home</a>
-                <a href="/about" class="text-gray-300 hover:text-white transition-colors duration-300">About Us</a>
-            </nav>
-            </header>
+{% extends "base.html" %}
+{% block title %}ExoPlanTropy — Cross-Mission Exoplanet Vetting Platform{% endblock %}
 
-            <div
-                id="mobile-menu"
-                class="lg:hidden hidden w-full max-w-7xl mx-auto px-4 mt-2"
-            >
-                <div class="space-y-2 rounded-2xl border border-white/10 bg-[#1e293b]/80 p-4 text-sm">
-                    <a href="#overview" class="block py-2 text-gray-200">Overview</a>
-                    <a href="#mission" class="block py-2 text-gray-200">Mission</a>
-                    <a href="#datasets" class="block py-2 text-gray-200">Datasets</a>
-                    <a href="#workflow" class="block py-2 text-gray-200">Workflow</a>
-                    <a href="#learn" class="block py-2 text-gray-200">Learn</a>
-                    <a href="/manual" class="block py-2 text-sky-200">Try Manual Lab</a>
-                </div>
-            </div>
-
-            <main class="flex-grow w-full max-w-7xl mx-auto px-4 pb-16 space-y-24">
-                                <section
-                                    id="overview"
-                                    class="section min-h-[70vh] flex items-center justify-start pt-20"
-                                >
-                                    <div class="space-y-6 max-w-3xl text-left w-full">
-                                        <span class="inline-flex items-center rounded-full bg-white/10 px-4 py-1 text-xs uppercase tracking-[0.3em] text-sky-200"
-                                            >Explore new worlds together</span
-                                        >
-                                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
-                                            ExoPlanTropy
-                                        </h1>
-                                        <p class="text-base sm:text-lg text-gray-300">
-                                            Follow a simple workflow to get acquainted with Kepler, K2, and TESS data, run trained models, and compare exoplanet candidate predictions.
-                                        </p>
-                                        <div class="flex flex-wrap justify-start gap-3">
-                                            <a
-                                                href="#mission"
-                                                class="inline-flex items-center rounded-lg bg-white text-gray-900 px-5 py-3 font-semibold transition hover:bg-gray-200"
-                                            >
-                                                Our Mission
-                                            </a>
-                                            <a
-                                                href="#mode"
-                                                class="inline-flex items-center rounded-lg border border-white/40 bg-transparent px-5 py-3 font-semibold text-white transition hover:bg-white/10"
-                                            >
-                                                Try it now!
-                                            </a>
-                                        </div>
-                                    </div>
-                                </section>
-
-                                <section class="section pt-4">
-                                    <div class="space-y-6 max-w-6xl mx-auto">
-                                        <div class="flex flex-wrap justify-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-sky-200">
-                                            <span class="rounded-full border border-sky-200/30 px-3 py-1">Kepler</span>
-                                            <span class="rounded-full border border-sky-200/30 px-3 py-1">K2</span>
-                                            <span class="rounded-full border border-sky-200/30 px-3 py-1">TESS</span>
-                                        </div>
-                                        <div class="grid gap-4 sm:grid-cols-3">
-                                            <article class="rounded-2xl border border-white/10 bg-[#1e293b]/70 p-4">
-                                                <h2 class="text-lg font-semibold text-white">Learn the signals</h2>
-                                                <p class="mt-2 text-sm text-gray-300">
-                                                    Transit depth, orbital period, and stellar noise are introduced in plain language.
-                                                </p>
-                                            </article>
-                                            <article class="rounded-2xl border border-white/10 bg-[#1e293b]/70 p-4">
-                                                <h2 class="text-lg font-semibold text-white">Experiment safely</h2>
-                                                <p class="mt-2 text-sm text-gray-300">
-                                                    The manual form provides default median values so you can experiment freely.
-                                                </p>
-                                            </article>
-                                            <article class="rounded-2xl border border-white/10 bg-[#1e293b]/70 p-4">
-                                                <h2 class="text-lg font-semibold text-white">Compare &amp; export</h2>
-                                                <p class="mt-2 text-sm text-gray-300">
-                                                    Compare probabilities across seven trained models and export results to share with research teams or the community.
-                                                </p>
-                                            </article>
-                                        </div>
-                                        <div class="rounded-2xl border border-sky-300/40 bg-sky-300/10 px-5 py-4 text-sky-100 text-sm">
-                                            <strong class="block text-white">Three quick steps:</strong>
-                                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-2 text-center sm:text-left">
-                                                <span>1. Choose your models</span>
-                                                <span>2. Fill in values manually or upload your CSV.</span>
-                                                <span>3. Compare probabilities and inspect or export candidates.</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </section>
-
-                        <section id="mission" class="section">
-                            <div class="space-y-6 ">
-                                <span class="text-sm uppercase tracking-[0.3em] text-sky-200">Our mission</span>
-                                <h2 class="text-3xl sm:text-4xl font-bold text-white max-w-3xl">
-                                    A concise roadmap that explains who it serves and how it delivers impact
-                                </h2>
-                                <p class="text-gray-300 max-w-3xl">
-                                    We aim to provide a comprehensive and user-friendly platform for all users.
-                                </p>
-                                <div class="grid gap-4 md:grid-cols-3 xl:grid-cols-6 justify-center">
-                                    <article class="rounded-2xl border border-white/10 bg-[#1e293b]/70 p-4">
-                                        <h3 class="text-lg font-semibold text-white">People we had in mind</h3>
-                                        <p class="mt-2 text-sm text-gray-300">
-                                            Researchers, students, and self-learners eager to understand how astronomical data is transformed into new planet discoveries.
-                                        </p>
-                                    </article>
-                                    <article class="rounded-2xl border border-white/10 bg-[#1e293b]/70 p-4">
-                                        <h3 class="text-lg font-semibold text-white">Core experience</h3>
-                                        <p class="mt-2 text-sm text-gray-300">
-                                            A web platform that hosts trained ML models and visual tools to analyze NASA data and discover exoplanet candidates.
-                                        </p>
-                                    </article>
-                                    <article class="rounded-2xl border border-white/10 bg-[#1e293b]/70 p-4">
-                                        <h3 class="text-lg font-semibold text-white">Ideal moments</h3>
-                                        <p class="mt-2 text-sm text-gray-300">
-                                            Learning sessions, research experiments, or when evaluating new data from the combined Kepler, K2, and TESS missions.
-                                        </p>
-                                    </article>
-                                    <article class="rounded-2xl border border-white/10 bg-[#1e293b]/70 p-4">
-                                        <h3 class="text-lg font-semibold text-white">Where it lives</h3>
-                                        <p class="mt-2 text-sm text-gray-300">
-                                            Everything runs in your browser—no heavy installations.
-                                        </p>
-                                    </article>
-                                    <article class="rounded-2xl border border-white/10 bg-[#1e293b]/70 p-4">
-                                        <h3 class="text-lg font-semibold text-white">Impact</h3>
-                                        <p class="mt-2 text-sm text-gray-300">
-                                            Proper feature engineering enhances model accuracy and helps the scientific community focus on promising planetary signals.
-                                        </p>
-                                    </article>
-
-                                </div>
-                            </div>
-                        </section>
-
-                <section id="mode" class="section">
-                    <div class="space-y-6">
-                        <span class="text-sm uppercase tracking-[0.3em] text-sky-200">Mode</span>
-                        <h2 class="text-3xl font-bold text-white max-w-3xl">
-                            choose your preferred way to explore exoplanet data
-                        </h2>
-                        <div class="grid gap-6 md:grid-cols-3">
-                            <article class="rounded-3xl border border-white/10 bg-[#1e293b]/70 p-6">
-                                <h3 class="mt-2 text-2xl font-semibold text-white">Manual Input</h3>
-                                <p class="mt-3 text-sm text-gray-300">
-                                    Enter feature values one by one while reading the guide. We set default medians so you can experiment safely.
-                                </p>
-                                <a
-                                    href="/manual"
-                                    class="mt-4 inline-flex items-center rounded-lg border border-white/40 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
-                                >
-                                    Open Manual Input
-                                </a>
-                            </article>
-                            <article class="rounded-3xl border border-white/10 bg-[#1e293b]/70 p-6">
-                                <h3 class="mt-2 text-2xl font-semibold text-white">Batch Input</h3>
-                                <p class="mt-3 text-sm text-gray-300">
-                                    Upload a CSV that follows the dataset schema. The system cleans the data, runs multiple models at once, and shows the top candidates.
-                                </p>
-                                <a
-                                    href="/batch"
-                                    class="mt-4 inline-flex items-center rounded-lg border border-white/40 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
-                                >
-                                    Run batch analysis
-                                </a>
-                            </article>
-                            <article class="rounded-3xl border border-white/10 bg-[#1e293b]/70 p-6">
-
-                                <h3 class="mt-2 text-2xl font-semibold text-white">Search Id</h3>
-                                <p class="mt-3 text-sm text-gray-300">
-                                    Search for specific candidates in the prediction results using identifiers like TOI, TIC, or KOI.
-                                </p>
-                                <a
-                                    href="/search"
-                                    class="mt-4 inline-flex items-center rounded-lg border border-white/40 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
-                                >
-                                    Explore model results
-                                </a>
-                            </article>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="learn" class="section">
-                    <div class="space-y-8">
-                        <div class="space-y-3">
-                            <span class="text-sm uppercase tracking-[0.3em] text-sky-200">Keep learning</span>
-                            <h2 class="text-3xl font-bold text-white">Resources & FAQ for newcomers</h2>
-                            <p class="text-gray-300 max-w-3xl">
-                                Start with transit fundamentals and learn how to prepare your environment. Follow these links and browse the quick FAQ so you can experiment with confidence.
-                            </p>
-                        </div>
-
-                        <div class="grid gap-6 lg:grid-cols-2">
-                            <div class="rounded-3xl border border-white/10 bg-[#1e293b]/70 p-6 space-y-4">
-                                <h3 class="text-xl font-semibold text-white">Official NASA references</h3>
-                                <ul class="space-y-3 text-sm text-gray-300">
-                                    <li>
-                                        <a
-                                            href="https://archive.stsci.edu/tess/"
-                                            class="text-sky-200 hover:text-sky-100"
-                                            target="_blank"
-                                            rel="noopener"
-                                        >TESS Science Support Center</a>
-                                    </li>
-                                    <li>
-                                        <a
-                                            href="https://exoplanetarchive.ipac.caltech.edu/"
-                                            class="text-sky-200 hover:text-sky-100"
-                                            target="_blank"
-                                            rel="noopener"
-                                        >NASA Exoplanet Archive</a>
-                                    </li>
-                                    <li>
-                                        <a
-                                            href="https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=cumulative"
-                                            class="text-sky-200 hover:text-sky-100"
-                                            target="_blank"
-                                            rel="noopener"
-                                        >Kepler Objects of Interest (KOI) catalog</a>
-                                    </li>
-                                    <li>
-                                        <a
-                                            href="https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=TOI"
-                                            class="text-sky-200 hover:text-sky-100"
-                                            target="_blank"
-                                            rel="noopener"
-                                        >TESS Objects of Interest (TOI) catalog</a>
-                                    </li>
-                                    <li>
-                                        <a
-                                            href="https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=k2pandc"
-                                            class="text-sky-200 hover:text-sky-100"
-                                            target="_blank"
-                                            rel="noopener"
-                                        >K2 Planetary Candidates catalog</a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-
-                       
-                </section>
-
-            </main>
-
-            <footer class="w-full max-w-7xl mx-auto px-4 pb-8 text-xs text-gray-400">
-                <p>
-                    Data sourced from NASA’s Kepler, K2, and TESS missions. Models and UI crafted for educational purposes—validate discoveries with professional astronomers before publication.
-                </p>
-            </footer>
+{% block content %}
+<main class="w-full max-w-7xl mx-auto px-4 pb-16 space-y-20">
+  <!-- Hero Section -->
+  <section id="overview" class="section min-h-[62vh] flex items-center pt-12">
+    <div class="grid lg:grid-cols-12 gap-10 items-center w-full">
+      <div class="lg:col-span-7 space-y-6 text-left">
+        <span class="inline-flex items-center rounded-full bg-sky-400/10 border border-sky-400/30 px-4 py-1 text-xs uppercase tracking-[0.25em] text-sky-200">
+          Kepler &middot; K2 &middot; TESS Cross-Mission ML
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight font-[Orbitron]">
+          ExoPlanTropy <span class="text-sky-400 text-2xl sm:text-3xl align-top">v2</span>
+        </h1>
+        <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
+          Platform <em>machine learning</em> dan astrofisika fotometri transit untuk memeringkat,
+          memvalidasi, dan menjelaskan kandidat eksoplanet secara transparan lintas tiga arsip terbuka NASA.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a
+            href="/manual"
+            class="inline-flex items-center rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 px-6 py-3 font-semibold transition shadow-lg shadow-sky-500/20"
+          >
+            Buka Manual Lab &amp; Simulasi
+          </a>
+          <a
+            href="/batch"
+            class="inline-flex items-center rounded-xl border border-white/30 bg-white/5 hover:bg-white/10 px-6 py-3 font-semibold text-white transition"
+          >
+            Analisis Batch / Prioritas Kandidat
+          </a>
+          <a
+            href="/project"
+            class="inline-flex items-center rounded-xl border border-sky-400/40 bg-sky-500/10 hover:bg-sky-500/20 px-5 py-3 text-sm font-semibold text-sky-200 transition"
+          >
+            Model Card &amp; Benchmark
+          </a>
         </div>
+      </div>
 
-            <script src="{{ url_for('static', filename='js/parallax.js') }}" defer></script>
-    </body>
-</html>
+      <!-- Live Scientific Telemetry Summary -->
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl border border-white/10 bg-slate-900/75 backdrop-blur-md p-6 shadow-2xl space-y-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <span class="text-xs uppercase tracking-[0.2em] text-sky-300 font-semibold">Live Platform Telemetry</span>
+            <span class="text-xs text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 rounded-full">
+              Host-Star Leak-Free
+            </span>
+          </div>
 
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+              <p class="text-xs text-gray-400 uppercase">Total Katalog NASA</p>
+              <p class="text-2xl font-bold text-white mt-1 font-[Orbitron]">
+                {{ '{:,}'.format(provenance.get('total_rows', 19073)) }}
+              </p>
+              <p class="text-xs text-gray-400 mt-1">
+                {{ '{:,}'.format(provenance.get('unvetted_candidate_rows', 8096)) }} kandidat siap triage
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+              <p class="text-xs text-gray-400 uppercase">Consensus ROC-AUC</p>
+              <p class="text-2xl font-bold text-sky-300 mt-1 font-[Orbitron]">
+                {% if ensemble_summary.get('roc_auc') %}{{ '%.4f'|format(ensemble_summary.get('roc_auc')) }}{% else %}0.968{% endif %}
+              </p>
+              <p class="text-xs text-gray-400 mt-1">
+                ECE {% if ensemble_summary.get('ece') is not none %}{{ '%.4f'|format(ensemble_summary.get('ece')) }}{% else %}&lt;0.01{% endif %} (terkalibrasi)
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+              <p class="text-xs text-gray-400 uppercase">Consensus F1 / PR-AUC</p>
+              <p class="text-xl font-bold text-emerald-300 mt-1 font-[Orbitron]">
+                {% if ensemble_summary.get('f1') %}{{ '%.3f'|format(ensemble_summary.get('f1')) }} / {{ '%.3f'|format(ensemble_summary.get('pr_auc')) }}{% else %}0.896 / 0.950{% endif %}
+              </p>
+              <p class="text-xs text-gray-400 mt-1">{{ model_count }} model + 3-GBDT Ensemble</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+              <p class="text-xs text-gray-400 uppercase">Bintang Lintas Misi</p>
+              <p class="text-xl font-bold text-amber-300 mt-1 font-[Orbitron]">
+                {{ provenance.get('star_grouping', {}).get('cross_mission_star_groups', 259) }}
+              </p>
+              <p class="text-xs text-gray-400 mt-1">
+                {{ provenance.get('star_grouping', {}).get('cross_mission_linked_rows', 636) }} tautan Kepler/K2/TESS
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-sky-500/10 border border-sky-400/25 px-4 py-3 text-xs text-sky-100 leading-relaxed">
+            <strong>Fondasi Ilmiah:</strong> 10 fitur standar diperkaya 15 fitur fisika transit
+            (rasio <em>R<sub>p</sub>/R<sub>*</sub></em>, konsistensi kedalaman, densitas bintang, batas durasi Keplerian <em>T/T<sub>max</sub></em>)
+            dengan validasi <code>StratifiedGroupKFold</code> &amp; uji <em>Leave-One-Mission-Out</em>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modes Section -->
+  <section id="mode" class="section space-y-6">
+    <div class="space-y-2">
+      <span class="text-xs uppercase tracking-[0.3em] text-sky-300">Exploration Modes</span>
+      <h2 class="text-3xl font-bold text-white font-[Orbitron]">
+        Pilih Alur Eksplorasi Data Eksoplanet
+      </h2>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <article class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 flex flex-col justify-between hover:border-sky-400/40 transition">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-sky-300">01 &middot; Single Target</span>
+          <h3 class="mt-2 text-xl font-semibold text-white">Manual Lab</h3>
+          <p class="mt-3 text-sm text-gray-300 leading-relaxed">
+            Uji 10 parameter transit dengan preset planet nyata NASA, lihat animasi orbit 2D + kurva cahaya limb-darkened, cek OOD/fisika, serta penjelasan SHAP lokal.
+          </p>
+        </div>
+        <a href="/manual" class="mt-6 inline-flex items-center justify-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition">
+          Buka Manual Lab &rarr;
+        </a>
+      </article>
+
+      <article class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 flex flex-col justify-between hover:border-sky-400/40 transition">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-emerald-300">02 &middot; Multi-Target</span>
+          <h3 class="mt-2 text-xl font-semibold text-white">Batch Analysis</h3>
+          <p class="mt-3 text-sm text-gray-300 leading-relaxed">
+            Peringkatkan katalog Kepler/K2/TESS (termasuk filter khusus 8.096 kandidat belum terverifikasi) atau unggah CSV mentah NASA, lengkap dengan konsensus, OOD, &amp; ekspor aman.
+          </p>
+        </div>
+        <a href="/batch" class="mt-6 inline-flex items-center justify-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition">
+          Jalankan Batch &rarr;
+        </a>
+      </article>
+
+      <article class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 flex flex-col justify-between hover:border-sky-400/40 transition">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-amber-300">03 &middot; Cross-Mission Lookup</span>
+          <h3 class="mt-2 text-xl font-semibold text-white">Search ID</h3>
+          <p class="mt-3 text-sm text-gray-300 leading-relaxed">
+            Cari target dengan nama populer (<code>Kepler-22 b</code>, <code>K2-18 b</code>, <code>TOI 700</code>, <code>KOI 752</code>), lihat persentil fitur, tautan lintas misi, dan alasan SHAP.
+          </p>
+        </div>
+        <a href="/search" class="mt-6 inline-flex items-center justify-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition">
+          Cari Kandidat &rarr;
+        </a>
+      </article>
+
+      <article class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 flex flex-col justify-between hover:border-sky-400/40 transition">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-purple-300">04 &middot; Transparency</span>
+          <h3 class="mt-2 text-xl font-semibold text-white">Models &amp; Lab</h3>
+          <p class="mt-3 text-sm text-gray-300 leading-relaxed">
+            Audit performa jujur seluruh 7 model + Consensus Ensemble, kurva kalibrasi, generalisasi lintas misi (LOMO), serta lab pelatihan ulang kustom.
+          </p>
+        </div>
+        <a href="/project" class="mt-6 inline-flex items-center justify-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition">
+          Lihat Model Card &rarr;
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Scientific Workflow & Glossary -->
+  <section id="learn" class="section grid gap-6 lg:grid-cols-2">
+    <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 space-y-4">
+      <span class="text-xs uppercase tracking-[0.25em] text-sky-300">Scientific Context</span>
+      <h2 class="text-2xl font-bold text-white font-[Orbitron]">Bagaimana Fotometri Transit Bekerja?</h2>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        Saat eksoplanet melintas di depan bintang induknya, cahaya bintang meredup secara periodik sebesar
+        <code class="text-sky-200">&delta; &approx; (R<sub>p</sub> / R<sub>*</sub>)<sup>2</sup></code>. Namun sinyal serupa juga dapat muncul dari
+        <em>eclipsing binary</em> (bintang ganda gerhana) atau kontaminasi bintang latar belakang.
+      </p>
+      <ul class="space-y-2 text-sm text-gray-300 list-disc list-inside">
+        <li><strong>Konsistensi Fisika:</strong> Membandingkan kedalaman transit teramati terhadap <code>(R_p/R_*)²</code> dan durasi transit terhadap batas Keplerian <code>T_max</code>.</li>
+        <li><strong>Kalibrasi &amp; Mode Operasi:</strong> Probabilitas terkalibrasi memungkinkan pemilihan ambang batas <em>Discovery</em> (recall tinggi) vs <em>Follow-up Triage</em> (presisi &ge; 90%).</li>
+        <li><strong>Batas Ilmiah:</strong> Prediksi tabular adalah alat prioritas awal; konfirmasi planet sejati tetap memerlukan spektroskopi radial velocity atau pencitraan resolusi tinggi.</li>
+      </ul>
+    </div>
+
+    <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 space-y-4">
+      <span class="text-xs uppercase tracking-[0.25em] text-sky-300">Open Archives</span>
+      <h2 class="text-2xl font-bold text-white font-[Orbitron]">Referensi Resmi NASA</h2>
+      <ul class="space-y-3 text-sm text-gray-300">
+        <li><a href="https://exoplanetarchive.ipac.caltech.edu/" class="text-sky-300 hover:text-sky-200 underline-offset-4 hover:underline" target="_blank" rel="noopener">NASA Exoplanet Archive (NExScI)</a> — Pusat data resmi katalog Kepler, K2, dan TESS.</li>
+        <li><a href="https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=cumulative" class="text-sky-300 hover:text-sky-200 underline-offset-4 hover:underline" target="_blank" rel="noopener">Kepler Objects of Interest (KOI) Cumulative Table</a></li>
+        <li><a href="https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=TOI" class="text-sky-300 hover:text-sky-200 underline-offset-4 hover:underline" target="_blank" rel="noopener">TESS Objects of Interest (TOI) Catalog</a></li>
+        <li><a href="https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=k2pandc" class="text-sky-300 hover:text-sky-200 underline-offset-4 hover:underline" target="_blank" rel="noopener">K2 Planets and Candidates Catalog</a></li>
+        <li><a href="https://archive.stsci.edu/tess/" class="text-sky-300 hover:text-sky-200 underline-offset-4 hover:underline" target="_blank" rel="noopener">MAST / TESS Science Support Center</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+{% endblock %}

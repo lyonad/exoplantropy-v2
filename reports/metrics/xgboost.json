@@ -1,76 +1,280 @@
 {
-  "accuracy": 0.8663171690694627,
-  "precision": 0.7737617135207496,
-  "recall": 0.6289445048966268,
-  "f1": 0.6938775510204082,
-  "roc_auc": 0.9216898547544472,
+  "model_slug": "xgboost",
+  "model_name": "XGBoost",
+  "trained_at_utc": "2026-12-29T15:42:29.919132+00:00",
+  "protocol": {
+    "labels": "CONFIRMED (1) vs FALSE_POSITIVE (0); unvetted CANDIDATE excluded from supervised training",
+    "split_strategy": "StratifiedGroupKFold grouped by star_group_id (zero host-star/cross-mission leakage)",
+    "feature_pipeline": "10 standard inputs -> TransitPhysicsTransformer (25 features) -> median imputer",
+    "n_train": 8795,
+    "n_test": 2182,
+    "unique_train_star_groups": 7478,
+    "unique_test_star_groups": 1870
+  },
+  "accuracy": 0.9060494958753437,
+  "precision": 0.8650963597430407,
+  "recall": 0.910935738444194,
+  "f1": 0.8874244920373421,
+  "roc_auc": 0.9655469610373782,
+  "pr_auc": 0.9407970043026962,
+  "brier_score": 0.0687244799087256,
+  "log_loss": 0.2287592651480824,
+  "ece": 0.017674906289005116,
+  "confusion_matrix": [
+    [
+      1169,
+      126
+    ],
+    [
+      79,
+      808
+    ]
+  ],
   "classification_report": {
     "false_positive": {
-      "precision": 0.8888526727509778,
-      "recall": 0.9416436464088398,
-      "f1-score": 0.9144869215291751,
-      "support": 2896.0
+      "precision": 0.936698717948718,
+      "recall": 0.9027027027027027,
+      "f1-score": 0.9193865513173417,
+      "support": 1295.0
     },
     "confirmed": {
-      "precision": 0.7737617135207496,
-      "recall": 0.6289445048966268,
-      "f1-score": 0.6938775510204082,
-      "support": 919.0
+      "precision": 0.8650963597430407,
+      "recall": 0.910935738444194,
+      "f1-score": 0.8874244920373421,
+      "support": 887.0
     },
-    "accuracy": 0.8663171690694627,
+    "accuracy": 0.9060494958753437,
     "macro avg": {
-      "precision": 0.8313071931358638,
-      "recall": 0.7852940756527333,
-      "f1-score": 0.8041822362747917,
-      "support": 3815.0
+      "precision": 0.9008975388458793,
+      "recall": 0.9068192205734483,
+      "f1-score": 0.9034055216773419,
+      "support": 2182.0
     },
     "weighted avg": {
-      "precision": 0.8611282713007604,
-      "recall": 0.8663171690694627,
-      "f1-score": 0.8613440613725416,
-      "support": 3815.0
+      "precision": 0.9075918014828905,
+      "recall": 0.9060494958753437,
+      "f1-score": 0.9063937252030614,
+      "support": 2182.0
     }
   },
-  "model_params": {
-    "n_estimators": 400,
-    "learning_rate": 0.05,
-    "max_depth": 6,
-    "subsample": 0.8,
-    "colsample_bytree": 0.8
+  "per_mission": {
+    "KEPLER": {
+      "accuracy": 0.9197,
+      "precision": 0.8667,
+      "recall": 0.9052,
+      "f1": 0.8855,
+      "roc_auc": 0.9746,
+      "pr_auc": 0.9442,
+      "brier_score": 0.0576,
+      "ece": 0.0157,
+      "support": 1506
+    },
+    "K2": {
+      "accuracy": 0.9506,
+      "precision": 0.973,
+      "recall": 0.9558,
+      "f1": 0.9643,
+      "roc_auc": 0.9883,
+      "pr_auc": 0.9941,
+      "brier_score": 0.0356,
+      "ece": 0.0546,
+      "support": 162
+    },
+    "TESS": {
+      "accuracy": 0.8521,
+      "precision": 0.8198,
+      "recall": 0.9027,
+      "f1": 0.8593,
+      "roc_auc": 0.9167,
+      "pr_auc": 0.8976,
+      "brier_score": 0.1118,
+      "ece": 0.0504,
+      "support": 514
+    }
+  },
+  "operating_thresholds": {
+    "discovery": {
+      "threshold": 0.4687,
+      "oof_precision": 0.8708,
+      "oof_recall": 0.9204,
+      "oof_f1": 0.8949,
+      "description": "High-recall screening (Recall >= 92%) for discovering new candidates",
+      "test_precision": 0.8603,
+      "test_recall": 0.9166,
+      "test_f1": 0.8876
+    },
+    "balanced": {
+      "threshold": 0.4564,
+      "oof_precision": 0.8694,
+      "oof_recall": 0.9234,
+      "oof_f1": 0.8956,
+      "description": "Balanced F1-optimal threshold for general exoplanet vetting",
+      "test_precision": 0.8596,
+      "test_recall": 0.9177,
+      "test_f1": 0.8877
+    },
+    "followup": {
+      "threshold": 0.6267,
+      "oof_precision": 0.9001,
+      "oof_recall": 0.8702,
+      "oof_f1": 0.8849,
+      "description": "High-precision triage (Precision >= 90%) for scarce telescope follow-up",
+      "test_precision": 0.8944,
+      "test_recall": 0.8782,
+      "test_f1": 0.8862
+    }
   },
   "cross_validation": {
     "accuracy": {
-      "mean": 0.8645299888784503,
-      "std": 0.0028277351466115277,
+      "mean": 0.9097140473869463,
+      "std": 0.006605424233151384,
       "all_scores": [
-        0.8604193971166448,
-        0.8669724770642202,
-        0.8676277850589778,
-        0.8656178302196001,
-        0.8620124549328089
+        0.91901,
+        0.903662,
+        0.901368,
+        0.91476,
+        0.90977
       ]
     },
     "roc_auc": {
-      "mean": 0.9158897968848653,
-      "std": 0.0018857244995791299,
+      "mean": 0.9656041672100434,
+      "std": 0.002090460672817415,
       "all_scores": [
-        0.9131301031418178,
-        0.9164172531334502,
-        0.9166674006676473,
-        0.9186447993094518,
-        0.9145894281719598
+        0.969314,
+        0.962985,
+        0.965297,
+        0.96457,
+        0.965855
+      ]
+    },
+    "pr_auc": {
+      "mean": 0.947464802189691,
+      "std": 0.005892422662390054,
+      "all_scores": [
+        0.956745,
+        0.944284,
+        0.947916,
+        0.938912,
+        0.949466
       ]
     },
     "f1": {
-      "mean": 0.6954433914493039,
-      "std": 0.0054080409731347675,
+      "mean": 0.8948705078621929,
+      "std": 0.008301063806471462,
       "all_scores": [
-        0.6867647058823529,
-        0.6951951951951952,
-        0.7038123167155426,
-        0.6962962962962963,
-        0.6951484431571325
+        0.906615,
+        0.889033,
+        0.882553,
+        0.898432,
+        0.89772
+      ]
+    },
+    "brier_score": {
+      "mean": 0.06901430277572332,
+      "std": 0.0023064467056473034,
+      "all_scores": [
+        0.065224,
+        0.07121,
+        0.070764,
+        0.067464,
+        0.070409
+      ]
+    },
+    "ece": {
+      "mean": 0.017116543847382815,
+      "std": 0.0018538199292065158,
+      "all_scores": [
+        0.020146,
+        0.015341,
+        0.016935,
+        0.015124,
+        0.018037
       ]
     }
+  },
+  "lomo": {
+    "per_mission_unseen": {
+      "KEPLER": {
+        "accuracy": 0.8022,
+        "precision": 0.6529,
+        "recall": 0.9687,
+        "f1": 0.7801,
+        "roc_auc": 0.9271,
+        "pr_auc": 0.8512,
+        "brier_score": 0.154,
+        "ece": 0.1709,
+        "support": 7585,
+        "train_support": 3296
+      },
+      "K2": {
+        "accuracy": 0.8771,
+        "precision": 0.9819,
+        "recall": 0.8397,
+        "f1": 0.9052,
+        "roc_auc": 0.9521,
+        "pr_auc": 0.9808,
+        "brier_score": 0.1038,
+        "ece": 0.1413,
+        "support": 830,
+        "train_support": 10036
+      },
+      "TESS": {
+        "accuracy": 0.6952,
+        "precision": 0.6875,
+        "recall": 0.7032,
+        "f1": 0.6953,
+        "roc_auc": 0.7745,
+        "pr_auc": 0.7629,
+        "brier_score": 0.2272,
+        "ece": 0.1684,
+        "support": 2562,
+        "train_support": 8118
+      }
+    },
+    "mean_roc_auc": 0.8846,
+    "mean_f1": 0.7935,
+    "mean_brier_score": 0.1617
+  },
+  "model_params": {
+    "objective": "binary:logistic",
+    "base_score": null,
+    "booster": null,
+    "callbacks": null,
+    "colsample_bylevel": null,
+    "colsample_bynode": null,
+    "colsample_bytree": 0.8,
+    "device": null,
+    "early_stopping_rounds": null,
+    "enable_categorical": false,
+    "eval_metric": "logloss",
+    "feature_types": null,
+    "feature_weights": null,
+    "gamma": null,
+    "grow_policy": null,
+    "importance_type": null,
+    "interaction_constraints": null,
+    "learning_rate": 0.04,
+    "max_bin": null,
+    "max_cat_threshold": null,
+    "max_cat_to_onehot": null,
+    "max_delta_step": null,
+    "max_depth": 6,
+    "max_leaves": null,
+    "min_child_weight": 3,
+    "missing": NaN,
+    "monotone_constraints": null,
+    "multi_strategy": null,
+    "n_estimators": 450,
+    "n_jobs": -1,
+    "num_parallel_tree": null,
+    "random_state": 42,
+    "reg_alpha": 0.1,
+    "reg_lambda": 1.5,
+    "sampling_method": null,
+    "scale_pos_weight": null,
+    "subsample": 0.8,
+    "tree_method": null,
+    "validate_parameters": null,
+    "verbosity": null
   }
 }

@@ -1,0 +1,128 @@
+{
+  "model_slug": "consensus_ensemble",
+  "model_name": "Consensus Ensemble (CatBoost+XGB+LGBM)",
+  "members": [
+    "catboost",
+    "xgboost",
+    "lightgbm"
+  ],
+  "weights": {
+    "catboost": 0.3333,
+    "xgboost": 0.3333,
+    "lightgbm": 0.3333
+  },
+  "trained_at_utc": "2026-12-29T15:47:15.210087+00:00",
+  "accuracy": 0.9110907424381302,
+  "precision": 0.8729817007534983,
+  "recall": 0.9143179255918827,
+  "f1": 0.8931718061674009,
+  "roc_auc": 0.9667161443937091,
+  "pr_auc": 0.9423326465616045,
+  "brier_score": 0.06705959117714667,
+  "log_loss": 0.2243560745674274,
+  "ece": 0.011397622245791616,
+  "confusion_matrix": [
+    [
+      1177,
+      118
+    ],
+    [
+      76,
+      811
+    ]
+  ],
+  "classification_report": {
+    "false_positive": {
+      "precision": 0.9393455706304868,
+      "recall": 0.9088803088803089,
+      "f1-score": 0.923861852433281,
+      "support": 1295.0
+    },
+    "confirmed": {
+      "precision": 0.8729817007534983,
+      "recall": 0.9143179255918827,
+      "f1-score": 0.8931718061674009,
+      "support": 887.0
+    },
+    "accuracy": 0.9110907424381302,
+    "macro avg": {
+      "precision": 0.9061636356919927,
+      "recall": 0.9115991172360958,
+      "f1-score": 0.908516829300341,
+      "support": 2182.0
+    },
+    "weighted avg": {
+      "precision": 0.9123681404834251,
+      "recall": 0.9110907424381302,
+      "f1-score": 0.9113861095195158,
+      "support": 2182.0
+    }
+  },
+  "per_mission": {
+    "KEPLER": {
+      "accuracy": 0.9236,
+      "precision": 0.875,
+      "recall": 0.9072,
+      "f1": 0.8908,
+      "roc_auc": 0.9746,
+      "pr_auc": 0.9442,
+      "brier_score": 0.0568,
+      "ece": 0.0144,
+      "support": 1506
+    },
+    "K2": {
+      "accuracy": 0.963,
+      "precision": 0.9735,
+      "recall": 0.9735,
+      "f1": 0.9735,
+      "roc_auc": 0.9881,
+      "pr_auc": 0.9937,
+      "brier_score": 0.0336,
+      "ece": 0.0544,
+      "support": 162
+    },
+    "TESS": {
+      "accuracy": 0.858,
+      "precision": 0.8286,
+      "recall": 0.9027,
+      "f1": 0.8641,
+      "roc_auc": 0.9224,
+      "pr_auc": 0.9032,
+      "brier_score": 0.1076,
+      "ece": 0.0466,
+      "support": 514
+    }
+  },
+  "operating_thresholds": {
+    "discovery": {
+      "threshold": 0.4688,
+      "oof_precision": 0.8741,
+      "oof_recall": 0.9201,
+      "oof_f1": 0.8965,
+      "description": "High-recall screening (Recall >= 92%) for discovering new candidates",
+      "test_precision": 0.8655,
+      "test_recall": 0.9211,
+      "test_f1": 0.8924
+    },
+    "balanced": {
+      "threshold": 0.4275,
+      "oof_precision": 0.8675,
+      "oof_recall": 0.929,
+      "oof_f1": 0.8972,
+      "description": "Balanced F1-optimal threshold for general exoplanet vetting",
+      "test_precision": 0.8565,
+      "test_recall": 0.929,
+      "test_f1": 0.8913
+    },
+    "followup": {
+      "threshold": 0.6202,
+      "oof_precision": 0.9002,
+      "oof_recall": 0.8759,
+      "oof_f1": 0.8879,
+      "description": "High-precision triage (Precision >= 90%) for scarce telescope follow-up",
+      "test_precision": 0.8932,
+      "test_recall": 0.8771,
+      "test_f1": 0.8851
+    }
+  }
+}
