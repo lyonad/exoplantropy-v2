@@ -1,108 +1,221 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}ExoPlanTropy — Cross-Mission Exoplanet Vetting{% endblock %}</title>
+    <title>{% block title %}ExoPlanTropy — Observatory Vetting &amp; Transit Lab{% endblock %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Oxanium:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
-    <style>
-      body {
-        font-family: "Oxanium", sans-serif;
-        background-color: #0f172a;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-      }
-    </style>
     {% block head_extra %}{% endblock %}
   </head>
-  <body
-    class="text-gray-200 antialiased overflow-x-hidden"
-    style="background-image: url('{{ url_for('static', filename='img/starry_bg.png') }}');"
-  >
-    <div class="relative z-10 min-h-screen flex flex-col w-full bg-slate-950/60">
-      <header
-        class="sticky top-3 z-50 w-[calc(100%-1.5rem)] max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3 bg-slate-900/85 backdrop-blur-md rounded-2xl border border-white/10 shadow-xl"
-      >
-        <a href="/" class="flex items-center space-x-3 focus:outline-none focus:ring-2 focus:ring-sky-400/70 rounded-lg">
-          <img
-            src="{{ url_for('static', filename='img/logo.png') }}"
-            alt="ExoPlanTropy Logo"
-            class="w-7 h-7 object-contain"
-          />
-          <span class="text-lg sm:text-xl font-bold text-white tracking-wider font-[Orbitron]">
-            ExoPlanTropy
-          </span>
-        </a>
+  <body class="text-slate-100 antialiased overflow-x-hidden">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-sky-400 focus:text-slate-950 focus:font-semibold"
+    >
+      Lewati ke konten utama
+    </a>
 
-        <nav class="hidden md:flex items-center space-x-6 text-sm font-medium" aria-label="Primary navigation">
-          <a href="/" class="{% if active_path == '/' %}text-white border-b-2 border-sky-400 pb-1{% else %}text-gray-300 hover:text-white transition{% endif %}">Home</a>
-          <a href="/manual" class="{% if active_path == '/manual' %}text-white border-b-2 border-sky-400 pb-1{% else %}text-gray-300 hover:text-white transition{% endif %}">Manual Lab</a>
-          <a href="/batch" class="{% if active_path == '/batch' %}text-white border-b-2 border-sky-400 pb-1{% else %}text-gray-300 hover:text-white transition{% endif %}">Batch Analysis</a>
-          <a href="/search" class="{% if active_path == '/search' %}text-white border-b-2 border-sky-400 pb-1{% else %}text-gray-300 hover:text-white transition{% endif %}">Search ID</a>
-          <a href="/project" class="{% if active_path == '/project' %}text-white border-b-2 border-sky-400 pb-1{% else %}text-gray-300 hover:text-white transition{% endif %}">Models &amp; Lab</a>
-          <a href="/about" class="{% if active_path == '/about' %}text-white border-b-2 border-sky-400 pb-1{% else %}text-gray-300 hover:text-white transition{% endif %}">About Us</a>
-        </nav>
+    <div class="relative z-10 min-h-screen flex flex-col w-full">
+      <!-- Quiet Observatory Header with Optically Balanced Brand & Restrained Utility Controls -->
+      <header class="sticky top-0 z-50 w-full border-b border-slate-800/70 bg-[#050913]/90 backdrop-blur-md">
+        <div class="w-full {% block shell_max_w %}max-w-7xl{% endblock %} mx-auto flex items-center justify-between px-5 sm:px-8 lg:px-10 h-16">
+          <a href="/" class="flex items-center gap-3 group rounded-lg pr-2">
+            <img
+              src="{{ url_for('static', filename='img/logo.png') }}"
+              alt="Logo ExoPlanTropy"
+              class="w-7 h-7 object-contain -translate-y-[1.5px]"
+            />
+            <div class="leading-none">
+              <span class="block text-base sm:text-[17px] font-bold text-white font-display tracking-tight group-hover:text-sky-300 transition">
+                ExoPlanTropy <span class="text-sky-400 text-[11px] font-mono font-medium ml-0.5">v2</span>
+              </span>
+              <span class="hidden sm:block text-[10px] font-mono uppercase tracking-[0.16em] text-slate-400 mt-1">
+                Kepler &middot; K2 &middot; TESS
+              </span>
+            </div>
+          </a>
 
-        <button
-          id="mobile-menu-toggle"
-          type="button"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-sky-400"
-        >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+          <nav class="hidden md:flex items-center gap-1.5 text-[13px] font-medium" aria-label="Navigasi utama">
+            {% set nav_items = [
+              ('/', 'Home'),
+              ('/manual', 'Manual Lab'),
+              ('/batch', 'Batch Triage'),
+              ('/search', 'Search ID'),
+              ('/project', 'Models & Eval'),
+              ('/about', 'About')
+            ] %}
+            {% for href, label in nav_items %}
+            <a
+              href="{{ href }}"
+              {% if active_path == href %}aria-current="page"{% endif %}
+              class="px-3.5 py-2 rounded-lg transition {% if active_path == href %}text-white bg-white/[0.08] font-semibold{% else %}text-slate-400 hover:text-slate-100 hover:bg-white/[0.04]{% endif %}"
+            >
+              {{ label }}
+            </a>
+            {% endfor %}
+          </nav>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              data-open-glossary
+              aria-label="Buka Glosarium Astrofisika & ML"
+              class="inline-flex items-center justify-center gap-2 p-2 sm:px-3 sm:py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition"
+              title="Buka Glosarium Astrofisika & ML"
+            >
+              <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span class="hidden sm:inline">Glosarium</span>
+            </button>
+
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              aria-label="Buka menu navigasi"
+              aria-expanded="false"
+              class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-menu" class="md:hidden hidden border-t border-slate-800/80 bg-[#060b16]">
+          <nav class="max-w-7xl mx-auto px-5 py-4 space-y-1 text-sm" aria-label="Navigasi seluler">
+            {% for href, label in [('/', 'Home'), ('/manual', 'Manual Lab'), ('/batch', 'Batch Triage'), ('/search', 'Search ID'), ('/project', 'Models & Eval'), ('/about', 'About')] %}
+            <a
+              href="{{ href }}"
+              class="block py-2.5 px-3 rounded-lg {% if active_path == href %}bg-white/[0.08] text-white font-semibold{% else %}text-slate-300 hover:bg-white/[0.04]{% endif %}"
+            >
+              {{ label }}
+            </a>
+            {% endfor %}
+          </nav>
+        </div>
       </header>
 
-      <div id="mobile-menu" class="md:hidden hidden w-[calc(100%-1.5rem)] max-w-7xl mx-auto mt-2">
-        <nav class="space-y-1 rounded-2xl border border-white/10 bg-slate-900/95 p-4 text-sm shadow-xl" aria-label="Mobile navigation">
-          <a href="/" class="block py-2 px-3 rounded-lg {% if active_path == '/' %}bg-sky-500/20 text-white{% else %}text-gray-200 hover:bg-white/10{% endif %}">Home</a>
-          <a href="/manual" class="block py-2 px-3 rounded-lg {% if active_path == '/manual' %}bg-sky-500/20 text-white{% else %}text-gray-200 hover:bg-white/10{% endif %}">Manual Lab</a>
-          <a href="/batch" class="block py-2 px-3 rounded-lg {% if active_path == '/batch' %}bg-sky-500/20 text-white{% else %}text-gray-200 hover:bg-white/10{% endif %}">Batch Analysis</a>
-          <a href="/search" class="block py-2 px-3 rounded-lg {% if active_path == '/search' %}bg-sky-500/20 text-white{% else %}text-gray-200 hover:bg-white/10{% endif %}">Search ID</a>
-          <a href="/project" class="block py-2 px-3 rounded-lg {% if active_path == '/project' %}bg-sky-500/20 text-white{% else %}text-gray-200 hover:bg-white/10{% endif %}">Models &amp; Lab</a>
-          <a href="/about" class="block py-2 px-3 rounded-lg {% if active_path == '/about' %}bg-sky-500/20 text-white{% else %}text-gray-200 hover:bg-white/10{% endif %}">About Us</a>
-        </nav>
-      </div>
-
+      <!-- Flash Messages -->
       {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
-      <div class="w-full max-w-7xl mx-auto px-4 mt-4 space-y-2" role="status" aria-live="polite">
+      <div class="w-full {{ self.shell_max_w() }} mx-auto px-5 sm:px-8 lg:px-10 mt-6 space-y-2.5" role="status" aria-live="polite">
         {% for category, message in messages %}
         <div
-          class="px-4 py-3 rounded-xl border text-sm {% if category == 'error' %}bg-red-500/20 border-red-400/40 text-red-100{% elif category == 'warning' %}bg-amber-500/20 border-amber-400/40 text-amber-100{% elif category == 'success' %}bg-emerald-500/20 border-emerald-400/40 text-emerald-100{% else %}bg-sky-500/15 border-sky-400/30 text-sky-100{% endif %}"
+          class="flex items-start gap-3 px-4 py-3.5 rounded-r-xl border-l-2 text-sm leading-relaxed {% if category == 'error' %}bg-red-950/45 border-red-400 text-red-100{% elif category == 'warning' %}bg-amber-950/40 border-amber-400 text-amber-100{% elif category == 'success' %}bg-emerald-950/40 border-emerald-400 text-emerald-100{% else %}bg-sky-950/40 border-sky-400 text-sky-100{% endif %}"
         >
-          {{ message }}
+          <span class="font-mono text-[11px] uppercase tracking-wider font-semibold opacity-85 shrink-0 mt-0.5">{{ category }}</span>
+          <span>{{ message }}</span>
         </div>
         {% endfor %}
       </div>
       {% endif %}
       {% endwith %}
 
-      <div class="flex-grow w-full">
+      <!-- Main Page Content (Each Page Owns Its Bottom Breathing Frame — Zero Double Footer Void) -->
+      <div id="main-content" class="flex-grow w-full">
         {% block content %}{% endblock %}
       </div>
 
-      <footer class="w-full max-w-7xl mx-auto px-4 py-8 mt-12 border-t border-white/10 text-xs text-gray-400 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <p>
-          Exoplantropy-v2 &middot; Team Syntropy (UNNES &amp; BINUS) with BRIN mentorship &middot; NASA Kepler, K2, &amp; TESS Open Archives.
-        </p>
-        <p class="text-gray-500">
-          For scientific vetting triage &amp; education &mdash; confirm discoveries via spectroscopic / imaging follow-up.
-        </p>
+      <!-- Dignified Scientific Footer (Flush Top Edge — Single Ownership of Transition Space) -->
+      <footer class="w-full border-t border-slate-800/75">
+        <div class="w-full {{ self.shell_max_w() }} mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12 flex flex-col md:flex-row md:items-start md:justify-between gap-6 text-xs text-slate-400 leading-relaxed">
+          <div class="space-y-1.5">
+            <p class="text-slate-200 font-medium">
+              Exoplantropy-v2 &middot; Team Syntropy (Universitas Negeri Semarang &amp; Universitas Bina Nusantara)
+            </p>
+            <p>
+              Pendampingan <strong class="text-slate-300 font-medium">BRIN</strong> &middot; Arsip terbuka <strong class="text-slate-300 font-medium">NASA Exoplanet Archive</strong> (Kepler KOI, K2, TESS TOI).
+            </p>
+          </div>
+          <div class="md:text-right space-y-1.5 text-slate-400 max-w-md">
+            <p>Kurva cahaya pada simulasi bersifat <span class="text-slate-200">sintetis ilustratif</span>, bukan fotometri teleskop mentah.</p>
+            <p>Prediksi ML berfungsi untuk triage awal; konfirmasi eksoplanet memerlukan observasi tindak lanjut.</p>
+          </div>
+        </div>
       </footer>
     </div>
 
-    <script src="{{ url_for('static', filename='js/parallax.js') }}" defer></script>
+    <!-- Contextual Glossary Slide-Over Drawer (Breathable Editorial Layout, Zero Nested Boxes) -->
+    <div id="glossary-drawer" class="fixed inset-0 z-[90] hidden" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+      <div id="glossary-backdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+      <aside class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-[#080f1d] border-l border-slate-800/90 shadow-2xl flex flex-col">
+        <div class="flex items-start justify-between px-7 py-6 border-b border-slate-800/80">
+          <div>
+            <h2 id="glossary-title" class="text-lg font-bold text-white font-display">Glosarium Transit &amp; ML</h2>
+            <p class="text-xs text-slate-400 mt-1">Referensi ringkas istilah astrofisika dan metrik evaluasi</p>
+          </div>
+          <button
+            id="glossary-close"
+            type="button"
+            aria-label="Tutup glosarium"
+            class="p-2 -mr-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 text-lg leading-none"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="overflow-y-auto px-7 py-7 space-y-10 text-xs leading-[1.7] text-slate-300">
+          <section class="space-y-4">
+            <h3 class="obs-eyebrow text-sky-400">Fotometri Transit</h3>
+            <dl class="divide-y divide-slate-800/70">
+              <div class="py-3.5 first:pt-0">
+                <dt class="font-semibold text-white">Transit Depth (&delta;, ppm)</dt>
+                <dd class="mt-1 text-slate-300/90">Penurunan kecerahan bintang saat planet melintas (<code>10.000 ppm = 1%</code>). Mendekati <code>(R_p / R_*)²</code>.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-white">Durasi Transit (T<sub>dur</sub>) &amp; T<sub>max</sub></dt>
+                <dd class="mt-1 text-slate-300/90">Lama lintasan melintasi cakram bintang. Rasio <code>T_dur / T_max &gt; 1,5</code> kerap mengindikasikan bintang ganda gerhana atau orbit sangat eksentrik.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-white">Impact Parameter (b) &amp; Limb Darkening</dt>
+                <dd class="mt-1 text-slate-300/90"><code>b = 0</code> berarti transit sentral (bentuk U); <code>b &rarr; 1</code> berarti transit tepi/<em>grazing</em> (bentuk V). <em>Limb darkening</em> melengkungkan dasar kurva karena tepi cakram bintang lebih redup.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-white">Momen Kontak (T<sub>1</sub>–T<sub>4</sub>)</dt>
+                <dd class="mt-1 text-slate-300/90"><code>T1</code> awal masuk (<em>ingress</em>), <code>T2</code> planet masuk penuh, <code>T0</code> tengah transit, <code>T3</code> awal keluar, <code>T4</code> selesai keluar (<em>egress</em>).</dd>
+              </div>
+              <div class="py-3.5 pb-0">
+                <dt class="font-semibold text-white">T<sub>eq</sub>, Insolasi (S<sub>&oplus;</sub>), &amp; log g</dt>
+                <dd class="mt-1 text-slate-300/90"><code>T_eq</code> adalah suhu kesetimbangan radiatif (K); <code>S</code> adalah fluks relatif terhadap Bumi; <code>log g</code> membedakan bintang katai (~4,4) dari raksasa (&lt;3,5).</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="space-y-4">
+            <h3 class="obs-eyebrow text-emerald-400">Metrik &amp; Kepercayaan Model</h3>
+            <dl class="divide-y divide-slate-800/70">
+              <div class="py-3.5 first:pt-0">
+                <dt class="font-semibold text-white">ROC-AUC &amp; PR-AUC</dt>
+                <dd class="mt-1 text-slate-300/90">Mengukur kemampuan pemeringkatan memisahkan planet asli dari <em>false positive</em> di seluruh ambang probabilitas.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-white">Brier Score &amp; ECE</dt>
+                <dd class="mt-1 text-slate-300/90">Mengukur kejujuran probabilitas (mendekati <code>0</code> berarti skor 80% sungguh mencerminkan ~8 dari 10 kandidat adalah planet).</dd>
+              </div>
+              <div class="py-3.5 pb-0">
+                <dt class="font-semibold text-white">OOD &amp; LOMO</dt>
+                <dd class="mt-1 text-slate-300/90"><strong class="text-white">OOD</strong> menandai masukan di luar wilayah data latih NASA. <strong class="text-white">LOMO</strong> menguji generalisasi zero-shot pada misi yang tidak dilihat saat pelatihan.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <p class="pt-5 border-t border-slate-800/80 text-amber-200/90 leading-relaxed">
+            <strong class="text-amber-300">Catatan Ilmiah:</strong> Kurva cahaya pada ExoPlanTropy disintesis secara matematis (orbit melingkar + pendekatan <em>quadratic limb darkening</em>) untuk inspeksi geometri, bukan data fotometri mentah teleskop.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/ui_core.js') }}" defer></script>
     {% block scripts %}{% endblock %}
   </body>
 </html>

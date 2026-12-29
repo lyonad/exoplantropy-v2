@@ -1,49 +1,56 @@
 {% extends "base.html" %}
-{% block title %}Search Exoplanet Targets — ExoPlanTropy{% endblock %}
+{% block title %}Cross-Mission Target Search — ExoPlanTropy{% endblock %}
 
 {% block content %}
-<div class="w-full max-w-7xl mx-auto px-4 pt-8 pb-16 space-y-8">
-  <div>
-    <p class="text-sm text-gray-400 mb-2">
+<div class="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
+  <!-- Header -->
+  <header class="pb-8 border-b border-slate-800/75">
+    <p class="text-xs font-mono text-slate-400 mb-3">
       <a href="/" class="hover:text-white transition">Home</a>
-      <span class="mx-2">&gt;</span>
-      <span class="text-gray-200">Search ID</span>
+      <span class="mx-2 text-slate-600">/</span>
+      <span class="text-sky-300">Search ID</span>
     </p>
-    <h1 class="text-4xl lg:text-5xl font-bold text-white tracking-wider font-[Orbitron]">
-      Cross-Mission Target Search
+    <h1 class="text-3xl sm:text-4xl font-bold text-white font-display-hero">
+      Cross-Mission Target Lookup
     </h1>
-    <p class="text-gray-300 mt-2 max-w-3xl text-sm sm:text-base">
-      Cari kandidat lintas katalog Kepler, K2, dan TESS menggunakan nama populer maupun ID teknis
-      (tahan variasi huruf besar/kecil, spasi, prefix <code>KOI</code>/<code>TOI</code>/<code>KIC</code>/<code>TIC</code>/<code>EPIC</code>, dan typo ringan).
+    <p class="obs-prose text-slate-300 mt-3 text-sm sm:text-base">
+      Telusuri profil kandidat lintas katalog Kepler, K2, dan TESS (tahan perbedaan kapitalisasi, prefix
+      <code class="text-slate-200">KOI</code>/<code class="text-slate-200">TOI</code>/<code class="text-slate-200">KIC</code>/<code class="text-slate-200">TIC</code>/<code class="text-slate-200">EPIC</code>, dan typo ringan), lengkap dengan simulasi orbit transit, tautan lintas misi, persentil katalog, dan penjelasan SHAP.
     </p>
-  </div>
+  </header>
 
-  <!-- Search Form -->
-  <section class="rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md p-6 sm:p-8 shadow-2xl space-y-5">
-    <form method="post" class="space-y-5">
+  <!-- Search Form Surface (Single Clean Panel, Zero Nested Boxes) -->
+  <section class="mt-8 obs-panel rounded-2xl p-6 sm:p-7">
+    <form method="post" data-loading-form class="space-y-6">
       <div class="grid gap-4 md:grid-cols-12">
         <div class="md:col-span-6">
-          <label for="query" class="block text-xs uppercase tracking-wider text-gray-300 mb-2">Kata Kunci Target</label>
+          <label for="query" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+            Kata Kunci / ID Target
+          </label>
           <input
             id="query"
             type="text"
             name="query"
             value="{{ query }}"
-            placeholder="Contoh: Kepler-1 b, TOI 700, KOI 752, K2-18 b, KIC 10797460"
-            class="w-full bg-slate-800/80 border border-white/15 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400"
+            placeholder="Contoh: Kepler-1 b, Kepler-22 b, TOI 700, KOI 752, K2-18 b"
+            class="obs-input w-full rounded-lg px-4 py-2.5 text-sm"
           />
         </div>
         <div class="md:col-span-3">
-          <label for="dataset_key" class="block text-xs uppercase tracking-wider text-gray-300 mb-2">Cakupan Katalog</label>
-          <select id="dataset_key" name="dataset_key" class="w-full bg-slate-800/80 border border-white/15 text-white rounded-xl px-3.5 py-3 text-sm">
+          <label for="dataset_key" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+            Cakupan Katalog
+          </label>
+          <select id="dataset_key" name="dataset_key" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
             {% for opt in dataset_options %}
             <option value="{{ opt.key }}" {% if opt.key == dataset_key %}selected{% endif %}>{{ opt.label }}</option>
             {% endfor %}
           </select>
         </div>
         <div class="md:col-span-3">
-          <label for="operating_mode" class="block text-xs uppercase tracking-wider text-gray-300 mb-2">Mode Ambang</label>
-          <select id="operating_mode" name="operating_mode" class="w-full bg-slate-800/80 border border-white/15 text-white rounded-xl px-3.5 py-3 text-sm">
+          <label for="operating_mode" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+            Mode Ambang
+          </label>
+          <select id="operating_mode" name="operating_mode" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
             {% for mkey, minfo in operating_modes.items() %}
             <option value="{{ mkey }}" {% if mkey == operating_mode %}selected{% endif %}>{{ minfo.short }}</option>
             {% endfor %}
@@ -51,11 +58,12 @@
         </div>
       </div>
 
-      <div>
-        <label class="block text-xs uppercase tracking-wider text-gray-300 mb-2">Model Evaluasi</label>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950/40 rounded-xl p-3 border border-white/10">
+      <!-- Model Selection Separated by Hairline -->
+      <div class="pt-5 border-t border-slate-800/70">
+        <span class="block obs-eyebrow text-slate-400 mb-3">Model Evaluasi</span>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-x-4 gap-y-2 text-xs">
           {% for model_name in models %}
-          <label class="flex items-center space-x-2 text-sm text-gray-200 cursor-pointer">
+          <label class="flex items-center gap-2 text-slate-200 cursor-pointer hover:text-white transition">
             <input type="checkbox" name="models" value="{{ model_name }}" class="rounded accent-sky-400" {% if model_name in selected_models %}checked{% endif %} />
             <span>{{ model_name }}</span>
           </label>
@@ -63,14 +71,22 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <button type="submit" class="bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold rounded-xl px-8 py-3 transition">
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <button
+          type="submit"
+          data-loading-text="Mencari Target..."
+          class="inline-flex items-center bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold rounded-xl px-7 py-2.5 text-sm transition shadow-lg shadow-sky-500/15"
+        >
           Cari Target
         </button>
-        <div class="flex flex-wrap items-center gap-2 text-xs text-gray-400">
-          <span>Coba cepat:</span>
+
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-400">
+          <span>Contoh cepat:</span>
           {% for sample in ['Kepler-1 b', 'Kepler-22 b', 'TOI 700', 'KOI 752', 'K2-18 b'] %}
-          <a href="{{ url_for('search', q=sample, dataset='all') }}" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 text-sky-200 transition">
+          <a
+            href="{{ url_for('search', q=sample, dataset='all') }}"
+            class="font-mono text-[11px] text-sky-300 hover:text-sky-200 underline decoration-sky-500/35 underline-offset-4 transition"
+          >
             {{ sample }}
           </a>
           {% endfor %}
@@ -79,61 +95,96 @@
     </form>
   </section>
 
-  <!-- Spotlight Profile for Top Match -->
+  <!-- De-Caged Spotlight Candidate Dossier — Breathing Directly on the Observatory Canvas -->
   {% if spotlight %}
-  <section class="rounded-2xl border border-sky-400/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 shadow-2xl space-y-6">
-    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 border-b border-white/10 pb-5">
-      <div class="space-y-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">{{ spotlight.mission }}</span>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold {% if spotlight.disposition == 'CONFIRMED' %}bg-emerald-500/20 text-emerald-200{% elif spotlight.disposition == 'CANDIDATE' %}bg-amber-500/20 text-amber-200{% else %}bg-red-500/20 text-red-200{% endif %}">
+  {% set spot_feat_dict = {} %}
+  {% set manual_query_params = {'dataset': dataset_key, 'target_label': spotlight.unified_id ~ (' (' ~ spotlight.alt_names[0] ~ ')' if spotlight.alt_names else '')} %}
+  {% for fp in spotlight.feature_profile %}
+    {% if not fp.is_missing %}
+      {% set _ = spot_feat_dict.update({fp.feature: fp.value}) %}
+      {% set _ = manual_query_params.update({'feature_' ~ fp.feature: fp.value}) %}
+    {% endif %}
+  {% endfor %}
+
+  <article class="mt-14 space-y-10">
+    <!-- Identity Header + Open Consensus Readout -->
+    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 pb-8 border-b border-slate-800/80">
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono">
+          <span class="px-2.5 py-0.5 rounded-full font-semibold bg-sky-500/15 text-sky-300">{{ spotlight.mission }}</span>
+          <span class="px-2.5 py-0.5 rounded-full font-semibold {% if spotlight.disposition == 'CONFIRMED' %}bg-emerald-500/15 text-emerald-300{% elif spotlight.disposition == 'CANDIDATE' %}bg-amber-500/15 text-amber-300{% else %}bg-red-500/15 text-red-300{% endif %}">
             NASA: {{ spotlight.disposition }}
           </span>
-          <span class="text-xs text-gray-400">Match: {{ match_mode }}</span>
+          <span class="text-slate-400">Match: {{ match_mode }}</span>
         </div>
-        <h2 class="text-3xl font-bold text-white font-[Orbitron]">
+
+        <h2 class="text-3xl sm:text-4xl font-bold text-white font-display-hero pt-1">
           {{ spotlight.unified_id }}
           {% if spotlight.alt_names %}
-          <span class="text-lg font-normal text-sky-300 ml-2">({{ spotlight.alt_names[0] }})</span>
+          <span class="text-lg sm:text-xl font-normal text-sky-300/90 ml-2">{{ spotlight.alt_names[0] }}</span>
           {% endif %}
         </h2>
-        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400">
-          <span>Host ID: <strong class="text-gray-200">{{ spotlight.stellar_id }}</strong></span>
-          <span>Star Group: <strong class="text-gray-200 font-mono">{{ spotlight.star_group_id }}</strong></span>
+
+        <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs font-mono text-slate-400">
+          <span>Host <strong class="text-slate-200 font-medium">{{ spotlight.stellar_id }}</strong></span>
+          <span>Group <strong class="text-slate-200 font-medium">{{ spotlight.star_group_id }}</strong></span>
           {% if spotlight.ra_deg is not none and spotlight.dec_deg is not none %}
-          <span>RA/Dec: <strong class="text-gray-200 font-mono">{{ spotlight.ra_deg }}&deg;, {{ spotlight.dec_deg }}&deg;</strong></span>
+          <span>RA/Dec <strong class="text-slate-200 font-medium">{{ spotlight.ra_deg }}&deg;, {{ spotlight.dec_deg }}&deg;</strong></span>
           {% endif %}
         </div>
+
         {% if spotlight.alt_names|length > 1 %}
-        <div class="text-xs text-gray-400">
-          Alias: {{ spotlight.alt_names|join(' · ') }}
-        </div>
+        <p class="text-xs text-slate-400">Alias: {{ spotlight.alt_names|join(' · ') }}</p>
         {% endif %}
+
         {% if spotlight.cross_links %}
-        <div class="pt-1 flex flex-wrap items-center gap-2 text-xs">
-          <span class="text-amber-300 font-semibold">Terdeteksi lintas misi di bintang yang sama:</span>
+        <div class="pt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+          <span class="text-amber-300 font-medium">Diamati pula oleh misi lain pada bintang yang sama:</span>
           {% for cl in spotlight.cross_links %}
-          <a href="{{ url_for('search', q=cl.id, dataset='all') }}" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 hover:bg-amber-500/25 transition">
+          <a
+            href="{{ url_for('search', q=cl.id, dataset='all') }}"
+            class="font-mono text-amber-200 hover:text-amber-100 underline decoration-amber-400/50 underline-offset-4 transition"
+          >
             {{ cl.mission }}: {{ cl.id }} &rarr;
           </a>
           {% endfor %}
         </div>
         {% endif %}
+
+        <div class="pt-3">
+          <a
+            href="{{ url_for('manual', **manual_query_params) }}"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-sky-400/15 hover:bg-sky-400/25 text-sky-200 border border-sky-400/35 transition"
+          >
+            <span>Muat &amp; Eksperimen Parameter di Manual Lab</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
       </div>
 
-      <!-- Consensus Verdict Badge -->
-      <div class="rounded-2xl border {% if spotlight.consensus.verdict == 'confirmed' %}border-emerald-400/40 bg-emerald-950/35{% else %}border-red-400/40 bg-red-950/30{% endif %} px-6 py-4 min-w-[240px]">
-        <span class="text-[11px] uppercase tracking-wider text-gray-300">Konsensus ExoPlanTropy</span>
-        <div class="flex items-baseline justify-between gap-3 mt-1">
-          <span class="text-3xl font-bold text-white font-[Orbitron]">
+      <!-- Open Consensus Readout (Responsive Horizontal-to-Vertical Hairline Divider) -->
+      <div class="pt-7 border-t border-slate-800/80 lg:pt-0 lg:border-t-0 lg:border-l lg:pl-8 min-w-[260px] space-y-2.5">
+        <span class="obs-eyebrow text-slate-400">Konsensus ExoPlanTropy</span>
+        <div class="flex items-baseline gap-3">
+          <span class="text-4xl font-bold text-white font-mono num-tabular leading-none">
             {{ '%.1f'|format(spotlight.consensus.consensus_probability * 100) }}%
           </span>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase {% if spotlight.consensus.verdict == 'confirmed' %}bg-emerald-500/25 text-emerald-200{% else %}bg-red-500/25 text-red-200{% endif %}">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase {% if spotlight.consensus.verdict == 'confirmed' %}bg-emerald-500/15 text-emerald-300{% else %}bg-red-500/15 text-red-300{% endif %}">
             {{ spotlight.consensus.verdict }}
           </span>
         </div>
-        <p class="text-[11px] text-gray-300 mt-2">
-          {{ spotlight.consensus.agreement_level }} (&sigma;={{ '%.3f'|format(spotlight.consensus.std_spread) }}) &middot; OOD: <strong>{{ spotlight.ood.status }}</strong>
+        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div
+            class="h-full rounded-full {% if spotlight.consensus.verdict == 'confirmed' %}bg-emerald-400{% else %}bg-red-400{% endif %}"
+            style="width: {{ (spotlight.consensus.consensus_probability * 100)|round(1) }}%;"
+          ></div>
+        </div>
+        <p class="text-xs text-slate-300 pt-1">
+          {{ spotlight.consensus.agreement_level }}
+          <span class="font-mono text-slate-400">(&sigma;={{ '%.3f'|format(spotlight.consensus.std_spread) }})</span>
+        </p>
+        <p class="text-xs font-mono text-slate-400">
+          Voting {{ spotlight.consensus.votes_confirmed }}/{{ spotlight.consensus.total_models }} &middot; OOD <strong class="text-slate-200">{{ spotlight.ood.status }}</strong>
         </p>
       </div>
     </div>
@@ -141,124 +192,163 @@
     {% if spotlight.physics_warnings or spotlight.ood.flags %}
     <div class="space-y-2">
       {% for fl in spotlight.ood.flags %}
-      <div class="text-xs text-purple-100 bg-purple-500/15 border border-purple-400/35 rounded-xl px-4 py-2.5">
-        <strong>[OOD]</strong> {{ fl }}
-      </div>
+      <p class="text-xs text-purple-200 border-l-2 border-purple-400/75 pl-4 py-1 leading-relaxed">
+        <strong class="font-mono text-purple-300">[OOD]</strong> {{ fl }}
+      </p>
       {% endfor %}
       {% for pw in spotlight.physics_warnings %}
-      <div class="text-xs text-amber-100 bg-amber-500/15 border border-amber-400/35 rounded-xl px-4 py-2.5">
-        <strong>[{{ pw.code }}]</strong> {{ pw.message }}
-      </div>
+      <p class="text-xs text-amber-100 border-l-2 border-amber-400/75 pl-4 py-1 leading-relaxed">
+        <strong class="font-mono text-amber-300">[{{ pw.code }}]</strong> {{ pw.message }}
+      </p>
       {% endfor %}
     </div>
     {% endif %}
 
-    <!-- Feature Percentiles + Local SHAP Explanation -->
-    <div class="grid gap-6 lg:grid-cols-12">
-      <div class="lg:col-span-7 space-y-3">
-        <h3 class="text-sm uppercase tracking-wider text-sky-300 font-semibold">
-          Profil 10 Fitur &amp; Posisi Persentil dalam Katalog
+    <!-- Standalone Live 2D Orbit <-> Synthetic Light Curve Instrument (Zero Double-Boxing) -->
+    <div id="search-transit-instrument"></div>
+
+    <!-- Open Monograph Breakdown: 10-Feature Percentiles + SHAP + Per-Model Scores -->
+    <div class="pt-10 border-t border-slate-800/80 grid gap-12 lg:grid-cols-12">
+      {% set fp_by_name = {} %}
+      {% for fp in spotlight.feature_profile %}
+        {% set _ = fp_by_name.update({fp.feature: fp}) %}
+      {% endfor %}
+
+      {% set feat_meta = {
+        'orbital_period_days': ('Periode Orbit (P)', 'hari'),
+        'transit_duration_hr': ('Durasi Transit (T_dur)', 'jam'),
+        'transit_depth_ppm': ('Kedalaman (δ)', 'ppm'),
+        'planet_radius_rearth': ('Radius Planet (R_p)', 'R⊕'),
+        'equilibrium_temp_k': ('Suhu Setimbang (T_eq)', 'K'),
+        'insolation_flux_earth': ('Insolasi (S)', 'S⊕'),
+        'stellar_teff_k': ('Suhu Bintang (T_eff)', 'K'),
+        'stellar_radius_rsun': ('Radius Bintang (R_*)', 'R☉'),
+        'stellar_logg_cgs': ('Gravitasi (log g)', 'cgs'),
+        'magnitude': ('Magnitudo', 'mag')
+      } %}
+
+      <div class="lg:col-span-7 space-y-9">
+        <h3 class="obs-eyebrow text-sky-400 font-semibold">
+          Profil 10 Parameter &amp; Posisi Persentil Katalog
         </h3>
-        <div class="grid gap-2.5 sm:grid-cols-2">
-          {% for fp in spotlight.feature_profile %}
-          <div class="rounded-xl border border-white/10 bg-slate-950/50 p-3">
-            <div class="flex justify-between items-baseline text-xs">
-              <span class="font-semibold text-gray-200">{{ fp.feature }}</span>
-              <span class="font-mono text-white">
-                {% if fp.is_missing %}<em class="text-amber-300">NaN (imputed)</em>{% else %}{{ '%.4g'|format(fp.value) }}{% endif %}
-              </span>
-            </div>
-            {% if not fp.is_missing %}
-            <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
-              <div class="h-full bg-sky-400 rounded-full" style="width: {{ fp.percentile }}%;"></div>
-            </div>
-            <div class="flex justify-between text-[10px] text-gray-400 mt-1">
-              <span>Persentil ke-{{ fp.percentile }}%</span>
-              <span>Median: {{ '%.4g'|format(fp.catalog_median) }}</span>
+
+        {% for grp_title, grp_col, grp_keys in [
+          ("Orbit & Sinyal Transit", "text-sky-300", ["orbital_period_days", "transit_duration_hr", "transit_depth_ppm"]),
+          ("Properti Planet", "text-emerald-300", ["planet_radius_rearth", "equilibrium_temp_k", "insolation_flux_earth"]),
+          ("Bintang Induk", "text-amber-300", ["stellar_teff_k", "stellar_radius_rsun", "stellar_logg_cgs", "magnitude"])
+        ] %}
+        <div class="space-y-4">
+          <h4 class="text-xs font-mono uppercase tracking-wider {{ grp_col }}">{{ grp_title }}</h4>
+          <div class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            {% for key in grp_keys %}
+            {% set fp = fp_by_name.get(key) %}
+            {% if fp %}
+            {% set f_title, f_unit = feat_meta.get(key, (fp.feature, '')) %}
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-baseline text-xs gap-2">
+                <span class="font-medium text-slate-200" title="{{ fp.feature }}">{{ f_title }}</span>
+                <span class="font-mono text-white font-semibold shrink-0">
+                  {% if fp.is_missing %}<em class="text-amber-300 font-normal">NaN (imputed)</em>{% else %}{{ '%.4g'|format(fp.value) }} <span class="text-[10.5px] font-normal text-slate-400">{{ f_unit }}</span>{% endif %}
+                </span>
+              </div>
+              {% if not fp.is_missing %}
+              <div class="w-full h-1.5 bg-slate-800/90 rounded-full overflow-hidden">
+                <div class="h-full bg-sky-400 rounded-full" style="width: {{ fp.percentile }}%;"></div>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono text-slate-400">
+                <span>P{{ fp.percentile }}%</span>
+                <span>Median {{ '%.4g'|format(fp.catalog_median) }}</span>
+              </div>
+              {% endif %}
             </div>
             {% endif %}
+            {% endfor %}
           </div>
-          {% endfor %}
         </div>
+        {% endfor %}
       </div>
 
-      <div class="lg:col-span-5 space-y-4">
+      <div class="lg:col-span-5 pt-10 border-t border-slate-800/75 lg:pt-0 lg:border-t-0 lg:border-l lg:pl-10 space-y-10">
         {% if spotlight.explanation %}
-        <div class="rounded-xl border border-white/10 bg-slate-950/50 p-4 space-y-3">
+        <div class="space-y-4">
           <div>
-            <h3 class="text-sm uppercase tracking-wider text-sky-300 font-semibold">Alasan Prediksi (SHAP Lokal)</h3>
-            <p class="text-[11px] text-gray-400">{{ spotlight.explanation.model }} &middot; {{ spotlight.explanation.method }}</p>
+            <h3 class="obs-eyebrow text-sky-400 font-semibold">Alasan Prediksi (SHAP Lokal)</h3>
+            <p class="text-xs text-slate-400 mt-1">{{ spotlight.explanation.model }} &middot; {{ spotlight.explanation.method }}</p>
           </div>
-          {% for item in spotlight.explanation.concepts %}
-          <div class="space-y-1">
-            <div class="flex justify-between text-xs">
-              <span class="text-gray-200">{{ item.concept }}</span>
-              <span class="font-mono {% if item.direction == 'confirmed' %}text-emerald-300{% else %}text-red-300{% endif %}">
-                {% if item.impact >= 0 %}+{% endif %}{{ '%.3f'|format(item.impact) }}
-              </span>
+          <div class="space-y-3.5">
+            {% for item in spotlight.explanation.concepts %}
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs gap-2">
+                <span class="text-slate-200">{{ item.concept }}</span>
+                <span class="font-mono font-semibold {% if item.direction == 'confirmed' %}text-emerald-300{% else %}text-red-300{% endif %}">
+                  {% if item.impact >= 0 %}+{% endif %}{{ '%.3f'|format(item.impact) }}
+                </span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800/90 rounded-full overflow-hidden">
+                <div class="h-full rounded-full {% if item.direction == 'confirmed' %}bg-emerald-400{% else %}bg-red-400{% endif %}" style="width: {{ item.bar_pct }}%;"></div>
+              </div>
             </div>
-            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-              <div class="h-full {% if item.direction == 'confirmed' %}bg-emerald-400{% else %}bg-red-400{% endif %}" style="width: {{ item.bar_pct }}%;"></div>
-            </div>
+            {% endfor %}
           </div>
-          {% endfor %}
         </div>
         {% endif %}
 
-        <!-- Per-model breakdown -->
-        <div class="rounded-xl border border-white/10 bg-slate-950/50 p-4">
-          <h3 class="text-sm uppercase tracking-wider text-sky-300 font-semibold mb-2">Skor Per Model</h3>
-          <div class="space-y-1.5 text-xs">
+        <div class="{% if spotlight.explanation %}pt-8 border-t border-slate-800/75{% endif %} space-y-4">
+          <h3 class="obs-eyebrow text-sky-400 font-semibold">Skor Per Model</h3>
+          <div class="space-y-3 text-xs">
             {% for pm in spotlight.per_model %}
-            <div class="flex items-center justify-between py-1 border-b border-white/5 last:border-0">
-              <span class="text-gray-200">{{ pm.model }}</span>
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-white">{{ '%.1f'|format(pm.probability * 100) }}%</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold {% if pm.label == 'confirmed' %}bg-emerald-500/20 text-emerald-200{% else %}bg-red-500/20 text-red-200{% endif %}">
-                  {{ pm.label }}
-                </span>
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-slate-200 w-36 truncate">{{ pm.model }}</span>
+              <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full rounded-full {% if pm.label == 'confirmed' %}bg-emerald-400{% else %}bg-red-400{% endif %}" style="width: {{ (pm.probability * 100)|round(1) }}%;"></div>
               </div>
+              <span class="font-mono text-white w-12 text-right">{{ '%.1f'|format(pm.probability * 100) }}%</span>
             </div>
             {% endfor %}
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </article>
 
-  <!-- Additional matches (e.g. multi-planet systems like TOI 700.01..04) -->
+  <!-- JSON payload for embedded candidate simulation -->
+  <script id="search-spotlight-features-json" type="application/json">
+    {{ {"label": spotlight.unified_id ~ (" (" ~ spotlight.alt_names[0] ~ ")" if spotlight.alt_names else ""), "features": spot_feat_dict} | tojson }}
+  </script>
+
+  <!-- Additional Matches (Open Editorial Table on Canvas) -->
   {% if candidates and candidates|length > 1 %}
-  <section class="rounded-2xl border border-white/10 bg-slate-900/70 p-6 space-y-4">
-    <h3 class="text-lg font-semibold text-white">Kecocokan Lainnya ({{ candidates|length }} hasil ditemukan)</h3>
+  <section class="mt-16 pt-10 border-t border-slate-800/80 space-y-4">
+    <h3 class="text-lg font-bold text-white font-display">Kecocokan Lainnya ({{ candidates|length }} target ditemukan)</h3>
     <div class="overflow-x-auto">
-      <table class="w-full text-xs sm:text-sm text-left text-gray-200">
-        <thead class="uppercase text-[11px] text-gray-400 bg-white/5">
+      <table class="w-full text-xs sm:text-sm text-left text-slate-200">
+        <thead class="text-[11px] font-mono uppercase tracking-wider text-slate-400 border-b border-slate-800/80">
           <tr>
-            <th class="px-3 py-2.5">Target ID</th>
-            <th class="px-3 py-2.5">Misi</th>
-            <th class="px-3 py-2.5">NASA Status</th>
-            <th class="px-3 py-2.5">Konsensus</th>
-            <th class="px-3 py-2.5">Keputusan</th>
-            <th class="px-3 py-2.5">Aksi</th>
+            <th class="px-3 py-3 font-medium">Target ID</th>
+            <th class="px-3 py-3 font-medium">Misi</th>
+            <th class="px-3 py-3 font-medium">NASA Status</th>
+            <th class="px-3 py-3 font-medium">Konsensus</th>
+            <th class="px-3 py-3 font-medium">Keputusan</th>
+            <th class="px-3 py-3 text-right font-medium">Aksi</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-white/5">
+        <tbody class="divide-y divide-slate-800/65">
           {% for c in candidates %}
-          <tr class="hover:bg-white/5">
-            <td class="px-3 py-2.5 font-semibold text-white">
+          <tr class="hover:bg-white/[0.025] transition-colors">
+            <td class="px-3 py-3.5 font-semibold text-white">
               {{ c.unified_id }}
-              {% if c.alt_names %}<span class="text-xs text-gray-400 font-normal ml-1">({{ c.alt_names[0] }})</span>{% endif %}
+              {% if c.alt_names %}<span class="text-xs text-slate-400 font-normal ml-1.5">{{ c.alt_names[0] }}</span>{% endif %}
             </td>
-            <td class="px-3 py-2.5">{{ c.mission }}</td>
-            <td class="px-3 py-2.5">{{ c.disposition }}</td>
-            <td class="px-3 py-2.5 font-mono text-sky-300">{{ '%.1f'|format(c.consensus.consensus_probability * 100) }}%</td>
-            <td class="px-3 py-2.5">
-              <span class="px-2 py-0.5 rounded-full text-[11px] {% if c.consensus.verdict == 'confirmed' %}bg-emerald-500/20 text-emerald-200{% else %}bg-red-500/20 text-red-200{% endif %}">
+            <td class="px-3 py-3.5 font-mono text-xs text-slate-300">{{ c.mission }}</td>
+            <td class="px-3 py-3.5 font-mono text-xs text-slate-400">{{ c.disposition }}</td>
+            <td class="px-3 py-3.5 font-mono text-sky-300">{{ '%.1f'|format(c.consensus.consensus_probability * 100) }}%</td>
+            <td class="px-3 py-3.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono {% if c.consensus.verdict == 'confirmed' %}bg-emerald-500/15 text-emerald-300{% else %}bg-red-500/15 text-red-300{% endif %}">
                 {{ c.consensus.verdict }}
               </span>
             </td>
-            <td class="px-3 py-2.5">
-              <a href="{{ url_for('search', q=c.unified_id, dataset=dataset_key) }}" class="text-sky-300 hover:underline text-xs">Buka Profil</a>
+            <td class="px-3 py-3.5 text-right">
+              <a href="{{ url_for('search', q=c.unified_id, dataset=dataset_key) }}" class="text-sky-300 hover:text-sky-200 text-xs transition">Buka Profil &rarr;</a>
             </td>
           </tr>
           {% endfor %}
@@ -267,6 +357,24 @@
     </div>
   </section>
   {% endif %}
+  {% elif not query %}
+  <!-- Calm Unboxed Empty State -->
+  <section class="mt-12 pt-8 border-t border-slate-800/75 max-w-xl space-y-2">
+    <p class="obs-eyebrow text-slate-400">Penelusuran Arsip</p>
+    <p class="text-sm font-medium text-slate-200">Masukkan nama planet atau pengenal katalog NASA</p>
+    <p class="text-xs text-slate-400 leading-relaxed">
+      Klik salah satu contoh cepat di atas (seperti <code class="text-slate-200">Kepler-1 b</code> yang juga terdeteksi oleh TESS sebagai <code class="text-slate-200">TOI 2140.01</code>) untuk melihat profil lengkap, simulasi orbit transit, dan alasan SHAP.
+    </p>
+  </section>
   {% endif %}
 </div>
+{% endblock %}
+
+{% block scripts %}
+{% if spotlight %}
+<script src="{{ url_for('static', filename='js/transit_physics.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/transit_scene.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/transit_instrument.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/search_page.js') }}" defer></script>
+{% endif %}
 {% endblock %}

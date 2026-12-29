@@ -1,112 +1,128 @@
 {% extends "base.html" %}
-{% block title %}About Us — Team Syntropy &amp; ExoPlanTropy{% endblock %}
+{% block title %}About Team Syntropy — ExoPlanTropy{% endblock %}
 
 {% block content %}
-<div class="w-full max-w-7xl mx-auto px-4 pt-8 pb-16 space-y-8">
-  <div>
-    <p class="text-sm text-gray-400 mb-2">
+<main class="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-12 pb-16 lg:pt-16 lg:pb-20">
+  <!-- Editorial Opening & Mission Statement (Directly on the Deep Observatory Canvas) -->
+  <header class="max-w-3xl">
+    <p class="text-xs font-mono text-slate-400 mb-4">
       <a href="/" class="hover:text-white transition">Home</a>
-      <span class="mx-2">&gt;</span>
-      <span class="text-gray-200">About Us</span>
+      <span class="mx-2 text-slate-600">/</span>
+      <span class="text-sky-300">About</span>
     </p>
-    <h1 class="text-4xl lg:text-5xl font-bold text-white tracking-wider font-[Orbitron]">
-      Team Syntropy
+    <span class="obs-eyebrow text-sky-400">Misi Riset &middot; Team Syntropy</span>
+    <h1 class="text-3xl sm:text-5xl font-bold text-white font-display-hero mt-3.5">
+      Mendemokratisasi Analisis Fotometri Transit Eksoplanet
     </h1>
-  </div>
+    <p class="obs-prose text-slate-300 text-base sm:text-lg mt-6">
+      <strong class="text-white font-semibold">ExoPlanTropy</strong> dikembangkan oleh
+      <strong class="text-white font-semibold">Team Syntropy</strong> (Universitas Negeri Semarang &amp; Universitas Bina Nusantara)
+      bersama pendampingan <strong class="text-white font-semibold">BRIN</strong>. Tujuan kami adalah menghadirkan instrumen sains data terbuka yang transparan secara fisik dan statistik agar peneliti, mahasiswa, maupun pegiat astronomi dapat mengevaluasi kandidat eksoplanet dari arsip NASA Kepler, K2, dan TESS secara bertanggung jawab.
+    </p>
+  </header>
 
-  <main class="w-full max-w-5xl mx-auto rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md p-6 sm:p-10 shadow-2xl space-y-10">
-    <section class="space-y-4">
-      <h2 class="text-3xl font-bold text-white font-[Orbitron]">About Our Mission</h2>
-      <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
-        Our mission at ExoPlanTropy is to democratize exoplanet transit vetting. We build transparent,
-        physically grounded machine-learning tools so researchers, students, and astronomy enthusiasts can
-        analyze open NASA space-telescope catalogues and prioritize the most promising candidate worlds.
-      </p>
-    </section>
-
-    {% if supervisors %}
-    <section class="border-t border-white/10 pt-8 space-y-5">
-      <h3 class="text-2xl font-semibold text-white">Supervised By</h3>
-      <div class="space-y-6">
-        {% for supervisor in supervisors %}
-        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-          {% if supervisor.photo %}
-          <img
-            src="{{ url_for('static', filename=supervisor.photo) }}"
-            alt="{{ supervisor.name }} portrait"
-            class="w-40 h-32 object-cover rounded-xl border border-white/15"
-          />
-          {% endif %}
-          <div class="text-center sm:text-left max-w-2xl">
-            <h4 class="text-white text-2xl font-semibold">{{ supervisor.name }}</h4>
-            <p class="text-sky-300 text-xs uppercase tracking-widest mt-1">{{ supervisor.title }}</p>
-            <p class="text-gray-300 mt-3 leading-relaxed text-sm sm:text-base">{{ supervisor.intro }}</p>
-          </div>
+  {% if supervisors %}
+  <!-- Supervised By (Asymmetric Two-Column Editorial Chapter) -->
+  <section class="mt-20 lg:mt-24 pt-12 border-t border-slate-800/75 grid gap-8 lg:gap-12 lg:grid-cols-12 items-start">
+    <div class="lg:col-span-4">
+      <span class="obs-eyebrow text-sky-400">Pendampingan Institusi</span>
+      <h2 class="text-2xl font-bold text-white font-display mt-2.5">Pembimbing Riset</h2>
+    </div>
+    <div class="lg:col-span-8 space-y-10">
+      {% for supervisor in supervisors %}
+      <div class="flex flex-col sm:flex-row items-start gap-7">
+        {% if supervisor.photo %}
+        <img
+          src="{{ url_for('static', filename=supervisor.photo) }}"
+          alt="{{ supervisor.name }}"
+          class="w-40 h-32 object-cover rounded-xl border border-slate-800/80 shrink-0"
+        />
+        {% endif %}
+        <div class="max-w-xl">
+          <h3 class="text-white text-xl font-bold font-display">{{ supervisor.name }}</h3>
+          <p class="obs-eyebrow text-sky-400 mt-1.5">{{ supervisor.title }}</p>
+          <p class="obs-prose text-slate-300 mt-4 text-sm">{{ supervisor.intro }}</p>
         </div>
-        {% endfor %}
       </div>
-    </section>
-    {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
-    {% if thanks_to %}
-    <section class="border-t border-white/10 pt-8 space-y-5">
-      <h3 class="text-2xl font-semibold text-white">Acknowledgements</h3>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {% for supporter in thanks_to %}
-        <div class="flex flex-col items-center text-center rounded-2xl border border-white/10 bg-white/5 p-6 shadow-lg">
-          <a href="{{ supporter.link }}" target="_blank" rel="noopener" class="focus:outline-none focus:ring-2 focus:ring-sky-400 rounded-xl">
-            <img
-              src="{{ url_for('static', filename=supporter.photo) }}"
-              alt="{{ supporter.name }} logo"
-              class="h-28 w-auto object-contain mx-auto rounded-lg"
-            />
-          </a>
-          <p class="mt-4 text-white text-lg font-semibold">{{ supporter.name }}</p>
+  {% if thanks_to %}
+  <!-- Acknowledgements (Open Editorial Partner Showcase) -->
+  <section class="mt-20 lg:mt-24 pt-12 border-t border-slate-800/75 grid gap-8 lg:gap-12 lg:grid-cols-12 items-start">
+    <div class="lg:col-span-4">
+      <span class="obs-eyebrow text-sky-400">Mitra &amp; Sumber Data</span>
+      <h2 class="text-2xl font-bold text-white font-display mt-2.5">Ucapan Terima Kasih</h2>
+    </div>
+    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-10 lg:gap-12">
+      {% for supporter in thanks_to %}
+      <div class="space-y-4">
+        <a href="{{ supporter.link }}" target="_blank" rel="noopener" class="inline-block rounded-xl overflow-hidden bg-slate-900/60 p-3 border border-slate-800/70 hover:border-slate-600 transition">
+          <img
+            src="{{ url_for('static', filename=supporter.photo) }}"
+            alt="{{ supporter.name }} logo"
+            class="h-20 w-auto object-contain rounded-md"
+          />
+        </a>
+        <div>
+          <h3 class="text-white text-lg font-bold font-display">{{ supporter.name }}</h3>
           {% if supporter.caption %}
-          <p class="text-xs text-sky-300 mt-1">{{ supporter.caption }}</p>
+          <p class="text-xs font-mono text-sky-300/90 mt-1">{{ supporter.caption }}</p>
           {% endif %}
           {% if supporter.thanks %}
-          <p class="text-gray-300 text-sm mt-2 leading-relaxed">{{ supporter.thanks }}</p>
+          <p class="text-slate-400 text-xs sm:text-sm mt-2.5 leading-relaxed">{{ supporter.thanks }}</p>
           {% endif %}
         </div>
-        {% endfor %}
       </div>
-    </section>
-    {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
-    {% if team_members %}
-    <section class="border-t border-white/10 pt-8 space-y-5">
-      <h3 class="text-2xl font-semibold text-white">The Team</h3>
-      <p class="text-gray-300 text-sm sm:text-base">
-        Developers, data scientists, and astronomy learners from Universitas Negeri Semarang &amp; Universitas Bina Nusantara.
+  {% if team_members %}
+  <!-- The Team (Open Gallery Portrait Grid Directly on Canvas) -->
+  <section class="mt-20 lg:mt-24 pt-12 border-t border-slate-800/75">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+      <div>
+        <span class="obs-eyebrow text-sky-400">Kontributor</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white font-display mt-2.5">Tim Pengembang</h2>
+      </div>
+      <p class="text-sm text-slate-400">
+        Universitas Negeri Semarang &amp; Universitas Bina Nusantara
       </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {% for member in team_members %}
-        <div class="group rounded-2xl border border-white/10 bg-white/5 p-5 shadow-lg flex flex-col items-center text-center">
-          <div class="w-32 h-32 mb-4 rounded-full overflow-hidden border-2 border-white/20 bg-slate-800">
-            <img
-              src="{{ url_for('static', filename=member.photo) }}"
-              alt="{{ member.name }} portrait"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-            />
-          </div>
-          <p class="text-white text-base font-semibold">{{ member.name }}</p>
-          <p class="text-xs text-gray-400 mt-0.5">{{ member.role }}</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+      {% for member in team_members %}
+      <div class="flex items-start gap-5">
+        <div class="w-20 h-20 rounded-full overflow-hidden ring-1 ring-slate-700/80 bg-slate-900 shrink-0">
+          <img
+            src="{{ url_for('static', filename=member.photo) }}"
+            alt="{{ member.name }}"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="min-w-0 pt-1">
+          <p class="text-white text-sm sm:text-base font-semibold leading-snug">{{ member.name }}</p>
+          <p class="text-xs text-slate-400 mt-1">{{ member.role }}</p>
           {% if member.linkedin %}
           <a
             href="{{ member.linkedin }}"
             target="_blank"
             rel="noopener"
-            class="mt-4 inline-flex items-center space-x-2 rounded-full border border-sky-400/50 bg-sky-500/10 px-4 py-1.5 text-xs font-medium text-sky-200 hover:bg-sky-500/20 transition"
+            class="inline-flex items-center gap-1 mt-2.5 text-xs font-medium text-sky-300 hover:text-sky-200 transition"
           >
-            <span>LinkedIn Profile</span>
+            <span>LinkedIn</span>
+            <span aria-hidden="true">&nearr;</span>
           </a>
           {% endif %}
         </div>
-        {% endfor %}
       </div>
-    </section>
-    {% endif %}
-  </main>
-</div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</main>
 {% endblock %}

@@ -2,34 +2,31 @@
 {% block title %}Batch Prediction &amp; Candidate Triage — ExoPlanTropy{% endblock %}
 
 {% block content %}
-<div class="w-full max-w-7xl mx-auto px-4 pt-8 pb-16 space-y-8">
-  <div>
-    <p class="text-sm text-gray-400 mb-2">
+<div class="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
+  <!-- Header -->
+  <header class="pb-8 border-b border-slate-800/75">
+    <p class="text-xs font-mono text-slate-400 mb-3">
       <a href="/" class="hover:text-white transition">Home</a>
-      <span class="mx-2">&gt;</span>
-      <span class="text-gray-200">Batch Analysis</span>
+      <span class="mx-2 text-slate-600">/</span>
+      <span class="text-sky-300">Batch Triage</span>
     </p>
-    <h1 class="text-4xl lg:text-5xl font-bold text-white tracking-wider font-[Orbitron]">
-      Batch Prediction &amp; Triage
+    <h1 class="text-3xl sm:text-4xl font-bold text-white font-display-hero">
+      Batch Prediction &amp; Candidate Triage
     </h1>
-    <p class="text-gray-300 mt-2 max-w-3xl text-sm sm:text-base">
-      Peringkatkan kandidat eksoplanet secara massal lintas misi NASA atau unggah berkas CSV Anda (mendukung skema standar 10 fitur maupun kolom mentah Kepler/K2/TESS) lengkap dengan skor konsensus, sebaran antar-model, deteksi OOD, dan ekspor CSV aman.
+    <p class="obs-prose text-slate-300 mt-3 text-sm sm:text-base">
+      Peringkatkan kandidat eksoplanet secara massal dari katalog Kepler/K2/TESS atau unggah CSV Anda (mendukung 10 kolom standar maupun kolom mentah NASA) dengan konsensus multi-model, deteksi OOD, dan ekspor CSV aman.
     </p>
-  </div>
+  </header>
 
-  <!-- Configuration Form -->
-  <section class="rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md p-6 sm:p-8 shadow-2xl">
-    <form class="space-y-6" method="post" enctype="multipart/form-data">
-      <div class="grid gap-5 md:grid-cols-3">
+  <!-- Batch Configuration Surface (Single Clean Panel, Zero Nested Boxes) -->
+  <section class="mt-8 obs-panel rounded-2xl p-6 sm:p-8">
+    <form class="space-y-7" method="post" enctype="multipart/form-data" data-loading-form>
+      <div class="grid gap-5 md:grid-cols-3 items-start pb-7 border-b border-slate-800/75">
         <div>
-          <label for="dataset_key" class="block text-xs uppercase tracking-wider text-gray-300 mb-2">
+          <label for="dataset_key" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
             Katalog Misi Bawaan
           </label>
-          <select
-            id="dataset_key"
-            name="dataset_key"
-            class="w-full bg-slate-800/80 border border-white/15 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400"
-          >
+          <select id="dataset_key" name="dataset_key" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
             {% for opt in dataset_options %}
             <option value="{{ opt.key }}" {% if opt.key == dataset_key %}selected{% endif %}>{{ opt.label }}</option>
             {% endfor %}
@@ -37,14 +34,10 @@
         </div>
 
         <div>
-          <label for="operating_mode" class="block text-xs uppercase tracking-wider text-gray-300 mb-2">
+          <label for="operating_mode" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
             Mode Ambang Keputusan
           </label>
-          <select
-            id="operating_mode"
-            name="operating_mode"
-            class="w-full bg-slate-800/80 border border-white/15 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400"
-          >
+          <select id="operating_mode" name="operating_mode" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
             {% for mkey, minfo in operating_modes.items() %}
             <option value="{{ mkey }}" {% if mkey == operating_mode %}selected{% endif %}>{{ minfo.label }}</option>
             {% endfor %}
@@ -52,8 +45,8 @@
         </div>
 
         <div>
-          <label for="top_k" class="block text-xs uppercase tracking-wider text-gray-300 mb-2">
-            Jumlah Baris Ditampilkan (0 = hingga 250 di tabel, semua di ekspor CSV)
+          <label for="top_k" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+            Batas Baris Tabel
           </label>
           <input
             id="top_k"
@@ -62,70 +55,86 @@
             min="0"
             max="500"
             value="{{ top_k_input_value }}"
-            class="w-full bg-slate-800/80 border border-white/15 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400"
+            class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm font-mono"
           />
+          <p class="text-[11px] text-slate-400 mt-1.5">0 = maks 250 di tabel; ekspor CSV selalu lengkap.</p>
         </div>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-2">
-        <div class="space-y-4 rounded-xl border border-white/10 bg-slate-950/40 p-4">
-          <span class="block text-xs uppercase tracking-wider text-gray-300">Sumber Data</span>
-          <div class="flex flex-wrap gap-5">
-            <label class="flex items-center space-x-2 text-sm cursor-pointer">
-              <input type="radio" name="data_source" value="bundled" class="accent-sky-400" {% if data_source == 'bundled' %}checked{% endif %} />
-              <span>Katalog NASA Bawaan</span>
-            </label>
-            <label class="flex items-center space-x-2 text-sm cursor-pointer">
-              <input type="radio" name="data_source" value="upload" class="accent-sky-400" {% if data_source == 'upload' %}checked{% endif %} />
-              <span>Unggah CSV Kustom</span>
-            </label>
+      <div class="grid gap-8 lg:gap-10 lg:grid-cols-12">
+        <!-- Data Source & Interactive CSV Dropzone -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="obs-eyebrow text-slate-300 font-semibold">Sumber Data</span>
+            <div class="flex items-center gap-5 text-xs sm:text-sm">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-slate-200 hover:text-white transition">
+                <input type="radio" name="data_source" value="bundled" class="accent-sky-400" {% if data_source == 'bundled' %}checked{% endif %} />
+                <span>Katalog NASA Bawaan</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer text-slate-200 hover:text-white transition">
+                <input type="radio" name="data_source" value="upload" class="accent-sky-400" {% if data_source == 'upload' %}checked{% endif %} />
+                <span>Unggah CSV Kustom</span>
+              </label>
+            </div>
           </div>
 
-          <label class="flex items-start space-x-2 text-xs text-sky-200 bg-sky-500/10 border border-sky-400/25 rounded-lg p-3 cursor-pointer">
-            <input type="checkbox" name="candidates_only" value="1" class="mt-0.5 rounded accent-sky-400" {% if candidates_only %}checked{% endif %} />
+          <label class="flex items-start gap-3 text-xs text-slate-300 border-l-2 border-sky-400/70 pl-3.5 py-1 cursor-pointer leading-relaxed">
+            <input type="checkbox" name="candidates_only" value="1" class="mt-0.5 rounded accent-sky-400 shrink-0" {% if candidates_only %}checked{% endif %} />
             <span>
-              <strong>Triage Khusus Kandidat Belum Terverifikasi (<code>CANDIDATE</code> only):</strong>
-              Saring katalog bawaan agar hanya memeringkat objek <code>CANDIDATE</code> untuk prioritas pengamatan tindak lanjut.
+              <strong class="text-white font-medium">Triage Khusus Kandidat Belum Terverifikasi (<code class="text-sky-300">CANDIDATE</code> only):</strong>
+              Saring katalog bawaan agar hanya memeringkat objek berstatus <code class="text-sky-300">CANDIDATE</code> untuk prioritas pengamatan lanjutan.
             </span>
           </label>
 
-          <div>
-            <label for="data_file" class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">
-              Unggah CSV (Maks 15 MB, mendukung nama kolom standar atau mentah Kepler/K2/TESS)
-            </label>
-            <input
-              id="data_file"
-              type="file"
-              name="data_file"
-              accept=".csv"
-              class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-400 file:text-slate-950 hover:file:bg-sky-300"
-            />
-          </div>
+          <!-- Drag-and-Drop CSV Upload Zone -->
+          <label
+            for="data_file"
+            data-dropzone
+            data-dropzone-input="data_file"
+            class="obs-dropzone block rounded-xl px-5 py-5 text-center cursor-pointer"
+          >
+            <input id="data_file" type="file" name="data_file" accept=".csv" class="sr-only" />
+            <div class="space-y-1.5">
+              <p data-dropzone-filename class="text-xs sm:text-sm text-slate-200">
+                Tarik berkas <code class="text-sky-300">.csv</code> ke sini atau klik untuk memilih berkas
+              </p>
+              <p class="text-[11px] text-slate-400">
+                Maks 15 MB &middot; hingga 50.000 baris &middot; mendukung kolom standar maupun mentah Kepler / K2 (otomatis %&rarr;ppm) / TESS
+              </p>
+            </div>
+          </label>
         </div>
 
-        <div class="rounded-xl border border-white/10 bg-slate-950/40 p-4">
-          <span class="block text-xs uppercase tracking-wider text-gray-300 mb-2">Model yang Dijalankan</span>
-          <div class="grid grid-cols-2 gap-2">
-            {% for model_name in models %}
-            <label class="flex items-center space-x-2 text-sm text-gray-200 cursor-pointer">
-              <input
-                type="checkbox"
-                name="models"
-                value="{{ model_name }}"
-                class="rounded accent-sky-400"
-                {% if model_name in selected_models %}checked{% endif %}
-              />
-              <span>{{ model_name }}</span>
-            </label>
-            {% endfor %}
+        <!-- Model Selection (Responsive Horizontal-to-Vertical Hairline Divider) -->
+        <div class="lg:col-span-5 pt-7 border-t border-slate-800/75 lg:pt-0 lg:border-t-0 lg:border-l lg:pl-8 flex flex-col justify-between space-y-5">
+          <div>
+            <span class="block obs-eyebrow text-slate-300 font-semibold mb-3.5">Model Evaluasi</span>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs sm:text-sm">
+              {% for model_name in models %}
+              <label class="flex items-center gap-2.5 text-slate-200 cursor-pointer hover:text-white transition">
+                <input
+                  type="checkbox"
+                  name="models"
+                  value="{{ model_name }}"
+                  class="rounded accent-sky-400"
+                  {% if model_name in selected_models %}checked{% endif %}
+                />
+                <span>{{ model_name }}</span>
+              </label>
+              {% endfor %}
+            </div>
           </div>
+          <p class="text-xs text-slate-400 pt-4 border-t border-slate-800/65 leading-relaxed">
+            Konsensus mengutamakan 3-GBDT terkalibrasi (<strong class="text-slate-200 font-medium">CatBoost + XGBoost + LightGBM</strong>) bila terpilih.
+          </p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-800/75">
         <button
           type="submit"
-          class="bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold rounded-xl px-8 py-3 transition shadow-lg shadow-sky-500/20"
+          data-loading-text="Menjalankan Batch & Konsensus..."
+          class="inline-flex items-center bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold rounded-xl px-7 py-3 text-sm transition shadow-lg shadow-sky-500/15"
         >
           Jalankan Analisis Batch
         </button>
@@ -133,23 +142,24 @@
         {% if download_token %}
         <a
           href="{{ url_for('download_predictions', token=download_token) }}"
-          class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold rounded-xl px-6 py-3 text-sm transition"
+          class="inline-flex items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold rounded-xl px-5 py-3 text-sm transition"
         >
-          Unduh Hasil Lengkap CSV (Aman Formula-Injection)
+          <span>Unduh CSV Lengkap (Aman Formula-Injection)</span>
         </a>
         {% endif %}
       </div>
     </form>
 
     {% if upload_report %}
-    <div class="mt-6 rounded-xl border border-sky-400/30 bg-sky-500/10 p-4 text-xs space-y-2">
-      <p class="font-semibold text-sky-200">Ringkasan Validasi &amp; Pemetaan CSV Unggahan ({{ upload_report.row_count }} baris):</p>
-      <p class="text-gray-200">
-        Kolom terpetakan:
-        {% for std, orig in upload_report.column_mapping.items() %}
-        <code class="bg-black/30 px-1.5 py-0.5 rounded mr-1">{{ orig }}&rarr;{{ std }}</code>
-        {% endfor %}
+    <div class="mt-6 border-l-2 border-sky-400 bg-sky-500/[0.06] pl-4 pr-4 py-3.5 rounded-r-lg text-xs space-y-2.5">
+      <p class="font-semibold text-sky-200">
+        Laporan Validasi &amp; Harmonisasi CSV ({{ '{:,}'.format(upload_report.row_count) }} baris):
       </p>
+      <div class="flex flex-wrap gap-2">
+        {% for std, orig in upload_report.column_mapping.items() %}
+        <code class="bg-slate-950/80 px-2 py-0.5 rounded text-[11px] text-slate-200">{{ orig }} &rarr; {{ std }}</code>
+        {% endfor %}
+      </div>
       {% if upload_report.missing_imputed_columns %}
       <p class="text-amber-200">Kolom hilang (diimputasi median pipeline): {{ upload_report.missing_imputed_columns|join(', ') }}</p>
       {% endif %}
@@ -157,63 +167,66 @@
       <p class="text-emerald-200">{{ note }}</p>
       {% endfor %}
       {% if upload_report.sanitized_anomalies %}
-      <p class="text-amber-200">Nilai fisik mustahil disanitasi ke NaN: {{ upload_report.sanitized_anomalies }}</p>
+      <p class="text-amber-200">Anomali non-fisik disanitasi ke NaN: {{ upload_report.sanitized_anomalies }}</p>
       {% endif %}
     </div>
     {% endif %}
   </section>
 
-  <!-- Summary KPI Cards -->
+  <!-- Summary Telemetry Strip (Unified Open Typographic Band, Zero Shouting Boxes) -->
   {% if batch_stats %}
-  <section class="grid grid-cols-2 md:grid-cols-5 gap-4">
-    <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-4">
-      <span class="text-xs text-gray-400 uppercase">Total Dinilai</span>
-      <p class="text-2xl font-bold text-white font-[Orbitron] mt-1">{{ '{:,}'.format(batch_stats.total_rows) }}</p>
-    </div>
-    <div class="rounded-2xl border border-emerald-400/25 bg-emerald-950/25 p-4">
-      <span class="text-xs text-emerald-300 uppercase">Prediksi Confirmed</span>
-      <p class="text-2xl font-bold text-emerald-200 font-[Orbitron] mt-1">{{ '{:,}'.format(batch_stats.predicted_confirmed) }}</p>
-    </div>
-    <div class="rounded-2xl border border-red-400/25 bg-red-950/20 p-4">
-      <span class="text-xs text-red-300 uppercase">Prediksi False Pos.</span>
-      <p class="text-2xl font-bold text-red-200 font-[Orbitron] mt-1">{{ '{:,}'.format(batch_stats.predicted_fp) }}</p>
-    </div>
-    <div class="rounded-2xl border border-amber-400/25 bg-amber-950/20 p-4">
-      <span class="text-xs text-amber-300 uppercase">Disagreement Tinggi</span>
-      <p class="text-2xl font-bold text-amber-200 font-[Orbitron] mt-1">{{ '{:,}'.format(batch_stats.disagreement_count) }}</p>
-    </div>
-    <div class="rounded-2xl border border-purple-400/25 bg-purple-950/20 p-4">
-      <span class="text-xs text-purple-300 uppercase">Peringatan OOD</span>
-      <p class="text-2xl font-bold text-purple-200 font-[Orbitron] mt-1">{{ '{:,}'.format(batch_stats.ood_count) }}</p>
+  <section class="mt-12 border-y border-slate-800/80 py-7" aria-label="Ringkasan hasil batch">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-6">
+      <div>
+        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-slate-400">Total Dinilai</span>
+        <p class="text-2xl sm:text-3xl font-bold text-white font-mono num-tabular mt-1.5">{{ '{:,}'.format(batch_stats.total_rows) }}</p>
+      </div>
+      <div>
+        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-emerald-300/90">Prediksi Confirmed</span>
+        <p class="text-2xl sm:text-3xl font-bold text-emerald-300 font-mono num-tabular mt-1.5">{{ '{:,}'.format(batch_stats.predicted_confirmed) }}</p>
+      </div>
+      <div>
+        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-red-300/90">Prediksi False Pos.</span>
+        <p class="text-2xl sm:text-3xl font-bold text-red-300 font-mono num-tabular mt-1.5">{{ '{:,}'.format(batch_stats.predicted_fp) }}</p>
+      </div>
+      <div>
+        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-amber-300/90">Disagreement (&sigma;&gt;0.14)</span>
+        <p class="text-2xl sm:text-3xl font-bold text-amber-300 font-mono num-tabular mt-1.5">{{ '{:,}'.format(batch_stats.disagreement_count) }}</p>
+      </div>
+      <div>
+        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-purple-300/90">Peringatan OOD</span>
+        <p class="text-2xl sm:text-3xl font-bold text-purple-300 font-mono num-tabular mt-1.5">{{ '{:,}'.format(batch_stats.ood_count) }}</p>
+      </div>
     </div>
   </section>
   {% endif %}
 
-  <!-- Interactive Consensus Table -->
+  <!-- Sortable & Filterable Consensus Results Table (Open Editorial Table on Canvas) -->
   {% if consensus_rows %}
-  <section class="rounded-2xl border border-white/10 bg-slate-900/75 backdrop-blur-md p-6 space-y-4">
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+  <section class="mt-12 space-y-5">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
       <div>
-        <h2 class="text-xl font-semibold text-white">Peringkat Konsensus Multi-Model</h2>
-        <p class="text-xs text-gray-400">
-          Menampilkan {{ consensus_rows|length }} baris teratas (ambang t={{ '%.3f'|format(batch_stats.threshold_used) }}).
-          {% if batch_stats.display_capped %}Tampilan tabel dibatasi 250 baris agar responsif; gunakan tombol <strong>Unduh Hasil Lengkap CSV</strong> untuk seluruh {{ '{:,}'.format(batch_stats.total_rows) }} baris.{% endif %}
+        <h2 class="text-xl font-bold text-white font-display">Peringkat Konsensus Multi-Model</h2>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+          Menampilkan <span id="batch-visible-count" class="font-mono text-sky-300">{{ consensus_rows|length }}</span> dari {{ consensus_rows|length }} baris teratas
+          (ambang <span class="font-mono text-slate-300">t={{ '%.3f'|format(batch_stats.threshold_used) }}</span>). Klik header kolom untuk mengurutkan.
+          {% if batch_stats.display_capped %}Gunakan tombol <strong class="text-slate-200">Unduh CSV Lengkap</strong> untuk seluruh {{ '{:,}'.format(batch_stats.total_rows) }} baris.{% endif %}
         </p>
       </div>
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap gap-2.5 w-full lg:w-auto">
         <input
           id="batch-filter-input"
           type="text"
-          placeholder="Filter ID / nama / misi..."
-          class="bg-slate-800/80 border border-white/15 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-sky-400"
+          placeholder="Cari ID / nama / misi..."
+          class="obs-input rounded-lg px-3 py-2 text-xs w-full sm:w-52"
         />
-        <select id="batch-agreement-filter" class="bg-slate-800/80 border border-white/15 rounded-lg px-3 py-1.5 text-xs text-white">
+        <select id="batch-agreement-filter" class="obs-input rounded-lg px-3 py-2 text-xs flex-1 sm:flex-none">
           <option value="">Semua Kesepakatan</option>
           <option value="high">Konsensus Tinggi</option>
           <option value="medium">Variasi Sedang</option>
-          <option value="low">Disagreement (Perlu Audit)</option>
+          <option value="low">Disagreement (Audit)</option>
         </select>
-        <select id="batch-ood-filter" class="bg-slate-800/80 border border-white/15 rounded-lg px-3 py-1.5 text-xs text-white">
+        <select id="batch-ood-filter" class="obs-input rounded-lg px-3 py-2 text-xs flex-1 sm:flex-none">
           <option value="">Semua Status OOD</option>
           <option value="in_distribution">In-Distribution</option>
           <option value="borderline">Borderline</option>
@@ -222,70 +235,111 @@
       </div>
     </div>
 
-    <div class="overflow-x-auto">
-      <table id="batch-table" class="w-full text-xs sm:text-sm text-left text-gray-200">
-        <thead class="uppercase text-[11px] text-gray-400 bg-white/5">
+    <div class="overflow-auto max-h-[72vh] border-y border-slate-800/80">
+      <table id="batch-table" data-sortable-table class="w-full text-xs sm:text-sm text-left text-slate-200">
+        <thead class="sticky top-0 z-10 bg-[#060c18]/95 backdrop-blur-sm text-[11px] font-mono uppercase tracking-wider text-slate-300 border-b border-slate-800/90">
           <tr>
-            <th class="px-3 py-3">#</th>
-            <th class="px-3 py-3">Target ID</th>
-            {% if 'mission' in consensus_rows[0] %}<th class="px-3 py-3">Misi</th>{% endif %}
-            {% if 'disposition' in consensus_rows[0] %}<th class="px-3 py-3">Status NASA</th>{% endif %}
-            <th class="px-3 py-3">Konsensus</th>
-            <th class="px-3 py-3">Keputusan</th>
-            <th class="px-3 py-3">Kesepakatan (&sigma;)</th>
-            <th class="px-3 py-3">OOD</th>
-            <th class="px-3 py-3">Aksi</th>
+            <th class="obs-sortable px-3 py-3.5 font-medium" data-sort-key="rank" data-sort-type="num">#</th>
+            <th class="obs-sortable px-3 py-3.5 font-medium" data-sort-key="id" data-sort-type="str">Target ID</th>
+            {% if 'mission' in consensus_rows[0] %}<th class="px-3 py-3.5 font-medium">Misi</th>{% endif %}
+            {% if 'disposition' in consensus_rows[0] %}<th class="px-3 py-3.5 font-medium">Status NASA</th>{% endif %}
+            <th class="obs-sortable px-3 py-3.5 font-medium" data-sort-key="prob" data-sort-type="num">Konsensus</th>
+            <th class="px-3 py-3.5 font-medium">Keputusan</th>
+            <th class="obs-sortable px-3 py-3.5 font-medium" data-sort-key="spread" data-sort-type="num">Kesepakatan (&sigma;)</th>
+            <th class="obs-sortable px-3 py-3.5 font-medium" data-sort-key="ood" data-sort-type="num">OOD</th>
+            <th class="px-3 py-3.5 text-right font-medium">Rincian</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-white/5">
+        <tbody class="divide-y divide-slate-800/65">
           {% for row in consensus_rows %}
+          {% set target_label = row.get('unified_id') or ('Sample #' ~ row.get('sample_index', row.rank)) %}
           <tr
-            class="batch-row hover:bg-white/5 transition"
-            data-search="{{ (row.get('unified_id','') ~ ' ' ~ row.get('alt_names','') ~ ' ' ~ row.get('mission','') ~ ' ' ~ row.get('disposition',''))|lower }}"
+            class="batch-row hover:bg-white/[0.025] transition-colors"
+            data-sort-row
+            data-detail-row="detail-row-{{ loop.index }}"
+            data-val-rank="{{ row.rank }}"
+            data-val-id="{{ target_label|lower }}"
+            data-val-prob="{{ row.consensus_probability }}"
+            data-val-spread="{{ row.model_spread_std }}"
+            data-val-ood="{{ row.ood_distance }}"
+            data-search="{{ (target_label ~ ' ' ~ row.get('alt_names','') ~ ' ' ~ row.get('mission','') ~ ' ' ~ row.get('disposition',''))|lower }}"
             data-agreement="{{ row.agreement }}"
             data-ood="{{ row.ood_status }}"
           >
-            <td class="px-3 py-2.5 font-mono text-gray-400">{{ row.rank }}</td>
-            <td class="px-3 py-2.5">
-              <div class="font-semibold text-white">{{ row.get('unified_id') or ('Sample #' ~ row.get('sample_index', row.rank)) }}</div>
+            <td class="px-3 py-3.5 font-mono text-slate-400">{{ row.rank }}</td>
+            <td class="px-3 py-3.5">
+              <div class="font-semibold text-white">{{ target_label }}</div>
               {% if row.get('alt_names') %}
-              <div class="text-[11px] text-gray-400 truncate max-w-[200px]">{{ row.get('alt_names') }}</div>
+              <div class="text-[11px] text-slate-400 truncate max-w-[210px] mt-0.5">{{ row.get('alt_names') }}</div>
               {% endif %}
             </td>
             {% if 'mission' in consensus_rows[0] %}
-            <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded bg-white/10 text-[11px]">{{ row.mission }}</span></td>
+            <td class="px-3 py-3.5 font-mono text-xs text-slate-300">{{ row.mission }}</td>
             {% endif %}
             {% if 'disposition' in consensus_rows[0] %}
-            <td class="px-3 py-2.5 text-xs text-gray-300">{{ row.disposition }}</td>
+            <td class="px-3 py-3.5 text-xs font-mono text-slate-400">{{ row.disposition }}</td>
             {% endif %}
-            <td class="px-3 py-2.5 font-mono font-semibold text-sky-300">
-              {{ '%.1f'|format(row.consensus_probability * 100) }}%
+            <td class="px-3 py-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden shrink-0">
+                  <div
+                    class="h-full rounded-full {% if row.consensus_label == 'confirmed' %}bg-emerald-400{% else %}bg-red-400{% endif %}"
+                    style="width: {{ (row.consensus_probability * 100)|round(1) }}%;"
+                  ></div>
+                </div>
+                <span class="font-mono font-semibold text-sky-300">{{ '%.1f'|format(row.consensus_probability * 100) }}%</span>
+              </div>
             </td>
-            <td class="px-3 py-2.5">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold {% if row.consensus_label == 'confirmed' %}bg-emerald-500/20 text-emerald-200{% else %}bg-red-500/20 text-red-200{% endif %}">
+            <td class="px-3 py-3.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold {% if row.consensus_label == 'confirmed' %}bg-emerald-500/15 text-emerald-300{% else %}bg-red-500/15 text-red-300{% endif %}">
                 {{ row.consensus_label }}
               </span>
             </td>
-            <td class="px-3 py-2.5 text-xs">
-              <span class="px-2 py-0.5 rounded-full text-[11px] {% if row.agreement == 'high' %}bg-emerald-500/15 text-emerald-300{% elif row.agreement == 'medium' %}bg-amber-500/15 text-amber-300{% else %}bg-red-500/20 text-red-300{% endif %}">
-                {{ row.agreement }} (&sigma;={{ '%.3f'|format(row.model_spread_std) }})
+            <td class="px-3 py-3.5 text-xs font-mono">
+              <span class="{% if row.agreement == 'high' %}text-emerald-300{% elif row.agreement == 'medium' %}text-amber-300{% else %}text-red-300{% endif %}">
+                {{ row.agreement }}
               </span>
-              <span class="text-gray-400 ml-1">{{ row.votes_confirmed }}/{{ row.total_models }}</span>
+              <span class="text-slate-400 ml-1">&sigma;={{ '%.3f'|format(row.model_spread_std) }}</span>
+              <span class="text-slate-400 ml-1.5">{{ row.votes_confirmed }}/{{ row.total_models }}</span>
             </td>
-            <td class="px-3 py-2.5">
-              <span class="px-2 py-0.5 rounded-full text-[11px] {% if row.ood_status == 'in_distribution' %}bg-emerald-500/15 text-emerald-300{% elif row.ood_status == 'borderline' %}bg-amber-500/15 text-amber-300{% else %}bg-purple-500/25 text-purple-200{% endif %}">
+            <td class="px-3 py-3.5">
+              <span class="font-mono text-[11px] {% if row.ood_status == 'in_distribution' %}text-emerald-300/90{% elif row.ood_status == 'borderline' %}text-amber-300{% else %}text-purple-300{% endif %}">
                 {{ row.ood_status }}
               </span>
             </td>
-            <td class="px-3 py-2.5">
+            <td class="px-3 py-3.5 text-right whitespace-nowrap space-x-3">
+              <button
+                type="button"
+                data-toggle-detail="detail-row-{{ loop.index }}"
+                class="text-[11px] font-mono text-slate-300 hover:text-white transition"
+              >
+                Skor Model
+              </button>
               {% if row.get('unified_id') and data_source == 'bundled' %}
               <a
                 href="{{ url_for('search', q=row.get('unified_id'), dataset=dataset_key) }}"
-                class="text-sky-300 hover:text-sky-200 text-xs underline"
-              >Profil &amp; SHAP</a>
-              {% else %}
-              <span class="text-gray-500 text-xs">&mdash;</span>
+                class="text-sky-300 hover:text-sky-200 text-xs transition"
+              >Profil &rarr;</a>
               {% endif %}
+            </td>
+          </tr>
+          <!-- Expandable Per-Model Comparison Row (Clean Typographic Strip) -->
+          <tr id="detail-row-{{ loop.index }}" class="hidden bg-slate-950/60">
+            <td colspan="9" class="px-4 py-4">
+              <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-xs">
+                <span class="obs-eyebrow text-slate-400">Perbandingan Probabilitas</span>
+                {% for k, v in row.items() %}
+                {% if k.startswith('prob_') and v != '' %}
+                <span class="font-mono">
+                  <span class="text-slate-400">{{ k.replace('prob_', '').replace('_', ' ')|title }}</span>
+                  <strong class="text-white ml-1.5">{{ '%.1f'|format(v * 100) }}%</strong>
+                </span>
+                {% endif %}
+                {% endfor %}
+                {% if row.get('ood_flags') %}
+                <span class="w-full text-[11px] text-purple-300 pt-1">Catatan OOD: {{ row.ood_flags }}</span>
+                {% endif %}
+              </div>
             </td>
           </tr>
           {% endfor %}
@@ -293,21 +347,30 @@
       </table>
     </div>
   </section>
+  {% else %}
+  <!-- Calm Unboxed Empty State -->
+  <section class="mt-12 pt-8 border-t border-slate-800/75 max-w-xl space-y-2">
+    <p class="obs-eyebrow text-slate-400">Siap Dijalankan</p>
+    <p class="text-sm font-medium text-slate-200">Belum ada hasil batch yang dijalankan</p>
+    <p class="text-xs text-slate-400 leading-relaxed">
+      Pilih katalog NASA bawaan (coba centang <strong class="text-slate-200">Triage Khusus CANDIDATE</strong> untuk melihat peringkat prioritas kandidat belum terverifikasi) atau unggah berkas CSV Anda di atas.
+    </p>
+  </section>
   {% endif %}
 
-  <!-- Schema Reference Accordion -->
-  <details class="rounded-2xl border border-white/10 bg-slate-900/60 p-5">
-    <summary class="cursor-pointer text-sm font-semibold text-white">
+  <!-- Schema Reference (Open Editorial Glossary, Zero Nested Cages) -->
+  <details class="mt-16 pt-8 border-t border-slate-800/75">
+    <summary class="cursor-pointer text-sm font-semibold text-white hover:text-sky-200 transition">
       Daftar 10 Kolom Fitur Standar &amp; Alias NASA yang Didukung Saat Unggah CSV
     </summary>
-    <div class="grid gap-3 sm:grid-cols-2 mt-4">
+    <dl class="grid gap-x-10 gap-y-5 sm:grid-cols-2 mt-6">
       {% for fname in feature_order %}
-      <div class="rounded-xl border border-white/10 bg-slate-950/50 p-3">
-        <code class="text-xs font-semibold text-sky-300">{{ fname }}</code>
-        <p class="text-xs text-gray-400 mt-1">{{ feature_descriptions.get(fname, '') }}</p>
+      <div class="pb-4 border-b border-slate-800/60">
+        <dt><code class="text-xs font-semibold text-sky-300">{{ fname }}</code></dt>
+        <dd class="text-xs text-slate-400 mt-1.5 leading-relaxed">{{ feature_descriptions.get(fname, '') }}</dd>
       </div>
       {% endfor %}
-    </div>
+    </dl>
   </details>
 </div>
 {% endblock %}
@@ -318,19 +381,33 @@ document.addEventListener("DOMContentLoaded", () => {
   const textInput = document.getElementById("batch-filter-input");
   const agreeSel = document.getElementById("batch-agreement-filter");
   const oodSel = document.getElementById("batch-ood-filter");
+  const countEl = document.getElementById("batch-visible-count");
   const rows = Array.from(document.querySelectorAll(".batch-row"));
-  if (!rows.length) return;
 
+  document.querySelectorAll("[data-toggle-detail]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.getAttribute("data-toggle-detail"));
+      if (target) target.classList.toggle("hidden");
+    });
+  });
+
+  if (!rows.length) return;
   function applyFilters() {
     const q = (textInput?.value || "").trim().toLowerCase();
     const ag = agreeSel?.value || "";
     const ood = oodSel?.value || "";
+    let visible = 0;
     rows.forEach((tr) => {
-      const okQ = !q || (tr.dataset.search || "").includes(q);
-      const okA = !ag || tr.dataset.agreement === ag;
-      const okO = !ood || tr.dataset.ood === ood;
-      tr.style.display = (okQ && okA && okO) ? "" : "none";
+      const ok =
+        (!q || (tr.dataset.search || "").includes(q)) &&
+        (!ag || tr.dataset.agreement === ag) &&
+        (!ood || tr.dataset.ood === ood);
+      tr.style.display = ok ? "" : "none";
+      const detId = tr.getAttribute("data-detail-row");
+      if (!ok && detId) document.getElementById(detId)?.classList.add("hidden");
+      if (ok) visible++;
     });
+    if (countEl) countEl.textContent = String(visible);
   }
 
   textInput?.addEventListener("input", applyFilters);

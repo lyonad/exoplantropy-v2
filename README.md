@@ -135,7 +135,6 @@ operating thresholds, and scientific limitations.
 ```text
 Exoplantropy-v2/
 ├── app.py                         # Flask application factory & web routes
-├── common.py                      # Legacy unpickle compatibility shim
 ├── data/
 │   ├── raw/                       # Raw NASA catalogues (kepler_koi.csv, k2_candidates.csv, tess_toi.csv)
 │   ├── processed/                 # combined_exoplanets.csv, data_provenance.json, cleaned_exoplanets.csv
@@ -164,7 +163,7 @@ Exoplantropy-v2/
 │   ├── catalog_service.py         # Tolerant CSV mapping, search normalization & percentiles
 │   ├── explain_service.py         # Local TreeSHAP / linear / perturbation explanations
 │   └── security_utils.py          # CSV injection escaping, upload limits & TTL cache
-├── static/                        # CSS, parallax JS, logos, team & partner assets
+├── static/                        # Observatory CSS, modular transit/UI JS, logos & team assets
 ├── templates/                     # Unified Jinja2 views extending base.html
 ├── tests/                         # Automated pytest suite (physics, ML parity, security, Flask)
 └── requirements.txt               # Reproducible Python dependencies

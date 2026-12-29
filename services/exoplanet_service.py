@@ -455,15 +455,6 @@ def load_metrics_for_models(
     return metrics, missing
 
 
-def preprocess_uploaded_file(
-    uploaded_file,
-    dataset_key: str = "all",
-) -> Tuple[pd.DataFrame, Optional[pd.DataFrame]]:
-    """Backward-compatible wrapper returning `(features, metadata)` for an uploaded CSV."""
-    features, metadata, _ = read_and_validate_uploaded_csv(uploaded_file)
-    return features, metadata
-
-
 def preprocess_uploaded_file_detailed(
     uploaded_file,
     dataset_key: str = "all",
@@ -945,30 +936,6 @@ def save_trained_model(
     clear_runtime_caches()
 
 
-def format_summary_table(
-    df: pd.DataFrame,
-    top_k: Optional[int] = DEFAULT_TOP_K,
-    identifier_priority: Optional[Iterable[str]] = None,
-) -> pd.DataFrame:
-    """Return highest-probability rows (or all rows if `top_k` is `None`)."""
-    priority = list(identifier_priority or DEFAULT_IDENTIFIER_PRIORITY)
-    identifier_columns = [col for col in priority if col in df.columns]
-    df_display = df.copy()
-
-    value_columns = [
-        col
-        for col in ("planet_candidate_probability", "prediction_label", "predicted_label_numeric")
-        if col in df_display.columns
-    ]
-
-    if top_k is None:
-        return df_display[identifier_columns + value_columns].copy()
-
-    subset = df_display.nlargest(top_k, "planet_candidate_probability").copy()
-    subset["rank"] = np.arange(1, len(subset) + 1)
-    return subset[["rank"] + identifier_columns + value_columns]
-
-
 def dataset_feature_statistics(dataset_key: str = "all") -> pd.DataFrame:
     """Return median, mean, std, p05, and p95 for each standard feature."""
     features = load_dataset_features(dataset_key)
@@ -1008,7 +975,6 @@ __all__ = [
     "default_models",
     "load_models",
     "load_metrics_for_models",
-    "preprocess_uploaded_file",
     "preprocess_uploaded_file_detailed",
     "evaluate_ood_for_features",
     "evaluate_physical_plausibility",
@@ -1018,7 +984,6 @@ __all__ = [
     "prepare_additional_training_data",
     "train_custom_model",
     "save_trained_model",
-    "format_summary_table",
     "dataset_feature_statistics",
     "generate_transit_simulation",
     "ensure_output_directories",

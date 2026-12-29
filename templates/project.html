@@ -1,107 +1,144 @@
 {% extends "base.html" %}
-{% block title %}Model Card, Benchmarks &amp; Retraining Lab — ExoPlanTropy{% endblock %}
+{% block title %}Models, Benchmarks &amp; Retraining Lab — ExoPlanTropy{% endblock %}
 
 {% block content %}
-<div class="w-full max-w-7xl mx-auto px-4 pt-8 pb-16 space-y-10">
-  <div>
-    <p class="text-sm text-gray-400 mb-2">
-      <a href="/" class="hover:text-white transition">Home</a>
-      <span class="mx-2">&gt;</span>
-      <span class="text-gray-200">Models &amp; Lab</span>
-    </p>
-    <h1 class="text-4xl lg:text-5xl font-bold text-white tracking-wider font-[Orbitron]">
-      Model Card &amp; Evaluation Lab
-    </h1>
-    <p class="text-gray-300 mt-2 max-w-3xl text-sm sm:text-base">
-      Transparansi ilmiah lengkap Exoplantropy-v2: protokol validasi bebas kebocoran bintang induk (<code>StratifiedGroupKFold</code>),
-      kalibrasi probabilitas, uji generalisasi lintas misi (<em>Leave-One-Mission-Out</em>), serta portal pelatihan ulang kustom.
-    </p>
-  </div>
-
-  <!-- Scientific Methodology & Provenance Summary -->
-  {% if provenance %}
-  <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5">
-      <span class="text-xs uppercase text-sky-300">Dataset Terverifikasi (Training)</span>
-      <p class="text-2xl font-bold text-white font-[Orbitron] mt-1">{{ '{:,}'.format(provenance.get('vetted_rows', 10977)) }}</p>
-      <p class="text-xs text-gray-400 mt-1">Hanya CONFIRMED vs FALSE_POSITIVE (kandidat tak mencemari label 0)</p>
-    </div>
-    <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5">
-      <span class="text-xs uppercase text-emerald-300">Grup Bintang Induk</span>
-      <p class="text-2xl font-bold text-white font-[Orbitron] mt-1">{{ '{:,}'.format(provenance.get('star_grouping', {}).get('unique_star_groups', 16675)) }}</p>
-      <p class="text-xs text-gray-400 mt-1">0 kebocoran bintang antar train/test &amp; lintas misi (&lt;10&Prime;)</p>
-    </div>
-    <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5">
-      <span class="text-xs uppercase text-amber-300">Keselarasan Kedalaman Transit</span>
-      <p class="text-lg font-bold text-white font-mono mt-1">
-        {% set dr = provenance.get('median_observed_to_geometric_depth_ratio', {}) %}
-        K2 {{ dr.get('K2', '1.07') }} &middot; Kep {{ dr.get('KEPLER', '1.11') }} &middot; TESS {{ dr.get('TESS', '1.12') }}
+<div class="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
+  <!-- Header -->
+  <header class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 pb-8 border-b border-slate-800/75">
+    <div>
+      <p class="text-xs font-mono text-slate-400 mb-3">
+        <a href="/" class="hover:text-white transition">Home</a>
+        <span class="mx-2 text-slate-600">/</span>
+        <span class="text-sky-300">Models &amp; Evaluation</span>
       </p>
-      <p class="text-xs text-gray-400 mt-1">Rasio &delta;<sub>obs</sub>/(R<sub>p</sub>/R<sub>*</sub>)&sup2; seragam ~1,1&times; usai konversi K2 %&rarr;ppm</p>
+      <h1 class="text-3xl sm:text-4xl font-bold text-white font-display-hero">
+        Model Card, Diagnostics &amp; Retraining Lab
+      </h1>
+      <p class="obs-prose text-slate-300 mt-3 text-sm sm:text-base">
+        Audit performa terverifikasi 7 algoritma + <strong class="text-white font-medium">Consensus Ensemble</strong> menggunakan split bebas kebocoran bintang induk (<code class="text-slate-200">StratifiedGroupKFold</code>), uji lintas misi (<em>Leave-One-Mission-Out</em>), penjelajah <em>feature importance</em>, dan lab pelatihan ulang.
+      </p>
     </div>
-    <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5">
-      <span class="text-xs uppercase text-purple-300">Fitur Fisika Transit</span>
-      <p class="text-2xl font-bold text-white font-[Orbitron] mt-1">10 &rarr; 25</p>
-      <p class="text-xs text-gray-400 mt-1">Tertanam di dalam Pipeline scikit-learn (zero train-serve skew)</p>
+    <button
+      type="button"
+      data-open-glossary
+      class="self-start md:self-auto px-4 py-2 rounded-lg text-xs font-medium text-sky-200 border border-slate-800 hover:border-slate-600 hover:bg-white/[0.04] transition shrink-0"
+    >
+      Arti Metrik Evaluasi &rarr;
+    </button>
+  </header>
+
+  <!-- Unified Open Provenance & Harmonization Strip -->
+  {% if provenance %}
+  <section class="py-9 border-b border-slate-800/80" aria-label="Provenance data dan harmonisasi">
+    <div class="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-sky-400">Training Set Terverifikasi</span>
+        <p class="text-2xl sm:text-3xl font-bold text-white font-mono num-tabular mt-2">{{ '{:,}'.format(provenance.get('vetted_rows', 10977)) }}</p>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Hanya CONFIRMED vs FALSE_POSITIVE (8.096 CANDIDATE dipisah untuk triage)</p>
+      </div>
+      <div>
+        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-emerald-400">Grup Bintang Induk</span>
+        <p class="text-2xl sm:text-3xl font-bold text-white font-mono num-tabular mt-2">{{ '{:,}'.format(provenance.get('star_grouping', {}).get('unique_star_groups', 16675)) }}</p>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">0 kebocoran bintang antara train &amp; test (termasuk &lt;10&Prime; lintas misi)</p>
+      </div>
+      <div>
+        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-amber-400">Keselarasan Kedalaman</span>
+        <p class="text-lg sm:text-xl font-bold text-white font-mono num-tabular mt-2.5">
+          {% set dr = provenance.get('median_observed_to_geometric_depth_ratio', {}) %}
+          K2 {{ dr.get('K2', '1.07') }} &middot; Kep {{ dr.get('KEPLER', '1.11') }} &middot; TESS {{ dr.get('TESS', '1.12') }}
+        </p>
+        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Rasio &delta;<sub>obs</sub>/(R<sub>p</sub>/R<sub>*</sub>)&sup2; selaras ~1,1&times; pasca konversi K2 %&rarr;ppm</p>
+      </div>
+      <div>
+        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-purple-400">Pipeline Fisika</span>
+        <p class="text-2xl sm:text-3xl font-bold text-white font-mono num-tabular mt-2">10 &rarr; 25 fitur</p>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">TransitPhysicsTransformer tertanam di setiap pipeline (zero train-serve skew)</p>
+      </div>
     </div>
   </section>
   {% endif %}
 
-  <!-- Main Model Leaderboard -->
+  <!-- Sortable Multi-Model Leaderboard (Open Editorial Data Table) -->
   {% if benchmark and benchmark.get('models') %}
-  <section class="rounded-2xl border border-white/10 bg-slate-900/75 backdrop-blur-md p-6 space-y-4 shadow-xl">
+  <section class="mt-14 space-y-6">
     <div>
-      <h2 class="text-xl font-bold text-white font-[Orbitron]">Leaderboard Evaluasi (Grouped Hold-out &amp; LOMO)</h2>
-      <p class="text-xs text-gray-400 mt-1">
-        Dievaluasi pada 20% hold-out terpisah berdasarkan <code>star_group_id</code> (tanpa kebocoran bintang induk), ditambah <em>Leave-One-Mission-Out</em> (latih di 2 misi, uji zero-shot di misi ke-3).
+      <span class="obs-eyebrow text-sky-400">Hold-out &amp; Cross-Mission Benchmark</span>
+      <h2 class="text-2xl font-bold text-white font-display mt-2">Leaderboard Evaluasi (Grouped Hold-out &amp; LOMO)</h2>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
+        Klik judul kolom untuk mengurutkan. <strong class="text-slate-200 font-medium">Brier</strong> &amp; <strong class="text-slate-200 font-medium">ECE</strong> lebih kecil berarti probabilitas semakin terkalibrasi.
       </p>
     </div>
-    <div class="overflow-x-auto">
-      <table class="w-full text-xs sm:text-sm text-left text-gray-200">
-        <thead class="uppercase text-[11px] text-gray-400 bg-white/5">
+
+    <div class="overflow-x-auto border-y border-slate-800/80">
+      <table data-sortable-table class="w-full text-xs sm:text-sm text-left text-slate-200">
+        <thead class="text-[11px] font-mono uppercase tracking-wider text-slate-400 border-b border-slate-800/80">
           <tr>
-            <th class="px-3 py-3">Model</th>
-            <th class="px-3 py-3 text-right">Accuracy</th>
-            <th class="px-3 py-3 text-right">Precision</th>
-            <th class="px-3 py-3 text-right">Recall</th>
-            <th class="px-3 py-3 text-right">F1</th>
-            <th class="px-3 py-3 text-right">ROC-AUC</th>
-            <th class="px-3 py-3 text-right">PR-AUC</th>
-            <th class="px-3 py-3 text-right">Brier &darr;</th>
-            <th class="px-3 py-3 text-right">ECE &darr;</th>
-            <th class="px-3 py-3 text-right">LOMO AUC</th>
+            <th class="px-3 py-3.5 font-medium">Model</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="acc" data-sort-type="num">Accuracy</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="prec" data-sort-type="num">Precision</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="rec" data-sort-type="num">Recall</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="f1" data-sort-type="num">F1</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="auc" data-sort-type="num">ROC-AUC</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="pr" data-sort-type="num">PR-AUC</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="brier" data-sort-type="num">Brier &darr;</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="ece" data-sort-type="num">ECE &darr;</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="lomo" data-sort-type="num">LOMO AUC</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-white/5 font-mono">
+        <tbody class="divide-y divide-slate-800/65 font-mono">
           {% set ens = benchmark.get('consensus_ensemble') %}
           {% if ens %}
-          <tr class="bg-sky-500/10 text-sky-100 font-semibold">
-            <td class="px-3 py-3 font-sans">{{ ens.model_name }}</td>
-            <td class="px-3 py-3 text-right">{{ '%.4f'|format(ens.accuracy) }}</td>
-            <td class="px-3 py-3 text-right">{{ '%.4f'|format(ens.precision) }}</td>
-            <td class="px-3 py-3 text-right">{{ '%.4f'|format(ens.recall) }}</td>
-            <td class="px-3 py-3 text-right text-emerald-300">{{ '%.4f'|format(ens.f1) }}</td>
-            <td class="px-3 py-3 text-right text-sky-300">{{ '%.4f'|format(ens.roc_auc) }}</td>
-            <td class="px-3 py-3 text-right">{{ '%.4f'|format(ens.pr_auc) }}</td>
-            <td class="px-3 py-3 text-right">{{ '%.4f'|format(ens.brier_score) }}</td>
-            <td class="px-3 py-3 text-right">{{ '%.4f'|format(ens.ece) }}</td>
-            <td class="px-3 py-3 text-right text-gray-400">&mdash;</td>
+          <tr
+            data-sort-row
+            data-val-acc="{{ ens.accuracy }}"
+            data-val-prec="{{ ens.precision }}"
+            data-val-rec="{{ ens.recall }}"
+            data-val-f1="{{ ens.f1 }}"
+            data-val-auc="{{ ens.roc_auc }}"
+            data-val-pr="{{ ens.pr_auc }}"
+            data-val-brier="{{ ens.brier_score }}"
+            data-val-ece="{{ ens.ece }}"
+            data-val-lomo="0"
+            class="bg-sky-500/[0.08] text-sky-100 font-semibold"
+          >
+            <td class="px-3 py-3.5 font-sans">{{ ens.model_name }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(ens.accuracy) }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(ens.precision) }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(ens.recall) }}</td>
+            <td class="px-3 py-3.5 text-right text-emerald-300">{{ '%.4f'|format(ens.f1) }}</td>
+            <td class="px-3 py-3.5 text-right text-sky-300">{{ '%.4f'|format(ens.roc_auc) }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(ens.pr_auc) }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(ens.brier_score) }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(ens.ece) }}</td>
+            <td class="px-3 py-3.5 text-right text-slate-500">&mdash;</td>
           </tr>
           {% endif %}
           {% for slug in ['catboost', 'xgboost', 'lightgbm', 'gradient_boosting', 'random_forest', 'mlp', 'logistic_regression'] %}
           {% set m = benchmark.models.get(slug) %}
           {% if m %}
-          <tr class="hover:bg-white/5">
-            <td class="px-3 py-2.5 font-sans font-medium text-white">{{ m.model_name }}</td>
-            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.accuracy) }}</td>
-            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.precision) }}</td>
-            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.recall) }}</td>
-            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.f1) }}</td>
-            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.roc_auc) }}</td>
-            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.pr_auc) }}</td>
-            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.brier_score) }}</td>
-            <td class="px-3 py-2.5 text-right">{{ '%.4f'|format(m.ece) }}</td>
-            <td class="px-3 py-2.5 text-right text-amber-200">
+          <tr
+            data-sort-row
+            data-val-acc="{{ m.accuracy }}"
+            data-val-prec="{{ m.precision }}"
+            data-val-rec="{{ m.recall }}"
+            data-val-f1="{{ m.f1 }}"
+            data-val-auc="{{ m.roc_auc }}"
+            data-val-pr="{{ m.pr_auc }}"
+            data-val-brier="{{ m.brier_score }}"
+            data-val-ece="{{ m.ece }}"
+            data-val-lomo="{{ m.lomo.mean_roc_auc if m.lomo else 0 }}"
+            class="hover:bg-white/[0.025] transition-colors"
+          >
+            <td class="px-3 py-3.5 font-sans font-medium text-white">{{ m.model_name }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(m.accuracy) }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(m.precision) }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(m.recall) }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(m.f1) }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(m.roc_auc) }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(m.pr_auc) }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(m.brier_score) }}</td>
+            <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(m.ece) }}</td>
+            <td class="px-3 py-3.5 text-right text-amber-300">
               {% if m.lomo %}{{ '%.4f'|format(m.lomo.mean_roc_auc) }}{% else %}&mdash;{% endif %}
             </td>
           </tr>
@@ -110,130 +147,260 @@
         </tbody>
       </table>
     </div>
-  </section>
-  {% endif %}
 
-  <!-- Evaluation Charts -->
-  {% if eval_charts %}
-  <section class="space-y-4">
-    <h2 class="text-xl font-bold text-white font-[Orbitron]">Diagnostik Visual: Kalibrasi, PR-Curve, &amp; Generalisasi LOMO</h2>
-    <div class="grid gap-6 md:grid-cols-2">
-      {% for chart in eval_charts %}
-      <figure class="rounded-2xl border border-white/10 bg-slate-900/75 p-4 space-y-2">
-        <img
-          src="{{ url_for('serve_eval_report', filename=chart) }}"
-          alt="{{ chart }}"
-          class="w-full rounded-xl bg-white"
-          loading="lazy"
-        />
-        <figcaption class="text-xs text-gray-400 text-center font-mono">{{ chart }}</figcaption>
-      </figure>
-      {% endfor %}
+    <!-- Concise Unboxed Non-Jargon Metric Notes -->
+    <div class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4 text-xs text-slate-400 leading-relaxed pt-2">
+      <p><strong class="text-sky-300 font-medium">ROC-AUC &amp; PR-AUC:</strong> Seberapa akurat model mengurutkan planet asli di atas <em>false positive</em>.</p>
+      <p><strong class="text-emerald-300 font-medium">Precision vs Recall:</strong> Precision tinggi menghemat jam teleskop; Recall tinggi menjaga planet langka tidak terlewat.</p>
+      <p><strong class="text-amber-300 font-medium">Brier &amp; ECE:</strong> Menilai kejujuran angka probabilitas (semakin mendekati 0 semakin terkalibrasi).</p>
+      <p><strong class="text-purple-300 font-medium">LOMO AUC:</strong> Uji generalisasi zero-shot pada misi teleskop yang sepenuhnya tidak dilihat saat pelatihan.</p>
     </div>
   </section>
   {% endif %}
 
-  <!-- Confusion Matrices Gallery -->
-  {% if cm_charts %}
-  <details class="rounded-2xl border border-white/10 bg-slate-900/70 p-6">
-    <summary class="cursor-pointer text-base font-semibold text-white">
-      Galeri Confusion Matrix Seluruh Model ({{ cm_charts|length }} grafik)
-    </summary>
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mt-4">
-      {% for cm in cm_charts %}
-      <figure class="rounded-xl border border-white/10 bg-slate-950/60 p-3 space-y-1.5">
-        <img
-          src="{{ url_for('serve_confusion_matrix', filename=cm.file) }}"
-          alt="{{ cm.name }} confusion matrix"
-          class="w-full rounded-lg bg-white"
-          loading="lazy"
-        />
-        <figcaption class="text-xs text-gray-300 text-center font-medium">{{ cm.name }}</figcaption>
-      </figure>
-      {% endfor %}
-    </div>
-  </details>
-  {% endif %}
-
-  <!-- Interactive Custom Retraining Lab -->
-  <section class="rounded-2xl border border-white/10 bg-slate-900/75 backdrop-blur-md p-6 sm:p-8 shadow-2xl space-y-6">
-    <div>
-      <span class="text-xs uppercase tracking-[0.25em] text-sky-300">Experimentation Sandbox</span>
-      <h2 class="text-2xl font-bold text-white font-[Orbitron] mt-1">Custom Model Retraining Lab</h2>
-      <p class="text-xs sm:text-sm text-gray-300 mt-1">
-        Latih ulang <strong>Random Forest</strong>, <strong>Gradient Boosting</strong>, atau <strong>MLP</strong> dengan hiperparameter kustom
-        dan (opsional) berkas CSV berlabel tambahan (<code>CONFIRMED</code> / <code>FALSE_POSITIVE</code>) memakai split <code>StratifiedGroupKFold</code> bebas kebocoran.
-      </p>
-    </div>
-
-    <form method="post" enctype="multipart/form-data" class="space-y-5">
-      <div class="grid gap-4 md:grid-cols-3">
-        <div>
-          <label for="retrain_dataset" class="block text-xs uppercase text-gray-300 mb-1.5">Cakupan Data Latih</label>
-          <select id="retrain_dataset" name="dataset_key" class="w-full bg-slate-800/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
-            {% for opt in dataset_options %}
-            <option value="{{ opt.key }}" {% if opt.key == dataset_key %}selected{% endif %}>{{ opt.label }}</option>
-            {% endfor %}
-          </select>
-        </div>
-        <div>
-          <label for="retrain_algo" class="block text-xs uppercase text-gray-300 mb-1.5">Algoritme</label>
-          <select id="retrain_algo" name="algorithm" class="w-full bg-slate-800/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
-            {% for alg in available_algorithms %}
-            <option value="{{ alg }}" {% if alg == algorithm %}selected{% endif %}>{{ alg }}</option>
-            {% endfor %}
-          </select>
-        </div>
-        <div>
-          <label for="cv_splits" class="block text-xs uppercase text-gray-300 mb-1.5">Grouped CV Folds</label>
-          <input id="cv_splits" type="number" name="cv_splits" min="2" max="10" value="5" class="w-full bg-slate-800/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-        </div>
-      </div>
-
-      <!-- Hyperparameter Controls -->
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <label class="block text-xs text-gray-400 mb-1">n_estimators (RF / GBM)</label>
-          <input type="number" name="n_estimators" value="300" min="50" max="1000" class="w-full bg-slate-800/80 border border-white/15 rounded-lg px-3 py-2 text-sm text-white" />
-        </div>
-        <div>
-          <label class="block text-xs text-gray-400 mb-1">max_depth (RF / GBM)</label>
-          <input type="text" name="max_depth" value="18" class="w-full bg-slate-800/80 border border-white/15 rounded-lg px-3 py-2 text-sm text-white" />
-        </div>
-        <div>
-          <label class="block text-xs text-gray-400 mb-1">learning_rate (GBM)</label>
-          <input type="number" step="0.005" name="learning_rate" value="0.05" class="w-full bg-slate-800/80 border border-white/15 rounded-lg px-3 py-2 text-sm text-white" />
-        </div>
-        <div>
-          <label class="block text-xs text-gray-400 mb-1">hidden_layer_sizes (MLP)</label>
-          <input type="text" name="hidden_layer_sizes" value="128,64,32" class="w-full bg-slate-800/80 border border-white/15 rounded-lg px-3 py-2 text-sm text-white" />
-        </div>
-      </div>
-
+  <!-- Interactive Feature Importance Explorer + Confusion Matrix Switcher (Open Editorial Split) -->
+  <section class="mt-20 pt-12 border-t border-slate-800/80 grid gap-12 lg:grid-cols-12 items-start">
+    {% if feature_importances %}
+    <div class="lg:col-span-7 space-y-5">
       <div>
-        <label class="block text-xs uppercase text-gray-300 mb-1.5">CSV Latih Tambahan Berlabel (Opsional)</label>
-        <input type="file" name="extra_training" accept=".csv" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-400 file:text-slate-950" />
+        <span class="obs-eyebrow text-sky-400">Interpretability Explorer</span>
+        <h2 class="text-xl font-bold text-white font-display mt-2">Feature Importance 7 Algoritma</h2>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+          Label <span class="font-mono text-sky-300">PHYSICS</span> menandai fitur turunan astrofisika transit yang dihitung otomatis di dalam pipeline.
+        </p>
       </div>
 
-      <button type="submit" class="bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold rounded-xl px-7 py-3 text-sm transition">
-        Latih Ulang &amp; Simpan Model
-      </button>
-    </form>
-
-    {% if metrics %}
-    <div class="rounded-xl border border-emerald-400/35 bg-emerald-950/30 p-5 text-sm space-y-2">
-      <p class="font-semibold text-emerald-200">
-        Hasil Retraining {{ metrics.model_name }} (disimpan ke <code>models/{{ saved_filename }}</code>, tambahan data: {{ metrics.extra_rows_added }} baris):
-      </p>
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono text-xs pt-2">
-        <div>Acc: <strong class="text-white">{{ '%.4f'|format(metrics.accuracy) }}</strong></div>
-        <div>F1: <strong class="text-white">{{ '%.4f'|format(metrics.f1) }}</strong></div>
-        <div>ROC-AUC: <strong class="text-sky-300">{{ '%.4f'|format(metrics.roc_auc) }}</strong></div>
-        <div>PR-AUC: <strong class="text-white">{{ '%.4f'|format(metrics.pr_auc) }}</strong></div>
-        <div>Brier / ECE: <strong class="text-white">{{ '%.4f'|format(metrics.brier_score) }} / {{ '%.4f'|format(metrics.ece) }}</strong></div>
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Pilih model untuk melihat feature importance">
+        {% for slug, label in [
+          ('catboost', 'CatBoost'),
+          ('lightgbm', 'LightGBM'),
+          ('xgboost', 'XGBoost'),
+          ('gradient_boosting', 'Gradient Boosting'),
+          ('random_forest', 'Random Forest'),
+          ('mlp', 'MLP'),
+          ('logistic_regression', 'LogReg')
+        ] %}
+        {% if slug in feature_importances %}
+        <button
+          type="button"
+          data-fi-tab="{{ slug }}"
+          class="px-3 py-1.5 rounded-lg text-xs {% if loop.first %}font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/50{% else %}font-medium bg-slate-900 text-slate-300 border border-slate-700/80 hover:text-white{% endif %} transition"
+        >
+          {{ label }}
+        </button>
+        {% endif %}
+        {% endfor %}
       </div>
+
+      <div id="fi-bars-container" class="space-y-3 pt-2"></div>
+      <script id="project-fi-json" type="application/json">{{ feature_importances | tojson }}</script>
+    </div>
+    {% endif %}
+
+    {% if cm_charts %}
+    <div class="lg:col-span-5 pt-10 border-t border-slate-800/75 lg:pt-0 lg:border-t-0 lg:border-l lg:pl-10 space-y-5">
+      <div>
+        <span class="obs-eyebrow text-sky-400">Error Breakdown</span>
+        <h2 class="text-xl font-bold text-white font-display mt-2">Confusion Matrix Hold-out</h2>
+        <p class="text-xs text-slate-400 mt-1.5">Pilih model untuk memeriksa perbandingan True/False Positive &amp; Negative.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        {% for cm in cm_charts %}
+        <button
+          type="button"
+          data-cm-tab="{{ cm.slug }}"
+          data-cm-src="{{ url_for('serve_confusion_matrix', filename=cm.file) }}"
+          data-cm-label="{{ cm.name }}"
+          class="px-3 py-1.5 rounded-lg text-xs {% if loop.first %}font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/50{% else %}font-medium bg-slate-900 text-slate-300 border border-slate-700/80 hover:text-white{% endif %} transition"
+        >
+          {{ cm.name }}
+        </button>
+        {% endfor %}
+      </div>
+
+      <figure class="space-y-4 pt-1">
+        <div class="obs-figure-mat">
+          <img
+            id="cm-active-img"
+            src="{{ url_for('serve_confusion_matrix', filename=cm_charts[0].file) }}"
+            alt="{{ cm_charts[0].name }} confusion matrix"
+          />
+        </div>
+        <figcaption id="cm-active-caption" class="text-xs font-mono text-center text-slate-400">
+          {{ cm_charts[0].name }}
+        </figcaption>
+      </figure>
     </div>
     {% endif %}
   </section>
+
+  <!-- Publication-Grade Evaluation Charts (Glare-Softened Figures with Generous Captions) -->
+  {% if eval_charts %}
+  {% set chart_captions = {
+    'model_comparison.png': 'Perbandingan ROC-AUC, PR-AUC, F1, dan Accuracy seluruh model pada hold-out bebas kebocoran bintang.',
+    'calibration_curves.png': 'Diagram reliabilitas probabilitas: semakin dekat ke garis diagonal putus-putus, semakin terkalibrasi.',
+    'precision_recall_curves.png': 'Kurva Precision–Recall disertai 3 titik ambang astronomi: Discovery, Balanced, dan Follow-up.',
+    'lomo_generalization.png': 'Heatmap generalisasi lintas misi (Leave-One-Mission-Out) vs hold-out in-distribution.'
+  } %}
+  <section class="mt-20 pt-12 border-t border-slate-800/80 space-y-8">
+    <div>
+      <span class="obs-eyebrow text-sky-400">Visual Evaluation Suite</span>
+      <h2 class="text-2xl font-bold text-white font-display mt-2">Kalibrasi, Trade-off PR, &amp; Generalisasi LOMO</h2>
+    </div>
+    <div class="grid gap-x-8 gap-y-12 md:grid-cols-2">
+      {% for chart in eval_charts %}
+      <figure class="space-y-4">
+        <div class="obs-figure-mat">
+          <img
+            src="{{ url_for('serve_eval_report', filename=chart) }}"
+            alt="{{ chart }}"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="text-xs sm:text-sm text-slate-300/90 leading-relaxed max-w-[54ch]">
+          {{ chart_captions.get(chart, chart) }}
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Custom Model Retraining Lab (Single Interactive Surface, Zero Inner Cages) -->
+  <section class="mt-20 pt-12 border-t border-slate-800/80">
+    <div class="obs-panel rounded-2xl p-6 sm:p-8 space-y-7">
+      <div>
+        <span class="obs-eyebrow text-sky-400">Experimentation Sandbox</span>
+        <h2 class="text-2xl font-bold text-white font-display mt-2">Custom Model Retraining Lab</h2>
+        <p class="obs-prose text-xs sm:text-sm text-slate-300 mt-2">
+          Latih ulang <strong class="text-white font-medium">Random Forest</strong>, <strong class="text-white font-medium">Gradient Boosting</strong>, atau <strong class="text-white font-medium">MLP</strong> dengan hiperparameter kustom dan (opsional) CSV berlabel tambahan (<code class="text-slate-200">CONFIRMED</code> / <code class="text-slate-200">FALSE_POSITIVE</code>) memakai split <code class="text-slate-200">StratifiedGroupKFold</code> bebas kebocoran.
+        </p>
+      </div>
+
+      <form method="post" enctype="multipart/form-data" data-loading-form class="space-y-6">
+        <div class="grid gap-5 md:grid-cols-3">
+          <div>
+            <label for="retrain_dataset" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Cakupan Data Latih</label>
+            <select id="retrain_dataset" name="dataset_key" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
+              {% for opt in dataset_options %}
+              <option value="{{ opt.key }}" {% if opt.key == dataset_key %}selected{% endif %}>{{ opt.label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label for="retrain_algo" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Algoritme</label>
+            <select id="retrain_algo" name="algorithm" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
+              {% for alg in available_algorithms %}
+              <option value="{{ alg }}" {% if alg == algorithm %}selected{% endif %}>{{ alg }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label for="cv_splits" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Grouped CV Folds</label>
+            <input id="cv_splits" type="number" name="cv_splits" min="2" max="10" value="5" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm font-mono" />
+          </div>
+        </div>
+
+        <!-- Dynamic Algorithm-Specific Hyperparameters (Hairline Divided, No Inner Boxes) -->
+        <div id="params-rf" class="pt-6 border-t border-slate-800/70 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">n_estimators</label>
+            <input type="number" name="n_estimators" value="400" min="50" max="1000" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">max_depth (atau auto)</label>
+            <input type="text" name="max_depth" value="22" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">min_samples_split</label>
+            <input type="number" name="min_samples_split" value="4" min="2" max="50" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">min_samples_leaf</label>
+            <input type="number" name="min_samples_leaf" value="2" min="1" max="50" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+        </div>
+
+        <div id="params-gbm" class="hidden pt-6 border-t border-slate-800/70 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">n_estimators</label>
+            <input type="number" name="n_estimators" value="300" min="50" max="1000" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">learning_rate</label>
+            <input type="number" step="0.005" name="learning_rate" value="0.05" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">max_depth</label>
+            <input type="number" name="max_depth" value="4" min="1" max="10" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">subsample</label>
+            <input type="number" step="0.05" name="subsample" value="0.85" min="0.3" max="1.0" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+        </div>
+
+        <div id="params-mlp" class="hidden pt-6 border-t border-slate-800/70 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">hidden_layer_sizes</label>
+            <input type="text" name="hidden_layer_sizes" value="128,64,32" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">activation</label>
+            <select name="activation" class="obs-input w-full rounded-lg px-3 py-2 text-sm">
+              <option value="relu" selected>relu</option>
+              <option value="tanh">tanh</option>
+              <option value="logistic">logistic</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">alpha (L2)</label>
+            <input type="number" step="0.0001" name="alpha" value="0.001" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">max_iter</label>
+            <input type="number" name="max_iter" value="300" min="50" max="1000" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-slate-800/70">
+          <label for="extra_training" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+            CSV Latih Tambahan Berlabel (Opsional)
+          </label>
+          <input id="extra_training" type="file" name="extra_training" accept=".csv" class="w-full text-xs text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-400 file:text-slate-950 hover:file:bg-sky-300" />
+        </div>
+
+        <div class="pt-2">
+          <button
+            type="submit"
+            data-loading-text="Melatih Ulang Model (StratifiedGroupKFold)..."
+            class="inline-flex items-center bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold rounded-xl px-7 py-3 text-sm transition shadow-lg shadow-sky-500/15"
+          >
+            Latih Ulang &amp; Simpan Model
+          </button>
+        </div>
+      </form>
+
+      {% if metrics %}
+      <div class="border-l-2 border-emerald-400 bg-emerald-500/[0.06] pl-4 pr-4 py-3.5 rounded-r-lg text-xs sm:text-sm space-y-2.5">
+        <p class="font-semibold text-emerald-200">
+          Hasil Retraining {{ metrics.model_name }} (disimpan ke <code>models/{{ saved_filename }}</code>, data tambahan: {{ metrics.extra_rows_added }} baris):
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 font-mono text-xs pt-1">
+          <div>Acc <strong class="text-white ml-1">{{ '%.4f'|format(metrics.accuracy) }}</strong></div>
+          <div>F1 <strong class="text-white ml-1">{{ '%.4f'|format(metrics.f1) }}</strong></div>
+          <div>ROC-AUC <strong class="text-sky-300 ml-1">{{ '%.4f'|format(metrics.roc_auc) }}</strong></div>
+          <div>PR-AUC <strong class="text-white ml-1">{{ '%.4f'|format(metrics.pr_auc) }}</strong></div>
+          <div>Brier / ECE <strong class="text-white ml-1">{{ '%.4f'|format(metrics.brier_score) }} / {{ '%.4f'|format(metrics.ece) }}</strong></div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </section>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/project_page.js') }}" defer></script>
 {% endblock %}

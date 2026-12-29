@@ -38,7 +38,12 @@ from flask import (
     url_for,
 )
 
-from scripts.common import CONFUSION_MATRICES_DIR, EVALUATION_DIR, PHYSICAL_VALIDITY_BOUNDS
+from scripts.common import (
+    CONFUSION_MATRICES_DIR,
+    EVALUATION_DIR,
+    FEATURE_IMPORTANCE_DIR,
+    PHYSICAL_VALIDITY_BOUNDS,
+)
 from services.exoplanet_service import (
     DATASET_CONFIG,
     DATASET_LABELS,
@@ -58,7 +63,6 @@ from services.exoplanet_service import (
     evaluate_ood_for_features,
     evaluate_physical_plausibility,
     explain_single_prediction,
-    format_summary_table,
     generate_transit_simulation,
     get_cached_catalog_predictions,
     get_threshold_for_mode,
@@ -789,6 +793,30 @@ def create_app() -> Flask:
             if (CONFUSION_MATRICES_DIR / f"{slug}.png").exists()
         ]
 
+        # Strictly additive read-only load of existing feature importance CSVs for /project UI
+        feature_importances: Dict[str, List[Dict[str, Any]]] = {}
+        for slug in ("catboost", "xgboost", "lightgbm", "gradient_boosting", "random_forest", "mlp", "logistic_regression"):
+            fi_path = FEATURE_IMPORTANCE_DIR / f"{slug}.csv"
+            if fi_path.exists():
+                try:
+                    fi_df = pd.read_csv(fi_path).head(12)
+                    val_col = "importance" if "importance" in fi_df.columns else (
+                        "abs_coefficient" if "abs_coefficient" in fi_df.columns else fi_df.columns[1]
+                    )
+                    max_val = float(fi_df[val_col].abs().max()) or 1.0
+                    rows_fi = []
+                    for _, r in fi_df.iterrows():
+                        raw_v = float(r[val_col])
+                        rows_fi.append({
+                            "feature": str(r["feature"]),
+                            "value": round(raw_v, 4),
+                            "pct": round(min(100.0, abs(raw_v) / max_val * 100.0), 1),
+                            "signed_coef": round(float(r["coefficient"]), 4) if "coefficient" in fi_df.columns else None,
+                        })
+                    feature_importances[slug] = rows_fi
+                except Exception:
+                    pass
+
         return render_template(
             "project.html",
             dataset_key=dataset_key,
@@ -803,6 +831,7 @@ def create_app() -> Flask:
             registry=registry,
             eval_charts=eval_charts,
             cm_charts=cm_charts,
+            feature_importances=feature_importances,
         )
 
     return app

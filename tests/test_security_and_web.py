@@ -201,3 +201,36 @@ def test_search_cross_mission_and_eval_report_serving(client):
     assert client.get("/reports/eval/calibration_curves.png").status_code == 200
     assert client.get("/reports/cm/consensus_ensemble.png").status_code == 200
     assert client.get("/reports/eval/benchmark_summary.json").status_code == 404  # non-PNG blocked
+
+
+def test_observatory_ui_assets_deep_links_and_diagnostics(client):
+    # No dead parallax.js references anywhere
+    for route in ("/", "/manual", "/batch", "/search", "/project", "/about"):
+        html = client.get(route).get_data(as_text=True)
+        assert "parallax.js" not in html
+        assert "ui_core.js" in html
+        assert "glossary-drawer" in html
+
+    # /manual hydrates deep-link parameters from /search cleanly
+    deep = client.get("/manual?feature_orbital_period_days=2.4706&target_label=Kepler-1+b")
+    assert deep.status_code == 200
+    deep_html = deep.get_data(as_text=True)
+    assert "transit_physics.js" in deep_html
+    assert "transit_instrument.js" in deep_html
+    assert 'value="2.4706"' in deep_html
+
+    # /search spotlight embeds live transit instrument & link to /manual
+    sr = client.post("/search", data={"query": "Kepler-1 b", "dataset_key": "all", "models": ["CatBoost"]})
+    assert sr.status_code == 200
+    sr_html = sr.get_data(as_text=True)
+    assert "search-transit-instrument" in sr_html
+    assert "search-spotlight-features-json" in sr_html
+    assert "Muat &amp; Eksperimen Parameter di Manual Lab" in sr_html
+
+    # /project includes interactive feature importance & confusion matrix tabs
+    pr = client.get("/project")
+    assert pr.status_code == 200
+    pr_html = pr.get_data(as_text=True)
+    assert "project-fi-json" in pr_html
+    assert "data-cm-tab" in pr_html
+    assert "project_page.js" in pr_html
