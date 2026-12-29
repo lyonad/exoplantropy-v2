@@ -30,8 +30,10 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from common import (
+    CONFUSION_MATRICES_DIR,
+    FEATURE_IMPORTANCE_DIR,
+    METRICS_DIR,
     MODELS_DIR,
-    REPORTS_DIR,
     DataFrameSimpleImputer,
     Dataset,
     ensure_output_directories,
@@ -258,16 +260,16 @@ def main(cli_args: Iterable[str] | None = None) -> None:
     pipeline = build_pipeline(random_state=random_state)
     metrics = evaluate_model(pipeline, X_train, X_test, y_train, y_test, cv_splits=args.cv_splits)
 
-    model_suffix = "mlp_model"
+    model_slug = "mlp"
 
-    dump(pipeline, MODELS_DIR / f"{model_suffix}.joblib")
+    dump(pipeline, MODELS_DIR / f"{model_slug}.joblib")
 
-    metrics_output = REPORTS_DIR / f"{model_suffix}_metrics.json"
+    metrics_output = METRICS_DIR / f"{model_slug}.json"
     with metrics_output.open("w", encoding="utf-8") as fp:
         json.dump(metrics, fp, indent=2)
 
     y_pred = pipeline.predict(X_test)
-    save_confusion_matrix(y_test, y_pred, REPORTS_DIR / f"{model_suffix}_confusion_matrix.png")
+    save_confusion_matrix(y_test, y_pred, CONFUSION_MATRICES_DIR / f"{model_slug}.png")
 
     top_features = collect_feature_importance(
         pipeline,
@@ -277,7 +279,7 @@ def main(cli_args: Iterable[str] | None = None) -> None:
         top_n=args.top_features,
         random_state=random_state,
     )
-    top_features.to_csv(REPORTS_DIR / f"{model_suffix}_top_features.csv", index=False)
+    top_features.to_csv(FEATURE_IMPORTANCE_DIR / f"{model_slug}.csv", index=False)
 
     _, dataset_name = DATASET_LOADERS[dataset_key]
     print(f"{dataset_name} MLP training complete. Key metrics:")
@@ -285,7 +287,7 @@ def main(cli_args: Iterable[str] | None = None) -> None:
         print(f"  {metric}: {metrics[metric]:.4f}")
 
     print(f"Detailed metrics saved to {metrics_output}")
-    print(f"Model saved to {MODELS_DIR / f'{model_suffix}.joblib'}")
+    print(f"Model saved to {MODELS_DIR / f'{model_slug}.joblib'}")
 
 
 if __name__ == "__main__":  # pragma: no cover - CLI entry point

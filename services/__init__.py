@@ -1,1 +1,1 @@
-"""Service layer for ExoPlanTropy web applications."""
+"""Service layer for Exoplantropy-v2 web applications."""

@@ -1,19 +1,35 @@
-# exoplantropy
+# Exoplantropy-v2
 
-Machine-learning pipelines and a Flask dashboard for ranking exoplanet
-candidate observations from NASA's TESS, Kepler, and K2 catalogues.
+Machine-learning pipelines, data-processing notebooks, and a Flask web platform
+for classifying and ranking exoplanet candidates from NASA's **Kepler (KOI)**,
+**K2**, and **TESS (TOI)** catalogues.
 
 ## Highlights
 
-- Shared preprocessing utilities with balanced training splits for all three
-  missions.
-- Unified training entry points for Gradient Boosting, Random Forest, XGBoost,
-  LightGBM, CatBoost, and an MLP classifier. Each script exports a pipeline,
-  metrics JSON, and feature importance/inspection artefacts.
-- Flask web experience (`app.py`) for manual predictions, batch scoring,
-  AI-assisted insights, and custom retraining.
+- **Cross-mission unified dataset:** Combines 19,073 records from Kepler, K2,
+  and TESS into a harmonized 10-feature schema (`data/processed/combined_exoplanets.csv`).
+- **Seven trained ML models:** Unified CLI trainers and pre-trained pipelines
+  for **LightGBM**, **XGBoost**, **CatBoost**, **Random Forest**, **Gradient
+  Boosting**, **MLP**, and **Logistic Regression**, each exporting a serialized
+  pipeline (`models/`), metrics JSON, confusion matrix, and feature
+  importance/coefficient reports (`reports/`).
+- **Interactive Flask web app (`app.py`):** Supports manual single-target
+  scoring with a 2D transit orbit simulation, batch CSV prediction & export,
+  candidate ID search, and **Entropy** — an AI assistant powered by Gemini
+  function calling (including NASA Target Pixel File inspection via `lightkurve`).
 
-## Getting started
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10+ (verified on Python 3.13)
+- [Git LFS](https://git-lfs.com/) (required to download the `models/*.joblib`
+  artefacts when cloning the repository)
+- *(Optional)* Node.js / npm if rebuilding Tailwind CSS locally
+
+### Installation
 
 ```powershell
 python -m venv .venv
@@ -21,25 +37,103 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### Configure the Gemini API key
+> **Note for AI Assistant (`/ai`) features:**
+> The Gemini integration in `services/exoplanet_service.py` uses the
+> `google-genai` SDK (`from google import genai`) and optionally `lightkurve`
+> for the `plot_pixelfile` Target Pixel File tool. Install them if you want full
+> `/ai` functionality:
+>
+> ```powershell
+> pip install google-genai lightkurve
+> ```
 
-1. Copy `config/gemini.env.example` to `config/gemini.env`.
-2. Replace the placeholder value for `GEMINI_API_KEY`.
+### Environment Configuration
 
-The Flask app automatically reads this file (via `python-dotenv`). You can still
-override the key via regular environment variables if required.
+1. **Gemini API key (for `/ai`):**
+   - Copy `config/gemini.env.example` to `config/gemini.env`.
+   - Set `GEMINI_API_KEY` to your key from Google AI Studio.
+   - `services/exoplanet_service.py` loads `config/gemini.env` automatically via
+     `python-dotenv` (standard environment variables also work).
+2. **Optional Flask settings:**
+   - Copy `.env.example` to `.env` if you want to override `FLASK_SECRET_KEY`.
+   - Never commit `config/gemini.env` or `.env` (both secrets are excluded via
+     `.gitignore`).
 
-### Optional environment overrides
+---
 
-Create a local `.env` (based on `.env.example`) to provide additional Flask or
-debug settings. This file is no longer used for the Gemini key.
-
-## Training scripts
-
-Run any of the training modules to refresh models and reports:
+## Running the Web Application
 
 ```powershell
-.venv\Scripts\python.exe scripts/train_logreg.py
+.venv\Scripts\python.exe app.py
+```
+
+The Flask development server starts at `http://127.0.0.1:5000`.
+
+### Available Routes
+
+| Route | Method | Description |
+|---|---|---|
+| `/` | `GET` | Landing page, mission overview, and navigation to exploration modes |
+| `/manual` | `GET`, `POST` | Score custom values for the 10 standard features (pre-filled with dataset medians) and play a Canvas transit simulation |
+| `/batch` | `GET`, `POST` | Run multi-model predictions on the bundled catalogue or an uploaded CSV (set `top_k` to `0` for all rows) |
+| `/download/<token>` | `GET` | Download the combined CSV exported from the latest `/batch` run |
+| `/search` | `GET`, `POST` | Search candidates across identifier columns (`unified_id`, `stellar_id`, etc.) with prefix normalization |
+| `/ai` | `GET`, `POST` | **Entropy** AI assistant (`models/gemini-2.5-flash`) with function-calling tools (`search_exoplanet_candidates`, `get_top_candidate_predictions`, `get_model_performance_metrics`, `plot_pixelfile`) |
+| `/project` | `GET`, `POST` | Project overview page; backend `POST` handler supports retraining Random Forest, Gradient Boosting, or MLP with custom hyperparameters and optional extra CSV data |
+| `/about` | `GET` | Team Syntropy profiles, BRIN mentorship, and NASA/BRIN acknowledgements |
+
+---
+
+## Dataset Overview
+
+Raw NASA Exoplanet Archive exports (2 October 2025) are stored in `data/raw/`
+and unified via `notebooks/04_data_unification.ipynb`:
+
+| File | Scope | Rows |
+|---|---|---:|
+| `data/raw/kepler_koi.csv` | Kepler Objects of Interest (KOI) | 9,564 |
+| `data/raw/tess_toi.csv` | TESS Objects of Interest (TOI) | 7,703 |
+| `data/raw/k2_candidates.csv` | K2 Planets and Candidates (raw, multi-release) | 4,004 |
+| `data/processed/combined_exoplanets.csv` | Active unified dataset (Kepler 9,564 + TESS 7,703 + deduplicated K2 1,806) | 19,073 |
+| `data/processed/cleaned_exoplanets.csv` | Imputed variant generated by `04_data_unification.ipynb` (used in `05_model_experiments.ipynb`) | 19,072 |
+
+### Standardized 10 Model Features
+
+All models and uploaded CSV files expect these 10 numeric feature columns (full
+column definitions live in `data/schemas/combined_schema.txt`):
+
+1. `orbital_period_days` — Orbital period (days)
+2. `transit_duration_hr` — Transit duration (hours)
+3. `transit_depth_ppm` — Transit depth (parts per million)
+4. `planet_radius_rearth` — Planet radius ($R_\oplus$)
+5. `equilibrium_temp_k` — Planet equilibrium temperature (K)
+6. `insolation_flux_earth` — Insolation flux (Earth flux units)
+7. `stellar_teff_k` — Stellar effective temperature (K)
+8. `stellar_radius_rsun` — Stellar radius ($R_\odot$)
+9. `stellar_logg_cgs` — Stellar surface gravity ($\log g$, cgs)
+10. `magnitude` — Mission photometric magnitude (Kepler / TESS / K2)
+
+Metadata/identifier columns in the unified dataset: `unified_id`, `stellar_id`,
+`disposition` (`CONFIRMED`, `CANDIDATE`, `FALSE_POSITIVE`), and `mission`
+(`KEPLER`, `K2`, `TESS`).
+
+---
+
+## Models & Training
+
+### Running Trainers
+
+Train all 7 models sequentially:
+
+```powershell
+.venv\Scripts\python.exe scripts/train_all.py
+```
+
+Or run any individual trainer (each accepts `--test-size`, `--cv-splits`,
+`--random-state`, and where applicable `--top-features`):
+
+```powershell
+.venv\Scripts\python.exe scripts/train_logistic_regression.py
 .venv\Scripts\python.exe scripts/train_random_forest.py
 .venv\Scripts\python.exe scripts/train_gradient_boosting.py
 .venv\Scripts\python.exe scripts/train_xgboost.py
@@ -48,40 +142,102 @@ Run any of the training modules to refresh models and reports:
 .venv\Scripts\python.exe scripts/train_mlp.py
 ```
 
-Each trainer accepts optional CLI arguments for dataset selection and
-hyper-parameters. Generated artefacts are stored in `models/` and `reports/`.
+Each trainer exports its artefacts directly to:
+- `models/<model_slug>.joblib`
+- `reports/metrics/<model_slug>.json`
+- `reports/confusion_matrices/<model_slug>.png` *(tree/ensemble & MLP models)*
+- `reports/feature_importance/<model_slug>.csv`
 
-## Flask web interface
+### Current Evaluation Summary
 
-```powershell
-.venv\Scripts\python.exe app.py
+Snapshot from `reports/metrics/*.json` (80/20 stratified hold-out split on
+`combined_exoplanets.csv`, 5-fold CV recorded per JSON):
+
+| Model | Slug | Accuracy | Precision | Recall | F1 | ROC-AUC |
+|---|---|---:|---:|---:|---:|---:|
+| LightGBM | `lightgbm` | 0.8650 | 0.7032 | 0.7606 | 0.7308 | 0.9216 |
+| Random Forest | `random_forest` | 0.8655 | 0.7623 | 0.6420 | 0.6970 | 0.9161 |
+| XGBoost | `xgboost` | 0.8663 | 0.7738 | 0.6289 | 0.6939 | 0.9217 |
+| CatBoost | `catboost` | 0.8666 | 0.7847 | 0.6148 | 0.6894 | 0.9201 |
+| Gradient Boosting | `gradient_boosting` | 0.8401 | 0.7529 | 0.5005 | 0.6013 | 0.8859 |
+| MLP | `mlp` | 0.8273 | 0.6890 | 0.5158 | 0.5899 | 0.8667 |
+| Logistic Regression | `logistic_regression` | 0.6469 | 0.3888 | 0.8139 | 0.5262 | 0.7681 |
+
+---
+
+## Notebooks
+
+Exploration and modelling notebooks are ordered under `notebooks/`:
+
+1. `notebooks/01_eda_kepler.ipynb` — Kepler KOI exploratory analysis
+2. `notebooks/02_eda_k2.ipynb` — K2 deduplication, cleaning, and baseline RF experiment
+3. `notebooks/03_eda_tess.ipynb` — TESS TOI inspection
+4. `notebooks/04_data_unification.ipynb` — Cross-mission harmonization (`combined_exoplanets.csv`, `cleaned_exoplanets.csv`)
+5. `notebooks/05_model_experiments.ipynb` — Multi-model validation on `cleaned_exoplanets.csv` (`CONFIRMED` vs `FALSE_POSITIVE`)
+
+---
+
+## Repository Layout
+
+```text
+Exoplantropy-v2/
+├── app.py                        # Flask web application entry point
+├── common.py                     # Compatibility shim for unpickling models/*.joblib
+├── config/
+│   └── gemini.env.example        # Template for local config/gemini.env (gitignored)
+├── data/
+│   ├── raw/                      # Raw NASA catalogues (kepler_koi.csv, k2_candidates.csv, tess_toi.csv)
+│   ├── processed/                # Unified & cleaned datasets (combined_exoplanets.csv, cleaned_exoplanets.csv)
+│   └── schemas/                  # Column dictionaries for raw and combined datasets
+├── docs/
+│   ├── README.md                 # Architecture overview, CSV contracts & paper summaries
+│   ├── luz_2024_ensemble_ml_exoplanet_identification.pdf
+│   └── malik_2022_exoplanet_detection_ml.pdf
+├── models/                       # Pre-trained scikit-learn/GBDT pipelines (*.joblib via Git LFS)
+├── notebooks/                    # Ordered EDA, unification, and experiment notebooks
+├── reports/
+│   ├── metrics/                  # Evaluation metrics JSON per model
+│   ├── confusion_matrices/       # Confusion matrix heatmaps (PNG)
+│   └── feature_importance/       # Feature importances / coefficients (CSV)
+├── scripts/                      # Shared dataset loader (common.py) & 8 CLI trainers
+├── services/                     # Reusable ML inference, transit sim & Gemini tools
+├── static/
+│   ├── css/                      # styles.css (Tailwind input + custom starfield CSS)
+│   ├── img/                      # logo.png, starry_bg.png, partners/, samples/, team/
+│   └── js/                       # parallax.js
+├── templates/                    # Jinja2 HTML views (index, manual, batch, search, ai, project, about)
+├── .env.example                  # Optional Flask environment overrides
+├── .gitattributes                # Git LFS rule for models/*.joblib
+├── package.json                  # Optional Tailwind CSS build scripts
+├── tailwind.config.js            # Tailwind scan paths
+├── requirements.txt              # Core Python dependencies
+└── LICENSE                       # MIT License
 ```
 
-Key routes:
+---
 
-- `/manual` – score custom feature inputs and preview a transit simulation.
-- `/batch` – upload CSVs or use the bundled catalogues for bulk predictions
-  (set Top-K to `0` to list all rows).
-- `/ai` – send summarised model outputs to Gemini for a narrative explanation.
-- `/project` – retrain Random Forest, Gradient Boosting, or MLP pipelines with
-  custom hyper-parameters and optional extra labelled data.
+## Technical Notes
 
-## Repository layout
+- **Unpickle shim (`common.py`):** Existing `.joblib` pipelines reference
+  `common.DataFrameSimpleImputer` (from running scripts directly inside
+  `scripts/`). Keep root `common.py` in place unless all models are retrained
+  using `scripts.common`.
+- **Unified dataset loader:** `scripts/common.py` currently loads
+  `data/processed/combined_exoplanets.csv` across all three dataset keys
+  (`tess`, `kepler`, `k2`) and treats `CONFIRMED` as positive (`1`) and
+  `FALSE_POSITIVE`/`CANDIDATE` as `0`. See `docs/README.md` for architecture
+  details and data caveats.
+- **Tailwind CSS:** Templates currently load Tailwind via CDN alongside
+  `static/css/styles.css`. If you prefer a local Tailwind build, run
+  `npm install` and `npm run build` (which compiles to `static/css/output.css`).
 
-```
-config/                  # Local (ignored) Gemini credentials & template
-dokumen/                 # Reference papers
-models/, reports/        # Trained model pipelines and evaluation artefacts
-scripts/                 # Dataset loaders and unified trainer entry points
-services/                # Shared business logic used by Flask & CLIs
-tabular_data/            # Raw & unified NASA mission catalogues
-templates/, static/      # Flask UI
-*.ipynb                  # Data preparation and modelling notebooks
-```
+---
 
-## Notes
+## Acknowledgements & License
 
-- Ensure you have run the desired training scripts before starting the Flask
-  app so the expected artefacts exist.
-- Keep secrets out of version control—`config/gemini.env` is ignored by
-  default.
+Created by **Team Syntropy** (Universitas Negeri Semarang & Universitas Bina
+Nusantara) with mentorship from **BRIN** (National Research and Innovation
+Agency) and open data from **NASA's Exoplanet Archive** (Kepler, K2, and TESS).
+
+See `docs/README.md` for the referenced scientific literature and [LICENSE](LICENSE)
+for MIT license terms.

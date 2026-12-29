@@ -1,4 +1,4 @@
-"""Train Logistic Regression model for all datasets."""
+"""Unified Logistic Regression trainer for the TESS, Kepler, and K2 catalogues."""
 from __future__ import annotations
 
 import argparse
@@ -26,8 +26,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from common import (
+    FEATURE_IMPORTANCE_DIR,
+    METRICS_DIR,
     MODELS_DIR,
-    REPORTS_DIR,
     DataFrameSimpleImputer,
     Dataset,
     ensure_output_directories,
@@ -140,14 +141,14 @@ def train_model(
     )
     
     # Save model
-    model_filename = "logreg_model.joblib"
+    model_filename = "logistic_regression.joblib"
     model_path = MODELS_DIR / model_filename
     dump(pipeline, model_path)
     print(f"Model saved to {model_path}")
     
     # Save metrics
-    metrics_filename = "logreg_model_metrics.json"
-    metrics_path = REPORTS_DIR / metrics_filename
+    metrics_filename = "logistic_regression.json"
+    metrics_path = METRICS_DIR / metrics_filename
     with metrics_path.open("w", encoding="utf-8") as fp:
         json.dump(metrics, fp, indent=2)
     print(f"Detailed metrics saved to {metrics_path}")
@@ -165,7 +166,7 @@ def train_model(
             }
         ).sort_values("abs_coefficient", ascending=False)
         
-        coeff_path = REPORTS_DIR / "logreg_model_coefficients.csv"
+        coeff_path = FEATURE_IMPORTANCE_DIR / "logistic_regression.csv"
         coeff_df.to_csv(coeff_path, index=False)
         print(f"Feature coefficients saved to {coeff_path}")
 

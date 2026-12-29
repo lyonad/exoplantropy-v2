@@ -1,3 +1,10 @@
+"""Flask web application for Exoplantropy-v2.
+
+Exposes routes for manual scoring & transit simulation (`/manual`), batch CSV
+predictions & export (`/batch`, `/download/<token>`), candidate search
+(`/search`), Gemini AI assistance (`/ai`), custom model retraining (`/project`),
+and project/team information (`/`, `/about`).
+"""
 from __future__ import annotations
 
 import io
@@ -49,37 +56,37 @@ TEAM_MEMBERS: List[Dict[str, str]] = [
     {
         "name": "Muhammad Khoirul Ihsan",
         "role": "Universitas Negeri Semarang",
-        "photo": "img/team/member1.jpg",
+        "photo": "img/team/member_1.jpg",
         "linkedin": "https://www.linkedin.com/in/Khoirul-ihsan-syntropy/",
     },
     {
         "name": "Riski Yuniar Pratama",
         "role": "Universitas Negeri Semarang",
-        "photo": "img/team/member2.jpg",
+        "photo": "img/team/member_2.jpg",
         "linkedin": "https://www.linkedin.com/in/riski-yuniar-a08851184/",
     },
     {
         "name": "Lyon Ambrosio Djuanda",
         "role": "Universitas Negeri Semarang",
-        "photo": "img/team/member3.jpg",
+        "photo": "img/team/member_3.jpg",
         "linkedin": "https://www.linkedin.com/in/lyon-ambrosio-djuanda-567298287/",
     },
     {
         "name": "Fikri Achmad Fadilah",
         "role": "Universitas Negeri Semarang",
-        "photo": "img/team/member4.jpg",
+        "photo": "img/team/member_4.jpg",
         "linkedin": "https://www.linkedin.com/in/fikri-achmad-fadilah-7659b22bb/",
     },
     {
         "name": "Sayyid Muhammad Muslim As'ad Sunarko",
         "role": "Universitas Bina Nusantara",
-        "photo": "img/team/member5.jpg",
+        "photo": "img/team/member_5.jpg",
         "linkedin": "https://www.linkedin.com/in/sayyid-muhammad/",
     },
     {
         "name": "Muhammad Dany Hidayat",
         "role": "Universitas Negeri Semarang",
-        "photo": "img/team/member6.jpg",
+        "photo": "img/team/member_6.jpg",
         "linkedin": "https://www.linkedin.com/in/muhammad-dany-hidayat-740091385/",
     },
 ]
@@ -90,7 +97,7 @@ SUPERVISORS: List[Dict[str, str]] = [
         "name": "BRIN",
         "title": "Supervising Mentor",
         "intro": "BRIN has been instrumental in guiding our research direction and providing valuable insights into exoplanet studies.",
-        "photo": "img/team/supervisor1.webp",
+        "photo": "img/partners/supervisor_brin.webp",
         "linkedin": "https://www.linkedin.com/in/supervisor",
     }
 ]
@@ -99,14 +106,14 @@ SUPERVISORS: List[Dict[str, str]] = [
 THANKS_TO: List[Dict[str, str]] = [
     {
         "name": "BRIN",
-        "photo": "img/team/brin.jpg",
+        "photo": "img/partners/brin.jpg",
         "link": "https://www.brin.go.id/",
         "caption": "National Research and Innovation Agency",
         "thanks": "thanks to Mr. Thomas djamaludin and Mr. Immanuel Sungging Mumpuni for the insight about the exoplanet data"
     },
     {
         "name": "NASA",
-        "photo": "img/team/nasa.jpg",
+        "photo": "img/partners/nasa.jpg",
         "link": "https://www.nasa.gov/",
         "caption": "National Aeronautics and Space Administration",
         "thanks": "thanks to Mr. Irwan Prabowo on the insight about how to deliver the data to the user"

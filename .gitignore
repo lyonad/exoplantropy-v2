@@ -15,6 +15,7 @@ Thumbs.db
 .vscode/
 
 # Local configuration secrets
+.env
 config/*.env
 
 # Notebooks checkpoints

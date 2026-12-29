@@ -50,6 +50,9 @@ import matplotlib.pyplot as plt
 
 
 from scripts.common import (  # noqa: E402 - loaded after sys.path adjustments in callers
+    CONFUSION_MATRICES_DIR,
+    FEATURE_IMPORTANCE_DIR,
+    METRICS_DIR,
     MODELS_DIR,
     REPORTS_DIR,
     DataFrameSimpleImputer,
@@ -69,13 +72,13 @@ DATASET_CONFIG: Dict[str, Dict[str, object]] = {
         "label": "TESS catalogue (Bundled)",
         "loader": load_tess_dataset,
         "model_files": {
-            "CatBoost": "catboost_model.joblib",
-            "Gradient Boosting": "gradient_boosting_model.joblib",
-            "LightGBM": "lightgbm_model.joblib",
-            "Logistic Regression": "logreg_model.joblib",
-            "MLP": "mlp_model.joblib",
-            "Random Forest": "random_forest_model.joblib",
-            "XGBoost": "xgboost_model.joblib",
+            "CatBoost": "catboost.joblib",
+            "Gradient Boosting": "gradient_boosting.joblib",
+            "LightGBM": "lightgbm.joblib",
+            "Logistic Regression": "logistic_regression.joblib",
+            "MLP": "mlp.joblib",
+            "Random Forest": "random_forest.joblib",
+            "XGBoost": "xgboost.joblib",
         },
         "default_models": (
             "LightGBM",
@@ -98,13 +101,13 @@ DATASET_CONFIG: Dict[str, Dict[str, object]] = {
         "label": "Kepler KOI catalogue (Bundled)",
         "loader": load_kepler_dataset,
         "model_files": {
-            "CatBoost": "catboost_model.joblib",
-            "Gradient Boosting": "gradient_boosting_model.joblib",
-            "LightGBM": "lightgbm_model.joblib",
-            "Logistic Regression": "logreg_model.joblib",
-            "MLP": "mlp_model.joblib",
-            "Random Forest": "random_forest_model.joblib",
-            "XGBoost": "xgboost_model.joblib",
+            "CatBoost": "catboost.joblib",
+            "Gradient Boosting": "gradient_boosting.joblib",
+            "LightGBM": "lightgbm.joblib",
+            "Logistic Regression": "logistic_regression.joblib",
+            "MLP": "mlp.joblib",
+            "Random Forest": "random_forest.joblib",
+            "XGBoost": "xgboost.joblib",
         },
         "default_models": (
             "LightGBM",
@@ -127,13 +130,13 @@ DATASET_CONFIG: Dict[str, Dict[str, object]] = {
         "label": "K2 planet candidate catalogue (Bundled)",
         "loader": load_k2_dataset,
         "model_files": {
-            "CatBoost": "catboost_model.joblib",
-            "Gradient Boosting": "gradient_boosting_model.joblib",
-            "LightGBM": "lightgbm_model.joblib",
-            "Logistic Regression": "logreg_model.joblib",
-            "MLP": "mlp_model.joblib",
-            "Random Forest": "random_forest_model.joblib",
-            "XGBoost": "xgboost_model.joblib",
+            "CatBoost": "catboost.joblib",
+            "Gradient Boosting": "gradient_boosting.joblib",
+            "LightGBM": "lightgbm.joblib",
+            "Logistic Regression": "logistic_regression.joblib",
+            "MLP": "mlp.joblib",
+            "Random Forest": "random_forest.joblib",
+            "XGBoost": "xgboost.joblib",
         },
         "default_models": (
             "LightGBM",
@@ -157,7 +160,7 @@ DATASET_CONFIG: Dict[str, Dict[str, object]] = {
 DATASET_LABEL_TO_KEY = {cfg["label"]: key for key, cfg in DATASET_CONFIG.items()}
 DATASET_LABELS = [cfg["label"] for cfg in DATASET_CONFIG.values()]
 
-# Standard feature list from combined_all.csv (10 features)
+# Standard feature list from combined_exoplanets.csv (10 features)
 STANDARD_FEATURE_ORDER = (
     "orbital_period_days",
     "transit_duration_hr",
@@ -235,7 +238,7 @@ class MissingModelArtifact(Exception):
 def metrics_filename_for_model(model_filename: str) -> str:
     """Return the expected metrics filename for a given model artefact."""
     stem = Path(model_filename).stem
-    return f"{stem}_metrics.json"
+    return f"{stem}.json"
 
 
 @lru_cache(maxsize=None)
@@ -331,7 +334,7 @@ def load_metrics_for_models(
         filename = model_files.get(name)
         if not filename:
             continue
-        metrics_path = REPORTS_DIR / metrics_filename_for_model(filename)
+        metrics_path = METRICS_DIR / metrics_filename_for_model(filename)
         if not metrics_path.exists():
             missing.append((name, metrics_path))
             continue
@@ -804,10 +807,12 @@ def save_trained_model(
 ) -> None:
     """Persist a trained pipeline and associated reports to disk."""
 
+    ensure_output_directories()
+
     model_path = MODELS_DIR / target_filename
     dump(pipeline, model_path)
 
-    metrics_path = REPORTS_DIR / metrics_filename_for_model(target_filename)
+    metrics_path = METRICS_DIR / metrics_filename_for_model(target_filename)
     with metrics_path.open("w", encoding="utf-8") as fp:
         json.dump(metrics, fp, indent=2)
 
@@ -825,7 +830,7 @@ def save_trained_model(
             }
         ).sort_values("abs_coefficient", ascending=False)
         coeff_df.head(20).to_csv(
-            REPORTS_DIR / f"{artifact_stem}_top_coefficients.csv",
+            FEATURE_IMPORTANCE_DIR / f"{artifact_stem}.csv",
             index=False,
         )
     elif hasattr(model, "feature_importances_"):
@@ -837,7 +842,7 @@ def save_trained_model(
             }
         ).sort_values("importance", ascending=False)
         importance_df.head(20).to_csv(
-            REPORTS_DIR / f"{artifact_stem}_top_features.csv",
+            FEATURE_IMPORTANCE_DIR / f"{artifact_stem}.csv",
             index=False,
         )
 
@@ -1316,8 +1321,11 @@ def dataset_feature_statistics(dataset_key: str) -> pd.DataFrame:
 
 
 def ensure_output_directories() -> None:
-    REPORTS_DIR.mkdir(exist_ok=True)
-    MODELS_DIR.mkdir(exist_ok=True)
+    MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    METRICS_DIR.mkdir(parents=True, exist_ok=True)
+    CONFUSION_MATRICES_DIR.mkdir(parents=True, exist_ok=True)
+    FEATURE_IMPORTANCE_DIR.mkdir(parents=True, exist_ok=True)
 
 
 __all__ = [

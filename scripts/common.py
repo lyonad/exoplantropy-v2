@@ -1,4 +1,4 @@
-"""Shared utilities for training exoplanet models from combined dataset."""
+"""Shared dataset loaders, paths, and preprocessing utilities for Exoplantropy-v2."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -9,17 +9,23 @@ import pandas as pd
 from sklearn.impute import SimpleImputer
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = PROJECT_ROOT / "tabular_data" / "combined_all.csv"
+DATA_DIR = PROJECT_ROOT / "data"
+RAW_DATA_DIR = DATA_DIR / "raw"
+PROCESSED_DATA_DIR = DATA_DIR / "processed"
+DATA_PATH = PROCESSED_DATA_DIR / "combined_exoplanets.csv"
 TESS_DATA_PATH = DATA_PATH
 KEPLER_DATA_PATH = DATA_PATH
 K2_DATA_PATH = DATA_PATH
 REPORTS_DIR = PROJECT_ROOT / "reports"
+METRICS_DIR = REPORTS_DIR / "metrics"
+CONFUSION_MATRICES_DIR = REPORTS_DIR / "confusion_matrices"
+FEATURE_IMPORTANCE_DIR = REPORTS_DIR / "feature_importance"
 MODELS_DIR = PROJECT_ROOT / "models"
 
-# Identifier columns from combined_all.csv
+# Identifier columns from combined_exoplanets.csv
 IDENTIFIER_COLUMNS = ("unified_id", "stellar_id", "disposition", "mission")
 
-# Standard features from combined_all.csv (10 features used for training)
+# Standard features from combined_exoplanets.csv (10 features used for training)
 STANDARD_FEATURES = (
     "orbital_period_days",
     "transit_duration_hr",
@@ -144,5 +150,8 @@ def load_k2_dataset(
 
 def ensure_output_directories() -> None:
     """Create directories for models and reports if they do not already exist."""
-    REPORTS_DIR.mkdir(exist_ok=True)
-    MODELS_DIR.mkdir(exist_ok=True)
+    MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    METRICS_DIR.mkdir(parents=True, exist_ok=True)
+    CONFUSION_MATRICES_DIR.mkdir(parents=True, exist_ok=True)
+    FEATURE_IMPORTANCE_DIR.mkdir(parents=True, exist_ok=True)
