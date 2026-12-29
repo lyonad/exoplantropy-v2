@@ -79,7 +79,7 @@
         header.appendChild(valEl);
 
         const track = document.createElement("div");
-        track.className = "w-full h-2 bg-[#061022] rounded-full overflow-hidden";
+        track.className = "w-full h-2 bg-[#040812] rounded-full overflow-hidden";
         const bar = document.createElement("div");
         bar.className = isPhys
           ? "h-full rounded-full bg-[#dfb255]"
@@ -97,9 +97,9 @@
       btn.addEventListener("click", () => {
         const slug = btn.getAttribute("data-fi-tab");
         tabs.forEach((t) => {
-          t.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0d1e3b] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors";
+          t.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors";
         });
-        btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#18325d] text-[#dfb255] border border-[#dfb255]/55 transition-colors";
+        btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#15284c] text-[#dfb255] border border-[#dfb255]/55 transition-colors";
         renderModel(slug);
       });
     });
@@ -122,9 +122,9 @@
         if (src) img.src = src;
         if (caption && label) caption.textContent = label;
         tabs.forEach((t) => {
-          t.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0d1e3b] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors";
+          t.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors";
         });
-        btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#18325d] text-[#dfb255] border border-[#dfb255]/55 transition-colors";
+        btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#15284c] text-[#dfb255] border border-[#dfb255]/55 transition-colors";
       });
     });
   }

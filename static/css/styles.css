@@ -8,12 +8,12 @@
 :root {
   color-scheme: dark;
 
-  /* Architectural Deep-Blue Elevation Ladder */
-  --bg-abyss: #061022;
-  --bg-canvas: #08152b;
-  --bg-surface-1: #0d1e3b;
-  --bg-surface-2: #12274a;
-  --bg-surface-3: #18325d;
+  /* Architectural Deep Nocturnal Midnight-Blue Elevation Ladder */
+  --bg-abyss: #040812;
+  --bg-canvas: #060c1a;
+  --bg-surface-1: #0a1428;
+  --bg-surface-2: #0f1d38;
+  --bg-surface-3: #15284c;
 
   /* Structural Rules — quiet, never glowing */
   --rule-subtle: rgba(148, 184, 232, 0.14);
@@ -47,8 +47,8 @@ body {
   font-family: var(--font-sans);
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
-  /* Pure atmospheric deep-blue zenith-to-abyss gradient — zero floating neon blobs */
-  background-image: linear-gradient(180deg, #0b1c38 0%, #08152b 44%, #061022 100%);
+  /* Pure nocturnal deep-blue zenith-to-abyss gradient — zero floating neon blobs */
+  background-image: linear-gradient(180deg, #081124 0%, #060c1a 46%, #040812 100%);
   background-attachment: fixed;
   min-height: 100vh;
   line-height: 1.64;
@@ -173,7 +173,7 @@ table td, table th {
 }
 
 .obs-ledger-row:hover {
-  background-color: rgba(18, 39, 74, 0.55);
+  background-color: rgba(15, 29, 56, 0.62);
 }
 
 /* Specimen & Preset Selectors */

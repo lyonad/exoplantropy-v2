@@ -22,7 +22,7 @@
     return num.toFixed(digits !== undefined ? digits : 2);
   }
 
-  const SEG_ON = "px-3 py-1.5 rounded-md text-xs font-semibold bg-[#18325d] text-[#dfb255] transition-colors";
+  const SEG_ON = "px-3 py-1.5 rounded-md text-xs font-semibold bg-[#15284c] text-[#dfb255] transition-colors";
   const SEG_OFF = "px-3 py-1.5 rounded-md text-xs font-medium text-[#829ab8] hover:text-[#eef3fa] transition-colors";
   const DEFAULT_TILT = 7;
 
@@ -100,7 +100,7 @@
       this.root.innerHTML = `
         <div class="space-y-3.5">
           <!-- ============ Semi-3D stage ============ -->
-          <section data-role="stage-shell" class="relative overflow-hidden rounded-2xl bg-[#061022] border border-[#94b8e8]/15 shadow-[0_32px_72px_-44px_rgba(2,8,20,0.95)]">
+          <section data-role="stage-shell" class="relative overflow-hidden rounded-2xl bg-[#040812] border border-[#94b8e8]/15 shadow-[0_32px_72px_-44px_rgba(2,8,20,0.95)]">
             <canvas
               data-role="stage-canvas"
               class="block w-full cursor-grab select-none"
@@ -109,7 +109,7 @@
               aria-label="Panggung semi 3D: bintang induk, planet, dan orbit transit. Geser horizontal untuk menggerakkan planet."
             ></canvas>
 
-            <div data-role="hud-top" class="pointer-events-none absolute inset-x-0 top-0 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4 px-4 sm:px-5 pt-3.5 pb-8 bg-gradient-to-b from-[#061022]/90 via-[#061022]/45 to-transparent">
+            <div data-role="hud-top" class="pointer-events-none absolute inset-x-0 top-0 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4 px-4 sm:px-5 pt-3.5 pb-8 bg-gradient-to-b from-[#040812]/90 via-[#040812]/45 to-transparent">
               <div class="min-w-0 max-w-full sm:max-w-[60%]">
                 <p class="text-[10.5px] font-mono uppercase tracking-[0.13em] text-[#829ab8]">
                   <span class="text-[#dfb255]">Instrumen Observatorium</span>
@@ -124,7 +124,7 @@
               </div>
             </div>
 
-            <div data-role="hud-bottom" class="pointer-events-none relative px-4 sm:px-5 pt-3 pb-3.5 md:absolute md:inset-x-0 md:bottom-0 md:pt-10 md:bg-gradient-to-t md:from-[#061022]/95 md:via-[#061022]/65 to-transparent">
+            <div data-role="hud-bottom" class="pointer-events-none relative px-4 sm:px-5 pt-3 pb-3.5 md:absolute md:inset-x-0 md:bottom-0 md:pt-10 md:bg-gradient-to-t md:from-[#040812]/95 md:via-[#040812]/65 to-transparent">
               <dl class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-3 sm:gap-x-4 xl:gap-x-5 gap-y-3">
                 ${anchor("tel-period", "Periode")}
                 ${anchor("tel-dur", "Durasi / T<sub>max</sub>")}
@@ -139,7 +139,7 @@
           <div data-role="notices" class="hidden space-y-2 px-1"></div>
 
           <!-- ============ Wide synthetic light curve ============ -->
-          <section data-role="curve-shell" class="relative overflow-hidden rounded-2xl bg-[#071327] border border-[#94b8e8]/15">
+          <section data-role="curve-shell" class="relative overflow-hidden rounded-2xl bg-[#050b17] border border-[#94b8e8]/15">
             <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 sm:px-5 pt-3.5">
               <h4 class="text-sm font-semibold text-[#eef3fa]">Kurva Cahaya Sintetis</h4>
               <div data-role="curve-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-[#829ab8]">
@@ -161,12 +161,12 @@
             ></canvas>
             <div
               data-role="curve-tooltip"
-              class="pointer-events-none hidden absolute z-20 min-w-[184px] space-y-1 rounded-xl bg-[#08152b]/95 px-3.5 py-3 text-[11.5px] font-mono text-[#eef3fa] shadow-2xl border border-[#94b8e8]/25"
+              class="pointer-events-none hidden absolute z-20 min-w-[184px] space-y-1 rounded-xl bg-[#060c1a]/95 px-3.5 py-3 text-[11.5px] font-mono text-[#eef3fa] shadow-2xl border border-[#94b8e8]/25"
             ></div>
           </section>
 
           <!-- ============ Unified playback dock ============ -->
-          <section class="rounded-2xl bg-[#0d1e3b] border border-[#94b8e8]/15 px-4 sm:px-6 py-4 space-y-4">
+          <section class="rounded-2xl bg-[#0a1428] border border-[#94b8e8]/15 px-4 sm:px-6 py-4 space-y-4">
             <div class="flex items-center gap-3 sm:gap-4">
               <span class="text-xs font-mono text-[#829ab8] shrink-0">Fase &phi;</span>
               <input data-role="phase-slider" type="range" min="-1000" max="1000" value="0" aria-label="Geser fase orbit transit" class="obs-slider w-full" />
@@ -178,7 +178,7 @@
                 <p class="obs-eyebrow text-[#829ab8] mb-2.5">Waktu</p>
                 <div class="flex flex-wrap items-center gap-x-2.5 gap-y-2.5">
                   <button data-role="btn-play" type="button" class="obs-btn-primary h-9 min-w-[5rem] rounded-lg px-4 text-xs" aria-pressed="false">Jeda</button>
-                  <div class="inline-flex rounded-lg bg-[#061022] border border-[#94b8e8]/15 p-0.5">
+                  <div class="inline-flex rounded-lg bg-[#040812] border border-[#94b8e8]/15 p-0.5">
                     <button data-role="btn-t1" type="button" class="${SEG_OFF}" title="Loncat ke T1 (awal ingress)">T₁</button>
                     <button data-role="btn-t0" type="button" class="${SEG_OFF}" title="Loncat ke T0 (tengah transit)">T₀ Tengah</button>
                     <button data-role="btn-t4" type="button" class="${SEG_OFF}" title="Loncat ke T4 (akhir egress)">T₄</button>
@@ -199,17 +199,17 @@
               <div class="pt-4 border-t border-[#94b8e8]/15 2xl:pt-0 2xl:border-t-0 2xl:border-l 2xl:pl-8">
                 <p class="obs-eyebrow text-[#829ab8] mb-2.5">Tampilan</p>
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-2.5">
-                  <div class="inline-flex rounded-lg bg-[#061022] border border-[#94b8e8]/15 p-0.5" role="group" aria-label="Jendela fase">
+                  <div class="inline-flex rounded-lg bg-[#040812] border border-[#94b8e8]/15 p-0.5" role="group" aria-label="Jendela fase">
                     <button data-role="btn-view-zoom" type="button" class="${SEG_ON}" aria-pressed="true">Zoom Transit</button>
                     <button data-role="btn-view-full" type="button" class="${SEG_OFF}" aria-pressed="false">Fase Penuh</button>
                   </div>
-                  <div class="inline-flex rounded-lg bg-[#061022] border border-[#94b8e8]/15 p-0.5" role="group" aria-label="Skala planet">
+                  <div class="inline-flex rounded-lg bg-[#040812] border border-[#94b8e8]/15 p-0.5" role="group" aria-label="Skala planet">
                     <button data-role="btn-scale-enh" type="button" class="${SEG_ON}" aria-pressed="true">Skala Jelas</button>
                     <button data-role="btn-scale-true" type="button" class="${SEG_OFF}" aria-pressed="false">Skala 1:1</button>
                   </div>
                   <label class="inline-flex cursor-pointer items-center gap-2.5 text-xs text-[#b4c6de] hover:text-[#eef3fa]">
                     <input data-role="chk-noise" type="checkbox" class="peer sr-only" />
-                    <span class="relative h-5 w-9 rounded-full bg-[#152c54] transition peer-checked:bg-[#dfb255]/75 peer-focus-visible:ring-2 peer-focus-visible:ring-[#dfb255]/70 after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-[#eef3fa] after:transition-transform after:content-[''] peer-checked:after:translate-x-4"></span>
+                    <span class="relative h-5 w-9 rounded-full bg-[#0f1d38] transition peer-checked:bg-[#dfb255]/75 peer-focus-visible:ring-2 peer-focus-visible:ring-[#dfb255]/70 after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-[#eef3fa] after:transition-transform after:content-[''] peer-checked:after:translate-x-4"></span>
                     <span>Noise Sintetis</span>
                   </label>
                 </div>

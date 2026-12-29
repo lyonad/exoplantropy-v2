@@ -128,7 +128,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // Architectural abyssal blue curve bed
-      ctx.fillStyle = "#071327";
+      ctx.fillStyle = "#050b17";
       ctx.fillRect(0, 0, w, h);
 
       const padL = 16;
@@ -208,7 +208,7 @@
         ctx.beginPath();
         ctx.arc(mx, my, 4, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = "#061022";
+        ctx.strokeStyle = "#040812";
         ctx.lineWidth = 1.5;
         ctx.stroke();
       }

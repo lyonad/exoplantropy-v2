@@ -505,12 +505,12 @@
       const px = this.par.x;
       const py = this.par.y;
       const bg = ctx.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0, "#061022");
-      bg.addColorStop(1, "#0a1a35");
+      bg.addColorStop(0, "#040812");
+      bg.addColorStop(1, "#071022");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      const neb = mix3([26, 56, 108], this.tint, 0.16);
+      const neb = mix3([22, 44, 88], this.tint, 0.16);
       const blob = (x, y, r, col, a) => {
         const g = ctx.createRadialGradient(x, y, 0, x, y, r);
         g.addColorStop(0, rgba(col, a));
@@ -519,9 +519,9 @@
         ctx.fillStyle = g;
         ctx.fillRect(x - r, y - r, r * 2, r * 2);
       };
-      blob(0.22 * w + px * 10, 0.32 * h + py * 6, 0.56 * w, neb, 0.09);
-      blob(0.82 * w + px * 14, 0.72 * h + py * 8, 0.48 * w, mix3(neb, [22, 48, 92], 0.5), 0.075);
-      blob(0.55 * w + px * 7, 0.08 * h + py * 4, 0.42 * w, neb, 0.05);
+      blob(0.22 * w + px * 10, 0.32 * h + py * 6, 0.56 * w, neb, 0.08);
+      blob(0.82 * w + px * 14, 0.72 * h + py * 8, 0.48 * w, mix3(neb, [16, 34, 70], 0.5), 0.065);
+      blob(0.55 * w + px * 7, 0.08 * h + py * 4, 0.42 * w, neb, 0.045);
 
       // Faint dust lane
       ctx.save();
@@ -553,8 +553,8 @@
     _drawVignette(ctx) {
       const { w, h } = this;
       const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.44, w / 2, h / 2, Math.max(w, h) * 0.8);
-      g.addColorStop(0, "rgba(6,16,34,0)");
-      g.addColorStop(1, "rgba(6,16,34,0.56)");
+      g.addColorStop(0, "rgba(4,8,18,0)");
+      g.addColorStop(1, "rgba(4,8,18,0.62)");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
     }

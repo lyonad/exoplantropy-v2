@@ -50,7 +50,7 @@
   <!-- Pembimbing Riset: Transparent White BRIN Emblem Breathing Freely on Elevated Deep-Blue Plane -->
   <section class="mt-16 lg:mt-20">
     {% for supervisor in supervisors %}
-    <div class="rounded-2xl bg-[#0d1e3b] border border-[#94b8e8]/15 px-7 py-10 sm:px-12 sm:py-12 grid gap-8 lg:gap-12 lg:grid-cols-12 items-center">
+    <div class="rounded-2xl bg-[#0a1428] border border-[#94b8e8]/15 px-7 py-10 sm:px-12 sm:py-12 grid gap-8 lg:gap-12 lg:grid-cols-12 items-center">
       <div class="lg:col-span-4 flex items-center justify-start lg:justify-center">
         {% if supervisor.photo %}
         <a href="{{ supervisor.linkedin }}" target="_blank" rel="noopener noreferrer" class="group inline-block">
@@ -95,7 +95,7 @@
           href="{{ supporter.link }}"
           target="_blank"
           rel="noopener noreferrer"
-          class="block w-full aspect-video overflow-hidden rounded-xl bg-[#061022] border border-[#94b8e8]/15 shadow-[0_24px_56px_-34px_rgba(2,8,20,0.9)]"
+          class="block w-full aspect-video overflow-hidden rounded-xl bg-[#040812] border border-[#94b8e8]/15 shadow-[0_24px_56px_-34px_rgba(2,8,20,0.9)]"
         >
           <img
             src="{{ url_for('static', filename=supporter.photo) }}"
@@ -138,8 +138,8 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
       {% for member in team_members %}
-      <article class="rounded-xl bg-[#0d1e3b] hover:bg-[#12274a] border border-[#94b8e8]/15 p-6 flex items-start gap-5 transition-colors h-full">
-        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-1 ring-[#94b8e8]/25 bg-[#061022] shrink-0">
+      <article class="rounded-xl bg-[#0a1428] hover:bg-[#0f1d38] border border-[#94b8e8]/15 p-6 flex items-start gap-5 transition-colors h-full">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-1 ring-[#94b8e8]/25 bg-[#040812] shrink-0">
           <img
             src="{{ url_for('static', filename=member.photo) }}"
             alt="{{ member.name }}"

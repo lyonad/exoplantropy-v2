@@ -99,7 +99,7 @@
             data-val-brier="{{ ens.brier_score }}"
             data-val-ece="{{ ens.ece }}"
             data-val-lomo="0"
-            class="bg-[#12274a] text-[#eef3fa] font-semibold"
+            class="bg-[#0f1d38] text-[#eef3fa] font-semibold"
           >
             <td class="px-3 py-3.5 font-sans">{{ ens.model_name }}</td>
             <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(ens.accuracy) }}</td>
@@ -184,7 +184,7 @@
         <button
           type="button"
           data-fi-tab="{{ slug }}"
-          class="px-3 py-1.5 rounded-lg text-xs {% if loop.first %}font-semibold bg-[#18325d] text-[#dfb255] border border-[#dfb255]/55{% else %}font-medium bg-[#0d1e3b] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa]{% endif %} transition-colors"
+          class="px-3 py-1.5 rounded-lg text-xs {% if loop.first %}font-semibold bg-[#15284c] text-[#dfb255] border border-[#dfb255]/55{% else %}font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa]{% endif %} transition-colors"
         >
           {{ label }}
         </button>
@@ -212,7 +212,7 @@
           data-cm-tab="{{ cm.slug }}"
           data-cm-src="{{ url_for('serve_confusion_matrix', filename=cm.file) }}"
           data-cm-label="{{ cm.name }}"
-          class="px-3 py-1.5 rounded-lg text-xs {% if loop.first %}font-semibold bg-[#18325d] text-[#dfb255] border border-[#dfb255]/55{% else %}font-medium bg-[#0d1e3b] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa]{% endif %} transition-colors"
+          class="px-3 py-1.5 rounded-lg text-xs {% if loop.first %}font-semibold bg-[#15284c] text-[#dfb255] border border-[#dfb255]/55{% else %}font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa]{% endif %} transition-colors"
         >
           {{ cm.name }}
         </button>
