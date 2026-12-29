@@ -2,57 +2,57 @@
 {% block title %}Models, Benchmarks &amp; Retraining Lab — ExoPlanTropy{% endblock %}
 
 {% block content %}
-<div class="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
+<div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
   <!-- Header -->
-  <header class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 pb-8 border-b border-slate-800/75">
+  <header class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-8 border-b border-white/[0.08]">
     <div>
-      <p class="text-xs font-mono text-slate-400 mb-3">
+      <p class="text-xs sm:text-[13px] font-mono text-slate-400 mb-3">
         <a href="/" class="hover:text-white transition">Home</a>
         <span class="mx-2 text-slate-600">/</span>
         <span class="text-sky-300">Models &amp; Evaluation</span>
       </p>
-      <h1 class="text-3xl sm:text-4xl font-bold text-white font-display-hero">
+      <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-white font-display-hero">
         Model Card, Diagnostics &amp; Retraining Lab
       </h1>
       <p class="obs-prose text-slate-300 mt-3 text-sm sm:text-base">
-        Audit performa terverifikasi 7 algoritma + <strong class="text-white font-medium">Consensus Ensemble</strong> menggunakan split bebas kebocoran bintang induk (<code class="text-slate-200">StratifiedGroupKFold</code>), uji lintas misi (<em>Leave-One-Mission-Out</em>), penjelajah <em>feature importance</em>, dan lab pelatihan ulang.
+        Audit performa terverifikasi 7 algoritma + <strong class="text-white font-medium">Consensus Ensemble</strong> dengan split bebas kebocoran bintang induk (<code class="text-slate-200">StratifiedGroupKFold</code>), uji lintas misi (<em>Leave-One-Mission-Out</em>), penjelajah <em>feature importance</em>, serta lab pelatihan ulang kustom.
       </p>
     </div>
     <button
       type="button"
       data-open-glossary
-      class="self-start md:self-auto px-4 py-2 rounded-lg text-xs font-medium text-sky-200 border border-slate-800 hover:border-slate-600 hover:bg-white/[0.04] transition shrink-0"
+      class="self-start md:self-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-sky-200 border border-white/10 hover:border-slate-500 hover:bg-white/[0.05] transition shrink-0"
     >
       Arti Metrik Evaluasi &rarr;
     </button>
   </header>
 
-  <!-- Unified Open Provenance & Harmonization Strip -->
+  <!-- Unified Open Provenance & Harmonization Strip (All 4 Figures Aligned on One Baseline) -->
   {% if provenance %}
-  <section class="py-9 border-b border-slate-800/80" aria-label="Provenance data dan harmonisasi">
+  <section class="py-9 border-b border-white/[0.08]" aria-label="Provenance data dan harmonisasi">
     <div class="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
       <div>
-        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-sky-400">Training Set Terverifikasi</span>
-        <p class="text-2xl sm:text-3xl font-bold text-white font-mono num-tabular mt-2">{{ '{:,}'.format(provenance.get('vetted_rows', 10977)) }}</p>
-        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Hanya CONFIRMED vs FALSE_POSITIVE (8.096 CANDIDATE dipisah untuk triage)</p>
+        <span class="block obs-eyebrow text-sky-400">Training Set Terverifikasi</span>
+        <p class="text-3xl font-bold text-white font-mono num-tabular mt-2.5">{{ '{:,}'.format(provenance.get('vetted_rows', 10977)) }}</p>
+        <p class="text-xs sm:text-[13px] text-slate-400 mt-2 leading-relaxed text-pretty">Hanya CONFIRMED vs FALSE_POSITIVE (8.096 CANDIDATE dipisah untuk triage)</p>
       </div>
       <div>
-        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-emerald-400">Grup Bintang Induk</span>
-        <p class="text-2xl sm:text-3xl font-bold text-white font-mono num-tabular mt-2">{{ '{:,}'.format(provenance.get('star_grouping', {}).get('unique_star_groups', 16675)) }}</p>
-        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">0 kebocoran bintang antara train &amp; test (termasuk &lt;10&Prime; lintas misi)</p>
+        <span class="block obs-eyebrow text-emerald-400">Grup Bintang Induk</span>
+        <p class="text-3xl font-bold text-white font-mono num-tabular mt-2.5">{{ '{:,}'.format(provenance.get('star_grouping', {}).get('unique_star_groups', 16675)) }}</p>
+        <p class="text-xs sm:text-[13px] text-slate-400 mt-2 leading-relaxed text-pretty">0 kebocoran bintang antara train &amp; test (termasuk &lt;10&Prime; lintas misi)</p>
       </div>
       <div>
-        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-amber-400">Keselarasan Kedalaman</span>
-        <p class="text-lg sm:text-xl font-bold text-white font-mono num-tabular mt-2.5">
+        <span class="block obs-eyebrow text-amber-400">Keselarasan Kedalaman</span>
+        <p class="text-2xl sm:text-[1.7rem] font-bold text-white font-mono num-tabular mt-3">
           {% set dr = provenance.get('median_observed_to_geometric_depth_ratio', {}) %}
-          K2 {{ dr.get('K2', '1.07') }} &middot; Kep {{ dr.get('KEPLER', '1.11') }} &middot; TESS {{ dr.get('TESS', '1.12') }}
+          {{ '%.2f'|format(dr.get('K2', 1.07)|float) }} &middot; {{ '%.2f'|format(dr.get('KEPLER', 1.11)|float) }} &middot; {{ '%.2f'|format(dr.get('TESS', 1.12)|float) }}
         </p>
-        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Rasio &delta;<sub>obs</sub>/(R<sub>p</sub>/R<sub>*</sub>)&sup2; selaras ~1,1&times; pasca konversi K2 %&rarr;ppm</p>
+        <p class="text-xs sm:text-[13px] text-slate-400 mt-2 leading-relaxed text-pretty">K2 &middot; Kepler &middot; TESS — rasio &delta;<sub>obs</sub>/(R<sub>p</sub>/R<sub>*</sub>)&sup2; selaras ~1,1&times; pasca konversi %&rarr;ppm</p>
       </div>
       <div>
-        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-purple-400">Pipeline Fisika</span>
-        <p class="text-2xl sm:text-3xl font-bold text-white font-mono num-tabular mt-2">10 &rarr; 25 fitur</p>
-        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">TransitPhysicsTransformer tertanam di setiap pipeline (zero train-serve skew)</p>
+        <span class="block obs-eyebrow text-purple-400">Pipeline Fisika</span>
+        <p class="text-3xl font-bold text-white font-mono num-tabular mt-2.5">10 &rarr; 25 fitur</p>
+        <p class="text-xs sm:text-[13px] text-slate-400 mt-2 leading-relaxed text-pretty">TransitPhysicsTransformer tertanam di setiap pipeline (zero train-serve skew)</p>
       </div>
     </div>
   </section>

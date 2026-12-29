@@ -25,7 +25,7 @@
     <div class="relative z-10 min-h-screen flex flex-col w-full">
       <!-- Quiet Observatory Header with Optically Balanced Brand & Restrained Utility Controls -->
       <header class="sticky top-0 z-50 w-full border-b border-slate-800/70 bg-[#050913]/90 backdrop-blur-md">
-        <div class="w-full {% block shell_max_w %}max-w-7xl{% endblock %} mx-auto flex items-center justify-between px-5 sm:px-8 lg:px-10 h-16">
+        <div class="w-full {% block shell_max_w %}max-w-[1440px]{% endblock %} mx-auto flex items-center justify-between px-5 sm:px-8 lg:px-10 h-16">
           <a href="/" class="flex items-center gap-3 group rounded-lg pr-2">
             <img
               src="{{ url_for('static', filename='img/logo.png') }}"
@@ -34,15 +34,15 @@
             />
             <div class="leading-none">
               <span class="block text-base sm:text-[17px] font-bold text-white font-display tracking-tight group-hover:text-sky-300 transition">
-                ExoPlanTropy <span class="text-sky-400 text-[11px] font-mono font-medium ml-0.5">v2</span>
+                ExoPlanTropy <span class="text-sky-400 text-xs font-mono font-medium ml-0.5">v2</span>
               </span>
-              <span class="hidden sm:block text-[10px] font-mono uppercase tracking-[0.16em] text-slate-400 mt-1">
+              <span class="hidden sm:block text-[11px] font-mono uppercase tracking-[0.14em] text-slate-400 mt-1">
                 Kepler &middot; K2 &middot; TESS
               </span>
             </div>
           </a>
 
-          <nav class="hidden md:flex items-center gap-1.5 text-[13px] font-medium" aria-label="Navigasi utama">
+          <nav class="hidden md:flex items-center gap-1.5 text-sm font-medium" aria-label="Navigasi utama">
             {% set nav_items = [
               ('/', 'Home'),
               ('/manual', 'Manual Lab'),
@@ -125,10 +125,10 @@
         {% block content %}{% endblock %}
       </div>
 
-      <!-- Dignified Scientific Footer (Flush Top Edge — Single Ownership of Transition Space) -->
-      <footer class="w-full border-t border-slate-800/75">
-        <div class="w-full {{ self.shell_max_w() }} mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12 flex flex-col md:flex-row md:items-start md:justify-between gap-6 text-xs text-slate-400 leading-relaxed">
-          <div class="space-y-1.5">
+      <!-- Dignified Scientific Footer (Balanced Lines, Zero Right-Aligned Orphans) -->
+      <footer class="w-full border-t border-white/[0.08]">
+        <div class="w-full {{ self.shell_max_w() }} mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 text-xs sm:text-[13px] text-slate-400 leading-relaxed">
+          <div class="space-y-1.5 text-pretty">
             <p class="text-slate-200 font-medium">
               Exoplantropy-v2 &middot; Team Syntropy (Universitas Negeri Semarang &amp; Universitas Bina Nusantara)
             </p>
@@ -136,9 +136,9 @@
               Pendampingan <strong class="text-slate-300 font-medium">BRIN</strong> &middot; Arsip terbuka <strong class="text-slate-300 font-medium">NASA Exoplanet Archive</strong> (Kepler KOI, K2, TESS TOI).
             </p>
           </div>
-          <div class="md:text-right space-y-1.5 text-slate-400 max-w-md">
-            <p>Kurva cahaya pada simulasi bersifat <span class="text-slate-200">sintetis ilustratif</span>, bukan fotometri teleskop mentah.</p>
-            <p>Prediksi ML berfungsi untuk triage awal; konfirmasi eksoplanet memerlukan observasi tindak lanjut.</p>
+          <div class="lg:text-right space-y-1.5 text-slate-400 max-w-2xl text-pretty">
+            <p>Kurva cahaya simulasi bersifat <span class="text-slate-200">sintetis ilustratif</span>, bukan data fotometri mentah.</p>
+            <p>Prediksi ML berfungsi sebagai triage awal; konfirmasi memerlukan observasi lanjutan.</p>
           </div>
         </div>
       </footer>

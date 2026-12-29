@@ -2,20 +2,26 @@
 {% block title %}Batch Prediction &amp; Candidate Triage — ExoPlanTropy{% endblock %}
 
 {% block content %}
-<div class="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
-  <!-- Header -->
-  <header class="pb-8 border-b border-slate-800/75">
-    <p class="text-xs font-mono text-slate-400 mb-3">
-      <a href="/" class="hover:text-white transition">Home</a>
-      <span class="mx-2 text-slate-600">/</span>
-      <span class="text-sky-300">Batch Triage</span>
-    </p>
-    <h1 class="text-3xl sm:text-4xl font-bold text-white font-display-hero">
-      Batch Prediction &amp; Candidate Triage
-    </h1>
-    <p class="obs-prose text-slate-300 mt-3 text-sm sm:text-base">
-      Peringkatkan kandidat eksoplanet secara massal dari katalog Kepler/K2/TESS atau unggah CSV Anda (mendukung 10 kolom standar maupun kolom mentah NASA) dengan konsensus multi-model, deteksi OOD, dan ekspor CSV aman.
-    </p>
+<div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
+  <!-- Balanced Header -->
+  <header class="grid gap-6 lg:grid-cols-12 items-end pb-8 border-b border-white/[0.08]">
+    <div class="lg:col-span-8">
+      <p class="text-xs sm:text-[13px] font-mono text-slate-400 mb-3">
+        <a href="/" class="hover:text-white transition">Home</a>
+        <span class="mx-2 text-slate-600">/</span>
+        <span class="text-sky-300">Batch Triage</span>
+      </p>
+      <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-white font-display-hero">
+        Batch Prediction &amp; Candidate Triage
+      </h1>
+      <p class="obs-prose text-slate-300 mt-3 text-sm sm:text-base">
+        Peringkatkan kandidat eksoplanet secara massal dari katalog Kepler, K2, dan TESS atau unggah CSV Anda (mendukung 10 kolom standar maupun kolom mentah NASA) dengan konsensus multi-model, deteksi OOD, serta ekspor CSV aman.
+      </p>
+    </div>
+    <div class="lg:col-span-4 lg:text-right space-y-1 text-xs sm:text-[13px] text-slate-400">
+      <p class="font-mono text-slate-200">Hingga 50.000 baris &middot; Maks 15 MB</p>
+      <p>Konversi otomatis K2 %&rarr;ppm &amp; sanitasi formula CSV</p>
+    </div>
   </header>
 
   <!-- Batch Configuration Surface (Single Clean Panel, Zero Nested Boxes) -->
@@ -98,8 +104,8 @@
               <p data-dropzone-filename class="text-xs sm:text-sm text-slate-200">
                 Tarik berkas <code class="text-sky-300">.csv</code> ke sini atau klik untuk memilih berkas
               </p>
-              <p class="text-[11px] text-slate-400">
-                Maks 15 MB &middot; hingga 50.000 baris &middot; mendukung kolom standar maupun mentah Kepler / K2 (otomatis %&rarr;ppm) / TESS
+              <p class="text-xs text-slate-400 max-w-lg mx-auto text-balance leading-relaxed">
+                Maks 15 MB (50.000 baris) &middot; Mendukung kolom standar maupun mentah Kepler, K2 (otomatis %&rarr;ppm), dan TESS
               </p>
             </div>
           </label>
@@ -348,13 +354,25 @@
     </div>
   </section>
   {% else %}
-  <!-- Calm Unboxed Empty State -->
-  <section class="mt-12 pt-8 border-t border-slate-800/75 max-w-xl space-y-2">
-    <p class="obs-eyebrow text-slate-400">Siap Dijalankan</p>
-    <p class="text-sm font-medium text-slate-200">Belum ada hasil batch yang dijalankan</p>
-    <p class="text-xs text-slate-400 leading-relaxed">
-      Pilih katalog NASA bawaan (coba centang <strong class="text-slate-200">Triage Khusus CANDIDATE</strong> untuk melihat peringkat prioritas kandidat belum terverifikasi) atau unggah berkas CSV Anda di atas.
-    </p>
+  <!-- Calm Grounded Empty State + Quick Guidance -->
+  <section class="mt-12 pt-8 border-t border-white/[0.08] grid gap-8 lg:grid-cols-12 items-start">
+    <div class="lg:col-span-6 space-y-2">
+      <p class="obs-eyebrow text-slate-400">Siap Dijalankan</p>
+      <p class="text-base font-semibold text-white">Belum ada hasil batch yang dijalankan</p>
+      <p class="text-sm text-slate-300/90 leading-relaxed text-pretty max-w-xl">
+        Pilih katalog NASA bawaan—coba centang <strong class="text-white">Triage Khusus CANDIDATE</strong> untuk melihat peringkat prioritas kandidat belum terverifikasi—atau unggah berkas CSV Anda pada panel di atas.
+      </p>
+    </div>
+    <div class="lg:col-span-6 lg:border-l lg:border-white/[0.08] lg:pl-10 grid sm:grid-cols-2 gap-6 text-xs sm:text-[13px] text-slate-300/90 leading-relaxed">
+      <div>
+        <p class="font-semibold text-white">Pemetaan Kolom Toleran</p>
+        <p class="text-slate-400 mt-1 text-pretty">Otomatis mengenali nama kolom KOI (<code class="text-slate-200">koi_period</code>), TOI (<code class="text-slate-200">pl_orbper</code>), maupun K2 (<code class="text-slate-200">pl_trandep</code> %&rarr;ppm).</p>
+      </div>
+      <div>
+        <p class="font-semibold text-white">Ekspor Siap Spreadsheet</p>
+        <p class="text-slate-400 mt-1 text-pretty">Sel teks yang berisiko memicu injeksi rumus Excel/Sheets otomatis disanitasi sebelum unduhan.</p>
+      </div>
+    </div>
   </section>
   {% endif %}
 

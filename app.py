@@ -99,19 +99,19 @@ TEAM_MEMBERS: List[Dict[str, str]] = [
         "name": "Riski Yuniar Pratama",
         "role": "Universitas Negeri Semarang",
         "photo": "img/team/member_2.jpg",
-        "linkedin": "https://www.linkedin.com/in/riski-yuniar-a08851184/",
+        "linkedin": "https://www.linkedin.com/in/riski-yuniar-pratama/",
     },
     {
         "name": "Lyon Ambrosio Djuanda",
         "role": "Universitas Negeri Semarang",
-        "photo": "img/team/member_3.jpg",
-        "linkedin": "https://www.linkedin.com/in/lyon-ambrosio-djuanda-567298287/",
+        "photo": "img/team/member_3.jpeg",
+        "linkedin": "https://www.linkedin.com/in/lyon-ambrosio-djuanda/",
     },
     {
         "name": "Fikri Achmad Fadilah",
         "role": "Universitas Negeri Semarang",
         "photo": "img/team/member_4.jpg",
-        "linkedin": "https://www.linkedin.com/in/fikri-achmad-fadilah-7659b22bb/",
+        "linkedin": "https://www.linkedin.com/in/fikri-achmad-fadilah/",
     },
     {
         "name": "Sayyid Muhammad Muslim As'ad Sunarko",
@@ -129,11 +129,11 @@ TEAM_MEMBERS: List[Dict[str, str]] = [
 
 SUPERVISORS: List[Dict[str, str]] = [
     {
-        "name": "BRIN",
-        "title": "Supervising Mentor",
+        "name": "Badan Riset dan Inovasi Nasional (BRIN)",
+        "title": "Pembimbing & Mitra Riset Antariksa",
         "intro": (
-            "BRIN has been instrumental in guiding our research direction and providing "
-            "valuable astrophysical insights into exoplanet transit vetting."
+            "Pusat Riset Antariksa BRIN berperan penting dalam mengarahkan metodologi ilmiah, "
+            "validasi astrofisika fotometri transit, serta ketelitian interpretasi kandidat eksoplanet pada ExoPlanTropy."
         ),
         "photo": "img/partners/supervisor_brin.webp",
         "linkedin": "https://www.brin.go.id/",
@@ -142,23 +142,23 @@ SUPERVISORS: List[Dict[str, str]] = [
 
 THANKS_TO: List[Dict[str, str]] = [
     {
-        "name": "BRIN",
+        "name": "Sesi Diskusi Riset bersama BRIN",
         "photo": "img/partners/brin.jpg",
         "link": "https://www.brin.go.id/",
-        "caption": "National Research and Innovation Agency",
+        "caption": "Badan Riset dan Inovasi Nasional — Pusat Riset Antariksa",
         "thanks": (
-            "Thanks to Mr. Thomas Djamaludin and Mr. Immanuel Sungging Mumpuni "
-            "for their insights on exoplanet data."
+            "Terima kasih sebesar-besarnya kepada Prof. Thomas Djamaluddin dan Bapak Immanuel Sungging Mumpuni "
+            "atas bimbingan mendalam mengenai fisika transit dan pemaknaan katalog eksoplanet."
         ),
     },
     {
-        "name": "NASA",
+        "name": "Sesi Pendampingan NASA Space Apps",
         "photo": "img/partners/nasa.jpg",
         "link": "https://www.nasa.gov/",
-        "caption": "National Aeronautics and Space Administration",
+        "caption": "NASA International Space Apps Challenge & Arsip Terbuka NExScI",
         "thanks": (
-            "Thanks to Mr. Irwan Prabowo for guidance on delivering scientific "
-            "exoplanet data clearly to users."
+            "Terima kasih kepada Bapak Irwan Prabowo atas masukan berharga dalam menyajikan data sains "
+            "eksoplanet NASA agar jernih, interaktif, dan mudah diakses oleh peneliti maupun publik."
         ),
     },
 ]

@@ -2,29 +2,35 @@
 {% block title %}Cross-Mission Target Search — ExoPlanTropy{% endblock %}
 
 {% block content %}
-<div class="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
-  <!-- Header -->
-  <header class="pb-8 border-b border-slate-800/75">
-    <p class="text-xs font-mono text-slate-400 mb-3">
-      <a href="/" class="hover:text-white transition">Home</a>
-      <span class="mx-2 text-slate-600">/</span>
-      <span class="text-sky-300">Search ID</span>
-    </p>
-    <h1 class="text-3xl sm:text-4xl font-bold text-white font-display-hero">
-      Cross-Mission Target Lookup
-    </h1>
-    <p class="obs-prose text-slate-300 mt-3 text-sm sm:text-base">
-      Telusuri profil kandidat lintas katalog Kepler, K2, dan TESS (tahan perbedaan kapitalisasi, prefix
-      <code class="text-slate-200">KOI</code>/<code class="text-slate-200">TOI</code>/<code class="text-slate-200">KIC</code>/<code class="text-slate-200">TIC</code>/<code class="text-slate-200">EPIC</code>, dan typo ringan), lengkap dengan simulasi orbit transit, tautan lintas misi, persentil katalog, dan penjelasan SHAP.
-    </p>
+<div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
+  <!-- Balanced Header -->
+  <header class="grid gap-6 lg:grid-cols-12 items-end pb-8 border-b border-white/[0.08]">
+    <div class="lg:col-span-8">
+      <p class="text-xs sm:text-[13px] font-mono text-slate-400 mb-3">
+        <a href="/" class="hover:text-white transition">Home</a>
+        <span class="mx-2 text-slate-600">/</span>
+        <span class="text-sky-300">Search ID</span>
+      </p>
+      <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-white font-display-hero">
+        Cross-Mission Target Lookup
+      </h1>
+      <p class="obs-prose text-slate-300 mt-3 text-sm sm:text-base">
+        Telusuri profil kandidat lintas katalog Kepler, K2, dan TESS (tahan perbedaan kapitalisasi, prefix
+        <code class="text-slate-200">KOI</code>/<code class="text-slate-200">TOI</code>/<code class="text-slate-200">KIC</code>/<code class="text-slate-200">TIC</code>/<code class="text-slate-200">EPIC</code>, dan typo ringan) lengkap dengan simulasi orbit semi 3D, tautan lintas misi, persentil katalog, serta penjelasan SHAP.
+      </p>
+    </div>
+    <div class="lg:col-span-4 lg:text-right space-y-1 text-xs sm:text-[13px] text-slate-400">
+      <p class="font-mono text-slate-200">19.073 objek terindeks</p>
+      <p>Pencocokan tepat, normalisasi prefix, dan fuzzy typo</p>
+    </div>
   </header>
 
-  <!-- Search Form Surface (Single Clean Panel, Zero Nested Boxes) -->
+  <!-- Search Form Surface (5 / 4 / 3 Split so Full Catalog Name Never Clips) -->
   <section class="mt-8 obs-panel rounded-2xl p-6 sm:p-7">
     <form method="post" data-loading-form class="space-y-6">
       <div class="grid gap-4 md:grid-cols-12">
-        <div class="md:col-span-6">
-          <label for="query" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+        <div class="md:col-span-5">
+          <label for="query" class="block text-xs font-mono uppercase tracking-wider text-slate-300/90 mb-2">
             Kata Kunci / ID Target
           </label>
           <input
@@ -36,8 +42,8 @@
             class="obs-input w-full rounded-lg px-4 py-2.5 text-sm"
           />
         </div>
-        <div class="md:col-span-3">
-          <label for="dataset_key" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+        <div class="md:col-span-4">
+          <label for="dataset_key" class="block text-xs font-mono uppercase tracking-wider text-slate-300/90 mb-2">
             Cakupan Katalog
           </label>
           <select id="dataset_key" name="dataset_key" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
@@ -47,7 +53,7 @@
           </select>
         </div>
         <div class="md:col-span-3">
-          <label for="operating_mode" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+          <label for="operating_mode" class="block text-xs font-mono uppercase tracking-wider text-slate-300/90 mb-2">
             Mode Ambang
           </label>
           <select id="operating_mode" name="operating_mode" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
