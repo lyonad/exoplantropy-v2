@@ -211,8 +211,22 @@
       const availH = Math.max(150, this.h - this.reserve.top - this.reserve.bottom);
       this.cx = this.w / 2;
       this.cy = this.reserve.top + availH / 2;
-      const A = this.A || 4;
-      this.R = Math.max(24, Math.min(availH * 0.27, (this.w / 2 - 24) / A));
+      const baseA = this.baseA || this.A || 4;
+      const minStarR = Math.min(40, availH * 0.25);
+      const maxFitA = Math.max(
+        2.15 * (1 + (this.k || 0.05)),
+        (this.w / 2 - 20) / Math.max(minStarR, 28)
+      );
+      const effA = clamp(Math.min(baseA, maxFitA), 1.9, 6.0);
+      if (this.A !== effA) {
+        this.A = effA;
+        if (this.aEff) {
+          this.s = this.aEff / this.A;
+          this.Zamp = Math.sqrt(Math.max(0.04, this.A * this.A - (this.b || 0) * (this.b || 0)));
+          this._buildMapping();
+        }
+      }
+      this.R = Math.max(28, Math.min(availH * 0.27, (this.w / 2 - 20) / this.A));
     }
 
     _buildStarfield() {
@@ -263,14 +277,17 @@
       this.m = m;
       const k = m.kVis;
       const b = clamp(m.impactParameter, 0, 0.97);
-      const halfChord = Math.sqrt(Math.max(1e-5, (1 + k) * (1 + k) - b * b));
-      const aEff = halfChord / Math.max(Math.sin(PI * m.durationFraction), 1e-5);
+      const sinPiD = Math.max(Math.sin(PI * m.durationFraction), 1e-5);
+      const cosPiD = Math.cos(PI * m.durationFraction);
+      const exactOuterSq = Math.max(1e-6, (1 + k) * (1 + k) - (b * cosPiD) * (b * cosPiD));
+      const aEff = Math.sqrt(exactOuterSq) / sinPiD;
       const A0 = aEff <= 3.6 ? aEff : 3.6 + 0.5 * Math.log10(aEff / 3.6);
 
       this.k = k;
       this.b = b;
       this.aEff = aEff;
-      this.A = clamp(Math.max(A0, 3.1 * (1 + k)), 1.9, 6.0);
+      this.baseA = clamp(Math.max(A0, 3.1 * (1 + k)), 1.9, 6.0);
+      this.A = this.baseA;
       this.s = aEff / this.A;
       this.Zamp = Math.sqrt(Math.max(0.04, this.A * this.A - b * b));
       this._buildMapping();
@@ -488,12 +505,12 @@
       const px = this.par.x;
       const py = this.par.y;
       const bg = ctx.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0, "#03050c");
-      bg.addColorStop(1, "#050a16");
+      bg.addColorStop(0, "#061022");
+      bg.addColorStop(1, "#0a1a35");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      const neb = mix3([44, 62, 118], this.tint, 0.22);
+      const neb = mix3([26, 56, 108], this.tint, 0.16);
       const blob = (x, y, r, col, a) => {
         const g = ctx.createRadialGradient(x, y, 0, x, y, r);
         g.addColorStop(0, rgba(col, a));
@@ -502,8 +519,8 @@
         ctx.fillStyle = g;
         ctx.fillRect(x - r, y - r, r * 2, r * 2);
       };
-      blob(0.2 * w + px * 10, 0.3 * h + py * 6, 0.58 * w, neb, 0.085);
-      blob(0.84 * w + px * 14, 0.72 * h + py * 8, 0.5 * w, mix3(neb, [60, 40, 90], 0.4), 0.07);
+      blob(0.22 * w + px * 10, 0.32 * h + py * 6, 0.56 * w, neb, 0.09);
+      blob(0.82 * w + px * 14, 0.72 * h + py * 8, 0.48 * w, mix3(neb, [22, 48, 92], 0.5), 0.075);
       blob(0.55 * w + px * 7, 0.08 * h + py * 4, 0.42 * w, neb, 0.05);
 
       // Faint dust lane
@@ -512,7 +529,7 @@
       ctx.rotate(-0.3);
       ctx.scale(1, 0.14);
       const lane = ctx.createRadialGradient(0, 0, 0, 0, 0, w * 0.8);
-      const laneCol = mix3(neb, [18, 24, 48], 0.55);
+      const laneCol = mix3(neb, [16, 36, 72], 0.55);
       lane.addColorStop(0, rgba(laneCol, 0.07));
       lane.addColorStop(1, rgba(laneCol, 0));
       ctx.fillStyle = lane;
@@ -535,9 +552,9 @@
 
     _drawVignette(ctx) {
       const { w, h } = this;
-      const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.max(w, h) * 0.78);
-      g.addColorStop(0, "rgba(2,4,10,0)");
-      g.addColorStop(1, "rgba(2,4,10,0.62)");
+      const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.44, w / 2, h / 2, Math.max(w, h) * 0.8);
+      g.addColorStop(0, "rgba(6,16,34,0)");
+      g.addColorStop(1, "rgba(6,16,34,0.56)");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
     }

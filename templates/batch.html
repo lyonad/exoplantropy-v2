@@ -4,22 +4,22 @@
 {% block content %}
 <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
   <!-- Balanced Header -->
-  <header class="grid gap-6 lg:grid-cols-12 items-end pb-8 border-b border-white/[0.08]">
+  <header class="grid gap-6 lg:grid-cols-12 items-end pb-8 border-b border-[#94b8e8]/15">
     <div class="lg:col-span-8">
-      <p class="text-xs sm:text-[13px] font-mono text-slate-400 mb-3">
-        <a href="/" class="hover:text-white transition">Home</a>
-        <span class="mx-2 text-slate-600">/</span>
-        <span class="text-sky-300">Batch Triage</span>
+      <p class="text-xs font-mono text-[#829ab8] mb-3">
+        <a href="/" class="hover:text-[#eef3fa] transition-colors">Beranda</a>
+        <span class="mx-2 text-[#4b6588]">/</span>
+        <span class="text-[#dfb255]">Triage Batch</span>
       </p>
-      <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-white font-display-hero">
-        Batch Prediction &amp; Candidate Triage
+      <h1 class="text-3xl sm:text-4xl lg:text-[2.7rem] font-display-hero text-[#eef3fa]">
+        Prediksi Batch &amp; Pemeringkatan Kandidat
       </h1>
-      <p class="obs-prose text-slate-300 mt-3 text-sm sm:text-base">
+      <p class="obs-prose mt-3 text-sm sm:text-base">
         Peringkatkan kandidat eksoplanet secara massal dari katalog Kepler, K2, dan TESS atau unggah CSV Anda (mendukung 10 kolom standar maupun kolom mentah NASA) dengan konsensus multi-model, deteksi OOD, serta ekspor CSV aman.
       </p>
     </div>
-    <div class="lg:col-span-4 lg:text-right space-y-1 text-xs sm:text-[13px] text-slate-400">
-      <p class="font-mono text-slate-200">Hingga 50.000 baris &middot; Maks 15 MB</p>
+    <div class="lg:col-span-4 lg:text-right space-y-1 text-[13px] text-[#829ab8]">
+      <p class="font-mono text-[#eef3fa]">Hingga 50.000 baris &middot; Maks 15 MB</p>
       <p>Konversi otomatis K2 %&rarr;ppm &amp; sanitasi formula CSV</p>
     </div>
   </header>
@@ -27,6 +27,7 @@
   <!-- Batch Configuration Surface (Single Clean Panel, Zero Nested Boxes) -->
   <section class="mt-8 obs-panel rounded-2xl p-6 sm:p-8">
     <form class="space-y-7" method="post" enctype="multipart/form-data" data-loading-form>
+      <input type="hidden" name="_models_submitted" value="1" />
       <div class="grid gap-5 md:grid-cols-3 items-start pb-7 border-b border-slate-800/75">
         <div>
           <label for="dataset_key" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
@@ -74,21 +75,21 @@
             <span class="obs-eyebrow text-slate-300 font-semibold">Sumber Data</span>
             <div class="flex items-center gap-5 text-xs sm:text-sm">
               <label class="inline-flex items-center gap-2 cursor-pointer text-slate-200 hover:text-white transition">
-                <input type="radio" name="data_source" value="bundled" class="accent-sky-400" {% if data_source == 'bundled' %}checked{% endif %} />
+                <input type="radio" name="data_source" value="bundled" class="accent-[#dfb255]" {% if data_source == 'bundled' %}checked{% endif %} />
                 <span>Katalog NASA Bawaan</span>
               </label>
               <label class="inline-flex items-center gap-2 cursor-pointer text-slate-200 hover:text-white transition">
-                <input type="radio" name="data_source" value="upload" class="accent-sky-400" {% if data_source == 'upload' %}checked{% endif %} />
+                <input type="radio" name="data_source" value="upload" class="accent-[#dfb255]" {% if data_source == 'upload' %}checked{% endif %} />
                 <span>Unggah CSV Kustom</span>
               </label>
             </div>
           </div>
 
           <label class="flex items-start gap-3 text-xs text-slate-300 border-l-2 border-sky-400/70 pl-3.5 py-1 cursor-pointer leading-relaxed">
-            <input type="checkbox" name="candidates_only" value="1" class="mt-0.5 rounded accent-sky-400 shrink-0" {% if candidates_only %}checked{% endif %} />
+            <input type="checkbox" name="candidates_only" value="1" class="mt-0.5 rounded accent-[#dfb255] shrink-0" {% if candidates_only %}checked{% endif %} />
             <span>
               <strong class="text-white font-medium">Triage Khusus Kandidat Belum Terverifikasi (<code class="text-sky-300">CANDIDATE</code> only):</strong>
-              Saring katalog bawaan agar hanya memeringkat objek berstatus <code class="text-sky-300">CANDIDATE</code> untuk prioritas pengamatan lanjutan.
+              Saring katalog bawaan maupun CSV unggahan (bila memiliki kolom <code class="text-sky-300">disposition</code>) agar hanya memeringkat objek <code class="text-sky-300">CANDIDATE</code>.
             </span>
           </label>
 
@@ -109,6 +110,17 @@
               </p>
             </div>
           </label>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+            <label for="depth_unit_mode" class="text-slate-400 font-mono text-[11px] uppercase tracking-wider">
+              Satuan Kedalaman CSV (<code class="text-slate-300">pl_trandep</code>)
+            </label>
+            <select id="depth_unit_mode" name="depth_unit_mode" class="obs-input rounded-lg px-3 py-1.5 text-xs">
+              <option value="auto" {% if depth_unit_mode == 'auto' %}selected{% endif %}>Otomatis via fisika (R_p/R_*)² (Disarankan)</option>
+              <option value="ppm" {% if depth_unit_mode == 'ppm' %}selected{% endif %}>Sudah dalam ppm (tanpa konversi)</option>
+              <option value="percent" {% if depth_unit_mode == 'percent' %}selected{% endif %}>Dalam persen % (konversi ×10.000 ke ppm)</option>
+            </select>
+          </div>
         </div>
 
         <!-- Model Selection (Responsive Horizontal-to-Vertical Hairline Divider) -->
@@ -122,7 +134,7 @@
                   type="checkbox"
                   name="models"
                   value="{{ model_name }}"
-                  class="rounded accent-sky-400"
+                  class="rounded accent-[#dfb255]"
                   {% if model_name in selected_models %}checked{% endif %}
                 />
                 <span>{{ model_name }}</span>
@@ -136,11 +148,11 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-800/75">
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#94b8e8]/15">
         <button
           type="submit"
           data-loading-text="Menjalankan Batch & Konsensus..."
-          class="inline-flex items-center bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold rounded-xl px-7 py-3 text-sm transition shadow-lg shadow-sky-500/15"
+          class="obs-btn-primary rounded-lg px-7 py-3 text-sm"
         >
           Jalankan Analisis Batch
         </button>
@@ -148,7 +160,7 @@
         {% if download_token %}
         <a
           href="{{ url_for('download_predictions', token=download_token) }}"
-          class="inline-flex items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold rounded-xl px-5 py-3 text-sm transition"
+          class="obs-btn-secondary rounded-lg px-5 py-3 text-sm border-[#58c295]/50 text-[#58c295] hover:text-[#eef3fa]"
         >
           <span>Unduh CSV Lengkap (Aman Formula-Injection)</span>
         </a>
@@ -200,8 +212,8 @@
         <p class="text-2xl sm:text-3xl font-bold text-amber-300 font-mono num-tabular mt-1.5">{{ '{:,}'.format(batch_stats.disagreement_count) }}</p>
       </div>
       <div>
-        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-purple-300/90">Peringatan OOD</span>
-        <p class="text-2xl sm:text-3xl font-bold text-purple-300 font-mono num-tabular mt-1.5">{{ '{:,}'.format(batch_stats.ood_count) }}</p>
+        <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-[#dfb255]">Peringatan OOD</span>
+        <p class="text-2xl sm:text-3xl font-bold text-[#dfb255] font-mono num-tabular mt-1.5">{{ '{:,}'.format(batch_stats.ood_count) }}</p>
       </div>
     </div>
   </section>
@@ -241,9 +253,9 @@
       </div>
     </div>
 
-    <div class="overflow-auto max-h-[72vh] border-y border-slate-800/80">
-      <table id="batch-table" data-sortable-table class="w-full text-xs sm:text-sm text-left text-slate-200">
-        <thead class="sticky top-0 z-10 bg-[#060c18]/95 backdrop-blur-sm text-[11px] font-mono uppercase tracking-wider text-slate-300 border-b border-slate-800/90">
+    <div class="overflow-auto max-h-[72vh] border-y border-[#94b8e8]/15">
+      <table id="batch-table" data-sortable-table class="w-full text-xs sm:text-sm text-left text-[#eef3fa]">
+        <thead class="sticky top-0 z-10 bg-[#0a1830] text-[11px] font-mono uppercase tracking-wider text-[#829ab8] border-b border-[#94b8e8]/20">
           <tr>
             <th class="obs-sortable px-3 py-3.5 font-medium" data-sort-key="rank" data-sort-type="num">#</th>
             <th class="obs-sortable px-3 py-3.5 font-medium" data-sort-key="id" data-sort-type="str">Target ID</th>
@@ -309,7 +321,7 @@
               <span class="text-slate-400 ml-1.5">{{ row.votes_confirmed }}/{{ row.total_models }}</span>
             </td>
             <td class="px-3 py-3.5">
-              <span class="font-mono text-[11px] {% if row.ood_status == 'in_distribution' %}text-emerald-300/90{% elif row.ood_status == 'borderline' %}text-amber-300{% else %}text-purple-300{% endif %}">
+              <span class="font-mono text-[11.5px] {% if row.ood_status == 'in_distribution' %}text-[#58c295]{% elif row.ood_status == 'borderline' %}text-[#dfb255]{% else %}text-[#e06f78]{% endif %}">
                 {{ row.ood_status }}
               </span>
             </td>
@@ -323,7 +335,7 @@
               </button>
               {% if row.get('unified_id') and data_source == 'bundled' %}
               <a
-                href="{{ url_for('search', q=row.get('unified_id'), dataset=dataset_key) }}"
+                href="{{ url_for('search', q=row.get('unified_id'), dataset=dataset_key, mode=operating_mode, models=selected_models) }}"
                 class="text-sky-300 hover:text-sky-200 text-xs transition"
               >Profil &rarr;</a>
               {% endif %}

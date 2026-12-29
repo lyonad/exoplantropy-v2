@@ -70,7 +70,8 @@
 
   function initFormLoadingStates() {
     document.querySelectorAll("form[data-loading-form]").forEach((form) => {
-      form.addEventListener("submit", () => {
+      form.addEventListener("submit", (ev) => {
+        if (ev.defaultPrevented) return;
         const btn = form.querySelector("button[type='submit'][data-loading-text]");
         if (!btn || btn.disabled) return;
         const loadingText = btn.getAttribute("data-loading-text") || "Memproses...";

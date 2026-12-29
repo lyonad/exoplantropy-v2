@@ -16,17 +16,17 @@
 } %}
 
 {% set feature_groups = [
-  ("Orbit & Sinyal Transit", "text-sky-400", true, [
+  ("Orbit & Sinyal Transit", "text-[#7db2f0]", true, [
     ("orbital_period_days", "Periode Orbit (P)", "hari"),
     ("transit_duration_hr", "Durasi Transit (T_dur)", "jam"),
     ("transit_depth_ppm", "Kedalaman (δ)", "ppm")
   ]),
-  ("Properti Planet", "text-emerald-400", true, [
+  ("Properti Planet", "text-[#58c295]", true, [
     ("planet_radius_rearth", "Radius Planet (R_p)", "R⊕"),
     ("equilibrium_temp_k", "Suhu Setimbang (T_eq)", "K"),
     ("insolation_flux_earth", "Insolasi (S)", "S⊕")
   ]),
-  ("Karakteristik Bintang Induk", "text-amber-400", true, [
+  ("Karakteristik Bintang Induk", "text-[#dfb255]", true, [
     ("stellar_teff_k", "Suhu Bintang (T_eff)", "K"),
     ("stellar_radius_rsun", "Radius Bintang (R_*)", "R☉"),
     ("stellar_logg_cgs", "Gravitasi (log g)", "cgs"),
@@ -35,20 +35,20 @@
 ] %}
 
 <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-10 pt-5 pb-16 lg:pb-20">
-  <!-- Ultra-Slim Observatory Top Ribbon (Stage Greets Eye Immediately Above the Fold) -->
+  <!-- Ultra-Slim Observatory Top Ribbon -->
   <header class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-4">
     <div class="flex items-baseline gap-3 min-w-0">
-      <h1 class="text-lg sm:text-xl font-bold text-white font-display tracking-tight">
-        Manual Lab
+      <h1 class="text-2xl sm:text-[1.7rem] font-display text-[#eef3fa] tracking-tight">
+        Lab Manual
       </h1>
-      <span class="hidden sm:inline text-xs font-mono text-slate-400">
-        Semi-3D Transit Observatory
+      <span class="hidden sm:inline text-xs font-mono text-[#829ab8]">
+        Observatorium Transit Semi 3D
       </span>
     </div>
 
     <!-- Slim Scannable Preset Selector Strip + Parameter Drawer Toggle -->
     <div class="flex flex-wrap items-center gap-2" aria-label="Preset kandidat NASA dan panel kontrol">
-      <span class="hidden xl:inline text-[10.5px] font-mono uppercase tracking-[0.14em] text-slate-400 mr-1">
+      <span class="hidden xl:inline text-[11px] font-mono uppercase tracking-[0.14em] text-[#829ab8] mr-1">
         Preset
       </span>
       {% for preset in presets %}
@@ -58,24 +58,24 @@
         type="button"
         data-preset-id="{{ preset.id }}"
         title="{{ preset.name }} — {{ preset.description }}"
-        class="preset-btn obs-preset-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-200 hover:text-white"
+        class="preset-btn obs-preset-pill inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium"
       >
-        <span class="h-1.5 w-1.5 rounded-full shrink-0 {% if is_fp %}bg-rose-400{% else %}bg-emerald-400{% endif %}" aria-hidden="true"></span>
+        <span class="h-1.5 w-1.5 rounded-full shrink-0 {% if is_fp %}bg-[#e06f78]{% else %}bg-[#58c295]{% endif %}" aria-hidden="true"></span>
         <span>{{ short_name }}</span>
-        <span class="text-[10px] font-mono {% if is_fp %}text-rose-300/90{% else %}text-slate-400{% endif %}">{{ mission_badge }}</span>
+        <span class="text-[11px] font-mono {% if is_fp %}text-[#e06f78]{% else %}text-[#829ab8]{% endif %}">{{ mission_badge }}</span>
       </button>
       {% endfor %}
 
-      <span class="hidden sm:inline-block h-4 w-px bg-white/10 mx-1" aria-hidden="true"></span>
+      <span class="hidden sm:inline-block h-4 w-px bg-[#94b8e8]/20 mx-1" aria-hidden="true"></span>
 
       <button
         id="toggle-param-panel"
         type="button"
         aria-controls="param-console"
         aria-expanded="true"
-        class="inline-flex items-center gap-2 rounded-full bg-white/[0.06] hover:bg-white/[0.11] px-3.5 py-1.5 text-xs font-medium text-slate-100 transition"
+        class="obs-btn-secondary rounded-lg px-3.5 py-1.5 text-xs"
       >
-        <svg class="w-3.5 h-3.5 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-3.5 h-3.5 text-[#dfb255] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
         </svg>
         <span id="toggle-param-label">Sembunyikan Parameter</span>
@@ -84,9 +84,9 @@
   </header>
 
   <!-- Optional Calm Notice when Deep-Linked from /search -->
-  <div id="loaded-target-banner" class="hidden mb-4 border-l-2 border-sky-400 bg-sky-500/[0.07] pl-4 pr-4 py-2.5 rounded-r-lg text-xs sm:text-sm text-sky-100">
-    <span class="obs-eyebrow text-sky-300 mr-2">Dimuat dari Pencarian</span>
-    Parameter <strong id="loaded-target-name" class="text-white"></strong> telah diisikan otomatis ke simulasi &amp; panel parameter. Klik <strong class="text-white">Jalankan Prediksi</strong> untuk skor lengkap.
+  <div id="loaded-target-banner" class="hidden mb-4 border-l-2 border-[#dfb255] bg-[#0d1e3b] pl-4 pr-4 py-2.5 rounded-r-lg text-xs sm:text-sm text-[#eef3fa]">
+    <span class="obs-eyebrow text-[#dfb255] mr-2">Dimuat dari Pencarian</span>
+    Parameter <strong id="loaded-target-name" class="text-[#eef3fa]"></strong> telah diisikan otomatis ke simulasi &amp; panel parameter.<span id="loaded-target-missing-note" class="hidden text-[#dfb255]"></span> Klik <strong class="text-[#eef3fa]">Jalankan Prediksi</strong> untuk skor lengkap.
   </div>
 
   <!-- Main Widescreen Observatory Stage + Collapsible Quiet Parameter Console -->
@@ -106,7 +106,7 @@
       <!-- Classification Results Suite (Calm Editorial Surfaces Below Instrument) -->
       <section class="space-y-10 pt-4">
         <!-- Unified Consensus & OOD/Physics Readout -->
-        <div class="rounded-[20px] bg-white/[0.03] p-6 sm:p-7 grid gap-8 md:grid-cols-12">
+        <div class="rounded-2xl bg-[#0d1e3b] border border-[#94b8e8]/15 p-6 sm:p-7 grid gap-8 md:grid-cols-12">
           {% if consensus %}
           <div class="md:col-span-6 flex flex-col justify-between">
             <div>
@@ -158,20 +158,20 @@
           {% if ood %}
           <div class="md:col-span-6 pt-7 border-t border-white/[0.06] md:pt-0 md:border-t-0 md:border-l md:pl-8 space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="obs-eyebrow text-slate-400">Audit Domain (OOD) &amp; Fisika</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold {% if ood.status == 'in_distribution' %}bg-emerald-500/15 text-emerald-300{% elif ood.status == 'borderline' %}bg-amber-500/15 text-amber-200{% else %}bg-purple-500/20 text-purple-200{% endif %}">
+              <span class="obs-eyebrow text-[#829ab8]">Audit Domain (OOD) &amp; Fisika</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold {% if ood.status == 'in_distribution' %}bg-[#58c295]/15 text-[#58c295]{% elif ood.status == 'borderline' %}bg-[#dfb255]/15 text-[#dfb255]{% else %}bg-[#e06f78]/15 text-[#e06f78]{% endif %}">
                 {{ ood.status }} (d={{ ood.distance }})
               </span>
             </div>
 
-            <p class="text-xs text-slate-400 leading-relaxed">
+            <p class="text-xs text-[#829ab8] leading-relaxed">
               Batas referensi distribusi latih NASA:
-              <span class="font-mono text-slate-300">P95={{ ood.p95_threshold }}</span>,
-              <span class="font-mono text-slate-300">P99={{ ood.p99_threshold }}</span>.
+              <span class="font-mono text-[#b4c6de]">P95={{ ood.p95_threshold }}</span>,
+              <span class="font-mono text-[#b4c6de]">P99={{ ood.p99_threshold }}</span>.
             </p>
 
             {% if ood.flags %}
-            <ul class="space-y-1.5 text-xs text-purple-200 border-l-2 border-purple-400/70 pl-3.5 py-1 leading-relaxed">
+            <ul class="space-y-1.5 text-xs text-[#f2dfb4] border-l-2 border-[#dfb255] pl-3.5 py-1 leading-relaxed">
               {% for fl in ood.flags %}
               <li>{{ fl }}</li>
               {% endfor %}
@@ -292,10 +292,10 @@
       class="hidden xl:flex flex-col fixed inset-y-0 right-0 z-[70] w-full max-w-[384px] xl:static xl:z-auto xl:w-[368px] 2xl:w-[392px] xl:shrink-0 obs-console xl:rounded-[22px] xl:sticky xl:top-20 xl:max-h-[calc(100vh-8.75rem)] overflow-hidden"
     >
       <!-- Console Header -->
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.06] shrink-0">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#94b8e8]/15 shrink-0">
         <div>
-          <span class="obs-eyebrow text-sky-400">Parameter Kontrol</span>
-          <p class="text-[11px] text-slate-400 mt-0.5">Geser nilai — bintang &amp; kurva bereaksi seketika</p>
+          <span class="obs-eyebrow text-[#dfb255]">Parameter Kontrol</span>
+          <p class="text-[11.5px] text-[#829ab8] mt-0.5">Geser nilai — bintang &amp; kurva bereaksi seketika</p>
         </div>
         <button
           id="close-param-panel"
@@ -311,6 +311,7 @@
 
       <!-- Scrollable Form Body + Pinned Footer -->
       <form id="manual-form" method="post" data-loading-form class="flex flex-col flex-1 min-h-0">
+        <input type="hidden" name="_models_submitted" value="1" />
         <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
           <!-- Baseline & Operating Mode (Full-Width Clean Selects) -->
           <div class="space-y-3 pb-4 border-b border-white/[0.06]">
@@ -323,6 +324,9 @@
                 <option value="{{ opt.key }}" {% if opt.key == dataset_key %}selected{% endif %}>{{ opt.label }}</option>
                 {% endfor %}
               </select>
+              <p class="text-[10.5px] text-slate-400/90 mt-1.5 leading-snug">
+                Mengubah distribusi referensi &amp; median; seluruh katalog dinilai oleh 7 model terpadu lintas misi.
+              </p>
             </div>
             <div>
               <label for="operating_mode" class="block text-[10.5px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
@@ -350,12 +354,22 @@
               {% for fname, flabel, funit in items %}
               {% set f = feat_map.get(fname) %}
               {% if f %}
-              {% set field_val = request.form.get('feature_' ~ f.name) or request.args.get('feature_' ~ f.name) or ('%.6g'|format(input_values.get(f.name, f.median))) %}
+              {% set field_val = input_display_values.get(f.name, '%.6g'|format(input_values.get(f.name, f.median))) %}
+              {% set is_unobserved = (field_val == '') %}
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
-                  <label for="feature_{{ f.name }}" class="text-xs font-medium text-slate-200 leading-snug" title="{{ f.description }}">
-                    {{ flabel }}
-                  </label>
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <label for="feature_{{ f.name }}" class="text-xs font-medium text-slate-200 leading-snug truncate" title="{{ f.description }}">
+                      {{ flabel }}
+                    </label>
+                    <span
+                      data-missing-badge-for="{{ f.name }}"
+                      title="Tidak teramati — kosongkan untuk memakai imputasi median latih"
+                      class="{% if not is_unobserved %}hidden {% endif %}px-1.5 py-0.5 rounded text-[9.5px] font-mono bg-amber-500/15 text-amber-300 shrink-0"
+                    >
+                      NaN
+                    </span>
+                  </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <input
                       id="feature_{{ f.name }}"
@@ -365,6 +379,7 @@
                       data-feature-name="{{ f.name }}"
                       data-median="{{ '%.6g'|format(f.median) }}"
                       value="{{ field_val }}"
+                      placeholder="NaN"
                       class="feature-input obs-input w-24 rounded-md px-2 py-1 text-right text-xs font-mono"
                     />
                     <span class="text-[10.5px] font-mono text-slate-400 w-7">{{ funit }}</span>
@@ -380,8 +395,8 @@
                   class="obs-param-slider w-full"
                 />
                 <div class="flex items-center justify-between text-[10px] font-mono text-slate-400/85">
-                  <span>Med {{ '%.4g'|format(f.median) }}</span>
-                  <span>P5&ndash;95: {{ '%.3g'|format(f.p05) }}&ndash;{{ '%.3g'|format(f.p95) }}</span>
+                  <span data-stat-med="{{ f.name }}">Med {{ '%.4g'|format(f.median) }}</span>
+                  <span data-stat-range="{{ f.name }}">P5&ndash;95: {{ '%.3g'|format(f.p05) }}&ndash;{{ '%.3g'|format(f.p95) }}</span>
                 </div>
               </div>
               {% endif %}
@@ -391,7 +406,7 @@
           {% endfor %}
 
           <!-- Classification Models Progressive Disclosure -->
-          <details class="obs-group pt-4 border-t border-white/[0.06]">
+          <details id="models-disclosure" class="obs-group pt-4 border-t border-white/[0.06]">
             <summary class="flex items-center justify-between cursor-pointer select-none py-0.5 mb-3">
               <div class="flex items-center gap-2">
                 <span class="obs-eyebrow text-slate-300 font-semibold">Model Klasifikasi</span>
@@ -408,6 +423,9 @@
                   Kosongkan
                 </button>
               </div>
+              <p id="models-empty-warning" class="hidden text-[11px] text-amber-300 bg-amber-500/10 border-l-2 border-amber-400 px-2.5 py-1.5 rounded-r">
+                Pilih minimal 1 model untuk menjalankan klasifikasi.
+              </p>
               <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
                 {% for model_name in models %}
                 <label class="flex items-center gap-2 text-slate-200 cursor-pointer py-0.5 hover:text-white transition">
@@ -415,7 +433,7 @@
                     type="checkbox"
                     name="models"
                     value="{{ model_name }}"
-                    class="rounded accent-sky-400"
+                    class="rounded accent-[#dfb255]"
                     {% if model_name in selected_models %}checked{% endif %}
                   />
                   <span>{{ model_name }}</span>
@@ -427,18 +445,19 @@
         </div>
 
         <!-- Pinned Quiet Action Footer -->
-        <div class="px-5 py-4 border-t border-white/[0.06] bg-[#060b16]/85 flex items-center gap-2.5 shrink-0">
+        <div class="px-5 py-4 border-t border-[#94b8e8]/15 bg-[#0a1830] flex items-center gap-2.5 shrink-0">
           <button
+            id="manual-submit-btn"
             type="submit"
             data-loading-text="Inferensi & SHAP..."
-            class="flex-1 inline-flex items-center justify-center bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold rounded-xl px-4 py-2.5 text-xs sm:text-sm transition shadow-lg shadow-sky-500/15"
+            class="obs-btn-primary flex-1 rounded-lg px-4 py-2.5 text-xs sm:text-sm"
           >
             Jalankan Prediksi Multi-Model
           </button>
           <button
             id="reset-medians-btn"
             type="button"
-            class="px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition shrink-0"
+            class="obs-btn-secondary px-3 py-2.5 rounded-lg text-xs shrink-0"
             title="Kembalikan seluruh parameter ke median katalog"
           >
             Reset
@@ -452,6 +471,7 @@
 <!-- Safe JSON payloads for client-side live instrument -->
 <script id="manual-presets-json" type="application/json">{{ presets | tojson }}</script>
 <script id="manual-defaults-json" type="application/json">{{ input_values | tojson }}</script>
+<script id="manual-catalog-stats-json" type="application/json">{{ all_dataset_stats | tojson }}</script>
 {% endblock %}
 
 {% block scripts %}

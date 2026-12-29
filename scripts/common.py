@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
@@ -81,6 +81,9 @@ METADATA_COLUMN_ALIASES: Dict[str, Tuple[str, ...]] = {
     "disposition": ("disposition", "koi_disposition", "tfopwg_disp", "label", "status"),
     "mission": ("mission", "catalogue", "catalog", "survey"),
     "alt_names": ("alt_names", "kepler_name", "k2_name", "ctoi_alias"),
+    "ra_deg": ("ra_deg", "ra", "ra_str"),
+    "dec_deg": ("dec_deg", "dec", "dec_str"),
+    "star_group_id": ("star_group_id",),
 }
 
 TOP_FEATURES: Dict[str, Tuple[str, ...]] = {
@@ -197,23 +200,42 @@ def fit_ood_reference(features: pd.DataFrame) -> Dict[str, object]:
     }
 
 
-def score_ood_rows(
+def score_ood_rows_detailed(
     features: pd.DataFrame,
     ood_ref: Dict[str, object],
-) -> Tuple[np.ndarray, List[List[str]]]:
-    """Compute per-row robust OOD distance and list of out-of-range feature flags."""
+) -> Dict[str, Any]:
+    """Compute per-row robust OOD distance (over observed valid features only) plus
+    explicit missingness and physical-sanitization diagnostics.
+
+    Prevents the all-NaN / all-corrupt blind spot where replacing missing values with
+    the training median produced a misleading `distance = 0.0 (in_distribution)`.
+    """
     feat_stats: Dict[str, Dict[str, float]] = ood_ref.get("features", {})  # type: ignore[assignment]
-    clean, _ = sanitize_physical_dataframe(features, STANDARD_FEATURES)
-    n = len(clean)
+    n = len(features)
     if n == 0 or not feat_stats:
-        return np.zeros(n, dtype=float), [[] for _ in range(n)]
+        return {
+            "distances": np.zeros(n, dtype=float),
+            "flags": [[] for _ in range(n)],
+            "valid_counts": np.zeros(n, dtype=int),
+            "missing_counts": np.zeros(n, dtype=int),
+            "sanitized_counts": np.zeros(n, dtype=int),
+            "total_features": len(feat_stats),
+        }
 
-    z_cols: List[np.ndarray] = []
+    # Inspect raw finite presence BEFORE physical sanitization to distinguish natural NaN vs corrupt values
+    raw_df = features.copy()
+    clean, _ = sanitize_physical_dataframe(features, STANDARD_FEATURES)
+    p99_ref = float(ood_ref.get("distance_p99", 4.5))
+    empty_sentinel_dist = round(max(p99_ref * 2.0, 9.99), 2)
+
+    z_sq_cols: List[np.ndarray] = []
+    valid_cols: List[np.ndarray] = []
+    sanitized_cols_per_row: List[List[str]] = [[] for _ in range(n)]
     out_flags: List[List[str]] = [[] for _ in range(n)]
+    active_features = [col for col in feat_stats.keys() if col in clean.columns]
 
-    for col, st in feat_stats.items():
-        if col not in clean.columns:
-            continue
+    for col in active_features:
+        st = feat_stats[col]
         vals = clean[col].to_numpy(dtype=float)
         use_log = bool(st["use_log"])
         med = float(st["t_median"])
@@ -221,9 +243,16 @@ def score_ood_rows(
         p01, p99 = float(st["raw_p01"]), float(st["raw_p99"])
 
         valid = np.isfinite(vals) & ((vals > 0) if use_log else True)
+        # Value was non-null in raw input (finite non-physical or +/-inf) yet became invalid after sanitization
+        raw_present = raw_df[col].notna().to_numpy(dtype=bool) if col in raw_df.columns else np.zeros(n, dtype=bool)
+        was_sanitized = raw_present & (~valid)
+        for idx in np.flatnonzero(was_sanitized):
+            sanitized_cols_per_row[int(idx)].append(col)
+
         t_vals = np.where(valid, np.log10(np.clip(vals, 1e-6, None)) if use_log else vals, med)
-        z = (t_vals - med) / sigma
-        z_cols.append(z)
+        z = np.where(valid, (t_vals - med) / sigma, 0.0)
+        z_sq_cols.append(z ** 2)
+        valid_cols.append(valid.astype(int))
 
         # Record extreme feature-level flags (beyond 99% envelope AND |z| > 3.5)
         low_out = valid & (vals < p01) & (z < -3.5)
@@ -233,12 +262,66 @@ def score_ood_rows(
         for idx in np.flatnonzero(high_out):
             out_flags[int(idx)].append(f"{col} sangat tinggi ({vals[idx]:.3g} > p99={p99:.3g})")
 
-    if not z_cols:
-        return np.zeros(n, dtype=float), out_flags
+    total_feats = len(active_features)
+    if total_feats == 0:
+        return {
+            "distances": np.full(n, empty_sentinel_dist, dtype=float),
+            "flags": [["Tidak ada fitur referensi yang tersedia"] for _ in range(n)],
+            "valid_counts": np.zeros(n, dtype=int),
+            "missing_counts": np.zeros(n, dtype=int),
+            "sanitized_counts": np.zeros(n, dtype=int),
+            "total_features": 0,
+        }
 
-    z_mat = np.column_stack(z_cols)
-    rms_dist = np.sqrt(np.mean(z_mat ** 2, axis=1))
-    return rms_dist, out_flags
+    z_sq_sum = np.sum(np.column_stack(z_sq_cols), axis=1)
+    valid_counts = np.sum(np.column_stack(valid_cols), axis=1).astype(int)
+    missing_counts = (total_feats - valid_counts).astype(int)
+    sanitized_counts = np.asarray([len(c) for c in sanitized_cols_per_row], dtype=int)
+
+    # RMS z-distance computed strictly over observed valid features; never 0.0 when all features are missing/corrupt
+    rms_dist = np.where(
+        valid_counts > 0,
+        np.sqrt(z_sq_sum / np.maximum(valid_counts, 1)),
+        empty_sentinel_dist,
+    )
+
+    for idx in range(n):
+        sc = int(sanitized_counts[idx])
+        mc = int(missing_counts[idx])
+        vc = int(valid_counts[idx])
+        if sc > 0:
+            bad_preview = ", ".join(sanitized_cols_per_row[idx][:4])
+            if sc > 4:
+                bad_preview += f", +{sc - 4} lainnya"
+            out_flags[idx].append(
+                f"{sc} fitur bernilai non-fisik disanitasi ke NaN ({bad_preview})"
+            )
+        if vc == 0:
+            out_flags[idx].append(
+                f"Seluruh {total_feats} fitur hilang atau non-fisik — tidak ada sinyal observasi valid"
+            )
+        elif mc >= 4:
+            out_flags[idx].append(
+                f"{mc}/{total_feats} fitur tidak teramati (diimputasi median — reliabilitas prediksi terbatas)"
+            )
+
+    return {
+        "distances": rms_dist,
+        "flags": out_flags,
+        "valid_counts": valid_counts,
+        "missing_counts": missing_counts,
+        "sanitized_counts": sanitized_counts,
+        "total_features": total_feats,
+    }
+
+
+def score_ood_rows(
+    features: pd.DataFrame,
+    ood_ref: Dict[str, object],
+) -> Tuple[np.ndarray, List[List[str]]]:
+    """Compute per-row robust OOD distance and list of out-of-range / missingness flags."""
+    res = score_ood_rows_detailed(features, ood_ref)
+    return res["distances"], res["flags"]
 
 
 def load_combined_dataset(

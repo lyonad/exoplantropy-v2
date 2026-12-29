@@ -4,23 +4,23 @@
 {% block content %}
 <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
   <!-- Balanced Header -->
-  <header class="grid gap-6 lg:grid-cols-12 items-end pb-8 border-b border-white/[0.08]">
+  <header class="grid gap-6 lg:grid-cols-12 items-end pb-8 border-b border-[#94b8e8]/15">
     <div class="lg:col-span-8">
-      <p class="text-xs sm:text-[13px] font-mono text-slate-400 mb-3">
-        <a href="/" class="hover:text-white transition">Home</a>
-        <span class="mx-2 text-slate-600">/</span>
-        <span class="text-sky-300">Search ID</span>
+      <p class="text-xs font-mono text-[#829ab8] mb-3">
+        <a href="/" class="hover:text-[#eef3fa] transition-colors">Beranda</a>
+        <span class="mx-2 text-[#4b6588]">/</span>
+        <span class="text-[#dfb255]">Cari Target</span>
       </p>
-      <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-white font-display-hero">
-        Cross-Mission Target Lookup
+      <h1 class="text-3xl sm:text-4xl lg:text-[2.7rem] font-display-hero text-[#eef3fa]">
+        Pencarian Target Lintas Misi
       </h1>
-      <p class="obs-prose text-slate-300 mt-3 text-sm sm:text-base">
-        Telusuri profil kandidat lintas katalog Kepler, K2, dan TESS (tahan perbedaan kapitalisasi, prefix
-        <code class="text-slate-200">KOI</code>/<code class="text-slate-200">TOI</code>/<code class="text-slate-200">KIC</code>/<code class="text-slate-200">TIC</code>/<code class="text-slate-200">EPIC</code>, dan typo ringan) lengkap dengan simulasi orbit semi 3D, tautan lintas misi, persentil katalog, serta penjelasan SHAP.
+      <p class="obs-prose mt-3 text-sm sm:text-base">
+        Telusuri profil kandidat lintas katalog Kepler, K2, dan TESS (sadar namespace prefix
+        <code class="text-[#eef3fa]">KOI</code>/<code class="text-[#eef3fa]">TOI</code>/<code class="text-[#eef3fa]">KIC</code>/<code class="text-[#eef3fa]">TIC</code>/<code class="text-[#eef3fa]">EPIC</code>, dan tahan typo ringan) lengkap dengan simulasi orbit semi 3D, tautan lintas misi, persentil katalog, serta penjelasan SHAP.
       </p>
     </div>
-    <div class="lg:col-span-4 lg:text-right space-y-1 text-xs sm:text-[13px] text-slate-400">
-      <p class="font-mono text-slate-200">19.073 objek terindeks</p>
+    <div class="lg:col-span-4 lg:text-right space-y-1 text-[13px] text-[#829ab8]">
+      <p class="font-mono text-[#eef3fa]">19.073 objek terindeks</p>
       <p>Pencocokan tepat, normalisasi prefix, dan fuzzy typo</p>
     </div>
   </header>
@@ -28,6 +28,7 @@
   <!-- Search Form Surface (5 / 4 / 3 Split so Full Catalog Name Never Clips) -->
   <section class="mt-8 obs-panel rounded-2xl p-6 sm:p-7">
     <form method="post" data-loading-form class="space-y-6">
+      <input type="hidden" name="_models_submitted" value="1" />
       <div class="grid gap-4 md:grid-cols-12">
         <div class="md:col-span-5">
           <label for="query" class="block text-xs font-mono uppercase tracking-wider text-slate-300/90 mb-2">
@@ -70,7 +71,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-x-4 gap-y-2 text-xs">
           {% for model_name in models %}
           <label class="flex items-center gap-2 text-slate-200 cursor-pointer hover:text-white transition">
-            <input type="checkbox" name="models" value="{{ model_name }}" class="rounded accent-sky-400" {% if model_name in selected_models %}checked{% endif %} />
+            <input type="checkbox" name="models" value="{{ model_name }}" class="rounded accent-[#dfb255]" {% if model_name in selected_models %}checked{% endif %} />
             <span>{{ model_name }}</span>
           </label>
           {% endfor %}
@@ -81,7 +82,7 @@
         <button
           type="submit"
           data-loading-text="Mencari Target..."
-          class="inline-flex items-center bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold rounded-xl px-7 py-2.5 text-sm transition shadow-lg shadow-sky-500/15"
+          class="obs-btn-primary rounded-lg px-7 py-2.5 text-sm"
         >
           Cari Target
         </button>
@@ -90,7 +91,7 @@
           <span>Contoh cepat:</span>
           {% for sample in ['Kepler-1 b', 'Kepler-22 b', 'TOI 700', 'KOI 752', 'K2-18 b'] %}
           <a
-            href="{{ url_for('search', q=sample, dataset='all') }}"
+            href="{{ url_for('search', q=sample, dataset='all', mode=operating_mode, models=selected_models) }}"
             class="font-mono text-[11px] text-sky-300 hover:text-sky-200 underline decoration-sky-500/35 underline-offset-4 transition"
           >
             {{ sample }}
@@ -104,13 +105,24 @@
   <!-- De-Caged Spotlight Candidate Dossier — Breathing Directly on the Observatory Canvas -->
   {% if spotlight %}
   {% set spot_feat_dict = {} %}
-  {% set manual_query_params = {'dataset': dataset_key, 'target_label': spotlight.unified_id ~ (' (' ~ spotlight.alt_names[0] ~ ')' if spotlight.alt_names else '')} %}
+  {% set missing_feat_list = [] %}
+  {% set manual_query_params = {
+    'dataset': dataset_key,
+    'mode': operating_mode,
+    'models': selected_models,
+    'target_label': spotlight.unified_id ~ (' (' ~ spotlight.alt_names[0] ~ ')' if spotlight.alt_names else '')
+  } %}
   {% for fp in spotlight.feature_profile %}
     {% if not fp.is_missing %}
       {% set _ = spot_feat_dict.update({fp.feature: fp.value}) %}
       {% set _ = manual_query_params.update({'feature_' ~ fp.feature: fp.value}) %}
+    {% else %}
+      {% set _ = missing_feat_list.append(fp.feature) %}
     {% endif %}
   {% endfor %}
+  {% if missing_feat_list %}
+    {% set _ = manual_query_params.update({'missing_features': missing_feat_list | join(',')}) %}
+  {% endif %}
 
   <article class="mt-14 space-y-10">
     <!-- Identity Header + Open Consensus Readout -->
@@ -148,7 +160,7 @@
           <span class="text-amber-300 font-medium">Diamati pula oleh misi lain pada bintang yang sama:</span>
           {% for cl in spotlight.cross_links %}
           <a
-            href="{{ url_for('search', q=cl.id, dataset='all') }}"
+            href="{{ url_for('search', q=cl.id, dataset='all', mode=operating_mode, models=selected_models) }}"
             class="font-mono text-amber-200 hover:text-amber-100 underline decoration-amber-400/50 underline-offset-4 transition"
           >
             {{ cl.mission }}: {{ cl.id }} &rarr;
@@ -160,10 +172,10 @@
         <div class="pt-3">
           <a
             href="{{ url_for('manual', **manual_query_params) }}"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-sky-400/15 hover:bg-sky-400/25 text-sky-200 border border-sky-400/35 transition"
+            class="obs-btn-secondary rounded-lg px-4 py-2.5 text-xs"
           >
             <span>Muat &amp; Eksperimen Parameter di Manual Lab</span>
-            <span aria-hidden="true">&rarr;</span>
+            <span aria-hidden="true" class="text-[#dfb255]">&rarr;</span>
           </a>
         </div>
       </div>
@@ -198,13 +210,13 @@
     {% if spotlight.physics_warnings or spotlight.ood.flags %}
     <div class="space-y-2">
       {% for fl in spotlight.ood.flags %}
-      <p class="text-xs text-purple-200 border-l-2 border-purple-400/75 pl-4 py-1 leading-relaxed">
-        <strong class="font-mono text-purple-300">[OOD]</strong> {{ fl }}
+      <p class="text-xs text-[#f2dfb4] border-l-2 border-[#dfb255] pl-4 py-1 leading-relaxed">
+        <strong class="font-mono text-[#dfb255]">[OOD]</strong> {{ fl }}
       </p>
       {% endfor %}
       {% for pw in spotlight.physics_warnings %}
-      <p class="text-xs text-amber-100 border-l-2 border-amber-400/75 pl-4 py-1 leading-relaxed">
-        <strong class="font-mono text-amber-300">[{{ pw.code }}]</strong> {{ pw.message }}
+      <p class="text-xs text-[#f9dfe2] border-l-2 border-[#e06f78] pl-4 py-1 leading-relaxed">
+        <strong class="font-mono text-[#e06f78]">[{{ pw.code }}]</strong> {{ pw.message }}
       </p>
       {% endfor %}
     </div>
@@ -354,7 +366,7 @@
               </span>
             </td>
             <td class="px-3 py-3.5 text-right">
-              <a href="{{ url_for('search', q=c.unified_id, dataset=dataset_key) }}" class="text-sky-300 hover:text-sky-200 text-xs transition">Buka Profil &rarr;</a>
+              <a href="{{ url_for('search', q=c.unified_id, dataset=dataset_key, mode=operating_mode, models=selected_models) }}" class="text-sky-300 hover:text-sky-200 text-xs transition">Buka Profil &rarr;</a>
             </td>
           </tr>
           {% endfor %}

@@ -210,23 +210,28 @@
     const isGrazing = (impactParameter + kVis) >= 0.995;
 
     // Contact phases T1..T4 (in orbital phase, transit centered at 0)
+    // Exact circular-orbit outer contact equation at phase = +/- D/2:
+    //   aEff^2 * sin^2(pi*D) + b^2 * cos^2(pi*D) = (1 + k)^2  =>  z(T1) = z(T4) = 1 + k identically!
     const halfTot = durationFraction / 2.0;
     const t1Phase = -halfTot;
     const t4Phase = halfTot;
 
+    const sinPiD = Math.max(Math.sin(Math.PI * durationFraction), 1e-5);
+    const cosPiD = Math.cos(Math.PI * durationFraction);
+    const exactOuterSq = Math.max(1e-6, Math.pow(1.0 + kVis, 2) - Math.pow(impactParameter * cosPiD, 2));
+    const aEff = Math.sqrt(exactOuterSq) / sinPiD;
+
     let t2Phase = 0.0;
     let t3Phase = 0.0;
-    const outerChordSq = Math.max(1e-5, Math.pow(1.0 + kVis, 2) - impactParameter * impactParameter);
-    const innerChordSq = Math.pow(Math.max(0.0, 1.0 - kVis), 2) - impactParameter * impactParameter;
-    if (!isGrazing && innerChordSq > 0) {
-      const innerRatio = Math.sqrt(innerChordSq / outerChordSq);
-      t2Phase = -halfTot * innerRatio;
-      t3Phase = halfTot * innerRatio;
+    const denomSq = Math.max(1e-9, aEff * aEff - impactParameter * impactParameter);
+    const innerNum = Math.pow(Math.max(0.0, 1.0 - kVis), 2) - impactParameter * impactParameter;
+    if (!isGrazing && innerNum > 0 && denomSq > 0) {
+      const sinIn = Math.sqrt(Math.min(1.0, innerNum / denomSq));
+      const phiIn = Math.asin(sinIn) / (2.0 * Math.PI);
+      t2Phase = -Math.min(halfTot, phiIn);
+      t3Phase = Math.min(halfTot, phiIn);
     }
 
-    // Effective scaled orbital radius matching exact durationFraction at impactParameter
-    const halfChord = Math.sqrt(outerChordSq);
-    const aEff = halfChord / Math.max(Math.sin(Math.PI * durationFraction), 1e-5);
     const starStyle = stellarAppearance(stTeff);
     const u1 = starStyle.u1;
     const u2 = starStyle.u2;

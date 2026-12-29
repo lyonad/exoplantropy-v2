@@ -266,18 +266,50 @@ class TransitPhysicsTransformer(BaseEstimator, TransformerMixin):
         return pd.DataFrame(X, columns=cols)
 
 
+def _stellar_appearance_and_ld(st_teff: float) -> Tuple[Dict[str, str], float, float]:
+    """Return consistent spectral tint and Teff-dependent quadratic limb-darkening (u1, u2).
+
+    Mirrors `stellarAppearance()` in `static/js/transit_physics.js` so `/api/simulate`
+    and the client-side observatory render identical physical profiles.
+    """
+    if st_teff >= 9500:
+        return {"core": "#ffffff", "mid": "#dbeafe", "edge": "#60a5fa", "spectral": "B/A-type (Hot Blue-White)"}, 0.22, 0.26
+    if st_teff >= 7200:
+        return {"core": "#ffffff", "mid": "#e0f2fe", "edge": "#93c5fd", "spectral": "A-type (Blue-White)"}, 0.28, 0.27
+    if st_teff >= 6000:
+        return {"core": "#ffffff", "mid": "#fef9c3", "edge": "#fde047", "spectral": "F-type (Yellow-White)"}, 0.36, 0.26
+    if st_teff >= 5200:
+        return {"core": "#ffffff", "mid": "#fde68a", "edge": "#f59e0b", "spectral": "G-type (Sun-like)"}, 0.43, 0.24
+    if st_teff >= 3900:
+        return {"core": "#fff7ed", "mid": "#fdba74", "edge": "#ea580c", "spectral": "K-type (Orange Dwarf)"}, 0.52, 0.22
+    return {"core": "#ffedd5", "mid": "#fb923c", "edge": "#dc2626", "spectral": "M-type (Red Dwarf)"}, 0.58, 0.20
+
+
+def _circle_overlap_area(zi: float, k_val: float) -> float:
+    if zi >= 1.0 + k_val:
+        return 0.0
+    if zi <= abs(1.0 - k_val):
+        return math.pi * (min(k_val, 1.0) ** 2)
+    c1 = float(np.clip((zi * zi + 1.0 - k_val * k_val) / (2.0 * zi), -1.0, 1.0))
+    c2 = float(np.clip((zi * zi + k_val * k_val - 1.0) / (2.0 * zi * k_val), -1.0, 1.0))
+    part3 = 0.5 * math.sqrt(
+        max(0.0, (-zi + 1.0 + k_val) * (zi + 1.0 - k_val) * (zi - 1.0 + k_val) * (zi + 1.0 + k_val))
+    )
+    return math.acos(c1) + (k_val ** 2) * math.acos(c2) - part3
+
+
 def compute_physical_transit_curve(
     feature_values: Mapping[str, object],
     stats: Optional[pd.DataFrame] = None,
     n_points: int = 361,
-    u1: float = 0.4,
-    u2: float = 0.2,
+    u1: Optional[float] = None,
+    u2: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Synthesize a physically grounded limb-darkened phase-folded transit light curve.
 
-    Uses Kepler's 3rd law (from stellar log g, R_*, and orbital period) to estimate
-    a/R_*, impact parameter b from observed vs. maximum duration, and a quadratic
-    limb-darkened occultation profile across phase [-0.5, +0.5] (transit centered at 0).
+    Uses exact outer/inner contact geometry (`z(T1) = z(T4) = 1 + k`), Kepler's 3rd law
+    from stellar `log g`, `R_*`, and orbital period, and Teff-dependent quadratic limb
+    darkening aligned identically with `static/js/transit_physics.js`.
     """
     if not feature_values:
         raise ValueError("Feature values are required to build a transit simulation.")
@@ -300,101 +332,94 @@ def compute_physical_transit_curve(
                     pass
         return fallback
 
-    period_days = max(0.05, _lookup(["orbital_period_days", "pl_orbper", "koi_period"], 5.0))
-    duration_hr = max(0.05, _lookup(["transit_duration_hr", "pl_trandurh"], 3.0))
-    depth_ppm = max(1.0, _lookup(["transit_depth_ppm", "pl_trandep", "koi_depth"], 800.0))
-    planet_r = max(0.1, _lookup(["planet_radius_rearth", "pl_rade", "koi_prad"], 2.5))
-    st_rad = max(0.05, _lookup(["stellar_radius_rsun", "st_rad", "koi_srad"], 1.0))
-    st_logg = _lookup(["stellar_logg_cgs", "st_logg", "koi_slogg"], LOGG_SUN_CGS)
-    st_teff = max(2000.0, _lookup(["stellar_teff_k", "st_teff", "koi_steff"], TEFF_SUN_K))
+    period_days = float(np.clip(_lookup(["orbital_period_days", "pl_orbper", "koi_period"], 5.7), 0.05, 5e4))
+    period_hr = period_days * 24.0
+    duration_hr = float(np.clip(_lookup(["transit_duration_hr", "pl_trandurh"], 3.2), 0.05, period_hr * 0.48))
+    depth_ppm = float(np.clip(_lookup(["transit_depth_ppm", "pl_trandep", "koi_depth"], 850.0), 1.0, 950_000.0))
+    planet_r = float(np.clip(_lookup(["planet_radius_rearth", "pl_rade", "koi_prad"], 2.5), 0.05, 5000.0))
+    st_rad = float(np.clip(_lookup(["stellar_radius_rsun", "st_rad", "koi_srad"], 1.0), 0.05, 500.0))
+    st_logg = float(np.clip(_lookup(["stellar_logg_cgs", "st_logg", "koi_slogg"], LOGG_SUN_CGS), 0.0, 7.0))
+    st_teff = float(np.clip(_lookup(["stellar_teff_k", "st_teff", "koi_steff"], TEFF_SUN_K), 2200.0, 35000.0))
 
     # Derive stellar density and Keplerian a / R_*
-    rho_solar = max(1e-4, (10.0 ** (st_logg - LOGG_SUN_CGS)) / st_rad)
-    a_over_rs = float(np.clip(KEPLER_A_OVER_RS_COEFF * ((rho_solar * (period_days ** 2)) ** (1.0 / 3.0)), 2.2, 200.0))
+    rho_solar = float(np.clip((10.0 ** (st_logg - LOGG_SUN_CGS)) / st_rad, 1e-5, 1e4))
+    a_over_rs = float(np.clip(KEPLER_A_OVER_RS_COEFF * ((rho_solar * (period_days ** 2)) ** (1.0 / 3.0)), 1.8, 400.0))
 
     # Geometric planet-to-star radius ratio k = R_p / R_*
     k_geom = float(planet_r / (st_rad * R_SUN_TO_R_EARTH))
-    depth_frac = float(np.clip(depth_ppm / 1_000_000.0, 1e-6, 0.5))
+    depth_frac = float(np.clip(depth_ppm / 1_000_000.0, 1e-6, 0.95))
     k_from_depth = math.sqrt(depth_frac)
-    # Use depth-consistent radius ratio for light curve while tracking geometric ratio
-    k_vis = float(np.clip(k_from_depth, 0.005, 0.45))
+    k_vis = float(np.clip(k_from_depth, 0.004, 0.65))
 
-    period_hr = period_days * 24.0
-    duration_fraction = float(np.clip(duration_hr / period_hr, 0.002, 0.45))
+    duration_fraction = float(np.clip(duration_hr / period_hr, 0.0005, 0.45))
 
-    # Estimate T_max and impact parameter b = sqrt(max(0, 1 - (T_obs / T_max)^2))
-    sin_arg = min(1.0, max(1e-5, (1.0 + k_geom) / a_over_rs))
+    # Estimate T_max and impact parameter b (matching JS grazing eclipsing-binary logic)
+    sin_arg = min(1.0, max(1e-5, (1.0 + min(k_geom, 2.0)) / a_over_rs))
     t_max_hr = (period_hr / math.pi) * math.asin(sin_arg)
     dur_ratio = duration_hr / max(t_max_hr, 1e-4)
     if dur_ratio < 1.0:
-        impact_parameter = float(np.clip(math.sqrt(max(0.0, 1.0 - dur_ratio ** 2)), 0.0, 0.95))
+        impact_parameter = float(np.clip(math.sqrt(max(0.0, 1.0 - dur_ratio ** 2)), 0.0, 0.97))
     else:
         impact_parameter = 0.0
+    if planet_r > 22.0 and k_vis >= 0.25 and impact_parameter < 0.72:
+        impact_parameter = float(np.clip(1.0 - k_vis * 0.45, 0.75, 0.88))
+
+    star_color, teff_u1, teff_u2 = _stellar_appearance_and_ld(st_teff)
+    eff_u1 = teff_u1 if u1 is None else float(u1)
+    eff_u2 = teff_u2 if u2 is None else float(u2)
+    i_mean = 1.0 - eff_u1 / 3.0 - eff_u2 / 6.0
+
+    # Exact outer contact condition at phase = +/- D/2:
+    # a_eff^2 * sin^2(pi*D) + b^2 * cos^2(pi*D) = (1 + k)^2  =>  z(T1) = z(T4) = 1 + k identically!
+    half_tot = duration_fraction / 2.0
+    t1_phase = -half_tot
+    t4_phase = half_tot
+    sin_pi_d = max(math.sin(math.pi * duration_fraction), 1e-5)
+    cos_pi_d = math.cos(math.pi * duration_fraction)
+    outer_sq = max(1e-6, (1.0 + k_vis) ** 2 - (impact_parameter * cos_pi_d) ** 2)
+    a_eff = math.sqrt(outer_sq) / sin_pi_d
+
+    # Exact inner contact phases T2/T3 when non-grazing (b < 1 - k)
+    is_grazing = (impact_parameter + k_vis) >= 0.995
+    t2_phase = 0.0
+    t3_phase = 0.0
+    denom_sq = max(1e-9, a_eff * a_eff - impact_parameter * impact_parameter)
+    inner_num = max(0.0, 1.0 - k_vis) ** 2 - impact_parameter * impact_parameter
+    if not is_grazing and inner_num > 0.0 and denom_sq > 0.0:
+        sin_in = math.sqrt(min(1.0, inner_num / denom_sq))
+        phi_in = math.asin(sin_in) / (2.0 * math.pi)
+        t2_phase = -min(half_tot, phi_in)
+        t3_phase = min(half_tot, phi_in)
+
+    def _raw_drop_at_z(zi: float) -> float:
+        area = _circle_overlap_area(zi, k_vis)
+        if area <= 0.0:
+            return 0.0
+        r_eff = min(zi, 0.999)
+        mu = math.sqrt(max(0.0, 1.0 - r_eff * r_eff))
+        limb_intensity = 1.0 - eff_u1 * (1.0 - mu) - eff_u2 * ((1.0 - mu) ** 2)
+        return (area / math.pi) * (limb_intensity / i_mean)
+
+    center_raw_drop = max(1e-9, _raw_drop_at_z(impact_parameter))
+    depth_anchor_scale = depth_frac / center_raw_drop
 
     # Build a zoomed phase window around transit center (phase = 0) spanning +/- 2.5 * duration_fraction
     half_window = float(np.clip(max(duration_fraction * 2.5, 0.03), 0.03, 0.5))
     phases_zoom = np.linspace(-half_window, half_window, n_points)
 
-    # Compute sky-projected star-planet center separation z(phase) in units of R_*
-    # For circular orbit: x = (a/R_*) sin(2*pi*phase), y = b * cos(2*pi*phase)
-    # Scale effective a/R_* so transit duration matches user's duration_fraction cleanly
-    half_chord = math.sqrt(max(0.04, (1.0 + k_vis) ** 2 - impact_parameter ** 2))
-    a_eff = half_chord / max(math.sin(math.pi * duration_fraction), 1e-4)
-
-    theta = 2.0 * math.pi * phases_zoom
-    x_proj = a_eff * np.sin(theta)
-    y_proj = impact_parameter * np.cos(theta)
-    z = np.sqrt(x_proj ** 2 + y_proj ** 2)
-
-    # Exact circle-circle overlap area fraction + quadratic limb darkening weighting
-    flux = np.ones_like(z, dtype=float)
-    # Mean limb-darkened intensity normalization: I_mean = 1 - u1/3 - u2/6
-    i_mean = 1.0 - u1 / 3.0 - u2 / 6.0
-
-    for i, zi in enumerate(z):
+    flux = np.ones(n_points, dtype=float)
+    for i, ph in enumerate(phases_zoom):
+        wrapped = ((float(ph) + 0.5) % 1.0 + 1.0) % 1.0 - 0.5
+        if abs(wrapped) >= 0.25:
+            continue
+        th = 2.0 * math.pi * wrapped
+        zi = math.hypot(a_eff * math.sin(th), impact_parameter * math.cos(th))
         if zi >= 1.0 + k_vis:
             continue
-        if zi <= abs(1.0 - k_vis):
-            # Full ingress (planet completely inside stellar disk)
-            overlap_area = math.pi * (min(k_vis, 1.0) ** 2)
-        else:
-            # Partial overlap (ingress / egress) via circular segment area formula
-            c1 = np.clip((zi * zi + 1.0 - k_vis * k_vis) / (2.0 * zi), -1.0, 1.0)
-            c2 = np.clip((zi * zi + k_vis * k_vis - 1.0) / (2.0 * zi * k_vis), -1.0, 1.0)
-            part1 = math.acos(float(c1))
-            part2 = (k_vis ** 2) * math.acos(float(c2))
-            part3 = 0.5 * math.sqrt(
-                max(0.0, (-zi + 1.0 + k_vis) * (zi + 1.0 - k_vis) * (zi - 1.0 + k_vis) * (zi + 1.0 + k_vis))
-            )
-            overlap_area = part1 + part2 - part3
+        drop = _raw_drop_at_z(zi) * depth_anchor_scale
+        flux[i] = float(np.clip(1.0 - drop, 0.0, 1.0))
 
-        # Local limb darkening weight at planet center distance r_eff = min(zi, 0.999)
-        r_eff = min(float(zi), 0.999)
-        mu = math.sqrt(max(0.0, 1.0 - r_eff * r_eff))
-        limb_intensity = 1.0 - u1 * (1.0 - mu) - u2 * ((1.0 - mu) ** 2)
-        # Scale drop so peak depth aligns with observed depth_ppm while preserving realistic U/V shape
-        raw_drop = (overlap_area / math.pi) * (limb_intensity / i_mean)
-        flux[i] = max(0.0, 1.0 - raw_drop)
-
-    # Normalize depth slightly if limb-darkened center exceeds physical depth_frac mismatch
-    raw_max_drop = float(1.0 - np.min(flux))
-    if raw_max_drop > 0:
-        # Preserve physical limb-darkened shape while anchoring depth to user's observed transit_depth_ppm
-        flux = 1.0 - (1.0 - flux) * (depth_frac / raw_max_drop)
-
-    # Map stellar Teff to realistic blackbody RGB tint for canvas star rendering
-    if st_teff >= 7500:
-        star_color = {"core": "#ffffff", "mid": "#cfe4ff", "edge": "#7aa7ff", "spectral": "A/B-type (Hot Blue-White)"}
-    elif st_teff >= 6000:
-        star_color = {"core": "#ffffff", "mid": "#fff6dc", "edge": "#ffd68a", "spectral": "F-type (Yellow-White)"}
-    elif st_teff >= 5200:
-        star_color = {"core": "#ffffff", "mid": "#ffe484", "edge": "#ff9f3f", "spectral": "G-type (Sun-like)"}
-    elif st_teff >= 3900:
-        star_color = {"core": "#fff5e0", "mid": "#ffc069", "edge": "#e66424", "spectral": "K-type (Orange Dwarf)"}
-    else:
-        star_color = {"core": "#ffe8d6", "mid": "#ff8f5c", "edge": "#c9381e", "spectral": "M-type (Red Dwarf)"}
-
-    expected_depth_ppm = (k_geom ** 2) * 1_000_000.0
+    expected_depth_ppm = min(1_000_000.0, (k_geom ** 2) * 1_000_000.0)
     depth_consistency_ratio = depth_ppm / max(expected_depth_ppm, 1e-3)
 
     return {
@@ -415,6 +440,12 @@ def compute_physical_transit_curve(
         "period_hours": round(period_hr, 4),
         "period_days": round(period_days, 4),
         "duration_fraction": round(duration_fraction, 5),
+        "t1_phase": round(t1_phase, 6),
+        "t2_phase": round(t2_phase, 6),
+        "t3_phase": round(t3_phase, 6),
+        "t4_phase": round(t4_phase, 6),
+        "u1": round(eff_u1, 3),
+        "u2": round(eff_u2, 3),
         "stellar_density_solar": round(rho_solar, 4),
         "stellar_teff_k": round(st_teff, 1),
         "star_color": star_color,

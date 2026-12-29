@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import io
 import math
+import threading
 import time
 from collections import OrderedDict
 from typing import Any, Dict, Iterable, Mapping, Optional, Tuple
@@ -15,28 +16,33 @@ MAX_UPLOAD_ROWS = 50_000
 ALLOWED_UPLOAD_EXTENSIONS = {".csv"}
 
 # Leading characters that trigger formula execution in Excel / LibreOffice / Google Sheets
-_CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+_CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r", "\n")
 
 
 def sanitize_csv_cell(value: Any) -> Any:
     """Defuse spreadsheet formula injection (CSV Injection / CWE-1236) in exported cells.
 
     Numeric types (`int`, `float`) are preserved untouched so negative numbers remain
-    numeric in spreadsheets; strings beginning with formula trigger characters are
-    prefixed with a single quote (`'`) unless they are pure signed numbers.
+    numeric in spreadsheets; strings beginning with formula trigger characters or
+    leading control whitespace (`\\t`, `\\r`, `\\n`) are prefixed with a single quote (`'`)
+    unless they are pure finite signed numbers without control characters.
     """
-    if not isinstance(value, str):
+    if not isinstance(value, str) or not value:
         return value
-    stripped = value.lstrip(" ")
+    has_leading_control = value[0] in ("\t", "\r", "\n")
+    stripped = value.lstrip()
     if not stripped:
-        return value
-    if stripped[0] in _CSV_FORMULA_PREFIXES:
-        # Allow genuine numeric strings such as "-12.4" or "+0.5"
-        try:
-            float(stripped)
-            return value
-        except ValueError:
-            return "'" + value
+        return ("'" + value) if has_leading_control else value
+    if has_leading_control or stripped[0] in _CSV_FORMULA_PREFIXES:
+        # Allow genuine finite numeric strings such as "-12.4" or "+0.5" (no control chars or inf/nan)
+        if not has_leading_control and not any(ch in value for ch in ("\t", "\r", "\n")):
+            try:
+                num = float(stripped)
+                if math.isfinite(num):
+                    return value
+            except ValueError:
+                pass
+        return "'" + value
     return value
 
 
@@ -104,34 +110,40 @@ def parse_safe_float(
 
 
 class BoundedDownloadCache:
-    """In-memory LRU + TTL cache for batch CSV export buffers (prevents memory leaks)."""
+    """Thread-safe in-memory LRU + TTL cache for batch CSV export buffers."""
 
     def __init__(self, max_items: int = 16, ttl_seconds: int = 1800) -> None:
         self.max_items = max_items
         self.ttl_seconds = ttl_seconds
+        self._lock = threading.RLock()
         self._store: "OrderedDict[str, Tuple[float, bytes, str]]" = OrderedDict()
 
     def _evict_expired(self) -> None:
         now = time.monotonic()
-        expired = [k for k, (ts, _, _) in self._store.items() if now - ts > self.ttl_seconds]
+        expired = [k for k, (ts, _, _) in list(self._store.items()) if now - ts > self.ttl_seconds]
         for k in expired:
             self._store.pop(k, None)
 
     def put(self, token: str, payload: bytes, filename: str) -> None:
-        self._evict_expired()
-        self._store[token] = (time.monotonic(), payload, filename)
-        self._store.move_to_end(token)
-        while len(self._store) > self.max_items:
-            self._store.popitem(last=False)
+        with self._lock:
+            self._evict_expired()
+            self._store[token] = (time.monotonic(), payload, filename)
+            self._store.move_to_end(token)
+            while len(self._store) > self.max_items:
+                self._store.popitem(last=False)
 
     def get(self, token: str, pop: bool = False) -> Optional[Tuple[bytes, str]]:
-        self._evict_expired()
-        entry = self._store.pop(token, None) if pop else self._store.get(token)
-        if entry is None:
-            return None
-        _, payload, filename = entry
-        return payload, filename
+        with self._lock:
+            self._evict_expired()
+            entry = self._store.pop(token, None) if pop else self._store.get(token)
+            if entry is None:
+                return None
+            if not pop:
+                self._store.move_to_end(token)
+            _, payload, filename = entry
+            return payload, filename
 
     def __len__(self) -> int:
-        self._evict_expired()
-        return len(self._store)
+        with self._lock:
+            self._evict_expired()
+            return len(self._store)

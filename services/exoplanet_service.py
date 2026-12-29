@@ -13,6 +13,12 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+import re
+import tempfile
+import threading
+from collections import OrderedDict
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
@@ -20,6 +26,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 from joblib import dump, load
+from scipy.spatial import cKDTree
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
 from sklearn.metrics import classification_report
 from sklearn.model_selection import StratifiedGroupKFold
@@ -49,22 +56,29 @@ from scripts.common import (
     load_kepler_dataset,
     load_tess_dataset,
     score_ood_rows,
+    score_ood_rows_detailed,
 )
 from scripts.physics import compute_physical_transit_curve
 from scripts.training_core import (
     ENSEMBLE_MEMBER_SLUGS,
+    MODEL_CMAPS,
     MODEL_DISPLAY_NAMES,
     compute_binary_metrics,
+    compute_operating_thresholds,
+    extract_feature_importance,
     grouped_holdout_split,
+    save_confusion_matrix_plot,
 )
 from services.catalog_service import (
     build_feature_percentiles,
+    clear_search_index_cache,
     map_uploaded_csv_columns,
     normalize_identifier_token,
     read_and_validate_uploaded_csv,
     search_catalog_indices,
 )
 from services.explain_service import (
+    clear_explainer_cache,
     explain_single_prediction,
     summarize_model_consensus,
 )
@@ -277,9 +291,11 @@ TRAINING_LABEL_CONFIG: Dict[str, Dict[str, object]] = {
 
 DEFAULT_TOP_K = 15
 
-# Runtime caches invalidated automatically when model files change on disk
+# Thread-safe runtime caches invalidated automatically when model files change on disk
+_CACHE_LOCK = threading.RLock()
 _MODEL_OBJECT_CACHE: Dict[str, Tuple[float, Any]] = {}
-_CATALOG_PRED_CACHE: Dict[Tuple[str, str, float], pd.DataFrame] = {}
+_CATALOG_PRED_CACHE: "OrderedDict[Tuple[str, str, float], pd.DataFrame]" = OrderedDict()
+_MAX_CATALOG_PRED_CACHE_ENTRIES = 32
 
 
 class MissingModelArtifact(Exception):
@@ -291,10 +307,13 @@ def metrics_filename_for_model(model_filename: str) -> str:
 
 
 def clear_runtime_caches() -> None:
-    """Clear in-memory model, dataset, and prediction caches (e.g. after retraining)."""
-    _MODEL_OBJECT_CACHE.clear()
-    _CATALOG_PRED_CACHE.clear()
+    """Clear all in-memory model, dataset, prediction, SHAP, and search caches."""
+    with _CACHE_LOCK:
+        _MODEL_OBJECT_CACHE.clear()
+        _CATALOG_PRED_CACHE.clear()
     _load_dataset_bundle_cached.cache_clear()
+    clear_explainer_cache()
+    clear_search_index_cache()
 
 
 def load_model_registry() -> Dict[str, Any]:
@@ -393,11 +412,13 @@ def default_models(dataset_key: str = "all") -> Sequence[str]:
 def _load_pipeline_cached(model_path: Path) -> Any:
     key = str(model_path.resolve())
     mtime = model_path.stat().st_mtime
-    cached = _MODEL_OBJECT_CACHE.get(key)
-    if cached is not None and cached[0] == mtime:
-        return cached[1]
+    with _CACHE_LOCK:
+        cached = _MODEL_OBJECT_CACHE.get(key)
+        if cached is not None and cached[0] == mtime:
+            return cached[1]
     obj = load(model_path)
-    _MODEL_OBJECT_CACHE[key] = (mtime, obj)
+    with _CACHE_LOCK:
+        _MODEL_OBJECT_CACHE[key] = (mtime, obj)
     return obj
 
 
@@ -458,13 +479,14 @@ def load_metrics_for_models(
 def preprocess_uploaded_file_detailed(
     uploaded_file,
     dataset_key: str = "all",
+    depth_unit_mode: str = "auto",
 ) -> Tuple[pd.DataFrame, Optional[pd.DataFrame], Dict[str, Any]]:
     """Validate and harmonize an uploaded CSV, returning features, metadata, and mapping report."""
-    return read_and_validate_uploaded_csv(uploaded_file)
+    return read_and_validate_uploaded_csv(uploaded_file, depth_unit_mode=depth_unit_mode)
 
 
 def evaluate_ood_for_features(features: pd.DataFrame) -> Dict[str, Any]:
-    """Score OOD distance and status for every row using `models/registry.json`."""
+    """Score OOD distance, missingness/sanitization integrity, and status using `models/registry.json`."""
     registry = load_model_registry()
     ood_ref = registry.get("ood_reference")
     n = len(features)
@@ -473,18 +495,27 @@ def evaluate_ood_for_features(features: pd.DataFrame) -> Dict[str, Any]:
             "distances": np.zeros(n, dtype=float),
             "statuses": ["in_distribution"] * n,
             "flags": [[] for _ in range(n)],
+            "valid_counts": np.full(n, len(STANDARD_FEATURES), dtype=int),
+            "missing_counts": np.zeros(n, dtype=int),
+            "sanitized_counts": np.zeros(n, dtype=int),
             "p95_threshold": 3.0,
             "p99_threshold": 4.5,
         }
 
-    distances, flags = score_ood_rows(features, ood_ref)
+    detailed = score_ood_rows_detailed(features, ood_ref)
+    distances = detailed["distances"]
+    flags = detailed["flags"]
+    valid_counts = detailed["valid_counts"]
+    missing_counts = detailed["missing_counts"]
+    sanitized_counts = detailed["sanitized_counts"]
     p95 = float(ood_ref.get("distance_p95", 3.0))
     p99 = float(ood_ref.get("distance_p99", 4.5))
+
     statuses: List[str] = []
-    for dist, row_flags in zip(distances, flags):
-        if dist > p99 or len(row_flags) >= 2:
+    for dist, row_flags, vc, mc, sc in zip(distances, flags, valid_counts, missing_counts, sanitized_counts):
+        if int(vc) == 0 or int(sc) >= 2 or int(mc) >= 6 or dist > p99 or len(row_flags) >= 2:
             statuses.append("ood")
-        elif dist > p95 or len(row_flags) == 1:
+        elif int(sc) >= 1 or int(mc) >= 4 or dist > p95 or len(row_flags) == 1:
             statuses.append("borderline")
         else:
             statuses.append("in_distribution")
@@ -493,6 +524,9 @@ def evaluate_ood_for_features(features: pd.DataFrame) -> Dict[str, Any]:
         "distances": distances,
         "statuses": statuses,
         "flags": flags,
+        "valid_counts": valid_counts,
+        "missing_counts": missing_counts,
+        "sanitized_counts": sanitized_counts,
         "p95_threshold": p95,
         "p99_threshold": p99,
     }
@@ -583,11 +617,17 @@ def build_consensus_batch_table(
     combined = first_df[base_cols].copy()
 
     prob_cols: Dict[str, np.ndarray] = {}
+    vote_cols: List[np.ndarray] = []
     for model_name, df in predictions.items():
         probs = df["planet_candidate_probability"].to_numpy(dtype=float)
         prob_cols[model_name] = probs
         col_slug = "prob_" + model_name.lower().replace(" ", "_")
         combined[col_slug] = np.round(probs, 4)
+        if "predicted_label_numeric" in df.columns:
+            vote_cols.append(df["predicted_label_numeric"].to_numpy(dtype=int))
+        else:
+            m_thresh = get_threshold_for_mode(operating_mode, model_name)
+            vote_cols.append((probs >= m_thresh).astype(int))
 
     # Prefer validated 3-GBDT consensus members if available
     gbdt_arrays = [prob_cols[m] for m in CONSENSUS_MEMBERS if m in prob_cols]
@@ -597,7 +637,8 @@ def build_consensus_batch_table(
     consensus_prob = np.mean(np.column_stack(gbdt_arrays), axis=1) if gbdt_arrays else np.mean(all_mat, axis=1)
     spread = np.std(all_mat, axis=1) if all_mat.shape[1] > 1 else np.zeros(len(combined), dtype=float)
     threshold = get_threshold_for_mode(operating_mode)
-    votes_confirmed = np.sum(all_mat >= threshold, axis=1)
+    # Single source of truth: sum each model's own calibrated verdict rather than comparing all models to ens_threshold!
+    votes_confirmed = np.sum(np.column_stack(vote_cols), axis=1)
 
     ood = evaluate_ood_for_features(features.reindex(combined.index))
 
@@ -637,7 +678,10 @@ def get_cached_catalog_predictions(
             continue
         mtime = path.stat().st_mtime
         cache_key = (dataset_key, name, mtime)
-        cached_df = _CATALOG_PRED_CACHE.get(cache_key)
+        with _CACHE_LOCK:
+            cached_df = _CATALOG_PRED_CACHE.get(cache_key)
+            if cached_df is not None:
+                _CATALOG_PRED_CACHE.move_to_end(cache_key)
         if cached_df is not None:
             # Apply current operating threshold on cached probabilities cleanly
             eff_th = get_threshold_for_mode(operating_mode, name)
@@ -654,10 +698,22 @@ def get_cached_catalog_predictions(
         missing.extend(load_missing)
         if loaded_models:
             computed = run_predictions(loaded_models, bundle.features, bundle.metadata, operating_mode=operating_mode)
-            for name, df in computed.items():
-                path = MODELS_DIR / model_files[name]
-                _CATALOG_PRED_CACHE[(dataset_key, name, path.stat().st_mtime)] = df.copy()
-                results[name] = df
+            with _CACHE_LOCK:
+                for name, df in computed.items():
+                    path = MODELS_DIR / model_files[name]
+                    new_key = (dataset_key, name, path.stat().st_mtime)
+                    # Evict any superseded mtime entries for the same (dataset_key, model_name)
+                    stale_keys = [
+                        k for k in list(_CATALOG_PRED_CACHE.keys())
+                        if k[0] == dataset_key and k[1] == name and k != new_key
+                    ]
+                    for sk in stale_keys:
+                        _CATALOG_PRED_CACHE.pop(sk, None)
+                    _CATALOG_PRED_CACHE[new_key] = df.copy()
+                    _CATALOG_PRED_CACHE.move_to_end(new_key)
+                    while len(_CATALOG_PRED_CACHE) > _MAX_CATALOG_PRED_CACHE_ENTRIES:
+                        _CATALOG_PRED_CACHE.popitem(last=False)
+                    results[name] = df
 
     return results, missing
 
@@ -671,12 +727,143 @@ def generate_transit_simulation(
     return compute_physical_transit_curve(feature_values, stats=stats)
 
 
-def prepare_additional_training_data(
+def _derive_extra_star_groups(
+    extra_meta: Optional[pd.DataFrame],
+    base_metadata: Optional[pd.DataFrame],
+    base_groups: pd.Series,
+    n_extra: int,
+) -> pd.Series:
+    """Assign leak-free host-star groups to uploaded extra training rows.
+
+    Matches against the NASA catalog by:
+      1. Explicit `star_group_id`,
+      2. Normalized `stellar_id`,
+      3. 3D unit-sphere angular cross-match (`< 10"`) via `ra_deg` / `dec_deg`,
+      4. Shared `stellar_id` or multi-planet host prefix (e.g. `K00752` from `K00752.01/.02`),
+    so duplicate targets or sibling planets around the same host star are NEVER split
+    across train and test folds.
+    """
+    assigned: List[Optional[str]] = [None] * n_extra
+    if extra_meta is None or extra_meta.empty:
+        return pd.Series([f"EXTRA_ROW_{i}" for i in range(n_extra)], dtype=object)
+
+    # Build lookup from NASA catalog stellar_id -> star_group_id
+    base_stellar_to_group: Dict[str, str] = {}
+    base_uid_to_group: Dict[str, str] = {}
+    if base_metadata is not None and not base_metadata.empty:
+        grp_arr = base_groups.astype(str).to_numpy()
+        if "stellar_id" in base_metadata.columns:
+            for sid, gid in zip(base_metadata["stellar_id"].fillna("").astype(str), grp_arr):
+                norm_sid = normalize_identifier_token(sid)
+                if norm_sid and norm_sid not in base_stellar_to_group:
+                    base_stellar_to_group[norm_sid] = gid
+        if "unified_id" in base_metadata.columns:
+            for uid, gid in zip(base_metadata["unified_id"].fillna("").astype(str), grp_arr):
+                norm_uid = normalize_identifier_token(uid)
+                if norm_uid and norm_uid not in base_uid_to_group:
+                    base_uid_to_group[norm_uid] = gid
+
+    # 1. Explicit star_group_id & exact/normalized stellar_id / unified_id matches against NASA catalog
+    meta_reset = extra_meta.reset_index(drop=True)
+    for i in range(n_extra):
+        if "star_group_id" in meta_reset.columns:
+            raw_gid = str(meta_reset.loc[i, "star_group_id"] or "").strip()
+            if raw_gid and raw_gid.lower() != "nan":
+                assigned[i] = raw_gid
+                continue
+        if "stellar_id" in meta_reset.columns:
+            raw_sid = str(meta_reset.loc[i, "stellar_id"] or "").strip()
+            norm_sid = normalize_identifier_token(raw_sid)
+            if norm_sid and norm_sid in base_stellar_to_group:
+                assigned[i] = base_stellar_to_group[norm_sid]
+                continue
+        if "unified_id" in meta_reset.columns:
+            raw_uid = str(meta_reset.loc[i, "unified_id"] or "").strip()
+            norm_uid = normalize_identifier_token(raw_uid)
+            if norm_uid and norm_uid in base_uid_to_group:
+                assigned[i] = base_uid_to_group[norm_uid]
+                continue
+
+    # 2. 3D unit-sphere angular cross-match (< 10 arcsec) when ra_deg & dec_deg are provided
+    if "ra_deg" in meta_reset.columns and "dec_deg" in meta_reset.columns:
+        extra_ra = pd.to_numeric(meta_reset["ra_deg"], errors="coerce").to_numpy(dtype=float)
+        extra_dec = pd.to_numeric(meta_reset["dec_deg"], errors="coerce").to_numpy(dtype=float)
+        extra_valid = np.isfinite(extra_ra) & np.isfinite(extra_dec)
+        chord_10arcsec = 2.0 * np.sin(np.deg2rad(10.0 / 3600.0) / 2.0)
+
+        def _to_xyz(ra_arr: np.ndarray, dec_arr: np.ndarray) -> np.ndarray:
+            ra_r = np.deg2rad(ra_arr)
+            dec_r = np.deg2rad(dec_arr)
+            return np.column_stack([
+                np.cos(dec_r) * np.cos(ra_r),
+                np.cos(dec_r) * np.sin(ra_r),
+                np.sin(dec_r),
+            ])
+
+        if extra_valid.any() and base_metadata is not None and "ra_deg" in base_metadata.columns and "dec_deg" in base_metadata.columns:
+            b_ra = pd.to_numeric(base_metadata["ra_deg"], errors="coerce").to_numpy(dtype=float)
+            b_dec = pd.to_numeric(base_metadata["dec_deg"], errors="coerce").to_numpy(dtype=float)
+            b_valid = np.isfinite(b_ra) & np.isfinite(b_dec)
+            if b_valid.any():
+                b_tree = cKDTree(_to_xyz(b_ra[b_valid], b_dec[b_valid]))
+                b_valid_groups = base_groups.astype(str).to_numpy()[b_valid]
+                e_idxs = np.flatnonzero(extra_valid)
+                dists, nn_idx = b_tree.query(_to_xyz(extra_ra[e_idxs], extra_dec[e_idxs]), k=1)
+                for local_k, row_i in enumerate(e_idxs):
+                    if assigned[int(row_i)] is None and float(dists[local_k]) <= chord_10arcsec:
+                        assigned[int(row_i)] = str(b_valid_groups[int(nn_idx[local_k])])
+
+        # Cluster remaining unassigned extra rows within 10 arcsec of each other
+        rem_idxs = [i for i in range(n_extra) if assigned[i] is None and extra_valid[i]]
+        if len(rem_idxs) >= 2:
+            rem_xyz = _to_xyz(extra_ra[rem_idxs], extra_dec[rem_idxs])
+            rem_tree = cKDTree(rem_xyz)
+            parent = list(range(len(rem_idxs)))
+
+            def _find(x: int) -> int:
+                while parent[x] != x:
+                    parent[x] = parent[parent[x]]
+                    x = parent[x]
+                return x
+
+            for a, b in rem_tree.query_pairs(r=chord_10arcsec):
+                ra_p, rb_p = _find(a), _find(b)
+                if ra_p != rb_p:
+                    parent[rb_p] = ra_p
+            for pos, row_i in enumerate(rem_idxs):
+                root = _find(pos)
+                if assigned[row_i] is None:
+                    assigned[row_i] = f"EXTRA_SKY_{root}"
+
+    # 3. Group remaining rows by shared stellar_id or host-planet prefix (e.g., K00752.01 -> K00752)
+    for i in range(n_extra):
+        if assigned[i] is not None:
+            continue
+        if "stellar_id" in meta_reset.columns:
+            raw_sid = str(meta_reset.loc[i, "stellar_id"] or "").strip()
+            norm_sid = normalize_identifier_token(raw_sid)
+            if norm_sid:
+                assigned[i] = f"EXTRA_STAR_{norm_sid}"
+                continue
+        if "unified_id" in meta_reset.columns:
+            raw_uid = str(meta_reset.loc[i, "unified_id"] or "").strip()
+            norm_uid = normalize_identifier_token(raw_uid)
+            if norm_uid:
+                host_stem = re.sub(r"(?:\.\d+|[b-i])$", "", norm_uid)
+                if host_stem:
+                    assigned[i] = f"EXTRA_HOST_{host_stem}"
+                    continue
+        assigned[i] = f"EXTRA_ROW_{i}"
+
+    return pd.Series(assigned, dtype=object)
+
+
+def _prepare_additional_training_bundle(
     dataset_key: str,
     uploaded_file,
     reference_columns: pd.Index,
-) -> Tuple[pd.DataFrame, pd.Series]:
-    """Convert an uploaded labelled CSV into features/targets for custom retraining."""
+) -> Tuple[pd.DataFrame, pd.Series, Optional[pd.DataFrame]]:
+    """Convert an uploaded labelled CSV into features, targets, and preserved metadata."""
     if uploaded_file is None:
         raise ValueError("Tidak ada berkas latih tambahan yang diunggah.")
 
@@ -706,21 +893,56 @@ def prepare_additional_training_data(
 
     target = (normalized.loc[valid_mask] == "CONFIRMED").astype(int)
     aligned_features = features.loc[valid_mask, list(reference_columns)].copy()
+    valid_meta = metadata.loc[valid_mask].copy()
+    return aligned_features, target, valid_meta
+
+
+def prepare_additional_training_data(
+    dataset_key: str,
+    uploaded_file,
+    reference_columns: pd.Index,
+) -> Tuple[pd.DataFrame, pd.Series]:
+    """Convert an uploaded labelled CSV into features/targets for custom retraining."""
+    aligned_features, target, _ = _prepare_additional_training_bundle(
+        dataset_key, uploaded_file, reference_columns
+    )
     return aligned_features, target
 
 
-def train_custom_model(
+def _atomic_write_json(path: Path, payload: Any) -> None:
+    """Write JSON atomically via temp file + os.replace to prevent partial corruption."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=path.stem + "_", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fp:
+            json.dump(payload, fp, indent=2)
+        os.replace(tmp_name, path)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
+def train_custom_model_with_artifacts(
     dataset_key: str,
     algorithm: str,
     params: Dict[str, object],
     extra_training_file=None,
-) -> Tuple[Pipeline, Dict[str, object], pd.Index]:
-    """Train a custom model using leak-free grouped CV and proper extra-data integration."""
+) -> Tuple[Pipeline, Dict[str, object], pd.Index, Dict[str, Any]]:
+    """Train a custom model using leak-free host-star grouped CV, calibrated OOF thresholds,
+    and leak-free host-star grouping for uploaded extra training data.
+
+    Returns `(pipeline, metrics, transformed_cols, eval_bundle)` where `eval_bundle`
+    holds `(X_test, y_test, y_proba)` for MLP permutation importance & confusion matrix sync.
+    """
     mission_filter = None if dataset_key == "all" else dataset_key
     bundle = load_combined_dataset(mission=mission_filter, vetted_only=True)
     X = bundle.features.reset_index(drop=True)
     y = bundle.target.reset_index(drop=True)
     groups = bundle.groups.reset_index(drop=True) if bundle.groups is not None else pd.Series(X.index.astype(str))
+    base_meta = bundle.metadata.reset_index(drop=True) if bundle.metadata is not None else None
 
     def _to_float(value, default):
         if isinstance(value, str):
@@ -745,29 +967,28 @@ def train_custom_model(
     random_state = _to_int(params.get("random_state", 42), 42)
     cv_splits = max(2, min(10, _to_int(params.get("cv_splits", 5), 5)))
 
-    # FIXED BUG: Merge extra_training_file BEFORE splitting so it is genuinely used in training!
     extra_rows_added = 0
     if extra_training_file is not None:
-        extra_features, extra_target = prepare_additional_training_data(
+        extra_features, extra_target, extra_meta = _prepare_additional_training_bundle(
             dataset_key,
             extra_training_file,
             X.columns,
         )
         extra_rows_added = int(len(extra_features))
-        extra_groups = pd.Series(
-            [f"EXTRA_{i}" for i in range(extra_rows_added)],
-            index=extra_features.index,
-        )
+        extra_groups = _derive_extra_star_groups(extra_meta, base_meta, groups, extra_rows_added)
         X = pd.concat([X, extra_features], axis=0, ignore_index=True)
         y = pd.concat([y, extra_target], axis=0, ignore_index=True)
         groups = pd.concat([groups, extra_groups], axis=0, ignore_index=True)
 
-    # Leak-free host-star-grouped split
+    # Leak-free host-star-grouped split with explicit zero-overlap assertion
     sgkf_holdout = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=random_state)
     train_idx, test_idx = next(sgkf_holdout.split(X, y, groups))
     X_train, X_test = X.iloc[train_idx].reset_index(drop=True), X.iloc[test_idx].reset_index(drop=True)
     y_train, y_test = y.iloc[train_idx].reset_index(drop=True), y.iloc[test_idx].reset_index(drop=True)
     g_train = groups.iloc[train_idx].reset_index(drop=True)
+    g_test = groups.iloc[test_idx].reset_index(drop=True)
+    if set(g_train) & set(g_test):
+        raise RuntimeError("Kebocoran grup bintang induk terdeteksi pada split hold-out!")
 
     algorithm_lower = algorithm.lower()
     physics = TransitPhysicsTransformer(include_magnitude=True, include_physics=True, include_missing_flags=False)
@@ -852,22 +1073,27 @@ def train_custom_model(
     y_pred = (y_proba >= 0.5).astype(int)
     holdout = compute_binary_metrics(y_test.to_numpy(), y_proba)
 
-    # Leak-free grouped CV on training split
+    # Leak-free grouped CV on training split + out-of-fold calibrated operating thresholds
     cv = StratifiedGroupKFold(n_splits=cv_splits, shuffle=True, random_state=random_state)
     cv_acc, cv_auc, cv_f1 = [], [], []
+    oof_probs = np.zeros(len(y_train), dtype=float)
     from sklearn.base import clone
     for tr_i, va_i in cv.split(X_train, y_train, g_train):
         p_fold = clone(pipeline)
         p_fold.fit(X_train.iloc[tr_i], y_train.iloc[tr_i])
         va_prob = p_fold.predict_proba(X_train.iloc[va_i])[:, 1]
+        oof_probs[va_i] = va_prob
         fm = compute_binary_metrics(y_train.iloc[va_i].to_numpy(), va_prob)
         cv_acc.append(float(fm["accuracy"]))
         cv_auc.append(float(fm["roc_auc"]))
         cv_f1.append(float(fm["f1"]))
 
+    operating_thresholds = compute_operating_thresholds(y_train.to_numpy(), oof_probs)
+
     model = pipeline.named_steps["model"]
     metrics: Dict[str, object] = {
         "model_name": algorithm,
+        "dataset_key": dataset_key,
         "extra_rows_added": extra_rows_added,
         "n_train": int(len(X_train)),
         "n_test": int(len(X_test)),
@@ -879,6 +1105,7 @@ def train_custom_model(
         "pr_auc": holdout["pr_auc"],
         "brier_score": holdout["brier_score"],
         "ece": holdout["ece"],
+        "operating_thresholds": operating_thresholds,
         "classification_report": classification_report(
             y_test, y_pred, target_names=["false_positive", "confirmed"], output_dict=True
         ),
@@ -895,6 +1122,26 @@ def train_custom_model(
     }
 
     transformed_cols = pd.Index(pipeline.named_steps["physics"].get_feature_names_out())
+    eval_bundle = {
+        "X_test": X_test,
+        "y_test": y_test,
+        "y_proba": y_proba,
+        "groups_train_unique": int(g_train.nunique()),
+        "groups_test_unique": int(g_test.nunique()),
+    }
+    return pipeline, metrics, transformed_cols, eval_bundle
+
+
+def train_custom_model(
+    dataset_key: str,
+    algorithm: str,
+    params: Dict[str, object],
+    extra_training_file=None,
+) -> Tuple[Pipeline, Dict[str, object], pd.Index]:
+    """Train a custom model using leak-free grouped CV and proper extra-data integration."""
+    pipeline, metrics, transformed_cols, _ = train_custom_model_with_artifacts(
+        dataset_key, algorithm, params, extra_training_file
+    )
     return pipeline, metrics, transformed_cols
 
 
@@ -903,37 +1150,117 @@ def save_trained_model(
     metrics: Dict[str, object],
     target_filename: str,
     feature_names: Sequence[str],
-) -> None:
-    """Persist a trained pipeline and refresh runtime caches."""
-    ensure_output_directories()
+    *,
+    sandbox: bool = False,
+    eval_bundle: Optional[Dict[str, Any]] = None,
+) -> Path:
+    """Persist a trained pipeline, feature importance (including MLP), confusion matrix,
+    and synchronized registry/benchmark metadata; refreshes all runtime caches.
 
-    model_path = MODELS_DIR / target_filename
+    When `sandbox=True`, artifacts are stored strictly under `models/custom/` and
+    `reports/custom/` without touching global production models or registry files.
+    """
+    ensure_output_directories()
+    artifact_stem = Path(target_filename).stem
+
+    if sandbox:
+        models_out = MODELS_DIR / "custom"
+        metrics_out = REPORTS_DIR / "custom" / "metrics"
+        fi_out = REPORTS_DIR / "custom" / "feature_importance"
+        cm_out = REPORTS_DIR / "custom" / "confusion_matrices"
+        for d in (models_out, metrics_out, fi_out, cm_out):
+            d.mkdir(parents=True, exist_ok=True)
+    else:
+        models_out = MODELS_DIR
+        metrics_out = METRICS_DIR
+        fi_out = FEATURE_IMPORTANCE_DIR
+        cm_out = CONFUSION_MATRICES_DIR
+
+    model_path = models_out / target_filename
     dump(pipeline, model_path, compress=3)
 
-    metrics_path = METRICS_DIR / metrics_filename_for_model(target_filename)
-    with metrics_path.open("w", encoding="utf-8") as fp:
-        json.dump(metrics, fp, indent=2)
+    metrics_path = metrics_out / metrics_filename_for_model(target_filename)
+    _atomic_write_json(metrics_path, metrics)
 
-    artifact_stem = Path(target_filename).stem
+    # Write feature importance for ALL supported model families (including MLP!)
     model = pipeline.named_steps["model"]
+    fi_path = fi_out / f"{artifact_stem}.csv"
     if hasattr(model, "coef_"):
         coefficients = model.coef_[0]
         pd.DataFrame({
             "feature": feature_names,
             "coefficient": coefficients,
             "abs_coefficient": np.abs(coefficients),
-        }).sort_values("abs_coefficient", ascending=False).to_csv(
-            FEATURE_IMPORTANCE_DIR / f"{artifact_stem}.csv", index=False
-        )
+        }).sort_values("abs_coefficient", ascending=False).to_csv(fi_path, index=False)
     elif hasattr(model, "feature_importances_"):
         pd.DataFrame({
             "feature": feature_names,
             "importance": model.feature_importances_,
-        }).sort_values("importance", ascending=False).to_csv(
-            FEATURE_IMPORTANCE_DIR / f"{artifact_stem}.csv", index=False
+        }).sort_values("importance", ascending=False).to_csv(fi_path, index=False)
+    elif hasattr(model, "coefs_"):
+        # MLPClassifier uses `coefs_` (plural): compute permutation importance on holdout if available,
+        # else fall back to L2 norm of first-layer weights so mlp.csv is NEVER left stale.
+        if eval_bundle is not None and "X_test" in eval_bundle and "y_test" in eval_bundle:
+            fi_df = extract_feature_importance(
+                pipeline, "mlp", eval_bundle["X_test"], eval_bundle["y_test"], permutation_repeats=5
+            )
+            fi_df.to_csv(fi_path, index=False)
+        else:
+            w_norm = np.linalg.norm(np.asarray(model.coefs_[0], dtype=float), axis=1)
+            pd.DataFrame({
+                "feature": feature_names[: len(w_norm)],
+                "importance": w_norm,
+            }).sort_values("importance", ascending=False).to_csv(fi_path, index=False)
+
+    # Regenerate confusion matrix PNG if evaluation hold-out predictions are available
+    if eval_bundle is not None and "y_test" in eval_bundle and "y_proba" in eval_bundle:
+        y_true_arr = np.asarray(eval_bundle["y_test"], dtype=int)
+        y_prob_arr = np.asarray(eval_bundle["y_proba"], dtype=float)
+        bal_th = float(
+            (metrics.get("operating_thresholds") or {}).get("balanced", {}).get("threshold", 0.5)  # type: ignore[union-attr]
+        )
+        y_pred_arr = (y_prob_arr >= bal_th).astype(int)
+        display_name = str(metrics.get("model_name") or MODEL_DISPLAY_NAMES.get(artifact_stem, artifact_stem))
+        save_confusion_matrix_plot(
+            y_true_arr,
+            y_pred_arr,
+            cm_out / f"{artifact_stem}.png",
+            title=f"{display_name} — Hold-out Confusion Matrix (t={bal_th:.3f})",
+            cmap=MODEL_CMAPS.get(artifact_stem, "Blues"),
         )
 
+    # Synchronize registry.json & benchmark_summary.json atomically when updating production models
+    if not sandbox:
+        display_name = MODEL_DISPLAY_NAMES.get(artifact_stem, str(metrics.get("model_name") or artifact_stem))
+        if MODEL_REGISTRY_PATH.exists():
+            registry = load_model_registry()
+            reg_models = registry.setdefault("models", {})
+            entry = reg_models.setdefault(display_name, {})
+            entry["slug"] = artifact_stem
+            entry["artifact"] = target_filename
+            if "operating_thresholds" in metrics:
+                entry["operating_thresholds"] = metrics["operating_thresholds"]
+            entry["metrics"] = {
+                k: metrics[k]
+                for k in ("accuracy", "precision", "recall", "f1", "roc_auc", "pr_auc", "brier_score", "ece")
+                if k in metrics
+            }
+            entry["retrained_at_utc"] = datetime.now(timezone.utc).isoformat()
+            _atomic_write_json(MODEL_REGISTRY_PATH, registry)
+
+        bench_path = EVALUATION_DIR / "benchmark_summary.json"
+        if bench_path.exists():
+            benchmark = load_benchmark_summary()
+            bench_models = benchmark.setdefault("models", {})
+            b_entry = bench_models.setdefault(artifact_stem, {"model_name": display_name})
+            for k in ("accuracy", "precision", "recall", "f1", "roc_auc", "pr_auc", "brier_score", "ece"):
+                if k in metrics:
+                    b_entry[k] = metrics[k]
+            b_entry["retrained_at_utc"] = datetime.now(timezone.utc).isoformat()
+            _atomic_write_json(bench_path, benchmark)
+
     clear_runtime_caches()
+    return model_path
 
 
 def dataset_feature_statistics(dataset_key: str = "all") -> pd.DataFrame:
@@ -983,6 +1310,8 @@ __all__ = [
     "get_cached_catalog_predictions",
     "prepare_additional_training_data",
     "train_custom_model",
+    "train_custom_model_with_artifacts",
+    "save_trained_model",
     "save_trained_model",
     "dataset_feature_statistics",
     "generate_transit_simulation",

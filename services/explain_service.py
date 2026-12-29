@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import logging
-from functools import lru_cache
+import threading
+import weakref
+from collections import OrderedDict
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
@@ -73,16 +75,44 @@ FEATURE_TO_CONCEPT: Dict[str, str] = {
     "magnitude": "Kecerahan / Magnitudo Bintang",
 }
 
-_TREE_EXPLAINER_CACHE: Dict[int, Any] = {}
+_EXPLAINER_LOCK = threading.RLock()
+_TREE_EXPLAINER_WEAK_CACHE: "weakref.WeakKeyDictionary[Any, Any]" = weakref.WeakKeyDictionary()
+_TREE_EXPLAINER_FALLBACK_CACHE: "OrderedDict[int, Tuple[Any, Any]]" = OrderedDict()
+_MAX_FALLBACK_EXPLAINERS = 16
+
+
+def clear_explainer_cache() -> None:
+    """Clear all cached SHAP explainers safely (called when models reload/retrain)."""
+    with _EXPLAINER_LOCK:
+        _TREE_EXPLAINER_WEAK_CACHE.clear()
+        _TREE_EXPLAINER_FALLBACK_CACHE.clear()
 
 
 def _get_tree_explainer(model_obj: Any) -> Any:
     if shap is None:
         return None
-    key = id(model_obj)
-    if key not in _TREE_EXPLAINER_CACHE:
-        _TREE_EXPLAINER_CACHE[key] = shap.TreeExplainer(model_obj)
-    return _TREE_EXPLAINER_CACHE[key]
+    with _EXPLAINER_LOCK:
+        try:
+            explainer = _TREE_EXPLAINER_WEAK_CACHE.get(model_obj)
+            if explainer is not None:
+                return explainer
+            explainer = shap.TreeExplainer(model_obj)
+            _TREE_EXPLAINER_WEAK_CACHE[model_obj] = explainer
+            return explainer
+        except TypeError:
+            # Estimator class does not support weak references: store (obj_ref, explainer)
+            # bounded LRU so `id()` reuse cannot collide with a live reference.
+            key = id(model_obj)
+            entry = _TREE_EXPLAINER_FALLBACK_CACHE.get(key)
+            if entry is not None and entry[0] is model_obj:
+                _TREE_EXPLAINER_FALLBACK_CACHE.move_to_end(key)
+                return entry[1]
+            explainer = shap.TreeExplainer(model_obj)
+            _TREE_EXPLAINER_FALLBACK_CACHE[key] = (model_obj, explainer)
+            _TREE_EXPLAINER_FALLBACK_CACHE.move_to_end(key)
+            while len(_TREE_EXPLAINER_FALLBACK_CACHE) > _MAX_FALLBACK_EXPLAINERS:
+                _TREE_EXPLAINER_FALLBACK_CACHE.popitem(last=False)
+            return explainer
 
 
 def _transform_before_model(pipeline: Any, X_row: pd.DataFrame) -> Tuple[pd.DataFrame, Any]:
@@ -123,6 +153,7 @@ def explain_single_prediction(
 
     contributions: Optional[np.ndarray] = None
     method = "unavailable"
+    unit_label = "log-odds"
 
     # 1. Exact TreeSHAP for tree ensembles
     est_cls = type(estimator).__name__
@@ -143,7 +174,13 @@ def explain_single_prediction(
             if arr.ndim == 3:
                 arr = arr[:, :, -1]
             contributions = arr[0]
-            method = "TreeSHAP (log-odds)"
+            # RandomForestClassifier TreeSHAP raw output is probability space, NOT log-odds!
+            if est_cls == "RandomForestClassifier":
+                method = "TreeSHAP (Δ probabilitas)"
+                unit_label = "probabilitas"
+            else:
+                method = "TreeSHAP (log-odds)"
+                unit_label = "log-odds"
         except Exception as exc:
             logger.debug("TreeSHAP fallback for %s: %s", model_name, exc)
 
@@ -152,6 +189,7 @@ def explain_single_prediction(
         coef = np.asarray(estimator.coef_[0], dtype=float)
         contributions = coef * vals
         method = "Linear log-odds (coef × scaled feature)"
+        unit_label = "log-odds"
 
     # 3. Fast fallback: local sensitivity by setting each transformed feature to 0 (median in RobustScaler space)
     if contributions is None:
@@ -174,6 +212,7 @@ def explain_single_prediction(
                 deltas[idx] = base_logit - logit_pert
             contributions = deltas
             method = "Local perturbation (Δ log-odds)"
+            unit_label = "log-odds"
         except Exception:
             contributions = np.zeros(len(feat_names), dtype=float)
 
@@ -189,15 +228,19 @@ def explain_single_prediction(
     concept_items: List[Dict[str, Any]] = []
     for concept, impact in sorted_concepts[:top_n]:
         direction = "confirmed" if impact >= 0 else "false_positive"
+        if unit_label == "probabilitas":
+            delta_str = f"{impact * 100:+.1f} poin % probabilitas"
+        else:
+            delta_str = f"{impact:+.2f} log-odds"
         concept_items.append({
             "concept": concept,
             "impact": round(float(impact), 4),
             "direction": direction,
             "bar_pct": round(min(100.0, abs(float(impact)) / max_abs * 100.0), 1),
             "summary": (
-                f"Mendorong ke arah planet terkonfirmasi (+{impact:.2f} log-odds)"
+                f"Mendorong ke arah planet terkonfirmasi ({delta_str})"
                 if impact >= 0
-                else f"Mendorong ke arah false positive ({impact:.2f} log-odds)"
+                else f"Mendorong ke arah false positive ({delta_str})"
             ),
         })
 
@@ -218,6 +261,7 @@ def explain_single_prediction(
     return {
         "model": model_name,
         "method": method,
+        "unit": unit_label,
         "concepts": concept_items,
         "top_features": feat_rows[:8],
     }
@@ -227,8 +271,15 @@ def summarize_model_consensus(
     model_probabilities: Dict[str, float],
     threshold: float = 0.5,
     ensemble_members: Tuple[str, ...] = ("CatBoost", "XGBoost", "LightGBM"),
+    model_thresholds: Optional[Dict[str, float]] = None,
+    model_labels: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
-    """Compute calibrated consensus score, uncertainty spread, and agreement verdict."""
+    """Compute calibrated consensus score, uncertainty spread, and agreement verdict.
+
+    When per-model `model_labels` or `model_thresholds` are supplied, `votes_confirmed`
+    is computed strictly from each model's own calibrated decision (single source of
+    truth with the per-model comparison table).
+    """
     if not model_probabilities:
         return {
             "consensus_probability": 0.0,
@@ -246,7 +297,16 @@ def summarize_model_consensus(
     all_probs = list(model_probabilities.values())
     consensus_prob = float(np.mean(member_probs)) if member_probs else float(np.mean(all_probs))
     spread = float(np.std(all_probs)) if len(all_probs) > 1 else 0.0
-    votes_confirmed = sum(1 for p in all_probs if p >= threshold)
+    if model_labels is not None:
+        votes_confirmed = sum(
+            1 for m in model_probabilities if str(model_labels.get(m, "")).strip().lower() == "confirmed"
+        )
+    elif model_thresholds is not None:
+        votes_confirmed = sum(
+            1 for m, p in model_probabilities.items() if p >= float(model_thresholds.get(m, threshold))
+        )
+    else:
+        votes_confirmed = sum(1 for p in all_probs if p >= threshold)
 
     if spread <= 0.06:
         agreement = "Tinggi (Konsensus Kuat)"

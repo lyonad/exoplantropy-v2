@@ -174,3 +174,74 @@ def test_transit_light_curve_physics_and_plausibility_warnings():
     assert "OVERSIZED_RADIUS" in codes
     assert "EXTREME_DEPTH" in codes
     assert "DURATION_EXCEEDS_KEPLERIAN" in codes
+
+
+def test_exact_transit_contact_geometry_and_js_python_parity():
+    """Regression M1: exact contact z(T1)=z(T4)=1+k (zero flux leakage outside T1/T4)
+    AND exact parity between Python compute_physical_transit_curve and JS transit_physics.js."""
+    import subprocess
+
+    # 1. Short-period high-b grazing test where old y=b*cos(2*pi*phase) leaked 5.16% flux at T1
+    short_hot_b = {
+        "orbital_period_days": 0.45,
+        "transit_duration_hr": 1.2,
+        "transit_depth_ppm": 18000.0,
+        "planet_radius_rearth": 15.0,
+        "stellar_radius_rsun": 1.0,
+        "stellar_logg_cgs": 4.44,
+        "stellar_teff_k": 5772.0,
+    }
+    sim = compute_physical_transit_curve(short_hot_b, n_points=801)
+    phases = np.asarray(sim["phase"])
+    flux = np.asarray(sim["flux"])
+    t1, t4 = float(sim["t1_phase"]), float(sim["t4_phase"])
+    outside = (phases <= t1 - 1e-6) | (phases >= t4 + 1e-6)
+    assert outside.any()
+    assert float(np.min(flux[outside])) == pytest.approx(1.0, abs=1e-6), "Flux leaked outside T1/T4!"
+
+    # 2. Grazing eclipsing binary parity between Python backend and JS client
+    eb = {
+        "orbital_period_days": 1.85,
+        "transit_duration_hr": 3.4,
+        "transit_depth_ppm": 115000.0,
+        "planet_radius_rearth": 38.0,
+        "equilibrium_temp_k": 1850.0,
+        "insolation_flux_earth": 1950.0,
+        "stellar_teff_k": 6100.0,
+        "stellar_radius_rsun": 1.15,
+        "stellar_logg_cgs": 4.35,
+        "magnitude": 11.4,
+    }
+    py_eb = compute_physical_transit_curve(eb)
+    assert py_eb["impact_parameter"] >= 0.75, "Backend must model grazing EB consistently with frontend"
+    assert py_eb["u1"] == pytest.approx(0.36, abs=1e-3)
+    assert py_eb["u2"] == pytest.approx(0.26, abs=1e-3)
+
+    # Cross-check directly against Node execution of static/js/transit_physics.js
+    js_path = (PROJECT_ROOT / "static" / "js" / "transit_physics.js").as_posix()
+    node_code = (
+        f"const fs=require('fs'), vm=require('vm');"
+        f"const ctx={{window:{{}}, Math, Number, Array, Object}};"
+        f"vm.runInNewContext(fs.readFileSync('{js_path}','utf8'), ctx);"
+        f"const P=ctx.window.ExoTransitPhysics;"
+        f"const m1=P.buildTransitModel({json.dumps(short_hot_b)},{{}});"
+        f"const m2=P.buildTransitModel({json.dumps(eb)},{{}});"
+        f"console.log(JSON.stringify({{"
+        f"fT1:m1.fluxAtPhase(m1.t1Phase),"
+        f"fBefore:m1.fluxAtPhase(m1.t1Phase - 0.002),"
+        f"eb_b:m2.impactParameter,"
+        f"eb_u1:m2.u1, eb_u2:m2.u2,"
+        f"eb_t1:m2.t1Phase, eb_t4:m2.t4Phase,"
+        f"eb_fT1:m2.fluxAtPhase(m2.t1Phase)"
+        f"}}));"
+    )
+    proc = subprocess.run(["node", "-e", node_code], capture_output=True, text=True, check=True)
+    js_res = json.loads(proc.stdout.strip())
+    assert js_res["fT1"] == pytest.approx(1.0, abs=1e-6)
+    assert js_res["fBefore"] == pytest.approx(1.0, abs=1e-6)
+    assert js_res["eb_fT1"] == pytest.approx(1.0, abs=1e-6)
+    assert js_res["eb_b"] == pytest.approx(py_eb["impact_parameter"], abs=1e-3)
+    assert js_res["eb_u1"] == pytest.approx(py_eb["u1"], abs=1e-3)
+    assert js_res["eb_u2"] == pytest.approx(py_eb["u2"], abs=1e-3)
+    assert js_res["eb_t1"] == pytest.approx(py_eb["t1_phase"], abs=1e-5)
+    assert js_res["eb_t4"] == pytest.approx(py_eb["t4_phase"], abs=1e-5)

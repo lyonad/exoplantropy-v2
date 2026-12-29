@@ -63,13 +63,13 @@
 
         if (isPhys) {
           const badge = document.createElement("span");
-          badge.className = "px-1.5 py-0.5 rounded text-[9px] font-mono uppercase bg-sky-500/15 text-sky-300 border border-sky-400/30 shrink-0";
-          badge.textContent = "Physics";
+          badge.className = "px-1.5 py-0.5 rounded text-[10px] font-mono uppercase bg-[#dfb255]/15 text-[#dfb255] border border-[#dfb255]/35 shrink-0";
+          badge.textContent = "Fisika";
           left.appendChild(badge);
         }
 
         const valEl = document.createElement("span");
-        valEl.className = "font-mono text-slate-300 shrink-0";
+        valEl.className = "font-mono text-[#b4c6de] shrink-0";
         valEl.textContent =
           item.signed_coef !== null && item.signed_coef !== undefined
             ? `${item.signed_coef >= 0 ? "+" : ""}${item.signed_coef.toFixed(4)}`
@@ -79,11 +79,11 @@
         header.appendChild(valEl);
 
         const track = document.createElement("div");
-        track.className = "w-full h-2 bg-slate-800/90 rounded-full overflow-hidden";
+        track.className = "w-full h-2 bg-[#061022] rounded-full overflow-hidden";
         const bar = document.createElement("div");
         bar.className = isPhys
-          ? "h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-300"
-          : "h-full rounded-full bg-gradient-to-r from-indigo-500 to-slate-300";
+          ? "h-full rounded-full bg-[#dfb255]"
+          : "h-full rounded-full bg-[#7db2f0]";
         bar.style.width = `${Math.max(2, item.pct)}%`;
         track.appendChild(bar);
 
@@ -97,9 +97,9 @@
       btn.addEventListener("click", () => {
         const slug = btn.getAttribute("data-fi-tab");
         tabs.forEach((t) => {
-          t.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700/80 hover:text-white transition";
+          t.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0d1e3b] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors";
         });
-        btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/50 transition";
+        btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#18325d] text-[#dfb255] border border-[#dfb255]/55 transition-colors";
         renderModel(slug);
       });
     });
@@ -122,9 +122,9 @@
         if (src) img.src = src;
         if (caption && label) caption.textContent = label;
         tabs.forEach((t) => {
-          t.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700/80 hover:text-white transition";
+          t.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0d1e3b] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors";
         });
-        btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/50 transition";
+        btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#18325d] text-[#dfb255] border border-[#dfb255]/55 transition-colors";
       });
     });
   }

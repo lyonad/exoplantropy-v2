@@ -1,88 +1,98 @@
 /* ============================================================================
-   Exoplantropy-v2 — Scientific Observatory Design System (QA-Verified)
-   Guided by macro/micro whitespace discipline, optical balance, accessible
-   typographic contrast, glare control, and restraint against visual cages.
+   ExoPlanTropy v2 — Architectural Deep-Blue Observatory Design System
+   Anchor: Layered Midnight Prussian Navy (#08152b) with Warm-Ivory Ink (#eef3fa),
+   Misty Slate-Blue Secondary (#b4c6de), and Disciplined Starlight Brass (#dfb255).
+   Zero AI slop: no aimless neon blobs, no gradient headlines, no fake glass blur.
    ============================================================================ */
 
 :root {
   color-scheme: dark;
 
-  /* Observatory Canvas & Active Surfaces */
-  --obs-bg-deep: #050913;
-  --obs-surface: rgba(12, 19, 34, 0.78);
-  --obs-border: rgba(148, 163, 184, 0.17);
+  /* Architectural Deep-Blue Elevation Ladder */
+  --bg-abyss: #061022;
+  --bg-canvas: #08152b;
+  --bg-surface-1: #0d1e3b;
+  --bg-surface-2: #12274a;
+  --bg-surface-3: #18325d;
 
-  /* Typography & Accent */
-  --obs-text-primary: #f1f5f9;
-  --obs-ice: #38bdf8;
+  /* Structural Rules — quiet, never glowing */
+  --rule-subtle: rgba(148, 184, 232, 0.14);
+  --rule-strong: rgba(148, 184, 232, 0.28);
+
+  /* Ink Hierarchy (WCAG-Verified on Deep Navy) */
+  --ink-primary: #eef3fa;
+  --ink-secondary: #b4c6de;
+  --ink-muted: #829ab8;
+
+  /* Strictly Disciplined Functional Accents */
+  --accent-brass: #dfb255;
+  --accent-brass-hover: #ebc572;
+  --accent-brass-ink: #071224;
+  --telemetry-blue: #7db2f0;
+  --status-confirmed: #58c295;
+  --status-fp: #e06f78;
 
   /* Typography Families */
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--obs-bg-deep);
+  background-color: var(--bg-canvas);
 }
 
 body {
   font-family: var(--font-sans);
-  color: var(--obs-text-primary);
-  background-color: var(--obs-bg-deep);
-  background-image:
-    radial-gradient(ellipse 75% 42% at 50% -8%, rgba(56, 189, 248, 0.085), transparent 64%),
-    radial-gradient(ellipse 50% 35% at 88% 12%, rgba(99, 102, 241, 0.06), transparent 58%),
-    linear-gradient(180deg, #050913 0%, #080f1d 52%, #050913 100%);
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  /* Pure atmospheric deep-blue zenith-to-abyss gradient — zero floating neon blobs */
+  background-image: linear-gradient(180deg, #0b1c38 0%, #08152b 44%, #061022 100%);
   background-attachment: fixed;
   min-height: 100vh;
-  line-height: 1.62;
+  line-height: 1.64;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Whisper-quiet static starfield texture — never competes with foreground ink */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.22;
-  background-image:
-    radial-gradient(1.1px 1.1px at 14% 22%, rgba(226, 232, 240, 0.85), transparent 60%),
-    radial-gradient(1px 1px at 42% 11%, rgba(186, 230, 253, 0.7), transparent 60%),
-    radial-gradient(1.3px 1.3px at 78% 18%, rgba(254, 243, 199, 0.75), transparent 60%),
-    radial-gradient(1px 1px at 88% 58%, rgba(226, 232, 240, 0.65), transparent 60%),
-    radial-gradient(1.1px 1.1px at 26% 74%, rgba(186, 230, 253, 0.6), transparent 60%);
-  background-size: 460px 460px, 560px 560px, 640px 640px, 520px 520px, 600px 600px;
-}
-
-/* Sculpted Display Typography vs Airy Reading Texture */
+/* Scholarly Observatory Editorial Typography */
 h1, .font-display-hero {
-  font-family: var(--font-display);
-  letter-spacing: -0.028em;
-  line-height: 1.09;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.024em;
+  line-height: 1.07;
+  color: var(--ink-primary);
   text-wrap: balance;
 }
 
-h2, h3, .font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.018em;
-  line-height: 1.2;
+h2, .font-display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.016em;
+  line-height: 1.18;
+  color: var(--ink-primary);
+}
+
+h3, h4 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.012em;
+  line-height: 1.3;
 }
 
 .obs-eyebrow {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  line-height: 1.3;
-  letter-spacing: 0.13em;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  font-weight: 500;
 }
 
 .obs-prose {
-  max-width: 62ch;
-  line-height: 1.7;
+  max-width: 60ch;
+  line-height: 1.72;
+  color: var(--ink-secondary);
   text-wrap: pretty;
 }
 
@@ -95,46 +105,134 @@ table td, table th {
   font-variant-numeric: tabular-nums;
 }
 
-/* Restrained Surfaces — used sparingly only when space alone cannot separate */
+/* Elevated Architectural Surfaces (Opaque Deep-Blue Craft, No Cheap Glass Slop) */
 .obs-panel {
-  background: var(--obs-surface);
-  border: 1px solid var(--obs-border);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 22px 48px -28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--rule-subtle);
+  box-shadow: 0 24px 52px -34px rgba(2, 8, 20, 0.85), inset 0 1px 0 rgba(196, 220, 255, 0.055);
 }
 
-/* Glare-softened mat for white-background scientific charts on dark canvas */
+.obs-surface-band {
+  background-color: var(--bg-surface-1);
+  border-top: 1px solid var(--rule-subtle);
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+.obs-console {
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--rule-subtle);
+  box-shadow: 0 28px 64px -38px rgba(2, 8, 20, 0.9), inset 0 1px 0 rgba(196, 220, 255, 0.05);
+}
+
+/* Disciplined Action Hierarchy — One Unmistakable Brass Primary, Quiet Navy Secondary */
+.obs-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background-color: var(--accent-brass);
+  color: var(--accent-brass-ink);
+  font-weight: 600;
+  border: 1px solid rgba(255, 232, 180, 0.35);
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.obs-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-brass-hover);
+}
+
+.obs-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.obs-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bg-surface-2);
+  color: var(--ink-primary);
+  font-weight: 500;
+  border: 1px solid var(--rule-strong);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.obs-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-surface-3);
+  border-color: rgba(186, 214, 255, 0.42);
+}
+
+/* Editorial Ledger Rows (Home Directory) */
+.obs-ledger-row {
+  border-top: 1px solid var(--rule-subtle);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.obs-ledger-row:last-child {
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+.obs-ledger-row:hover {
+  background-color: rgba(18, 39, 74, 0.55);
+}
+
+/* Specimen & Preset Selectors */
+.obs-preset-pill {
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--rule-subtle);
+  color: var(--ink-secondary);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.obs-preset-pill:hover {
+  background-color: var(--bg-surface-2);
+  border-color: var(--rule-strong);
+  color: var(--ink-primary);
+}
+
+.obs-preset-pill.is-active {
+  background-color: var(--bg-surface-2);
+  border-color: rgba(223, 178, 85, 0.65);
+  color: var(--ink-primary);
+}
+
+/* Glare-softened mat for white-background scientific charts on deep-blue canvas */
 .obs-figure-mat {
-  background: #e8eef6;
+  background: #e6edf7;
   padding: 0.5rem;
-  border-radius: 0.875rem;
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  box-shadow: 0 16px 36px -24px rgba(0, 0, 0, 0.75);
+  border-radius: 0.75rem;
+  border: 1px solid var(--rule-subtle);
+  box-shadow: 0 18px 40px -28px rgba(2, 8, 20, 0.85);
 }
 
 .obs-figure-mat img {
   display: block;
   width: 100%;
-  border-radius: 0.5rem;
+  border-radius: 0.45rem;
   filter: brightness(0.95) contrast(1.02);
 }
 
 /* Precision Form Inputs */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent-brass);
+}
+
 .obs-input {
-  background: rgba(11, 18, 32, 0.85);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  color: var(--obs-text-primary);
+  background-color: var(--bg-abyss);
+  border: 1px solid rgba(148, 184, 232, 0.24);
+  color: var(--ink-primary);
   transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
 }
 
 .obs-input:hover {
-  border-color: rgba(148, 163, 184, 0.38);
+  border-color: rgba(148, 184, 232, 0.42);
 }
 
 .obs-input:focus {
   outline: none;
-  border-color: var(--obs-ice);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+  border-color: var(--accent-brass);
+  box-shadow: 0 0 0 3px rgba(223, 178, 85, 0.18);
 }
 
 a:focus-visible,
@@ -142,35 +240,11 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--obs-ice);
+  outline: 2px solid var(--accent-brass);
   outline-offset: 2px;
 }
 
-/* Manual Observatory Quiet Side Console & Preset Pills */
-.obs-console {
-  background: linear-gradient(180deg, rgba(10, 17, 31, 0.82) 0%, rgba(7, 12, 24, 0.88) 100%);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 32px 72px -44px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
-.obs-preset-pill {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-}
-
-.obs-preset-pill:hover {
-  background: rgba(56, 189, 248, 0.08);
-  border-color: rgba(56, 189, 248, 0.32);
-}
-
-.obs-preset-pill.is-active {
-  background: rgba(56, 189, 248, 0.14);
-  border-color: rgba(56, 189, 248, 0.5);
-  color: #f8fafc;
-}
-
-/* Quiet accordion summary marker reset */
+/* Accordion Summary Reset */
 details.obs-group > summary {
   list-style: none;
 }
@@ -183,81 +257,81 @@ details.obs-group[open] > summary .obs-chevron {
   transform: rotate(180deg);
 }
 
-/* Fine parameter slider synced with live semi-3D instrument */
+/* Fine Parameter Slider */
 input[type="range"].obs-param-slider {
   -webkit-appearance: none;
   appearance: none;
   height: 3px;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.2);
+  background: rgba(148, 184, 232, 0.24);
   cursor: pointer;
 }
 
 input[type="range"].obs-param-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   border-radius: 999px;
-  background: #7dd3fc;
-  border: 2px solid #050913;
-  box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.35);
+  background: var(--accent-brass);
+  border: 2px solid var(--bg-abyss);
+  box-shadow: 0 0 0 1px rgba(223, 178, 85, 0.4);
   transition: transform 120ms ease, background-color 120ms ease;
 }
 
 input[type="range"].obs-param-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.22);
-  background: #e0f2fe;
+  transform: scale(1.18);
+  background: var(--accent-brass-hover);
 }
 
 input[type="range"].obs-param-slider::-moz-range-thumb {
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   border-radius: 999px;
-  background: #7dd3fc;
-  border: 2px solid #050913;
+  background: var(--accent-brass);
+  border: 2px solid var(--bg-abyss);
 }
 
-/* Scientific Range Scrubber */
+/* Scientific Phase Scrubber */
 input[type="range"].obs-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 5px;
+  height: 4px;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.24);
+  background: rgba(148, 184, 232, 0.26);
   cursor: pointer;
 }
 
 input[type="range"].obs-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   border-radius: 999px;
-  background: var(--obs-ice);
-  border: 2px solid #050913;
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
+  background: var(--accent-brass);
+  border: 2px solid var(--bg-abyss);
+  box-shadow: 0 0 0 2px rgba(223, 178, 85, 0.26);
   transition: transform 120ms ease;
 }
 
 input[type="range"].obs-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.14);
+  transform: scale(1.12);
 }
 
 /* CSV Dropzone */
 .obs-dropzone {
-  border: 1.5px dashed rgba(148, 163, 184, 0.28);
-  background: rgba(6, 11, 22, 0.5);
+  border: 1.5px dashed rgba(148, 184, 232, 0.3);
+  background-color: var(--bg-abyss);
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 
 .obs-dropzone:hover {
-  border-color: rgba(148, 163, 184, 0.45);
+  border-color: rgba(148, 184, 232, 0.48);
 }
 
 .obs-dropzone.is-dragover {
-  border-color: var(--obs-ice);
-  background: rgba(56, 189, 248, 0.08);
+  border-color: var(--accent-brass);
+  background-color: rgba(223, 178, 85, 0.06);
 }
 
 /* Sortable Table Headers */
@@ -268,25 +342,25 @@ th.obs-sortable {
 }
 
 th.obs-sortable:hover {
-  color: #f8fafc;
+  color: var(--ink-primary);
 }
 
 th.obs-sortable::after {
   content: " ↕";
-  opacity: 0.4;
+  opacity: 0.42;
   font-size: 0.72em;
 }
 
 th.obs-sortable[data-sort-dir="asc"]::after {
   content: " ↑";
   opacity: 1;
-  color: var(--obs-ice);
+  color: var(--accent-brass);
 }
 
 th.obs-sortable[data-sort-dir="desc"]::after {
   content: " ↓";
   opacity: 1;
-  color: var(--obs-ice);
+  color: var(--accent-brass);
 }
 
 @keyframes obsSpin {
@@ -309,16 +383,16 @@ th.obs-sortable[data-sort-dir="desc"]::after {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(5, 9, 19, 0.7);
+  background: var(--bg-abyss);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.26);
+  background: rgba(148, 184, 232, 0.25);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.44);
+  background: rgba(148, 184, 232, 0.42);
 }
 
 @media (prefers-reduced-motion: reduce) {

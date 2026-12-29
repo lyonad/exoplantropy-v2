@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import difflib
 import re
+import threading
+from collections import OrderedDict
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -13,8 +15,103 @@ from scripts.common import (
     METADATA_COLUMN_ALIASES,
     STANDARD_FEATURES,
 )
-from scripts.physics import sanitize_physical_dataframe
+from scripts.physics import R_SUN_TO_R_EARTH, sanitize_physical_dataframe
 from services.security_utils import MAX_UPLOAD_ROWS, validate_uploaded_csv_file
+
+# Explicit mission prefix -> compatible catalog mission / token namespace
+_PREFIX_NAMESPACE_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
+    ("TESS_TOI", re.compile(r"^toi[\s\-_]+|^toi(?=\d)", re.IGNORECASE)),
+    ("TESS_TIC", re.compile(r"^tic[\s\-_]*\d", re.IGNORECASE)),
+    ("K2_EPIC", re.compile(r"^epic[\s\-_]*\d", re.IGNORECASE)),
+    ("K2_NAME", re.compile(r"^k2[\s\-_]+\d", re.IGNORECASE)),
+    ("KEPLER_KIC", re.compile(r"^(?:kepid|kic)[\s\-_]*\d", re.IGNORECASE)),
+    ("KEPLER_KOI", re.compile(r"^(?:koi[\s\-_]*\d|k0*\d+(?:\.\d+)?$)", re.IGNORECASE)),
+    ("KEPLER_NAME", re.compile(r"^kepler[\s\-_]*\d", re.IGNORECASE)),
+)
+
+_NAMESPACE_ALLOWED_MISSION: Dict[str, str] = {
+    "TESS_TOI": "TESS",
+    "TESS_TIC": "TESS",
+    "K2_EPIC": "K2",
+    "K2_NAME": "K2",
+    "KEPLER_KIC": "KEPLER",
+    "KEPLER_KOI": "KEPLER",
+    "KEPLER_NAME": "KEPLER",
+}
+
+_SEARCH_INDEX_LOCK = threading.RLock()
+_SEARCH_INDEX_CACHE: "OrderedDict[Tuple[Any, ...], Dict[str, Any]]" = OrderedDict()
+_MAX_SEARCH_INDEX_ENTRIES = 8
+
+
+def clear_search_index_cache() -> None:
+    """Clear prebuilt in-memory catalog search indices."""
+    with _SEARCH_INDEX_LOCK:
+        _SEARCH_INDEX_CACHE.clear()
+
+
+def _extract_query_namespace(raw: str) -> Optional[str]:
+    """Detect explicit mission/catalog prefix in a search query (e.g. `TOI 100` -> `TESS_TOI`)."""
+    s = str(raw or "").strip()
+    if not s:
+        return None
+    for ns, pat in _PREFIX_NAMESPACE_PATTERNS:
+        if pat.match(s):
+            return ns
+    return None
+
+
+def _token_namespace(col_name: str, token: str, row_mission: str) -> Optional[str]:
+    """Infer the catalog namespace of a stored metadata token."""
+    tl = token.strip().lower()
+    if not tl:
+        return None
+    if col_name == "cross_mission_ids" and ":" in tl:
+        prefix, rest = tl.split(":", 1)
+        m = prefix.strip().upper()
+        if m == "TESS":
+            return "TESS_TOI"
+        if m == "K2":
+            return "K2_NAME"
+        if m == "KEPLER":
+            return "KEPLER_KOI"
+        return _extract_query_namespace(rest)
+    explicit = _extract_query_namespace(tl)
+    if explicit:
+        return explicit
+    mission_u = row_mission.upper()
+    if col_name == "stellar_id":
+        if mission_u == "KEPLER":
+            return "KEPLER_KIC"
+        if mission_u == "TESS":
+            return "TESS_TIC"
+        if mission_u == "K2":
+            return "K2_EPIC"
+    if col_name == "unified_id":
+        if mission_u == "TESS":
+            return "TESS_TOI"
+        if mission_u == "K2":
+            return "K2_NAME"
+        if mission_u == "KEPLER":
+            return "KEPLER_KOI"
+    return None
+
+
+def _namespaces_compatible(query_ns: Optional[str], tok_ns: Optional[str], row_mission: str, col_name: str) -> bool:
+    """Return True if a stored token is eligible to match a namespaced query."""
+    if query_ns is None:
+        return True
+    if tok_ns == query_ns:
+        return True
+    # Allow cross-mission token explicitly tagged with matching mission (e.g. TESS:2140.01)
+    expected_mission = _NAMESPACE_ALLOWED_MISSION.get(query_ns)
+    if col_name == "cross_mission_ids" and tok_ns is not None:
+        return _NAMESPACE_ALLOWED_MISSION.get(tok_ns) == expected_mission
+    # For stellar vs planet namespaces within same mission: keep strict so `TOI 100`
+    # matches TOI numbers (not arbitrary TIC IDs starting with 100) and `EPIC 700` never matches Kepler KIC!
+    if query_ns in {"TESS_TOI", "TESS_TIC", "K2_EPIC", "KEPLER_KIC"}:
+        return tok_ns == query_ns
+    return row_mission.upper() == expected_mission
 
 
 def normalize_identifier_token(raw: str) -> str:
@@ -46,12 +143,14 @@ def normalize_identifier_token(raw: str) -> str:
 
 def map_uploaded_csv_columns(
     raw_df: pd.DataFrame,
+    depth_unit_mode: str = "auto",
 ) -> Tuple[pd.DataFrame, Optional[pd.DataFrame], Dict[str, Any]]:
     """Map an uploaded CSV (standard OR raw NASA Kepler/K2/TESS columns) onto the 10 standard features.
 
-    Automatically detects K2 percent transit depth (`pl_trandep` when median < 50
-    and `koi_period` is absent / `pl_trandur` is present) and reports every column
-    mapping decision so the UI can show full transparency to the user.
+    Safely deduplicates repeated CSV column headers without crashing, detects K2 percent
+    transit depth (`pl_trandep`) using both astrophysical `(R_p/R_*)²` consistency and
+    column provenance (or honors explicit `depth_unit_mode` = `ppm` / `percent`), and
+    reports every harmonization decision transparently.
     """
     if len(raw_df) == 0:
         raise ValueError("Berkas CSV tidak memiliki baris data.")
@@ -60,8 +159,29 @@ def map_uploaded_csv_columns(
             f"Jumlah baris CSV ({len(raw_df):,}) melebihi batas maksimum {MAX_UPLOAD_ROWS:,} baris per batch."
         )
 
-    # Case-insensitive lookup of original column names
-    lower_to_orig = {str(c).strip().lower(): str(c) for c in raw_df.columns}
+    unit_mode = (depth_unit_mode or "auto").strip().lower()
+    if unit_mode not in {"auto", "ppm", "percent"}:
+        unit_mode = "auto"
+
+    # Case-insensitive positional lookup that handles duplicate exact CSV headers cleanly
+    lower_to_positions: Dict[str, List[int]] = {}
+    duplicate_headers: List[str] = []
+    for pos, col_name in enumerate(raw_df.columns):
+        key = str(col_name).strip().lower()
+        if key in lower_to_positions:
+            if str(col_name) not in duplicate_headers:
+                duplicate_headers.append(str(col_name))
+            lower_to_positions[key].append(pos)
+        else:
+            lower_to_positions[key] = [pos]
+
+    def _select_series(lower_key: str) -> Tuple[str, pd.Series]:
+        positions = lower_to_positions[lower_key]
+        # Prefer the first duplicate column that has the most non-null entries
+        best_pos = positions[0]
+        if len(positions) > 1:
+            best_pos = max(positions, key=lambda idx: int(raw_df.iloc[:, idx].notna().sum()))
+        return str(raw_df.columns[best_pos]), raw_df.iloc[:, best_pos]
 
     mapped_features: Dict[str, pd.Series] = {}
     column_mapping: Dict[str, str] = {}
@@ -69,14 +189,16 @@ def map_uploaded_csv_columns(
 
     for std_col in STANDARD_FEATURES:
         aliases = FEATURE_COLUMN_ALIASES.get(std_col, (std_col,))
-        matched_orig: Optional[str] = None
+        matched_key: Optional[str] = None
         for alias in aliases:
-            if alias.lower() in lower_to_orig:
-                matched_orig = lower_to_orig[alias.lower()]
+            al = alias.lower()
+            if al in lower_to_positions:
+                matched_key = al
                 break
-        if matched_orig is not None:
-            mapped_features[std_col] = pd.to_numeric(raw_df[matched_orig], errors="coerce")
-            column_mapping[std_col] = matched_orig
+        if matched_key is not None:
+            orig_name, col_series = _select_series(matched_key)
+            mapped_features[std_col] = pd.to_numeric(col_series, errors="coerce")
+            column_mapping[std_col] = orig_name
         else:
             missing_features.append(std_col)
 
@@ -87,7 +209,6 @@ def map_uploaded_csv_columns(
         )
 
     # Allow tolerant upload if >= 6 of 10 core features exist (missing columns become NaN -> imputed)
-    # Wait: if all 10 are required strictly for some callers, we also report missing_features clearly.
     if len(missing_features) > 4:
         raise ValueError(
             "Terlalu banyak kolom fitur yang hilang ("
@@ -100,29 +221,73 @@ def map_uploaded_csv_columns(
 
     features = pd.DataFrame(mapped_features, index=raw_df.index)[list(STANDARD_FEATURES)]
 
-    # Detect K2 percent transit depth automatically if source column is `pl_trandep` with `pl_trandur`
     unit_notes: List[str] = []
-    if column_mapping.get("transit_depth_ppm", "").lower() == "pl_trandep":
-        has_k2_dur = "pl_trandur" in lower_to_orig and "pl_trandurh" not in lower_to_orig
-        dep_vals = features["transit_depth_ppm"].dropna()
-        if has_k2_dur and not dep_vals.empty and float(dep_vals.median()) < 25.0:
+    if duplicate_headers:
+        unit_notes.append(
+            "Terdeteksi nama kolom duplikat pada CSV ("
+            + ", ".join(duplicate_headers[:5])
+            + "): sistem memilih kolom dengan data valid terbanyak secara otomatis."
+        )
+
+    # Transit depth unit harmonization (% -> ppm)
+    depth_source = column_mapping.get("transit_depth_ppm", "").lower()
+    dep_vals = features["transit_depth_ppm"].dropna()
+    if unit_mode == "percent":
+        if not dep_vals.empty:
             features["transit_depth_ppm"] = features["transit_depth_ppm"] * 10_000.0
-            unit_notes.append(
-                "Terdeteksi format K2 (`pl_trandep` dalam persen %): nilai otomatis dikonversi ×10.000 ke ppm."
+            unit_notes.append("Mode satuan persen (%) dipilih manual: `transit_depth_ppm` dikonversi ×10.000 ke ppm.")
+    elif unit_mode == "ppm":
+        unit_notes.append("Mode satuan ppm dipilih manual: tidak ada konversi persentase otomatis yang diterapkan.")
+    elif depth_source == "pl_trandep" and not dep_vals.empty:
+        # Astrophysical cross-check against geometric depth (R_p / R_*)^2 * 1e6 whenever Rp & R* exist
+        rp = features["planet_radius_rearth"]
+        rs = features["stellar_radius_rsun"]
+        valid_geom = (features["transit_depth_ppm"] > 0) & (rp > 0) & (rs > 0)
+        should_convert = False
+        reason = ""
+
+        if valid_geom.any():
+            geom_ppm = ((rp[valid_geom] / (rs[valid_geom] * R_SUN_TO_R_EARTH)) ** 2) * 1_000_000.0
+            ratios = features.loc[valid_geom, "transit_depth_ppm"] / np.clip(geom_ppm, 1e-3, None)
+            med_ratio = float(ratios.median())
+            # In percent units, obs / geom_ppm sits around ~1e-4 (far below 0.005),
+            # whereas obs * 10_000 / geom_ppm lands near ~1.0 (within physical 0.05..20x range).
+            if med_ratio < 0.005 and 0.05 <= (med_ratio * 10_000.0) <= 25.0:
+                should_convert = True
+                reason = (
+                    "Terdeteksi format persen (%) pada `pl_trandep` (rasio terhadap kedalaman geometris "
+                    f"(R_p/R_*)² ≈ {med_ratio:.5f}): nilai otomatis dikonversi ×10.000 ke ppm."
+                )
+        else:
+            # Fallback column provenance heuristic when Rp/R* are absent
+            has_k2_hint = (
+                ("pl_trandur" in lower_to_positions or "sy_kepmag" in lower_to_positions or "epic_hostname" in lower_to_positions)
+                and "pl_trandurh" not in lower_to_positions
+                and "st_tmag" not in lower_to_positions
             )
+            if has_k2_hint and float(dep_vals.median()) < 25.0:
+                should_convert = True
+                reason = (
+                    "Terdeteksi format K2 (`pl_trandep` dalam persen %): nilai otomatis dikonversi ×10.000 ke ppm."
+                )
+
+        if should_convert:
+            features["transit_depth_ppm"] = features["transit_depth_ppm"] * 10_000.0
+            unit_notes.append(reason)
 
     # Sanitize physically impossible numeric values to NaN (handled by pipeline median imputer)
     features, anomaly_counts = sanitize_physical_dataframe(features, STANDARD_FEATURES)
 
-    # Map optional metadata columns
+    # Map optional metadata columns (using deduplicated positional lookup)
     meta_dict: Dict[str, pd.Series] = {}
     meta_mapping: Dict[str, str] = {}
     for std_meta, aliases in METADATA_COLUMN_ALIASES.items():
         for alias in aliases:
-            if alias.lower() in lower_to_orig:
-                orig = lower_to_orig[alias.lower()]
-                meta_dict[std_meta] = raw_df[orig]
-                meta_mapping[std_meta] = orig
+            al = alias.lower()
+            if al in lower_to_positions:
+                orig_name, col_series = _select_series(al)
+                meta_dict[std_meta] = col_series
+                meta_mapping[std_meta] = orig_name
                 break
 
     metadata = pd.DataFrame(meta_dict, index=raw_df.index) if meta_dict else None
@@ -134,12 +299,14 @@ def map_uploaded_csv_columns(
         "missing_imputed_columns": missing_features,
         "sanitized_anomalies": {k: v for k, v in anomaly_counts.items() if v > 0},
         "unit_notes": unit_notes,
+        "duplicate_columns": duplicate_headers,
     }
     return features, metadata, report
 
 
 def read_and_validate_uploaded_csv(
     uploaded_file,
+    depth_unit_mode: str = "auto",
 ) -> Tuple[pd.DataFrame, Optional[pd.DataFrame], Dict[str, Any]]:
     """Read, security-validate, and column-harmonize an uploaded CSV file."""
     bio = validate_uploaded_csv_file(uploaded_file)
@@ -148,7 +315,76 @@ def read_and_validate_uploaded_csv(
     except Exception as exc:
         raise ValueError(f"Berkas CSV tidak dapat dibaca: {exc}") from exc
 
-    return map_uploaded_csv_columns(raw_df)
+    return map_uploaded_csv_columns(raw_df, depth_unit_mode=depth_unit_mode)
+
+
+def _get_or_build_search_index(metadata: pd.DataFrame) -> Dict[str, Any]:
+    """Build or retrieve a cached O(1)/indexed token table for fast namespace-aware search."""
+    search_cols = tuple(
+        c for c in ("unified_id", "alt_names", "stellar_id", "cross_mission_ids") if c in metadata.columns
+    )
+    n = len(metadata)
+    first_uid = str(metadata["unified_id"].iloc[0]) if ("unified_id" in metadata.columns and n > 0) else ""
+    last_uid = str(metadata["unified_id"].iloc[-1]) if ("unified_id" in metadata.columns and n > 0) else ""
+    cache_key = (n, search_cols, first_uid, last_uid)
+
+    with _SEARCH_INDEX_LOCK:
+        cached = _SEARCH_INDEX_CACHE.get(cache_key)
+        if cached is not None:
+            _SEARCH_INDEX_CACHE.move_to_end(cache_key)
+            return cached
+
+    missions = (
+        metadata["mission"].fillna("").astype(str).to_numpy()
+        if "mission" in metadata.columns
+        else np.full(n, "", dtype=object)
+    )
+    cols_arrays = [(c, metadata[c].fillna("").astype(str).to_numpy()) for c in search_cols]
+
+    exact_map: Dict[str, List[Tuple[int, Optional[str], str, str]]] = {}
+    norm_map: Dict[str, List[Tuple[int, Optional[str], str, str]]] = {}
+    # Compact flat list for prefix/substring scans: (row_idx, lower_tok, norm_tok, tok_ns, row_mission, col_name)
+    all_entries: List[Tuple[int, str, str, Optional[str], str, str]] = []
+    fuzzy_keys_by_ns: Dict[Optional[str], Dict[str, int]] = {None: {}}
+
+    for i in range(n):
+        row_mission = str(missions[i]).strip().upper()
+        for col_name, arr in cols_arrays:
+            val = arr[i]
+            if not val:
+                continue
+            parts = [p.strip() for p in val.split("|") if p.strip()] if "|" in val else [val.strip()]
+            for tok in parts:
+                tl = tok.lower()
+                # For cross_mission_ids like `TESS:2140.01`, index the bare ID after `:` cleanly too
+                raw_for_norm = tok.split(":", 1)[1].strip() if (col_name == "cross_mission_ids" and ":" in tok) else tok
+                tn = normalize_identifier_token(raw_for_norm)
+                tok_ns = _token_namespace(col_name, tok, row_mission)
+
+                exact_map.setdefault(tl, []).append((i, tok_ns, row_mission, col_name))
+                if tn:
+                    norm_map.setdefault(tn, []).append((i, tok_ns, row_mission, col_name))
+                all_entries.append((i, tl, tn, tok_ns, row_mission, col_name))
+
+                if col_name in {"unified_id", "alt_names"} and tn:
+                    if tn not in fuzzy_keys_by_ns[None]:
+                        fuzzy_keys_by_ns[None][tn] = i
+                    ns_bucket = fuzzy_keys_by_ns.setdefault(tok_ns, {})
+                    if tn not in ns_bucket:
+                        ns_bucket[tn] = i
+
+    index_obj = {
+        "exact_map": exact_map,
+        "norm_map": norm_map,
+        "all_entries": all_entries,
+        "fuzzy_keys_by_ns": fuzzy_keys_by_ns,
+    }
+    with _SEARCH_INDEX_LOCK:
+        _SEARCH_INDEX_CACHE[cache_key] = index_obj
+        _SEARCH_INDEX_CACHE.move_to_end(cache_key)
+        while len(_SEARCH_INDEX_CACHE) > _MAX_SEARCH_INDEX_ENTRIES:
+            _SEARCH_INDEX_CACHE.popitem(last=False)
+    return index_obj
 
 
 def search_catalog_indices(
@@ -156,100 +392,94 @@ def search_catalog_indices(
     query: str,
     max_results: int = 12,
 ) -> Tuple[List[int], str]:
-    """Search catalog metadata robustly with prefix normalization and typo tolerance.
+    """Search catalog metadata robustly with namespace-aware prefix normalization and typo tolerance.
+
+    Prevents cross-mission prefix collisions (e.g. `TOI 100` or `EPIC 700` never match
+    unrelated Kepler KEPIDs/KICs starting with `100` or `700`) and uses a prebuilt
+    in-memory index to avoid per-request `O(N)` regex scans.
 
     Returns `(matched_positional_indices, match_mode)` where `match_mode` is one of
-    `'exact'`, `'normalized'`, `'substring'`, `'fuzzy'`, or `'none'`.
+    `'exact'`, `'normalized'`, `'prefix'`, `'substring'`, `'fuzzy'`, or `'none'`.
     """
     q = str(query or "").strip()
     if not q or metadata.empty:
         return [], "none"
 
-    q_lower = q.lower()
-    q_norm = normalize_identifier_token(q)
     search_cols = [c for c in ("unified_id", "alt_names", "stellar_id", "cross_mission_ids") if c in metadata.columns]
     if not search_cols:
         return [], "none"
 
-    # Build per-row token lists once for fast exact/normalized lookup
-    exact_hits: List[int] = []
-    norm_hits: List[int] = []
+    q_lower = q.lower()
+    q_norm = normalize_identifier_token(q)
+    q_ns = _extract_query_namespace(q)
+    idx = _get_or_build_search_index(metadata)
+
+    def _dedup_hits(candidates: List[int]) -> List[int]:
+        seen: set[int] = set()
+        out: List[int] = []
+        for pos in candidates:
+            if pos not in seen:
+                seen.add(pos)
+                out.append(pos)
+                if len(out) >= max_results:
+                    break
+        return out
+
+    # 1. Exact O(1) lookup (namespace-checked)
+    exact_hits = _dedup_hits([
+        row_i for row_i, tok_ns, row_m, col_n in idx["exact_map"].get(q_lower, [])
+        if _namespaces_compatible(q_ns, tok_ns, row_m, col_n)
+    ])
+    if exact_hits:
+        return exact_hits, "exact"
+
+    # 2. Normalized O(1) lookup (namespace-checked)
+    if q_norm:
+        norm_hits = _dedup_hits([
+            row_i for row_i, tok_ns, row_m, col_n in idx["norm_map"].get(q_norm, [])
+            if _namespaces_compatible(q_ns, tok_ns, row_m, col_n)
+        ])
+        if norm_hits:
+            return norm_hits, "normalized"
+
+    # 3. Prefix & Substring scan over pre-normalized entries (zero regex during query!)
     prefix_hits: List[int] = []
     substr_hits: List[int] = []
+    prefix_seen: set[int] = set()
+    substr_seen: set[int] = set()
 
-    cols_arrays = [metadata[c].fillna("").astype(str).to_numpy() for c in search_cols]
-    n = len(metadata)
+    for row_i, tl, tn, tok_ns, row_m, col_n in idx["all_entries"]:
+        if not _namespaces_compatible(q_ns, tok_ns, row_m, col_n):
+            continue
+        if q_norm and (tn.startswith(q_norm + ".") or (len(q_norm) >= 3 and tn.startswith(q_norm))):
+            if row_i not in prefix_seen:
+                prefix_seen.add(row_i)
+                prefix_hits.append(row_i)
+        elif q_lower in tl or (q_norm and len(q_norm) >= 3 and q_norm in tn):
+            if row_i not in substr_seen:
+                substr_seen.add(row_i)
+                substr_hits.append(row_i)
 
-    for i in range(n):
-        row_tokens: List[str] = []
-        for arr in cols_arrays:
-            val = arr[i]
-            if not val:
-                continue
-            if "|" in val:
-                row_tokens.extend(part.strip() for part in val.split("|") if part.strip())
-            else:
-                row_tokens.append(val.strip())
-
-        matched_exact = False
-        matched_norm = False
-        matched_prefix = False
-        matched_substr = False
-
-        for tok in row_tokens:
-            tl = tok.lower()
-            if tl == q_lower:
-                matched_exact = True
-                break
-            tn = normalize_identifier_token(tok)
-            if q_norm and tn == q_norm:
-                matched_norm = True
-            elif q_norm and (tn.startswith(q_norm + ".") or (len(q_norm) >= 3 and tn.startswith(q_norm))):
-                matched_prefix = True
-            elif q_lower in tl or (q_norm and len(q_norm) >= 3 and q_norm in tn):
-                matched_substr = True
-
-        if matched_exact:
-            exact_hits.append(i)
-        elif matched_norm:
-            norm_hits.append(i)
-        elif matched_prefix:
-            prefix_hits.append(i)
-        elif matched_substr:
-            substr_hits.append(i)
-
-    if exact_hits:
-        return exact_hits[:max_results], "exact"
-    if norm_hits:
-        return norm_hits[:max_results], "normalized"
     if prefix_hits:
         return prefix_hits[:max_results], "prefix"
     if substr_hits:
         return substr_hits[:max_results], "substring"
 
-    # Typo-tolerant fallback using difflib over unified_id & primary alt_name
-    candidates_map: Dict[str, int] = {}
-    uid_arr = metadata["unified_id"].fillna("").astype(str).to_numpy()
-    alt_arr = metadata["alt_names"].fillna("").astype(str).to_numpy() if "alt_names" in metadata.columns else None
-    for i in range(n):
-        u_key = normalize_identifier_token(uid_arr[i])
-        if u_key and u_key not in candidates_map:
-            candidates_map[u_key] = i
-        if alt_arr is not None and alt_arr[i]:
-            first_alt = alt_arr[i].split("|")[0].strip()
-            a_key = normalize_identifier_token(first_alt)
-            if a_key and a_key not in candidates_map:
-                candidates_map[a_key] = i
-
+    # 4. Typo-tolerant fallback using difflib (scoped to matching namespace if explicit prefix given)
     if q_norm:
-        close = difflib.get_close_matches(q_norm, list(candidates_map.keys()), n=min(max_results, 6), cutoff=0.72)
-        if close:
-            seen: List[int] = []
-            for key in close:
-                idx = candidates_map[key]
-                if idx not in seen:
-                    seen.append(idx)
-            return seen, "fuzzy"
+        if q_ns is not None:
+            candidates_map = idx["fuzzy_keys_by_ns"].get(q_ns, {})
+        else:
+            candidates_map = idx["fuzzy_keys_by_ns"].get(None, {})
+        if candidates_map:
+            close = difflib.get_close_matches(q_norm, list(candidates_map.keys()), n=min(max_results, 6), cutoff=0.72)
+            if close:
+                seen_f: List[int] = []
+                for key in close:
+                    row_pos = candidates_map[key]
+                    if row_pos not in seen_f:
+                        seen_f.append(row_pos)
+                return seen_f, "fuzzy"
 
     return [], "none"
 

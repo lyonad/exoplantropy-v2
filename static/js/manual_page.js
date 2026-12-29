@@ -45,10 +45,19 @@
     const root = document.getElementById("manual-transit-instrument");
     const presetsEl = document.getElementById("manual-presets-json");
     const defaultsEl = document.getElementById("manual-defaults-json");
+    const catalogStatsEl = document.getElementById("manual-catalog-stats-json");
     if (!root || !window.ExoTransitInstrument) return;
 
     const presets = presetsEl ? JSON.parse(presetsEl.textContent || "[]") : [];
     const defaults = defaultsEl ? JSON.parse(defaultsEl.textContent || "{}") : {};
+    const allCatalogStats = catalogStatsEl ? JSON.parse(catalogStatsEl.textContent || "{}") : {};
+
+    // Per-session mutable slider domains so real out-of-range NASA targets NEVER snap down on touch
+    const activeSpecs = {};
+    Object.entries(SLIDER_SPECS).forEach(([k, v]) => {
+      activeSpecs[k] = { ...v };
+    });
+
     const inputs = Array.from(document.querySelectorAll(".feature-input[data-feature-name]"));
     const inputByName = new Map();
     const sliderByName = new Map();
@@ -62,13 +71,38 @@
       if (key) sliderByName.set(key, sl);
     });
 
+    const ensureSliderCoversValue = (key, v) => {
+      const spec = activeSpecs[key];
+      if (!spec || !Number.isFinite(v)) return;
+      if (spec.log && v <= 0) return;
+      if (v > spec.max) {
+        spec.max = spec.log ? Number((v * 1.15).toPrecision(4)) : Math.ceil(v * 1.1);
+      }
+      if (v < spec.min && (!spec.log || v > 1e-4)) {
+        spec.min = spec.log ? Number((v * 0.85).toPrecision(4)) : Math.floor(v * 0.9);
+      }
+    };
+
+    const syncMissingBadge = (key) => {
+      const inp = inputByName.get(key);
+      const badge = document.querySelector(`[data-missing-badge-for="${key}"]`);
+      if (!inp || !badge) return;
+      const isEmpty = inp.value.trim() === "";
+      badge.classList.toggle("hidden", !isEmpty);
+    };
+
     const syncSliderFromInput = (key) => {
       const inp = inputByName.get(key);
       const sl = sliderByName.get(key);
-      const spec = SLIDER_SPECS[key];
+      const spec = activeSpecs[key];
       if (!inp || !sl || !spec) return;
-      const v = Number(inp.value);
-      if (Number.isFinite(v)) sl.value = String(valueToSlider(v, spec));
+      syncMissingBadge(key);
+      const raw = inp.value.trim();
+      const v = raw === "" ? Number(inp.getAttribute("data-median") || defaults[key]) : Number(raw);
+      if (Number.isFinite(v)) {
+        ensureSliderCoversValue(key, v);
+        sl.value = String(valueToSlider(v, spec));
+      }
     };
 
     const syncAllSliders = () => {
@@ -79,21 +113,35 @@
       const out = {};
       inputs.forEach((inp) => {
         const key = inp.getAttribute("data-feature-name");
-        if (key && inp.value.trim() !== "") {
+        if (!key) return;
+        if (inp.value.trim() !== "") {
           out[key] = Number(inp.value);
+        } else {
+          // For live visual rendering only, fall back cleanly to baseline median while input stays empty (NaN for ML)
+          const med = Number(inp.getAttribute("data-median") || defaults[key]);
+          if (Number.isFinite(med)) out[key] = med;
         }
       });
       return out;
     };
 
-    // Deep-link hydration banner from /search
+    // Deep-link hydration banner from /search (including transparent notice of unobserved NASA fields)
     const urlParams = new URLSearchParams(window.location.search);
     const loadedTarget = urlParams.get("target_label");
+    const missingFromSearch = (urlParams.get("missing_features") || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
     if (loadedTarget) {
       const banner = document.getElementById("loaded-target-banner");
       const bannerName = document.getElementById("loaded-target-name");
+      const missingNote = document.getElementById("loaded-target-missing-note");
       if (banner && bannerName) {
         bannerName.textContent = loadedTarget;
+        if (missingNote && missingFromSearch.length > 0) {
+          missingNote.textContent = ` (${missingFromSearch.length} parameter tidak teramati NASA dibiarkan kosong agar model memakai imputasi latih yang konsisten dengan /search.)`;
+          missingNote.classList.remove("hidden");
+        }
         banner.classList.remove("hidden");
       }
     }
@@ -139,15 +187,41 @@
     });
 
     sliderByName.forEach((sl, key) => {
-      const spec = SLIDER_SPECS[key];
       const inp = inputByName.get(key);
-      if (!spec || !inp) return;
+      if (!activeSpecs[key] || !inp) return;
       sl.addEventListener("input", () => {
         clearActivePreset();
-        inp.value = String(sliderToValue(sl.value, spec));
+        inp.value = String(sliderToValue(sl.value, activeSpecs[key]));
+        syncMissingBadge(key);
         scheduleUpdate(true);
       });
     });
+
+    // Live client-side baseline catalog selector (updates Med, P5-95, data-median & Reset targets immediately)
+    const fmtCompact = (v, sig) => {
+      const n = Number(v);
+      return Number.isFinite(n) ? Number(n.toPrecision(sig)).toString() : "—";
+    };
+    const datasetSel = document.getElementById("dataset_key");
+    if (datasetSel && Object.keys(allCatalogStats).length > 0) {
+      datasetSel.addEventListener("change", () => {
+        const statsForCat = allCatalogStats[datasetSel.value];
+        if (!statsForCat) return;
+        inputs.forEach((inp) => {
+          const fname = inp.getAttribute("data-feature-name");
+          const st = fname ? statsForCat[fname] : null;
+          if (!st) return;
+          inp.setAttribute("data-median", fmtCompact(st.median, 6));
+          defaults[fname] = st.median;
+          const medEl = document.querySelector(`[data-stat-med="${fname}"]`);
+          const rangeEl = document.querySelector(`[data-stat-range="${fname}"]`);
+          if (medEl) medEl.textContent = `Med ${fmtCompact(st.median, 4)}`;
+          if (rangeEl) rangeEl.textContent = `P5–95: ${fmtCompact(st.p05, 3)}–${fmtCompact(st.p95, 3)}`;
+        });
+        syncAllSliders();
+        scheduleUpdate(true);
+      });
+    }
 
     // Slim NASA Presets Strip
     presetButtons.forEach((btn) => {
@@ -184,15 +258,24 @@
       });
     }
 
-    // Select / deselect all models + live counter badge
+    // Select / deselect all models + live counter badge + explicit empty-selection guard
     const toggleAllBtn = document.getElementById("toggle-all-models-btn");
     const countBadge = document.getElementById("selected-models-count");
+    const modelWarning = document.getElementById("models-empty-warning");
+    const submitBtn = document.getElementById("manual-submit-btn");
+    const manualForm = document.getElementById("manual-form");
     const modelBoxes = Array.from(document.querySelectorAll("input[name='models']"));
 
     const syncModelCount = () => {
       const n = modelBoxes.filter((b) => b.checked).length;
       if (countBadge) countBadge.textContent = `${n}/${modelBoxes.length}`;
       if (toggleAllBtn) toggleAllBtn.textContent = n === modelBoxes.length ? "Kosongkan" : "Pilih Semua";
+      if (modelWarning) modelWarning.classList.toggle("hidden", n > 0);
+      if (submitBtn) {
+        submitBtn.disabled = n === 0;
+        submitBtn.classList.toggle("opacity-50", n === 0);
+        submitBtn.classList.toggle("cursor-not-allowed", n === 0);
+      }
     };
     modelBoxes.forEach((b) => b.addEventListener("change", syncModelCount));
     if (toggleAllBtn) {
@@ -200,6 +283,17 @@
         const allChecked = modelBoxes.every((b) => b.checked);
         modelBoxes.forEach((b) => { b.checked = !allChecked; });
         syncModelCount();
+      });
+    }
+    if (manualForm) {
+      manualForm.addEventListener("submit", (ev) => {
+        const n = modelBoxes.filter((b) => b.checked).length;
+        if (n === 0) {
+          ev.preventDefault();
+          const detailsEl = document.getElementById("models-disclosure");
+          if (detailsEl) detailsEl.open = true;
+          syncModelCount();
+        }
       });
     }
     syncModelCount();
