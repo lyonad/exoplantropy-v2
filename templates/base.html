@@ -24,25 +24,25 @@
 
     <div class="relative z-10 min-h-screen flex flex-col w-full">
       <!-- Architectural Deep-Blue Navigation Bar (Zero Neon Glow, Quiet Brass Active Rule) -->
-      <header class="sticky top-0 z-50 w-full border-b border-[#94b8e8]/15 bg-[#08152b]/95 backdrop-blur-sm">
-        <div class="w-full {% block shell_max_w %}max-w-[1440px]{% endblock %} mx-auto flex items-center justify-between px-5 sm:px-8 lg:px-10 h-16">
-          <a href="/" class="flex items-center gap-3 group rounded-lg pr-2">
+      <header id="site-header" class="sticky top-0 z-50 w-full border-b border-[#94b8e8]/15 bg-[#08152b]/95 backdrop-blur-sm">
+        <div class="w-full {% block shell_max_w %}max-w-[1440px]{% endblock %} mx-auto flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 xl:px-10 h-16">
+          <a href="/" class="flex items-center gap-2.5 sm:gap-3 group rounded-lg pr-1 shrink-0">
             <img
               src="{{ url_for('static', filename='img/logo.png') }}"
               alt="Logo ExoPlanTropy"
-              class="w-7 h-7 object-contain -translate-y-[1px]"
+              class="w-7 h-7 object-contain -translate-y-[1px] shrink-0"
             />
-            <div class="leading-none">
-              <span class="block text-[17px] font-semibold text-[#eef3fa] tracking-tight group-hover:text-[#dfb255] transition-colors">
+            <div class="leading-none whitespace-nowrap">
+              <span class="block text-base sm:text-[17px] font-semibold text-[#eef3fa] tracking-tight group-hover:text-[#dfb255] transition-colors">
                 ExoPlanTropy <span class="text-[#829ab8] text-xs font-mono font-normal ml-0.5">v2</span>
               </span>
-              <span class="hidden sm:block text-[11px] font-mono uppercase tracking-[0.14em] text-[#829ab8] mt-1">
+              <span class="hidden sm:block text-[10.5px] font-mono uppercase tracking-[0.13em] text-[#829ab8] mt-1">
                 Kepler &middot; K2 &middot; TESS
               </span>
             </div>
           </a>
 
-          <nav class="hidden md:flex items-center gap-1 text-[13.5px]" aria-label="Navigasi utama">
+          <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[13px] xl:text-[13.5px]" aria-label="Navigasi utama">
             {% set nav_items = [
               ('/', 'Beranda'),
               ('/manual', 'Lab Manual'),
@@ -55,22 +55,22 @@
             <a
               href="{{ href }}"
               {% if active_path == href %}aria-current="page"{% endif %}
-              class="relative px-3.5 h-16 inline-flex items-center transition-colors {% if active_path == href %}text-[#eef3fa] font-semibold{% else %}text-[#9db2ce] hover:text-[#eef3fa]{% endif %}"
+              class="relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors {% if active_path == href %}text-[#eef3fa] font-semibold{% else %}text-[#9db2ce] hover:text-[#eef3fa]{% endif %}"
             >
               <span>{{ label }}</span>
               {% if active_path == href %}
-              <span class="absolute inset-x-3.5 bottom-0 h-[2px] bg-[#dfb255]" aria-hidden="true"></span>
+              <span class="absolute inset-x-2.5 xl:inset-x-3.5 bottom-0 h-[2px] bg-[#dfb255]" aria-hidden="true"></span>
               {% endif %}
             </a>
             {% endfor %}
           </nav>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               data-open-glossary
               aria-label="Buka Glosarium Astrofisika dan ML"
-              class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#12274a] transition-colors"
+              class="inline-flex items-center justify-center gap-2 px-2.5 sm:px-3 py-2 rounded-lg text-xs font-medium text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#12274a] whitespace-nowrap transition-colors"
               title="Buka Glosarium Astrofisika & ML"
             >
               <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#dfb255] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -84,7 +84,7 @@
               type="button"
               aria-label="Buka menu navigasi"
               aria-expanded="false"
-              class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#12274a]"
+              class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#12274a]"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -93,7 +93,7 @@
           </div>
         </div>
 
-        <div id="mobile-menu" class="md:hidden hidden border-t border-[#94b8e8]/15 bg-[#061022]">
+        <div id="mobile-menu" class="lg:hidden hidden border-t border-[#94b8e8]/15 bg-[#061022]">
           <nav class="max-w-7xl mx-auto px-5 py-4 space-y-1 text-sm" aria-label="Navigasi seluler">
             {% for href, label in [('/', 'Beranda'), ('/manual', 'Lab Manual'), ('/batch', 'Triage Batch'), ('/search', 'Cari Target'), ('/project', 'Model & Evaluasi'), ('/about', 'Tentang')] %}
             <a

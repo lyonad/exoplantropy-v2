@@ -34,21 +34,21 @@
   ])
 ] %}
 
-<div class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-10 pt-5 pb-16 lg:pb-20">
-  <!-- Ultra-Slim Observatory Top Ribbon -->
-  <header class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-4">
-    <div class="flex items-baseline gap-3 min-w-0">
-      <h1 class="text-2xl sm:text-[1.7rem] font-display text-[#eef3fa] tracking-tight">
+<div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-16 lg:pb-20">
+  <!-- Ultra-Slim Single-Row Observatory Top Ribbon (Stays 1 Row even at 1280px / 150% Scale) -->
+  <header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 pb-3">
+    <div class="flex items-baseline gap-2.5 min-w-0 shrink-0">
+      <h1 class="text-xl sm:text-2xl font-display text-[#eef3fa] tracking-tight whitespace-nowrap">
         Lab Manual
       </h1>
-      <span class="hidden sm:inline text-xs font-mono text-[#829ab8]">
+      <span class="hidden 2xl:inline text-xs font-mono text-[#829ab8] whitespace-nowrap">
         Observatorium Transit Semi 3D
       </span>
     </div>
 
     <!-- Slim Scannable Preset Selector Strip + Parameter Drawer Toggle -->
-    <div class="flex flex-wrap items-center gap-2" aria-label="Preset kandidat NASA dan panel kontrol">
-      <span class="hidden xl:inline text-[11px] font-mono uppercase tracking-[0.14em] text-[#829ab8] mr-1">
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Preset kandidat NASA dan panel kontrol">
+      <span class="hidden 2xl:inline text-[11px] font-mono uppercase tracking-[0.14em] text-[#829ab8] mr-1">
         Preset
       </span>
       {% for preset in presets %}
@@ -58,22 +58,22 @@
         type="button"
         data-preset-id="{{ preset.id }}"
         title="{{ preset.name }} — {{ preset.description }}"
-        class="preset-btn obs-preset-pill inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium"
+        class="preset-btn obs-preset-pill inline-flex items-center gap-1.5 sm:gap-2 rounded-lg px-2.5 xl:px-3 py-1.5 text-xs font-medium whitespace-nowrap"
       >
         <span class="h-1.5 w-1.5 rounded-full shrink-0 {% if is_fp %}bg-[#e06f78]{% else %}bg-[#58c295]{% endif %}" aria-hidden="true"></span>
         <span>{{ short_name }}</span>
-        <span class="text-[11px] font-mono {% if is_fp %}text-[#e06f78]{% else %}text-[#829ab8]{% endif %}">{{ mission_badge }}</span>
+        <span class="text-[10.5px] font-mono {% if is_fp %}text-[#e06f78]{% else %}text-[#829ab8]{% endif %}">{{ mission_badge }}</span>
       </button>
       {% endfor %}
 
-      <span class="hidden sm:inline-block h-4 w-px bg-[#94b8e8]/20 mx-1" aria-hidden="true"></span>
+      <span class="hidden sm:inline-block h-4 w-px bg-[#94b8e8]/20 mx-0.5" aria-hidden="true"></span>
 
       <button
         id="toggle-param-panel"
         type="button"
         aria-controls="param-console"
         aria-expanded="true"
-        class="obs-btn-secondary rounded-lg px-3.5 py-1.5 text-xs"
+        class="obs-btn-secondary rounded-lg px-3 py-1.5 text-xs whitespace-nowrap"
       >
         <svg class="w-3.5 h-3.5 text-[#dfb255] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
@@ -90,7 +90,7 @@
   </div>
 
   <!-- Main Widescreen Observatory Stage + Collapsible Quiet Parameter Console -->
-  <div id="manual-workspace" class="flex items-start gap-6 xl:gap-7">
+  <div id="manual-workspace" class="flex items-start gap-5 xl:gap-6">
     <!-- Primary Visual Stage Column -->
     <div class="flex-1 min-w-0 space-y-10">
       <!-- Semi-3D Star Stage + Full-Span Synthetic Light Curve + Playback Dock -->
@@ -285,11 +285,11 @@
     <!-- Mobile Backdrop for Parameter Slide-Over -->
     <div id="param-backdrop" class="hidden fixed inset-0 z-[65] bg-slate-950/70 backdrop-blur-sm xl:hidden"></div>
 
-    <!-- Quiet, Collapsible Parameter Side Console (Live Sliders + Progressive Disclosure) -->
+    <!-- Quiet, Collapsible Parameter Side Console (Never Clips Bottom CTA at 100%, 125% & 150%) -->
     <aside
       id="param-console"
       aria-label="Panel kontrol parameter astrofisika"
-      class="hidden xl:flex flex-col fixed inset-y-0 right-0 z-[70] w-full max-w-[384px] xl:static xl:z-auto xl:w-[368px] 2xl:w-[392px] xl:shrink-0 obs-console xl:rounded-[22px] xl:sticky xl:top-20 xl:max-h-[calc(100vh-8.75rem)] overflow-hidden"
+      class="hidden xl:flex flex-col fixed inset-y-0 right-0 z-[70] w-full max-w-[92vw] sm:max-w-[384px] xl:static xl:z-auto xl:w-[336px] 2xl:w-[380px] xl:shrink-0 obs-console xl:rounded-2xl xl:sticky xl:top-[4.5rem] xl:max-h-[calc(100vh-8.25rem)] overflow-hidden"
     >
       <!-- Console Header -->
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#94b8e8]/15 shrink-0">

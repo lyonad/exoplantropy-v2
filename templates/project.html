@@ -287,7 +287,7 @@
 
       <form method="post" enctype="multipart/form-data" data-loading-form class="space-y-6">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-        <div class="grid gap-5 md:grid-cols-4">
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label for="retrain_dataset" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Cakupan Data Latih</label>
             <select id="retrain_dataset" name="dataset_key" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">

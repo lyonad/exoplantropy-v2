@@ -111,11 +111,11 @@
             </div>
           </label>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs">
             <label for="depth_unit_mode" class="text-slate-400 font-mono text-[11px] uppercase tracking-wider">
               Satuan Kedalaman CSV (<code class="text-slate-300">pl_trandep</code>)
             </label>
-            <select id="depth_unit_mode" name="depth_unit_mode" class="obs-input rounded-lg px-3 py-1.5 text-xs">
+            <select id="depth_unit_mode" name="depth_unit_mode" class="obs-input w-full sm:w-auto max-w-full rounded-lg px-3 py-2 text-xs">
               <option value="auto" {% if depth_unit_mode == 'auto' %}selected{% endif %}>Otomatis via fisika (R_p/R_*)² (Disarankan)</option>
               <option value="ppm" {% if depth_unit_mode == 'ppm' %}selected{% endif %}>Sudah dalam ppm (tanpa konversi)</option>
               <option value="percent" {% if depth_unit_mode == 'percent' %}selected{% endif %}>Dalam persen % (konversi ×10.000 ke ppm)</option>

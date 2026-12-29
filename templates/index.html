@@ -3,35 +3,35 @@
 
 {% block content %}
 <main class="w-full">
-  <!-- Act 1: Asymmetric Observatory Arrival — Editorial Statement Paired with Live Transit Specimen -->
-  <section class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pt-14 lg:pb-20">
-    <div class="grid gap-10 lg:gap-14 lg:grid-cols-12 items-center">
+  <!-- Act 1: Asymmetric Observatory Arrival — Fits Cleanly Above the Fold at 100%, 125%, 150% & Mobile -->
+  <section class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-6 pb-12 sm:pt-8 lg:pt-7 xl:pt-11 lg:pb-16">
+    <div class="grid gap-8 lg:gap-10 xl:gap-14 lg:grid-cols-12 items-center">
       <!-- Left Editorial Voice -->
-      <div class="lg:col-span-6 space-y-6">
+      <div class="lg:col-span-6 space-y-4 xl:space-y-6">
         <p class="obs-eyebrow text-[#829ab8]">
           Kepler KOI &middot; K2 &middot; TESS TOI &nbsp;&mdash;&nbsp; Team Syntropy &amp; BRIN
         </p>
 
-        <h1 class="text-[2.6rem] sm:text-[3.35rem] lg:text-[3.85rem] font-display-hero text-[#eef3fa]">
+        <h1 class="text-[clamp(2.15rem,3.4vw,3.75rem)] font-display-hero text-[#eef3fa]">
           Memisahkan Planet Sejati dari Ilusi Cahaya Bintang.
         </h1>
 
-        <p class="obs-prose text-base sm:text-[17px]">
+        <p class="obs-prose text-[15px] sm:text-base xl:text-[17px]">
           <strong class="text-[#eef3fa] font-medium">ExoPlanTropy v2</strong> adalah instrumen fotometri transit dan pembelajaran mesin untuk menguji, menyimulasikan, serta memeringkat <span class="font-mono text-[#eef3fa]">{{ '{:,}'.format(provenance.get('total_rows', 19073)) }}</span> kandidat eksoplanet lintas tiga misi NASA dengan probabilitas terkalibrasi dan fisika yang dapat diaudit.
         </p>
 
         <!-- Deliberate Action Hierarchy: Single Unmistakable Brass CTA + Quiet Text Paths -->
-        <div class="pt-3 flex flex-wrap items-center gap-x-5 gap-y-3.5">
+        <div class="pt-1 xl:pt-2 flex flex-wrap items-center gap-x-4 gap-y-3">
           <a
             href="/manual"
-            class="obs-btn-primary rounded-lg px-6 py-3.5 text-sm"
+            class="obs-btn-primary rounded-lg px-5 sm:px-6 py-3 text-sm"
           >
             <span>Buka Lab Manual</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
           <a
             href="/batch"
-            class="obs-btn-secondary rounded-lg px-5 py-3.5 text-sm"
+            class="obs-btn-secondary rounded-lg px-4 sm:px-5 py-3 text-sm"
           >
             <span>Triage Batch CSV</span>
           </a>
@@ -44,31 +44,31 @@
           </a>
         </div>
 
-        <p class="pt-2 text-xs font-mono text-[#829ab8]">
+        <p class="pt-1 text-xs font-mono text-[#829ab8]">
           7 algoritma terpadu &middot; Validasi bebas kebocoran bintang induk &middot; Penjelasan SHAP lokal
         </p>
       </div>
 
       <!-- Right: Live Semi-3D Observatory Specimen (Real NASA Physics, Interactive Scrubbing) -->
-      <div class="lg:col-span-6">
+      <div class="lg:col-span-6 min-w-0">
         <div class="rounded-2xl overflow-hidden bg-[#061022] border border-[#94b8e8]/20 shadow-[0_32px_70px_-42px_rgba(2,8,20,0.95)]">
           <!-- Quiet Specimen Top Readout -->
-          <div class="flex flex-wrap items-baseline justify-between gap-2 px-5 pt-4 pb-2 bg-[#061022]">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-3 px-4 sm:px-5 pt-3.5 pb-2 bg-[#061022]">
             <div class="min-w-0">
-              <span class="block text-[11px] font-mono uppercase tracking-[0.12em] text-[#829ab8]">Spesimen Transit Langsung &middot; Sintetis</span>
-              <p id="hero-specimen-name" class="text-[15px] font-semibold text-[#eef3fa] mt-0.5 truncate">Kepler-22 b</p>
+              <span class="block text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#829ab8]">Spesimen Transit Langsung &middot; Sintetis</span>
+              <p id="hero-specimen-name" class="text-sm sm:text-[15px] font-semibold text-[#eef3fa] mt-0.5 truncate">Kepler-22 b</p>
             </div>
-            <div class="text-right font-mono text-xs space-y-0.5">
-              <p id="hero-specimen-shape" class="text-[#58c295]">Profil U &middot; Transit Planet Melingkar</p>
-              <p id="hero-specimen-flux" class="text-[11.5px] text-[#829ab8]">F 1.00000</p>
+            <div class="text-left sm:text-right font-mono text-[11.5px] space-y-0.5 shrink-0">
+              <p id="hero-specimen-shape" class="text-[#58c295]">Planet Terkonfirmasi &middot; Profil U</p>
+              <p id="hero-specimen-flux" class="text-[11px] text-[#829ab8]">F 1.00000</p>
             </div>
           </div>
 
-          <!-- Semi-3D Star & Planet Canvas -->
+          <!-- Semi-3D Star & Planet Canvas (Responsive to 125% & 150% Short Viewports) -->
           <canvas
             id="hero-stage-canvas"
             class="block w-full"
-            style="height: clamp(240px, 31vh, 310px);"
+            style="height: clamp(185px, 28vh, 295px);"
             role="img"
             aria-label="Simulasi semi 3D bintang induk dan eksoplanet melintas saat transit"
           ></canvas>
@@ -78,20 +78,20 @@
             <canvas
               id="hero-curve-canvas"
               class="block w-full cursor-crosshair"
-              style="height: 108px;"
+              style="height: clamp(80px, 12.5vh, 106px);"
               role="img"
               aria-label="Kurva cahaya transit sintetis terlipat fase; klik atau seret untuk menggeser fase orbit"
             ></canvas>
           </div>
 
           <!-- Quiet Specimen Switcher & Direct Lab Handoff -->
-          <div class="px-5 py-3.5 bg-[#0a1830] border-t border-[#94b8e8]/15 flex flex-wrap items-center justify-between gap-3">
+          <div class="px-4 sm:px-5 py-2.5 sm:py-3 bg-[#0a1830] border-t border-[#94b8e8]/15 flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Pilih spesimen target NASA">
               <button
                 type="button"
                 data-hero-preset="kepler_22b"
                 aria-pressed="true"
-                class="obs-preset-pill is-active rounded-md px-3 py-1.5 text-xs font-medium"
+                class="obs-preset-pill is-active rounded-md px-2.5 py-1 text-xs font-medium"
               >
                 Kepler-22 b
               </button>
@@ -99,7 +99,7 @@
                 type="button"
                 data-hero-preset="toi_700d"
                 aria-pressed="false"
-                class="obs-preset-pill rounded-md px-3 py-1.5 text-xs font-medium"
+                class="obs-preset-pill rounded-md px-2.5 py-1 text-xs font-medium"
               >
                 TOI-700 d
               </button>
@@ -107,7 +107,7 @@
                 type="button"
                 data-hero-preset="eclipsing_binary_fp"
                 aria-pressed="false"
-                class="obs-preset-pill rounded-md px-3 py-1.5 text-xs font-medium"
+                class="obs-preset-pill rounded-md px-2.5 py-1 text-xs font-medium"
               >
                 Eclipsing Binary (FP)
               </button>
@@ -116,14 +116,14 @@
             <a
               id="hero-open-lab-link"
               href="/manual"
-              class="text-xs font-medium text-[#dfb255] hover:text-[#ebc572] transition-colors inline-flex items-center gap-1"
+              class="text-xs font-medium text-[#dfb255] hover:text-[#ebc572] transition-colors inline-flex items-center gap-1 whitespace-nowrap"
             >
               <span>Uji di Lab</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
-          <div class="px-5 py-2 bg-[#061022] border-t border-[#94b8e8]/10 flex items-center justify-between gap-2 text-[11.5px] font-mono text-[#829ab8]">
-            <span id="hero-specimen-meta">P 289.9 hri &middot; &delta; 492 ppm &middot; G-type 5518 K</span>
+          <div class="px-4 sm:px-5 py-2 bg-[#061022] border-t border-[#94b8e8]/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#829ab8]">
+            <span id="hero-specimen-meta">P 289.9 hri &middot; &delta; 529 ppm &middot; G-type 5516 K</span>
             <span class="hidden sm:inline">Seret kurva untuk geser fase</span>
           </div>
         </div>
