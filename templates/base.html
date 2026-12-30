@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}ExoPlanTropy — Observatorium Vetting &amp; Fotometri Transit{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.min.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.min.css', v=asset_version('css/tailwind.min.css')) }}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v=asset_version('css/styles.css')) }}" />
     {% block head_extra %}{% endblock %}
   </head>
   <body class="text-[#eef3fa] antialiased overflow-x-hidden">

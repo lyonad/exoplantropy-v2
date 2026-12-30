@@ -194,6 +194,7 @@ def create_app() -> Flask:
                 "(setel FLASK_SECRET_KEY untuk deployment produksi/multi-worker)."
             )
     app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MB upload guard
+    app.config["TEMPLATES_AUTO_RELOAD"] = True
     download_cache = BoundedDownloadCache(max_items=16, ttl_seconds=1800)
     app.config["DOWNLOAD_CACHE"] = download_cache
 
@@ -209,6 +210,12 @@ def create_app() -> Flask:
         flash("Ukuran berkas yang diunggah melebihi batas maksimum 16 MB.", "error")
         return redirect(request.referrer or url_for("batch"))
 
+    def _asset_version(rel_path: str) -> str:
+        try:
+            return str(int((Path(app.static_folder or "static") / rel_path).stat().st_mtime))
+        except OSError:
+            return "1"
+
     @app.context_processor
     def inject_globals():
         return {
@@ -222,6 +229,7 @@ def create_app() -> Flask:
             "upload_option_label": UPLOAD_OPTION_LABEL,
             "operating_modes": OPERATING_MODE_INFO,
             "active_path": request.path,
+            "asset_version": _asset_version,
         }
 
     def _resolve_dataset_key(raw_key: str | None) -> str:
