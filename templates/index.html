@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}ExoPlanTropy v2 — Observatorium Vetting &amp; Fotometri Transit{% endblock %}
+{% block title %}ExoPlanTropy v2 | Observatorium Vetting &amp; Fotometri Transit{% endblock %}
 
 {% block content %}
 {% from "_instrument.html" import ruler, video_archive %}
@@ -39,7 +39,7 @@
               required
               autocomplete="off"
               spellcheck="false"
-              placeholder="Cari ID target — Kepler-22 b, TOI 700, K2-18 b..."
+              placeholder="Cari ID target: Kepler-22 b, TOI 700, K2-18 b..."
               aria-label="Masukkan ID target NASA seperti Kepler-22 b, TOI 700, atau K2-18 b"
               class="obs-query-input"
             />
@@ -231,7 +231,7 @@
     <!-- Section ruler: hairline ticks pinned cleanly with bottom breathing room & quiet scroll cue -->
     <div class="obs-ruler has-base mt-auto pt-4 sm:pt-6 pb-2.5 sm:pb-3.5">
       <div class="obs-ruler-labels">
-        <span aria-hidden="true">&sect; 01 &mdash; Pengantar</span>
+        <span aria-hidden="true">&sect; 01 | Pengantar</span>
         <a href="#pengantar" class="obs-scroll-cue" aria-label="Gulir ke bagian pengantar">
           <span>Gulir</span>
           <span class="obs-scroll-arrow" aria-hidden="true">&darr;</span>
@@ -256,7 +256,7 @@
       <div class="obs-vrule hidden lg:block" aria-hidden="true"></div>
       <div class="lg:col-span-6 space-y-3.5 relative">
         <p class="obs-eyebrow text-[#8ea5c4]">
-          Kepler KOI &middot; K2 &middot; TESS TOI &nbsp;&mdash;&nbsp; Team Syntropy &amp; BRIN
+          Kepler KOI &middot; K2 &middot; TESS TOI &nbsp;|&nbsp; Team Syntropy &amp; BRIN
         </p>
         <h2 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-display text-[#eaf0f8]">
           Memisahkan Planet Sejati dari Ilusi Cahaya Bintang.
@@ -292,7 +292,7 @@
 
   <!-- Act 3: Swiss-Editorial Observatory Directory (Zero Uniform Rainbow Bento Cards) -->
   <section class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-10 pb-16 lg:pt-12 lg:pb-20">
-    {{ ruler('§ 01.1 — Instrumen', 'Empat jalur pemeriksaan') }}
+    {{ ruler('§ 01.1 | Instrumen', 'Empat jalur pemeriksaan') }}
     <div class="grid gap-10 lg:gap-16 lg:grid-cols-12 items-start">
       <div class="lg:col-span-4 space-y-3 lg:sticky lg:top-24">
         <span class="obs-eyebrow text-[#dfb255]">Ruang Kerja</span>
@@ -300,7 +300,7 @@
           Empat Jalur Pemeriksaan Kandidat
         </h2>
         <p class="text-sm sm:text-[15px] text-[#b4c6de] leading-relaxed pt-1 text-pretty">
-          Pilih instrumen sesuai skala pekerjaan Anda—dari bedah parameter satu objek hingga pemeringkatan massal ribuan kandidat.
+          Pilih instrumen sesuai skala pekerjaan Anda, mulai dari bedah parameter satu objek hingga pemeringkatan massal ribuan kandidat.
         </p>
       </div>
 
@@ -383,7 +383,7 @@
   <!-- Act 3: Elevated Deep-Blue Scientific Evidence Band (Architectural Tonal Lift) -->
   <section class="obs-surface-band w-full pt-10 pb-16 lg:pt-12 lg:pb-20">
     <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-      {{ ruler('§ 01.2 — Metodologi', 'Validasi bebas kebocoran bintang induk') }}
+      {{ ruler('§ 01.2 | Metodologi', 'Validasi bebas kebocoran bintang induk') }}
     </div>
     <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 grid gap-12 lg:gap-16 lg:grid-cols-12 items-start">
       <div class="lg:col-span-6 space-y-5">
@@ -453,7 +453,7 @@
 
   <!-- Act 4: Archival Promo Film (ExoPlanTropy v1 -> v2 Evolution) -->
   <section class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pt-12 lg:pb-20">
-    {{ ruler('§ 01.3 — Arsip film', 'Evolusi ExoPlanTropy v1 → v2') }}
+    {{ ruler('§ 01.3 | Arsip film', 'Evolusi ExoPlanTropy v1 → v2') }}
     <div class="grid gap-10 lg:gap-14 lg:grid-cols-12 items-center">
       <div class="lg:col-span-7">
         {{ video_archive('JJ_qPSpKJLM', 'Video Promosi ExoPlanTropy v1', 'Arsip Film · ExoPlanTropy v1.0 · YouTube') }}
@@ -468,7 +468,7 @@
         </div>
 
         <p class="obs-prose text-[15px]">
-          Film singkat ini mendokumentasikan <strong class="text-[#eaf0f8] font-medium">ExoPlanTropy versi pertama</strong>—gagasan awal kami dalam mendemokratisasi vetting fotometri transit eksoplanet sebelum dikembangkan penuh menjadi platform v2 yang sedang Anda gunakan saat ini.
+          Film singkat ini mendokumentasikan <strong class="text-[#eaf0f8] font-medium">ExoPlanTropy versi pertama</strong>, yaitu gagasan awal kami dalam mendemokratisasi vetting fotometri transit eksoplanet sebelum dikembangkan penuh menjadi platform v2 yang sedang Anda gunakan saat ini.
         </p>
 
         <dl class="border-t border-[#94b8e8]/15 divide-y divide-[#94b8e8]/15 text-[13.5px]">
@@ -495,7 +495,7 @@
   <!-- Act 5: Official NASA Open Data Citation Strip -->
   <section class="obs-surface-band w-full pt-10 pb-14 lg:pt-12 lg:pb-16">
    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-    {{ ruler('§ 01.4 — Sumber data', 'NASA Exoplanet Archive') }}
+    {{ ruler('§ 01.4 | Sumber data', 'NASA Exoplanet Archive') }}
     <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
       <span class="obs-eyebrow text-[#8ea5c4]">Arsip Terbuka NASA</span>
       <span class="text-xs text-[#8ea5c4]">Parameter fotometri transit resmi yang diharmonisasi</span>

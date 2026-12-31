@@ -1,5 +1,5 @@
 /**
- * Exoplantropy-v2 — Manual Lab Page Controller
+ * Exoplantropy-v2 | Manual Lab Page Controller
  * Connects the slim NASA presets, live two-way parameter sliders & numeric inputs,
  * collapsible observatory parameter console, and deep-link query parameters
  * directly to the semi-3D ExoTransitInstrument at 60 FPS.
@@ -204,7 +204,7 @@
     const instrument = window.ExoTransitInstrument.mount(root, readFormFeatures(), {
       defaults,
       title: loadedTarget
-        ? `Orbit Semi 3D & Kurva Cahaya — ${loadedTarget}`
+        ? `Orbit Semi 3D & Kurva Cahaya | ${loadedTarget}`
         : "Orbit Semi 3D & Kurva Cahaya Sintetis",
     });
 
@@ -253,7 +253,7 @@
     // Live client-side baseline catalog selector (updates Med, P5-95, data-median & Reset targets immediately)
     const fmtCompact = (v, sig) => {
       const n = Number(v);
-      return Number.isFinite(n) ? Number(n.toPrecision(sig)).toString() : "—";
+      return Number.isFinite(n) ? Number(n.toPrecision(sig)).toString() : "-";
     };
     const datasetSel = document.getElementById("dataset_key");
     if (datasetSel && Object.keys(allCatalogStats).length > 0) {

@@ -1,5 +1,5 @@
 /**
- * Exoplantropy-v2 — Interactive Observatory Transit Instrument (Semi-3D Stage)
+ * Exoplantropy-v2 | Interactive Observatory Transit Instrument (Semi-3D Stage)
  *
  * One vertical rhythm, one source of truth for the orbital phase:
  *   1) Semi-3D stage  (ExoTransitScene: living star, lit planet, occluded 3D orbit)
@@ -17,7 +17,7 @@
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
   function formatCompact(num, digits) {
-    if (!Number.isFinite(num)) return "—";
+    if (!Number.isFinite(num)) return "-";
     if (Math.abs(num) >= 10000) return Math.round(num).toLocaleString("id-ID");
     return num.toFixed(digits !== undefined ? digits : 2);
   }
@@ -96,7 +96,7 @@
       const anchor = (role, label, extra) => `
         <div class="min-w-0">
           <dt class="text-xs font-medium text-[#8ea5c4] truncate">${label}</dt>
-          <dd data-role="${role}" class="mt-0.5 text-[14px] 2xl:text-[15px] leading-tight font-mono font-semibold whitespace-nowrap ${extra || "text-[#eaf0f8]"}">—</dd>
+          <dd data-role="${role}" class="mt-0.5 text-[14px] 2xl:text-[15px] leading-tight font-mono font-semibold whitespace-nowrap ${extra || "text-[#eaf0f8]"}">-</dd>
         </div>`;
 
       this.root.innerHTML = `
@@ -120,7 +120,7 @@
                 <h3 data-role="instrument-title" class="mt-0.5 text-sm sm:text-[15px] font-semibold text-[#eaf0f8] leading-snug break-words"></h3>
               </div>
               <div class="sm:text-right min-w-0 max-w-full flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 sm:block sm:space-y-0.5">
-                <p data-role="spectral-badge" class="text-xs font-mono text-[#eaf0f8]">—</p>
+                <p data-role="spectral-badge" class="text-xs font-mono text-[#eaf0f8]">-</p>
                 <p data-role="stage-readout" class="text-xs font-medium text-[#7db2f0]">Mid-Transit</p>
                 <p data-role="flux-readout" class="text-xs font-mono text-[#8ea5c4]">F 1.00000</p>
               </div>
@@ -594,7 +594,7 @@
       const enhanced = this.state.scaleMode === "enhanced" && sc.factor > 1.08;
       const text = enhanced
         ? `Planet diperbesar ×${sc.factor.toFixed(1)} agar terlihat · cincin putus-putus = ukuran asli (Rp/R* = ${k})`
-        : `Skala 1:1 · Rp/R* = ${k}${sc.factor > 1.08 ? " — planet nyaris tak terlihat pada skala sebenarnya" : ""}`;
+        : `Skala 1:1 · Rp/R* = ${k}${sc.factor > 1.08 ? " (planet nyaris tak terlihat pada skala sebenarnya)" : ""}`;
       this._setText("scaleNote", this.els.scaleNote, text);
     }
 

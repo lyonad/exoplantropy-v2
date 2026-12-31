@@ -1,5 +1,5 @@
 /**
- * Exoplantropy-v2 — Core UI Interactions
+ * Exoplantropy-v2 | Core UI Interactions
  * Handles accessible mobile navigation, educational glossary drawer,
  * form submission loading feedback, CSV dropzones, and client-side table sorting.
  */

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Batch Prediction &amp; Candidate Triage — ExoPlanTropy{% endblock %}
+{% block title %}Batch Prediction &amp; Candidate Triage | ExoPlanTropy{% endblock %}
 
 {% block content %}
 {% from "_instrument.html" import ruler %}
@@ -24,7 +24,7 @@
       <p>Konversi otomatis K2 %&rarr;ppm &amp; sanitasi formula CSV</p>
     </div>
   </header>
-  {{ ruler('§ 03 — Triage Batch', 'Hingga 50.000 baris') }}
+  {{ ruler('§ 03 | Triage Batch', 'Hingga 50.000 baris') }}
 
   <!-- Batch Configuration Surface (Single Clean Panel, Zero Nested Boxes) -->
   <section class="obs-frame mt-8 obs-panel rounded-2xl p-6 sm:p-8">
@@ -196,7 +196,7 @@
   <!-- Summary Telemetry Strip (Unified Open Typographic Band, Zero Shouting Boxes) -->
   {% if batch_stats %}
   <section class="mt-14" aria-label="Ringkasan hasil batch">
-    {{ ruler('§ 03.1 — Ringkasan hasil', 'Ambang ' ~ ('%.3f'|format(batch_stats.threshold_used))) }}
+    {{ ruler('§ 03.1 | Ringkasan hasil', 'Ambang ' ~ ('%.3f'|format(batch_stats.threshold_used))) }}
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-6">
       <div>
         <span class="block obs-eyebrow text-[#8ea5c4]">Total Dinilai</span>
@@ -225,7 +225,7 @@
   <!-- Sortable & Filterable Consensus Results Table (Open Editorial Table on Canvas) -->
   {% if consensus_rows %}
   <section class="mt-14 space-y-5">
-    {{ ruler('§ 03.2 — Peringkat konsensus', 'Multi-model · OOD') }}
+    {{ ruler('§ 03.2 | Peringkat konsensus', 'Multi-model · OOD') }}
     <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
       <div>
         <h2 class="text-xl font-bold text-white font-display">Peringkat Konsensus Multi-Model</h2>
@@ -371,7 +371,7 @@
   </section>
   {% else %}
   <!-- Calm Grounded Empty State + Quick Guidance -->
-  <div class="mt-14">{{ ruler('§ 03.1 — Panduan cepat', 'Siap dijalankan') }}</div>
+  <div class="mt-14">{{ ruler('§ 03.1 | Panduan cepat', 'Siap dijalankan') }}</div>
   <section class="grid gap-8 lg:grid-cols-12 items-start">
     <div class="lg:col-span-6 flex items-start gap-4">
       <img
@@ -384,7 +384,7 @@
         <p class="obs-eyebrow text-slate-400">Siap Dijalankan</p>
         <p class="text-base font-semibold text-white">Belum ada hasil batch yang dijalankan</p>
         <p class="text-sm text-slate-300/90 leading-relaxed text-pretty max-w-xl">
-          Pilih katalog NASA bawaan—coba centang <strong class="text-white">Triage Khusus CANDIDATE</strong> untuk melihat peringkat prioritas kandidat belum terverifikasi—atau unggah berkas CSV Anda pada panel di atas.
+          Pilih katalog NASA bawaan (coba centang <strong class="text-white">Triage Khusus CANDIDATE</strong> untuk melihat peringkat prioritas kandidat belum terverifikasi) atau unggah berkas CSV Anda pada panel di atas.
         </p>
       </div>
     </div>

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Manual Lab &amp; Semi-3D Transit Observatory — ExoPlanTropy{% endblock %}
+{% block title %}Manual Lab &amp; Semi-3D Transit Observatory | ExoPlanTropy{% endblock %}
 {% block shell_max_w %}max-w-[1680px]{% endblock %}
 
 {% block content %}
@@ -58,7 +58,7 @@
       <button
         type="button"
         data-preset-id="{{ preset.id }}"
-        title="{{ preset.name }} — {{ preset.description }}"
+        title="{{ preset.name }} | {{ preset.description }}"
         class="preset-btn obs-preset-pill inline-flex items-center gap-1.5 sm:gap-2 rounded-lg px-2.5 xl:px-3 py-1.5 text-xs font-medium whitespace-nowrap"
       >
         <span class="h-1.5 w-1.5 rounded-full shrink-0 {% if is_fp %}bg-[#e06f78]{% else %}bg-[#58c295]{% endif %}" aria-hidden="true"></span>
@@ -106,7 +106,7 @@
       {% if predictions %}
       <!-- Classification Results Suite (Calm Editorial Surfaces Below Instrument) -->
       <section class="space-y-10 pt-4">
-        {{ ruler('§ 02.1 — Hasil prediksi', 'Konsensus · OOD · SHAP') }}
+        {{ ruler('§ 02.1 | Hasil prediksi', 'Konsensus · OOD · SHAP') }}
         <!-- Unified Consensus & OOD/Physics Readout -->
         <div class="rounded-2xl bg-[#0a1428] border border-[#94b8e8]/15 p-6 sm:p-7 grid gap-8 md:grid-cols-12">
           {% if consensus %}
@@ -197,7 +197,7 @@
           {% endif %}
         </div>
 
-        <!-- Local SHAP Explanation — Open Typographic Bars Directly on Canvas -->
+        <!-- Local SHAP Explanation | Open Typographic Bars Directly on Canvas -->
         {% if explanation %}
         <div class="pt-8 border-t border-white/[0.06] space-y-6">
           <div class="flex flex-wrap items-end justify-between gap-3">
@@ -297,7 +297,7 @@
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#94b8e8]/15 shrink-0">
         <div>
           <span class="obs-eyebrow text-[#dfb255]">Parameter Kontrol</span>
-          <p class="text-xs text-[#8ea5c4] mt-0.5">Geser nilai — bintang &amp; kurva bereaksi seketika</p>
+          <p class="text-xs text-[#8ea5c4] mt-0.5">Geser nilai agar bintang &amp; kurva bereaksi seketika</p>
         </div>
         <button
           id="close-param-panel"
@@ -366,7 +366,7 @@
                     </label>
                     <span
                       data-missing-badge-for="{{ f.name }}"
-                      title="Tidak teramati — kosongkan untuk memakai imputasi median latih"
+                      title="Tidak teramati. Kosongkan untuk memakai imputasi median latih."
                       class="{% if not is_unobserved %}hidden {% endif %}px-1.5 py-0.5 rounded text-xs font-mono bg-[#dfb255]/15 text-[#dfb255] shrink-0"
                     >
                       NaN

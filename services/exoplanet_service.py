@@ -165,16 +165,16 @@ FEATURE_DISPLAY_ORDER: Dict[str, Tuple[str, ...]] = {
 }
 
 STANDARD_FEATURE_DESCRIPTIONS: Dict[str, str] = {
-    "orbital_period_days": "Orbital period (days) — time for one full orbit around the host star",
-    "transit_duration_hr": "Transit duration (hours) — total time the planet crosses the stellar disk",
-    "transit_depth_ppm": "Transit depth (ppm) — fractional stellar brightness drop (1% = 10,000 ppm)",
-    "planet_radius_rearth": "Planet radius (R⊕) — estimated planetary radius in Earth radii",
-    "equilibrium_temp_k": "Equilibrium temperature (K) — radiative blackbody temperature of the planet",
-    "insolation_flux_earth": "Insolation flux (S⊕) — stellar irradiance received relative to Earth",
-    "stellar_teff_k": "Stellar effective temperature (K) — surface temperature of the host star",
-    "stellar_radius_rsun": "Stellar radius (R☉) — radius of the host star in Solar radii",
-    "stellar_logg_cgs": "Stellar surface gravity (log g, cgs) — distinguishes dwarfs (~4.4) from giants (<3.5)",
-    "magnitude": "Photometric magnitude (mag) — apparent brightness (smaller = brighter star)",
+    "orbital_period_days": "Orbital period (days): time for one full orbit around the host star",
+    "transit_duration_hr": "Transit duration (hours): total time the planet crosses the stellar disk",
+    "transit_depth_ppm": "Transit depth (ppm): fractional stellar brightness drop (1% = 10,000 ppm)",
+    "planet_radius_rearth": "Planet radius (R⊕): estimated planetary radius in Earth radii",
+    "equilibrium_temp_k": "Equilibrium temperature (K): radiative blackbody temperature of the planet",
+    "insolation_flux_earth": "Insolation flux (S⊕): stellar irradiance received relative to Earth",
+    "stellar_teff_k": "Stellar effective temperature (K): surface temperature of the host star",
+    "stellar_radius_rsun": "Stellar radius (R☉): radius of the host star in Solar radii",
+    "stellar_logg_cgs": "Stellar surface gravity (log g, cgs): distinguishes dwarfs (~4.4) from giants (<3.5)",
+    "magnitude": "Photometric magnitude (mag): apparent brightness (smaller = brighter star)",
 }
 
 FEATURE_DESCRIPTIONS: Dict[str, Dict[str, str]] = {
@@ -187,7 +187,7 @@ EXOPLANET_PRESETS: List[Dict[str, Any]] = [
         "id": "kepler_22b",
         "name": "Kepler-22 b (Habitable-Zone Super-Earth)",
         "tag": "Confirmed (Kepler)",
-        "description": "Data asli KOI K00087.01 — Super-Earth di zona layak huni bintang tipe-G (periode 289,9 hari).",
+        "description": "Data asli KOI K00087.01: Super-Earth di zona layak huni bintang tipe-G (periode 289,9 hari).",
         "values": {
             "orbital_period_days": 289.864067,
             "transit_duration_hr": 7.565,
@@ -205,7 +205,7 @@ EXOPLANET_PRESETS: List[Dict[str, Any]] = [
         "id": "toi_700d",
         "name": "TOI-700 d (Earth-Size M-Dwarf Planet)",
         "tag": "Confirmed (TESS)",
-        "description": "Data asli TOI 700.02 — Planet seukuran Bumi di zona layak huni bintang katai merah terang.",
+        "description": "Data asli TOI 700.02: planet seukuran Bumi di zona layak huni bintang katai merah terang.",
         "values": {
             "orbital_period_days": 37.4236838,
             "transit_duration_hr": 3.3650101,
@@ -223,7 +223,7 @@ EXOPLANET_PRESETS: List[Dict[str, Any]] = [
         "id": "k2_18b",
         "name": "K2-18 b (Habitable-Zone Sub-Neptune)",
         "tag": "Confirmed (K2)",
-        "description": "Data asli K2-18 b (terharmonisasi ke ppm) — kandidat dunia Hycean terkenal yang diamati JWST.",
+        "description": "Data asli K2-18 b (terharmonisasi ke ppm): kandidat dunia Hycean terkenal yang diamati JWST.",
         "values": {
             "orbital_period_days": 32.939623,
             "transit_duration_hr": 2.3059589,
@@ -266,7 +266,7 @@ OPERATING_MODE_INFO: Dict[str, Dict[str, str]] = {
     "followup": {
         "label": "Follow-up Triage (Precision >= 90%)",
         "short": "High Precision",
-        "help": "Prioritas tinggi untuk jadwal observasi teleskop terbatas — meminimalkan false positive.",
+        "help": "Prioritas tinggi untuk jadwal observasi teleskop terbatas guna meminimalkan false positive.",
     },
     "discovery": {
         "label": "Discovery Screening (Recall >= 92%)",
@@ -1225,7 +1225,7 @@ def save_trained_model(
             y_true_arr,
             y_pred_arr,
             cm_out / f"{artifact_stem}.png",
-            title=f"{display_name} — Hold-out Confusion Matrix (t={bal_th:.3f})",
+            title=f"{display_name} | Hold-out Confusion Matrix (t={bal_th:.3f})",
             cmap=MODEL_CMAPS.get(artifact_stem, "Blues"),
         )
 

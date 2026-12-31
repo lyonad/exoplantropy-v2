@@ -1,5 +1,5 @@
 /**
- * Exoplantropy-v2 — Models & Evaluation Page Controller
+ * Exoplantropy-v2 | Models & Evaluation Page Controller
  * Drives interactive 7-model feature importance tabs, confusion matrix switcher,
  * and dynamic hyperparameter field visibility in the Custom Retraining Lab.
  */

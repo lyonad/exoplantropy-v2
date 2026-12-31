@@ -152,7 +152,7 @@ THANKS_TO: List[Dict[str, str]] = [
         "name": "Sesi Diskusi Riset bersama BRIN",
         "photo": "img/partners/brin.jpg",
         "link": "https://www.brin.go.id/",
-        "caption": "Badan Riset dan Inovasi Nasional — Pusat Riset Antariksa",
+        "caption": "Badan Riset dan Inovasi Nasional | Pusat Riset Antariksa",
         "thanks": (
             "Terima kasih sebesar-besarnya kepada Prof. Thomas Djamaluddin dan Bapak Immanuel Sungging Mumpuni "
             "atas bimbingan mendalam mengenai fisika transit dan pemaknaan katalog eksoplanet."
@@ -603,7 +603,7 @@ def create_app() -> Flask:
                             )
                         else:
                             upload_report["unit_notes"].append(
-                                "Catatan: Filter 'CANDIDATE only' dicentang tetapi CSV unggahan tidak memiliki kolom `disposition` — seluruh baris tetap dinilai."
+                                "Catatan: Filter 'CANDIDATE only' dicentang tetapi CSV unggahan tidak memiliki kolom `disposition`, sehingga seluruh baris tetap dinilai."
                             )
 
                     model_map, missing = load_models(dataset_key, selected_models)

@@ -1,5 +1,5 @@
 /**
- * ExoPlanTropy v2 — Static Deployment Runtime (Zero-Backend Vercel Mode)
+ * ExoPlanTropy v2 | Static Deployment Runtime (Zero-Backend Vercel Mode)
  *
  * Loaded ONLY by static-exported pages in `dist/`. Leaves the live Flask
  * backend completely untouched while enabling full client-side exploration of
@@ -61,7 +61,7 @@
   }
 
   function fmtCompact(v) {
-    if (v == null || !Number.isFinite(Number(v))) return "—";
+    if (v == null || !Number.isFinite(Number(v))) return "-";
     const num = Number(v);
     if (Math.abs(num) >= 1000) return num.toFixed(1);
     if (Math.abs(num) >= 10) return Number(num.toPrecision(4)).toString();
@@ -174,13 +174,13 @@
     if (rp != null && rp > 25) {
       warns.push({
         code: "LARGE_RADIUS",
-        message: `Radius planet (${rp.toFixed(1)} R⊕) melampaui batas wajar planet gas raksasa (~22 R⊕) — kuat mengarah ke bintang pendamping / eclipsing binary.`,
+        message: `Radius planet (${rp.toFixed(1)} R⊕) melampaui batas wajar planet gas raksasa (~22 R⊕), sehingga kuat mengarah ke bintang pendamping atau eclipsing binary.`,
       });
     }
     if (depth != null && depth > 50000) {
       warns.push({
         code: "EXTREME_DEPTH",
-        message: `Kedalaman transit (${Math.round(depth).toLocaleString("id-ID")} ppm) melebihi 5% cahaya bintang — khas gerhana bintang biner.`,
+        message: `Kedalaman transit (${Math.round(depth).toLocaleString("id-ID")} ppm) melebihi 5% cahaya bintang, yang khas terjadi pada gerhana bintang biner.`,
       });
     }
     if (rp != null && rs != null && rs > 0 && depth != null && depth > 0) {
@@ -199,7 +199,7 @@
     if (period != null && period > 0 && dur != null && dur > period * 24 * 0.45) {
       warns.push({
         code: "LONG_DUTY_CYCLE",
-        message: `Durasi transit (${dur.toFixed(2)} jam) mencakup >45% periode orbit (${period.toFixed(2)} hari) — tidak lazim untuk transit planet terpisah.`,
+        message: `Durasi transit (${dur.toFixed(2)} jam) mencakup >45% periode orbit (${period.toFixed(2)} hari), yang tidak lazim untuk transit planet terpisah.`,
       });
     }
     return warns;
@@ -601,7 +601,7 @@
 
     return `
       <section class="space-y-10 pt-4">
-        ${rulerHtml("§ 02.1 — Hasil prediksi", sourceBadge || "Konsensus · OOD · SHAP")}
+        ${rulerHtml("§ 02.1 | Hasil prediksi", sourceBadge || "Konsensus · OOD · SHAP")}
         <div class="rounded-2xl bg-[#0a1428] border border-[#94b8e8]/15 p-6 sm:p-7 grid gap-8 md:grid-cols-12">
           <div class="md:col-span-6 flex flex-col justify-between">
             <div>
@@ -1008,7 +1008,7 @@
           indices.length > 1
             ? `
               <section class="mt-16 space-y-4">
-                ${rulerHtml("§ 04.2 — Kecocokan lain", `${indices.length} target`)}
+                ${rulerHtml("§ 04.2 | Kecocokan lain", `${indices.length} target`)}
                 <h3 class="text-lg font-bold text-white font-display">Kecocokan Lainnya (${indices.length} target ditemukan)</h3>
                 <div class="overflow-x-auto">
                   <table class="w-full text-xs sm:text-sm text-left text-slate-200">
@@ -1056,7 +1056,7 @@
             : "";
 
         mount.innerHTML = `
-          <div class="mt-14">${rulerHtml("§ 04.1 — Dosir kandidat", `${mission} · ${spotRow[0]}`)}</div>
+          <div class="mt-14">${rulerHtml("§ 04.1 | Dosir kandidat", `${mission} · ${spotRow[0]}`)}</div>
           <article class="space-y-10">
             <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 pb-8 border-b border-slate-800/80">
               <div class="space-y-3">
@@ -1070,8 +1070,8 @@
                   ${altList.length ? `<span class="text-lg sm:text-xl font-normal text-sky-300/90 ml-2">${esc(altList[0])}</span>` : ""}
                 </h2>
                 <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs font-mono text-slate-400">
-                  <span>Host <strong class="text-slate-200 font-medium">${esc(spotRow[4] || "—")}</strong></span>
-                  <span>Group <strong class="text-slate-200 font-medium">${esc(spotRow[5] || "—")}</strong></span>
+                  <span>Host <strong class="text-slate-200 font-medium">${esc(spotRow[4] || "-")}</strong></span>
+                  <span>Group <strong class="text-slate-200 font-medium">${esc(spotRow[5] || "-")}</strong></span>
                   ${
                     spotRow[6] != null && spotRow[7] != null
                       ? `<span>RA/Dec <strong class="text-slate-200 font-medium">${spotRow[6]}&deg;, ${spotRow[7]}&deg;</strong></span>`
@@ -1214,7 +1214,7 @@
             if (featObj[f] != null) cleanFeatures[f] = featObj[f];
           });
           activeSearchInstrument = window.ExoTransitInstrument.mount(instRoot, cleanFeatures, {
-            title: `Profil Fisik Orbit & Kurva Cahaya Sintetis — ${spotRow[0]}${altList.length ? ` (${altList[0]})` : ""}`,
+            title: `Profil Fisik Orbit & Kurva Cahaya Sintetis | ${spotRow[0]}${altList.length ? ` (${altList[0]})` : ""}`,
             compact: true,
           });
         }
@@ -1496,7 +1496,7 @@
 
           resultsMount.innerHTML = `
             <section class="mt-14" aria-label="Ringkasan hasil batch">
-              ${rulerHtml("§ 03.1 — Ringkasan hasil", `Ambang ${thUsed.toFixed(3)}`)}
+              ${rulerHtml("§ 03.1 | Ringkasan hasil", `Ambang ${thUsed.toFixed(3)}`)}
               <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-6">
                 <div>
                   <span class="block obs-eyebrow text-[#8ea5c4]">Total Dinilai</span>
@@ -1527,7 +1527,7 @@
             </section>
 
             <section class="mt-14 space-y-5">
-              ${rulerHtml("§ 03.2 — Peringkat konsensus", "Multi-model · OOD · Pre-computed")}
+              ${rulerHtml("§ 03.2 | Peringkat konsensus", "Multi-model · OOD · Pre-computed")}
               <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
                 <div>
                   <h2 class="text-xl font-bold text-white font-display">Peringkat Konsensus Multi-Model</h2>

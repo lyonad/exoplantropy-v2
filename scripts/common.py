@@ -298,11 +298,11 @@ def score_ood_rows_detailed(
             )
         if vc == 0:
             out_flags[idx].append(
-                f"Seluruh {total_feats} fitur hilang atau non-fisik — tidak ada sinyal observasi valid"
+                f"Seluruh {total_feats} fitur hilang atau non-fisik, tidak ada sinyal observasi valid"
             )
         elif mc >= 4:
             out_flags[idx].append(
-                f"{mc}/{total_feats} fitur tidak teramati (diimputasi median — reliabilitas prediksi terbatas)"
+                f"{mc}/{total_feats} fitur tidak teramati (diimputasi median; reliabilitas prediksi terbatas)"
             )
 
     return {

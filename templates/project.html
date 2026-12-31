@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Models, Benchmarks &amp; Retraining Lab — ExoPlanTropy{% endblock %}
+{% block title %}Models, Benchmarks &amp; Retraining Lab | ExoPlanTropy{% endblock %}
 
 {% block content %}
 {% from "_instrument.html" import ruler %}
@@ -27,7 +27,7 @@
       Arti Metrik Evaluasi &rarr;
     </button>
   </header>
-  {{ ruler('§ 05 — Model & Evaluasi', 'Hold-out · LOMO') }}
+  {{ ruler('§ 05 | Model & Evaluasi', 'Hold-out · LOMO') }}
 
   <!-- Unified Open Provenance & Harmonization Strip -->
   {% if provenance %}
@@ -49,7 +49,7 @@
           {% set dr = provenance.get('median_observed_to_geometric_depth_ratio', {}) %}
           {{ '%.2f'|format(dr.get('K2', 1.07)|float) }}&thinsp;&middot;&thinsp;{{ '%.2f'|format(dr.get('KEPLER', 1.11)|float) }}&thinsp;&middot;&thinsp;{{ '%.2f'|format(dr.get('TESS', 1.12)|float) }}
         </p>
-        <p class="text-[13px] text-[#8ea5c4] mt-2 leading-relaxed text-pretty">K2 &middot; Kepler &middot; TESS — rasio &delta;<sub>obs</sub>/(R<sub>p</sub>/R<sub>*</sub>)&sup2; selaras ~1,1&times; pasca konversi %&rarr;ppm</p>
+        <p class="text-[13px] text-[#8ea5c4] mt-2 leading-relaxed text-pretty">K2 &middot; Kepler &middot; TESS: rasio &delta;<sub>obs</sub>/(R<sub>p</sub>/R<sub>*</sub>)&sup2; selaras ~1,1&times; pasca konversi %&rarr;ppm</p>
       </div>
       <div>
         <span class="block obs-eyebrow text-[#8ea5c4]">Pipeline Fisika</span>
@@ -63,7 +63,7 @@
   <!-- Sortable Multi-Model Leaderboard (Open Editorial Data Table) -->
   {% if benchmark and benchmark.get('models') %}
   <section class="mt-14 space-y-6">
-    {{ ruler('§ 05.1 — Peringkat model', 'Grouped hold-out') }}
+    {{ ruler('§ 05.1 | Peringkat model', 'Grouped hold-out') }}
     <div>
       <span class="obs-eyebrow text-sky-400">Evaluasi Hold-Out &amp; Lintas Misi</span>
       <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Peringkat Evaluasi (Grouped Hold-Out &amp; LOMO)</h2>
@@ -113,7 +113,7 @@
             <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(ens.pr_auc) }}</td>
             <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(ens.brier_score) }}</td>
             <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(ens.ece) }}</td>
-            <td class="px-3 py-3.5 text-right text-slate-500">&mdash;</td>
+            <td class="px-3 py-3.5 text-right text-slate-500">-</td>
           </tr>
           {% endif %}
           {% for slug in ['catboost', 'xgboost', 'lightgbm', 'gradient_boosting', 'random_forest', 'mlp', 'logistic_regression'] %}
@@ -142,7 +142,7 @@
             <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(m.brier_score) }}</td>
             <td class="px-3 py-3.5 text-right">{{ '%.4f'|format(m.ece) }}</td>
             <td class="px-3 py-3.5 text-right text-amber-300">
-              {% if m.lomo %}{{ '%.4f'|format(m.lomo.mean_roc_auc) }}{% else %}&mdash;{% endif %}
+              {% if m.lomo %}{{ '%.4f'|format(m.lomo.mean_roc_auc) }}{% else %}-{% endif %}
             </td>
           </tr>
           {% endif %}
@@ -163,7 +163,7 @@
 
   <!-- Interactive Feature Importance Explorer + Confusion Matrix Switcher (Open Editorial Split) -->
   <section class="mt-16 grid gap-12 lg:grid-cols-12 items-start">
-    <div class="lg:col-span-12 -mb-6">{{ ruler('§ 05.2 — Interpretabilitas', 'Kepentingan fitur · confusion matrix') }}</div>
+    <div class="lg:col-span-12 -mb-6">{{ ruler('§ 05.2 | Interpretabilitas', 'Kepentingan fitur · confusion matrix') }}</div>
     {% if feature_importances %}
     <div class="lg:col-span-7 space-y-5">
       <div>
@@ -248,7 +248,7 @@
     'lomo_generalization.png': 'Heatmap generalisasi lintas misi (Leave-One-Mission-Out) vs hold-out in-distribution.'
   } %}
   <section class="mt-16 space-y-8">
-    {{ ruler('§ 05.3 — Evaluasi visual', 'Kalibrasi · PR · LOMO') }}
+    {{ ruler('§ 05.3 | Evaluasi visual', 'Kalibrasi · PR · LOMO') }}
     <div>
       <span class="obs-eyebrow text-sky-400">Grafik Evaluasi Diagnostik</span>
       <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Kalibrasi, Trade-off PR, &amp; Generalisasi LOMO</h2>
@@ -274,7 +274,7 @@
 
   <!-- Custom Model Retraining Lab (Single Interactive Surface, Zero Inner Cages) -->
   <section class="mt-16">
-    {{ ruler('§ 05.4 — Sandbox eksperimen', 'Pelatihan ulang kustom') }}
+    {{ ruler('§ 05.4 | Sandbox eksperimen', 'Pelatihan ulang kustom') }}
     <div class="obs-frame obs-panel rounded-2xl p-6 sm:p-8 space-y-7">
       <div>
         <span class="obs-eyebrow text-sky-400">Sandbox Eksperimen</span>
@@ -317,7 +317,7 @@
           <div>
             <label for="save_target" class="obs-label">Target Penyimpanan</label>
             <select id="save_target" name="save_target" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
-              <option value="sandbox" selected>Sandbox (models/custom/ — Aman)</option>
+              <option value="sandbox" selected>Sandbox (models/custom/, aman)</option>
               {% if prod_overwrite_enabled %}
               <option value="production">Produksi (All Missions + Sinkron Registry)</option>
               {% endif %}

@@ -1,5 +1,5 @@
 /**
- * ExoPlanTropy v2 — Home Hero Live Observatory Specimen
+ * ExoPlanTropy v2 | Home Hero Live Observatory Specimen
  * Renders an authentic, real-time semi-3D transit + synchronized phase-folded
  * light curve directly on the landing page using actual NASA target parameters.
  */

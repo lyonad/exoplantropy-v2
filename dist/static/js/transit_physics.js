@@ -1,5 +1,5 @@
 /**
- * Exoplantropy-v2 — Client-Side Transit Photometry Astrophysics Engine
+ * Exoplantropy-v2 | Client-Side Transit Photometry Astrophysics Engine
  * Pure, dependency-free physical geometry & quadratic limb-darkened synthetic
  * light-curve solver. Mirrors IAU constants used in scripts/physics.py without
  * touching backend contracts.
@@ -154,7 +154,7 @@
         notices.push({
           level: "warning",
           code: "INVALID_INPUT",
-          text: `Parameter ${label} (${v}) tidak valid secara fisik — simulasi memakai nilai aman sementara.`,
+          text: `Parameter ${label} (${v}) tidak valid secara fisik, sehingga simulasi memakai nilai aman sementara.`,
         });
       }
     };

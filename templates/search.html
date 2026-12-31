@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Cross-Mission Target Search — ExoPlanTropy{% endblock %}
+{% block title %}Cross-Mission Target Search | ExoPlanTropy{% endblock %}
 
 {% block content %}
 {% from "_instrument.html" import ruler %}
@@ -25,7 +25,7 @@
       <p>Pencocokan tepat, normalisasi prefix, dan fuzzy typo</p>
     </div>
   </header>
-  {{ ruler('§ 04 — Cari Target', 'Kepler · K2 · TESS') }}
+  {{ ruler('§ 04 | Cari Target', 'Kepler · K2 · TESS') }}
 
   <!-- Search Form Surface (5 / 4 / 3 Split so Full Catalog Name Never Clips) -->
   <section class="obs-frame mt-8 obs-panel rounded-2xl p-6 sm:p-7">
@@ -104,7 +104,7 @@
     </form>
   </section>
 
-  <!-- De-Caged Spotlight Candidate Dossier — Breathing Directly on the Observatory Canvas -->
+  <!-- De-Caged Spotlight Candidate Dossier | Breathing Directly on the Observatory Canvas -->
   {% if spotlight %}
   {% set spot_feat_dict = {} %}
   {% set missing_feat_list = [] %}
@@ -126,7 +126,7 @@
     {% set _ = manual_query_params.update({'missing_features': missing_feat_list | join(',')}) %}
   {% endif %}
 
-  <div class="mt-14">{{ ruler('§ 04.1 — Dosir kandidat', spotlight.mission ~ ' · ' ~ spotlight.unified_id) }}</div>
+  <div class="mt-14">{{ ruler('§ 04.1 | Dosir kandidat', spotlight.mission ~ ' · ' ~ spotlight.unified_id) }}</div>
   <article class="space-y-10">
     <!-- Identity Header + Open Consensus Readout -->
     <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 pb-8 border-b border-slate-800/80">
@@ -340,7 +340,7 @@
   <!-- Additional Matches (Open Editorial Table on Canvas) -->
   {% if candidates and candidates|length > 1 %}
   <section class="mt-16 space-y-4">
-    {{ ruler('§ 04.2 — Kecocokan lain', candidates|length ~ ' target') }}
+    {{ ruler('§ 04.2 | Kecocokan lain', candidates|length ~ ' target') }}
     <h3 class="text-lg font-bold text-white font-display">Kecocokan Lainnya ({{ candidates|length }} target ditemukan)</h3>
     <div class="overflow-x-auto">
       <table class="w-full text-xs sm:text-sm text-left text-slate-200">

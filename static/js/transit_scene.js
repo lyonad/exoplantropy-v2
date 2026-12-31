@@ -1,5 +1,5 @@
 /**
- * Exoplantropy-v2 — Semi-3D Transit Stage Renderer
+ * Exoplantropy-v2 | Semi-3D Transit Stage Renderer
  *
  * A dependency-free, HiDPI layered Canvas-2D renderer that turns the client-side
  * transit model (transit_physics.js) into a physically-honest "window into space":
