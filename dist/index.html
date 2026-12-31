@@ -213,7 +213,7 @@
         </p>
 
         <!-- Direct Observatory Target Query Console (Instant lookup across all 19,073 NASA objects) -->
-        <div class="obs-rise max-w-[35rem] !mt-8 sm:!mt-9 space-y-3" style="--d: 250ms">
+        <div class="obs-rise max-w-[35rem] !mt-8 sm:!mt-9" style="--d: 250ms">
           <form action="/search" method="get" class="obs-query-bar" role="search" aria-label="Pencarian cepat target NASA">
             <input type="hidden" name="dataset" value="all" />
             <svg class="obs-query-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -235,31 +235,6 @@
               <span aria-hidden="true">&rarr;</span>
             </button>
           </form>
-
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[#8ea5c4]">
-            <span>Target contoh:</span>
-            
-            <a
-              href="/search?q=Kepler-22+b&amp;dataset=all"
-              class="font-mono text-[#b8c8df] hover:text-[#dfb255] transition-colors underline decoration-[#94b8e8]/25 underline-offset-4 hover:decoration-[#dfb255]/70"
-            >Kepler-22 b</a>
-            
-            <a
-              href="/search?q=TOI+700&amp;dataset=all"
-              class="font-mono text-[#b8c8df] hover:text-[#dfb255] transition-colors underline decoration-[#94b8e8]/25 underline-offset-4 hover:decoration-[#dfb255]/70"
-            >TOI 700</a>
-            
-            <a
-              href="/search?q=K2-18+b&amp;dataset=all"
-              class="font-mono text-[#b8c8df] hover:text-[#dfb255] transition-colors underline decoration-[#94b8e8]/25 underline-offset-4 hover:decoration-[#dfb255]/70"
-            >K2-18 b</a>
-            
-            <a
-              href="/search?q=KOI+752&amp;dataset=all"
-              class="font-mono text-[#b8c8df] hover:text-[#dfb255] transition-colors underline decoration-[#94b8e8]/25 underline-offset-4 hover:decoration-[#dfb255]/70"
-            >KOI 752</a>
-            
-          </div>
         </div>
 
         <!-- Tufte Proportional Mission Spectrum Bar (Live composition from data provenance) -->
