@@ -36,7 +36,7 @@
               <span class="block text-base sm:text-[17px] font-semibold text-[#eaf0f8] tracking-tight group-hover:text-[#dfb255] transition-colors">
                 ExoPlanTropy <span class="text-[#8ea5c4] text-xs font-mono font-medium ml-0.5">v2</span>
               </span>
-              <span class="hidden sm:block text-xs font-medium tracking-[0.06em] text-[#8ea5c4] mt-1">
+              <span class="hidden sm:block font-mono text-xs font-medium tracking-[0.04em] text-[#8ea5c4] mt-1">
                 Kepler &middot; K2 &middot; TESS
               </span>
             </div>
@@ -55,7 +55,7 @@
             <a
               href="{{ href }}"
               {% if active_path == href %}aria-current="page"{% endif %}
-              class="relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors {% if active_path == href %}text-[#eef3fa] font-semibold{% else %}text-[#9db2ce] hover:text-[#eef3fa]{% endif %}"
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors {% if active_path == href %}text-[#eef3fa] font-semibold{% else %}text-[#9db2ce] hover:text-[#eef3fa]{% endif %}"
             >
               <span>{{ label }}</span>
               {% if active_path == href %}

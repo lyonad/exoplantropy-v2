@@ -564,7 +564,7 @@
       const { cx, cy, R, tint } = this;
       const t = view.time;
       const dim = view.dim;
-      const gk = this.glowK * dim;
+      const gk = this.glowK * dim * (1 + 0.5 * clamp(view.glowBoost || 0, 0, 1));
       const hot = mix3(tint, [255, 255, 255], 0.22);
 
       ctx.save();

@@ -18,6 +18,9 @@
     if (!presets.length) return;
 
     const buttons = Array.from(document.querySelectorAll("[data-hero-preset]"));
+    const viewfinder = document.getElementById("hero-viewfinder");
+    let glow = 0;
+    let scrubbing = false;
     const readoutName = document.getElementById("hero-specimen-name");
     const readoutMeta = document.getElementById("hero-specimen-meta");
     const readoutFlux = document.getElementById("hero-specimen-flux");
@@ -226,6 +229,8 @@
       if (lastTs === null) lastTs = ts;
       const dt = Math.min(0.05, (ts - lastTs) / 1000);
       lastTs = ts;
+      // Ease the star halo toward a calm boost while the light curve is being scrubbed
+      glow += ((scrubbing ? 1 : 0) - glow) * Math.min(1, dt * 5.5);
 
       if (visible && model) {
         clock += dt;
@@ -244,6 +249,7 @@
           dim,
           tiltDeg: 7,
           scaleBlend: 1,
+          glowBoost: reduced ? 0 : glow,
           time: clock,
           animate: !reduced,
         });
@@ -278,14 +284,20 @@
     let dragging = false;
     curveCanvas.addEventListener("pointerdown", (ev) => {
       dragging = true;
+      scrubbing = true;
+      if (viewfinder) viewfinder.classList.add("is-scrubbing");
       scrubFromCurve(ev);
     });
     window.addEventListener("pointermove", (ev) => {
       if (dragging) scrubFromCurve(ev);
     });
-    window.addEventListener("pointerup", () => {
+    const endScrub = () => {
       dragging = false;
-    });
+      scrubbing = false;
+      if (viewfinder) viewfinder.classList.remove("is-scrubbing");
+    };
+    window.addEventListener("pointerup", endScrub);
+    window.addEventListener("pointercancel", endScrub);
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
