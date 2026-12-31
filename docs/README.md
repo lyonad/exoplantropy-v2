@@ -21,14 +21,20 @@ data/processed/data_provenance.json     (SHA-256 hashes, anomaly & cross-match a
         ▼                                              ▼
 scripts/training_core.py + train_*.py          services/
   - StratifiedGroupKFold (star_group_id)         - exoplanet_service.py (registry, cache, inference)
-  - Leave-One-Mission-Out (LOMO) audit           - catalog_service.py   (tolerant CSV, fuzzy search)
+  - Leave-One-Mission-Out (LOMO) audit           - catalog_service.py   (tolerant CSV, namespace search)
   - Operating thresholds & visual reports        - explain_service.py   (TreeSHAP / local attributions)
         │                                        - security_utils.py    (CSV-injection, TTL cache)
         ▼                                              │
 models/{*.joblib, registry.json}                       ▼
-reports/{metrics, confusion_matrices,          app.py + templates/base.html + templates/*.html
- feature_importance, evaluation}/              (Flask web platform: /, /manual, /api/simulate,
-                                                /batch, /download, /search, /project, /about)
+reports/{metrics, confusion_matrices,          app.py + templates/{base,_instrument,*.html}
+ feature_importance, evaluation}/              static/{css/tailwind.min.css, css/styles.css, js/*.js}
+        │                                      (Live Flask app: /, /manual, /api/simulate,
+        │                                       /batch, /download, /search, /project, /about)
+        ▼  scripts/build_static.py  (optional zero-backend static export)
+dist/ + vercel.json
+  - Rendered static HTML (cleanUrls) + copied static/ & reports/{eval,cm}/
+  - static/data/{presets_static, batch_static, catalog_static}.json (all 19,073 objects + TreeSHAP)
+  - static/js/static_runtime.js (client-side search, batch triage, CSV export & static-mode notices)
 ```
 
 ---
@@ -88,7 +94,34 @@ physically grounded derived features (**25** total):
 
 ---
 
-## Uploaded CSV Contracts & Security Hardening
+## Observatory Frontend & Semi-3D Visualization Architecture
+
+- **Design System & Typography (`static/css/styles.css`, `static/css/tailwind.min.css`):**
+  - Pre-compiled local Tailwind v3 bundle (`tailwind.min.css`) removes runtime
+    CDN dependency for 100% offline reliability.
+  - Unified `IBM Plex Sans` (all headlines, navigation, labels, prose; zero
+    serif, `>= 12px` minimum everywhere) paired with `IBM Plex Mono` strictly
+    for tabular telemetry, catalog IDs, coordinates, and numeric tables.
+  - Shared presentation macros in `templates/_instrument.html` provide hairline
+    section rulers (`obs-ruler`), viewfinder corner brackets (`obs-frame`),
+    and the click-to-load `youtube-nocookie.com` archival film facade
+    (`video_archive`, wired in `static/js/ui_core.js`).
+- **Client-Side Transit Physics & Semi-3D Stage (`static/js/transit_*.js`):**
+  - `transit_physics.js` enforces exact sky-plane contact parity with Python
+    `scripts/physics.py` ($z(T_1) = z(T_4) = 1 + k$, zero out-of-transit flux
+    leakage) and quadratic limb darkening $(u_1, u_2)$ keyed to $T_{\text{eff}}$.
+  - `transit_scene.js` renders a HiDPI Canvas-2D layered cosmos, cellular
+    photospheric granulation, coronal plumes, per-pixel phase-lit planet /
+    backlit atmospheric rim (or self-luminous grazing stellar companion for
+    eclipsing binaries), true front/back orbital occlusion, and glowing
+    `T1–T4` markers.
+  - `transit_instrument.js` synchronizes the Semi-3D stage with a full-span
+    interactive phase-folded light curve, scrubbing glow response, `1:1` vs
+    clear scale transition, and synthetic photometric noise.
+
+---
+
+## Uploaded CSV Contracts, Namespace Search & Security Hardening
 
 ### Batch Inference (`/batch`)
 - **Standard columns:** `orbital_period_days`, `transit_duration_hr`,
@@ -99,25 +132,68 @@ physically grounded derived features (**25** total):
   `koi_depth`, `koi_prad`, `koi_teq`, `koi_insol`, `koi_steff`, `koi_srad`,
   `koi_slogg`, `koi_kepmag`), TESS (`pl_orbper`, `pl_trandurh`, `pl_trandep`,
   `pl_rade`, `pl_eqt`, `pl_insol`, `st_teff`, `st_rad`, `st_logg`, `st_tmag`),
-  and K2 (`pl_trandur`, `sy_kepmag`, with automatic `% -> ppm` detection when
-  `pl_trandep` is paired with K2 `pl_trandur`) are mapped automatically. At least
-  6 of 10 features must be present; missing columns are imputed via the trained
-  pipeline median imputer.
-- **Security safeguards (`services/security_utils.py`):**
+  and K2 (`pl_trandur`, `sy_kepmag`) are mapped automatically. Repeated CSV
+  column headers are deduplicated safely without crashing, `depth_unit_mode`
+  (`auto` via astrophysical $(R_p/R_\star)^2$ consistency, `ppm`, or `percent`)
+  controls K2 `% -> ppm` conversion, and `candidates_only` filtering is honored
+  on uploaded CSVs whenever a `disposition` column is present. At least 6 of 10
+  features must be present; missing columns stay `NaN` for leak-free pipeline
+  median imputation.
+- **Namespace-aware search (`services/catalog_service.py`):**
+  Queries with explicit mission/catalog prefixes (`TOI`, `TIC`, `EPIC`, `KIC`,
+  `KOI`, `K2`, `Kepler`) stay strictly scoped to compatible namespaces (e.g.,
+  `TOI 100` or `EPIC 700` never return Kepler KIC collisions).
+- **Security safeguards (`services/security_utils.py`, `app.py`):**
+  - `FLASK_DEBUG` defaults safely to `"0"`; `TEMPLATES_AUTO_RELOAD = True` and
+    `?v=<mtime>` static cache-busting keep templates and CSS synchronized.
   - Hard upload limits: `.csv` extension only, max 15 MB (16 MB WSGI limit), max
     50,000 rows.
   - Export CSVs escape leading formula-injection triggers (`=`, `+`, `-`, `@`,
     `\t`, `\r` — CWE-1236) while preserving signed numeric columns.
-  - Export tokens are stored in a bounded LRU + 30-minute TTL cache
-    (`BoundedDownloadCache`), preventing memory growth.
+  - Export tokens are stored in a thread-safe bounded LRU + 30-minute TTL cache
+    (`BoundedDownloadCache`), preventing unbounded memory growth.
   - HTTP responses include `X-Content-Type-Options: nosniff`,
     `X-Frame-Options: SAMEORIGIN`, and `Referrer-Policy: strict-origin-when-cross-origin`.
 
 ### Custom Retraining (`/project`)
-Accepts any CSV matching the feature contract above plus a label column
-(`disposition`, `koi_disposition`, or `tfopwg_disp`) with values mapping to
-`CONFIRMED` or `FALSE_POSITIVE`. Extra rows are merged **prior** to
-`StratifiedGroupKFold` splitting and evaluated with zero leakage.
+- Locked by default (`HTTP 403`) unless launched with
+  `EXOPLANTROPY_ALLOW_WEB_RETRAIN=1`; requires CSRF token, optional
+  `EXOPLANTROPY_ADMIN_TOKEN`, and non-blocking `_RETRAIN_LOCK` concurrency guard.
+- Saves to isolated `models/custom/` sandbox by default (production overwrite
+  requires explicit `EXOPLANTROPY_ALLOW_PROD_OVERWRITE=1`, syncing
+  `registry.json`, `benchmark_summary.json`, confusion matrices, and feature
+  importance atomically).
+- Accepts any CSV matching the feature contract above plus a label column
+  (`disposition`, `koi_disposition`, or `tfopwg_disp`) with values mapping to
+  `CONFIRMED` or `FALSE_POSITIVE`. Extra rows are grouped by host star via
+  explicit IDs, 3D sky matching (`<10″`), and prefix stems **prior** to
+  `StratifiedGroupKFold` splitting to preserve zero host-star leakage.
+
+---
+
+## Zero-Backend Static Deployment Architecture (`scripts/build_static.py`)
+
+`python scripts/build_static.py` freezes the Flask platform into a self-contained
+`dist/` bundle (`~8.64 MB`) configured by `vercel.json` (`outputDirectory: "dist"`,
+`cleanUrls: true`):
+
+- **`dist/static/data/presets_static.json` (`~15 KB`):** Pre-computed 7-model
+  probabilities, OOD scores, physics checks, CatBoost TreeSHAP attributions,
+  and per-mode/per-model thresholds for all 4 NASA presets.
+- **`dist/static/data/batch_static.json` (`~191 KB`):** Pre-computed top-250
+  ranked rows (with all 7 individual model probabilities) and full-catalog
+  summary counts for `all`, `kepler`, `k2`, and `tess` (`all` and
+  `CANDIDATE`-only).
+- **`dist/static/data/catalog_static.json` (`~5.4 MB` raw / `~1.1 MB` gzip):**
+  All **19,073** NASA objects with 10 features, 7 model probabilities, OOD
+  status/flags, 101-point mission quantile lookup tables, cross-mission links,
+  and exact **CatBoost TreeSHAP** concept attributions.
+- **`static/js/static_runtime.js`:** Injected only into `dist/*.html`. Powers
+  live client-side namespace search, Semi-3D transit mounting in `/search`,
+  live consensus/threshold/model-subset recalculation & formula-safe CSV export
+  in `/batch`, and preset/catalog scoring in `/manual`, while displaying calm
+  unavailable notices for brand-new custom ML parameters, new CSV uploads, and
+  custom model retraining.
 
 ---
 

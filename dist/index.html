@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/static/img/logo.png" />
+    <title>ExoPlanTropy v2 — Observatorium Vetting &amp; Fotometri Transit</title>
+    <link rel="stylesheet" href="/static/css/tailwind.min.css?v=1798720090" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/styles.css?v=1798719014" />
+    
+  </head>
+  <body class="text-[#eef3fa] antialiased overflow-x-hidden">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#dfb255] focus:text-[#071224] focus:font-semibold"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <div class="relative z-10 min-h-screen flex flex-col w-full">
+      <!-- Architectural Deep-Blue Navigation Bar (Zero Neon Glow, Quiet Brass Active Rule) -->
+      <header id="site-header" class="sticky top-0 z-50 w-full border-b border-[#94b8e8]/15 bg-[#060c1a]/95 backdrop-blur-sm">
+        <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 xl:px-10 h-16">
+          <a href="/" class="flex items-center gap-2.5 sm:gap-3 group rounded-lg pr-1 shrink-0">
+            <img
+              src="/static/img/logo.png"
+              alt="Logo ExoPlanTropy"
+              class="w-7 h-7 object-contain shrink-0"
+            />
+            <span class="text-base sm:text-[17px] font-semibold text-[#eaf0f8] tracking-tight leading-none whitespace-nowrap group-hover:text-[#dfb255] transition-colors">
+              ExoPlanTropy <span class="text-[#8ea5c4] text-xs font-mono font-medium ml-0.5">v2</span>
+            </span>
+          </a>
+
+          <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-sm" aria-label="Navigasi utama">
+            
+            
+            <a
+              href="/"
+              aria-current="page"
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#eef3fa] font-semibold"
+            >
+              <span>Beranda</span>
+              
+              <span class="absolute inset-x-2.5 xl:inset-x-3.5 bottom-0 h-[2px] bg-[#dfb255]" aria-hidden="true"></span>
+              
+            </a>
+            
+            <a
+              href="/manual"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Lab Manual</span>
+              
+            </a>
+            
+            <a
+              href="/batch"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Triage Batch</span>
+              
+            </a>
+            
+            <a
+              href="/search"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Cari Target</span>
+              
+            </a>
+            
+            <a
+              href="/project"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Model &amp; Evaluasi</span>
+              
+            </a>
+            
+            <a
+              href="/about"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Tentang</span>
+              
+            </a>
+            
+          </nav>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              data-open-glossary
+              aria-label="Buka Glosarium Astrofisika dan ML"
+              class="inline-flex items-center justify-center gap-2 px-2.5 sm:px-3 py-2 rounded-lg text-xs font-medium text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#0f1d38] whitespace-nowrap transition-colors"
+              title="Buka Glosarium Astrofisika & ML"
+            >
+              <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#dfb255] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span class="hidden sm:inline">Glosarium</span>
+            </button>
+
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              aria-label="Buka menu navigasi"
+              aria-expanded="false"
+              class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#0f1d38]"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-menu" class="lg:hidden hidden border-t border-[#94b8e8]/15 bg-[#040812]">
+          <nav class="max-w-7xl mx-auto px-5 py-4 space-y-1 text-sm" aria-label="Navigasi seluler">
+            
+            <a
+              href="/"
+              class="block py-2.5 px-3 rounded-lg bg-[#0f1d38] text-[#eef3fa] font-semibold border-l-2 border-[#dfb255]"
+            >
+              Beranda
+            </a>
+            
+            <a
+              href="/manual"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Lab Manual
+            </a>
+            
+            <a
+              href="/batch"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Triage Batch
+            </a>
+            
+            <a
+              href="/search"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Cari Target
+            </a>
+            
+            <a
+              href="/project"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Model &amp; Evaluasi
+            </a>
+            
+            <a
+              href="/about"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Tentang
+            </a>
+            
+          </nav>
+        </div>
+      </header>
+
+      <!-- Flash Messages -->
+      
+      
+      
+
+      <!-- Main Content -->
+      <div id="main-content" class="flex-grow w-full">
+        
+
+<main class="w-full">
+  <!-- Act 1: Full-Viewport Observatory Opening (100% / 125% / 150% / Mobile; reveals Act 2 below 100%) -->
+  <section class="obs-hero w-full">
+   <div class="obs-hero-inner w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+    <div class="obs-hero-grid grid gap-8 lg:gap-12 xl:gap-16 lg:grid-cols-12 items-center">
+      <!-- Left: Uncluttered Authoritative Neo-Grotesk Sans Title + Concise Subtitle -->
+      <div class="lg:col-span-6 space-y-5">
+        <h1 class="obs-rise text-[clamp(2.75rem,4.7vw,4.6rem)] font-display-hero text-[#f1f5fb] tracking-[-0.042em] leading-[1.02]" style="--d: 60ms">
+          ExoPlanTropy <span class="text-[#dfb255] font-semibold">v2</span>
+        </h1>
+
+        <p class="obs-rise max-w-[35rem] text-base sm:text-lg xl:text-[1.15rem] text-[#b8c8df] leading-[1.64] text-pretty" style="--d: 170ms">
+          Observatorium fotometri transit dan klasifikasi kandidat eksoplanet lintas misi NASA Kepler, K2, dan TESS.
+        </p>
+
+        <!-- Direct Observatory Target Query Console (Instant lookup across all 19,073 NASA objects) -->
+        <div class="obs-rise max-w-[35rem] !mt-8 sm:!mt-9 space-y-3" style="--d: 250ms">
+          <form action="/search" method="get" class="obs-query-bar" role="search" aria-label="Pencarian cepat target NASA">
+            <input type="hidden" name="dataset" value="all" />
+            <svg class="obs-query-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="10" cy="10" r="6.5" />
+              <path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              name="q"
+              required
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Cari ID target — Kepler-22 b, TOI 700, K2-18 b..."
+              aria-label="Masukkan ID target NASA seperti Kepler-22 b, TOI 700, atau K2-18 b"
+              class="obs-query-input"
+            />
+            <button type="submit" class="obs-query-submit">
+              <span>Telusuri</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[#8ea5c4]">
+            <span>Target contoh:</span>
+            
+            <a
+              href="/search?q=Kepler-22+b&amp;dataset=all"
+              class="font-mono text-[#b8c8df] hover:text-[#dfb255] transition-colors underline decoration-[#94b8e8]/25 underline-offset-4 hover:decoration-[#dfb255]/70"
+            >Kepler-22 b</a>
+            
+            <a
+              href="/search?q=TOI+700&amp;dataset=all"
+              class="font-mono text-[#b8c8df] hover:text-[#dfb255] transition-colors underline decoration-[#94b8e8]/25 underline-offset-4 hover:decoration-[#dfb255]/70"
+            >TOI 700</a>
+            
+            <a
+              href="/search?q=K2-18+b&amp;dataset=all"
+              class="font-mono text-[#b8c8df] hover:text-[#dfb255] transition-colors underline decoration-[#94b8e8]/25 underline-offset-4 hover:decoration-[#dfb255]/70"
+            >K2-18 b</a>
+            
+            <a
+              href="/search?q=KOI+752&amp;dataset=all"
+              class="font-mono text-[#b8c8df] hover:text-[#dfb255] transition-colors underline decoration-[#94b8e8]/25 underline-offset-4 hover:decoration-[#dfb255]/70"
+            >KOI 752</a>
+            
+          </div>
+        </div>
+
+        <!-- Tufte Proportional Mission Spectrum Bar (Live composition from data provenance) -->
+        
+        
+        
+        
+        
+        
+        
+        
+        <div class="obs-spectrum obs-rise max-w-[35rem] !mt-7 sm:!mt-8 pt-4 border-t border-[#94b8e8]/15" style="--d: 340ms" aria-label="Komposisi arsip lintas misi NASA">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs mb-2.5">
+            <span class="text-[#8ea5c4] font-medium">Komposisi Arsip Terharmonisasi</span>
+            <span class="font-mono text-[#b8c8df]">
+              19.073 objek &middot; 16.675 bintang
+            </span>
+          </div>
+
+          <div class="obs-spectrum-track" role="img" aria-label="Proporsi katalog: Kepler 50.1%, TESS 40.4%, K2 9.5%">
+            <a href="/batch?dataset=kepler" class="obs-spec-seg is-kepler" style="width: 50.14%" title="Kepler KOI: 9.564 (50.1%)"></a>
+            <a href="/batch?dataset=tess" class="obs-spec-seg is-tess" style="width: 40.39%" title="TESS TOI: 7.703 (40.4%)"></a>
+            <a href="/batch?dataset=k2" class="obs-spec-seg is-k2" style="width: 9.47%" title="K2: 1.806 (9.5%)"></a>
+          </div>
+
+          <div class="obs-spectrum-legend mt-2.5">
+            <a href="/batch?dataset=kepler" class="obs-spec-item is-kepler">
+              <span class="obs-spec-swatch bg-[#7db2f0]" aria-hidden="true"></span>
+              <span class="text-[#eaf0f8] font-medium">Kepler</span>
+              <span class="font-mono text-[#8ea5c4]">9.564</span>
+              <span class="font-mono text-[#7db2f0]">50,1%</span>
+            </a>
+            <a href="/batch?dataset=tess" class="obs-spec-item is-tess">
+              <span class="obs-spec-swatch bg-[#58c295]" aria-hidden="true"></span>
+              <span class="text-[#eaf0f8] font-medium">TESS</span>
+              <span class="font-mono text-[#8ea5c4]">7.703</span>
+              <span class="font-mono text-[#58c295]">40,4%</span>
+            </a>
+            <a href="/batch?dataset=k2" class="obs-spec-item is-k2">
+              <span class="obs-spec-swatch bg-[#dfb255]" aria-hidden="true"></span>
+              <span class="text-[#eaf0f8] font-medium">K2</span>
+              <span class="font-mono text-[#8ea5c4]">1.806</span>
+              <span class="font-mono text-[#dfb255]">9,5%</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Semi-3D Observatory Specimen (Real NASA Physics, Interactive Scrubbing) -->
+      <div class="lg:col-span-6 min-w-0 relative">
+        <!-- Astronomical coordinate reticle centred on the specimen panel (decorative, ~4-8% ink) -->
+        <svg class="obs-reticle obs-fade" style="--d: 200ms" viewBox="-1000 -1000 2000 2000" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="#a2c4f2" stroke-width="1" opacity=".085">
+            <circle r="440"/>
+            <circle r="600"/>
+            <circle r="780" stroke-dasharray="2 10"/>
+            <circle r="980"/>
+            <path d="M-1000 0H1000M0 -1000V1000"/>
+            <ellipse rx="720" ry="200" transform="rotate(-14)"/>
+          </g>
+          <g stroke="#a2c4f2" opacity=".11">
+            <circle r="600" stroke-width="12" stroke-dasharray="1 51.36"/>
+            <circle r="600" stroke-width="24" stroke-dasharray="1.5 312.66"/>
+            <circle r="980" stroke-width="12" stroke-dasharray="1 84.5"/>
+          </g>
+          <g fill="#eaf0f8" opacity=".34">
+            <circle cx="-640" cy="-210" r="1.8"/><circle cx="-420" cy="310" r="1.4"/><circle cx="-760" cy="150" r="2.2"/>
+            <circle cx="-250" cy="-520" r="1.6"/><circle cx="310" cy="-660" r="1.4"/><circle cx="690" cy="-330" r="2"/>
+            <circle cx="760" cy="260" r="1.5"/><circle cx="380" cy="610" r="1.8"/><circle cx="-130" cy="700" r="1.4"/>
+            <circle cx="-560" cy="540" r="1.6"/><circle cx="130" cy="-820" r="1.3"/><circle cx="880" cy="-40" r="1.7"/>
+          </g>
+          <g stroke="#eaf0f8" opacity=".2">
+            <path d="M-596 -150h12M-590 -156v12"/>
+            <path d="M-312 428h12M-306 422v12"/>
+            <path d="M522 -520h12M528 -526v12"/>
+            <path d="M652 394h12M658 388v12"/>
+          </g>
+          <g stroke="#dfb255" opacity=".2">
+            <ellipse rx="860" ry="240" transform="rotate(9)" stroke-dasharray="1 7"/>
+            <circle cx="520" cy="-300" r="10"/>
+            <circle cx="520" cy="-300" r="2.4" fill="#dfb255"/>
+          </g>
+        </svg>
+
+        <!-- Viewfinder frame: hairline corner brackets, brightening while the curve is scrubbed -->
+        <div id="hero-viewfinder" class="obs-viewfinder obs-fade relative z-10" style="--d: 140ms">
+          <span class="obs-bracket tl" aria-hidden="true"></span>
+          <span class="obs-bracket tr" aria-hidden="true"></span>
+          <span class="obs-bracket bl" aria-hidden="true"></span>
+          <span class="obs-bracket br" aria-hidden="true"></span>
+        <div class="rounded-2xl overflow-hidden bg-[#040812] border border-[#94b8e8]/20 shadow-[0_32px_70px_-42px_rgba(2,8,20,0.95)]">
+          <!-- Quiet Specimen Top Readout (Clean >= 12px Sans Labels, Mono Only for Flux Data) -->
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4 px-4 sm:px-5 pt-3.5 pb-2.5 bg-[#040812]">
+            <div class="min-w-0">
+              <span class="block text-xs font-medium text-[#8ea5c4]">Spesimen Transit Sintetis</span>
+              <p id="hero-specimen-name" class="text-[15px] font-semibold text-[#eaf0f8] mt-0.5 truncate">Kepler-22 b</p>
+            </div>
+            <div class="text-left sm:text-right space-y-0.5 shrink-0">
+              <p id="hero-specimen-shape" class="text-xs font-medium text-[#58c295]">Planet Terkonfirmasi &middot; Profil U</p>
+              <p id="hero-specimen-flux" class="text-xs font-mono text-[#8ea5c4]">F 1.00000</p>
+            </div>
+          </div>
+
+          <!-- Semi-3D Star & Planet Canvas (Scales gracefully from 150% short viewports up to full 100% screen) -->
+          <canvas
+            id="hero-stage-canvas"
+            class="block w-full"
+            style="height: clamp(170px, 31vh, 345px);"
+            role="img"
+            aria-label="Simulasi semi 3D bintang induk dan eksoplanet melintas saat transit"
+          ></canvas>
+
+          <!-- Synced Interactive Mini Phase-Folded Light Curve -->
+          <div class="border-t border-[#94b8e8]/15 bg-[#050b17]">
+            <canvas
+              id="hero-curve-canvas"
+              class="block w-full cursor-crosshair"
+              style="height: clamp(76px, 12vh, 114px);"
+              role="img"
+              aria-label="Kurva cahaya transit sintetis terlipat fase; klik atau seret untuk menggeser fase orbit"
+            ></canvas>
+          </div>
+
+          <!-- Quiet Specimen Switcher & Direct Lab Handoff -->
+          <div class="px-4 sm:px-5 py-2.5 sm:py-3 bg-[#081021] border-t border-[#94b8e8]/15 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Pilih spesimen target NASA">
+              <button
+                type="button"
+                data-hero-preset="kepler_22b"
+                aria-pressed="true"
+                class="obs-preset-pill is-active rounded-md px-2.5 py-1 text-xs font-medium"
+              >
+                Kepler-22 b
+              </button>
+              <button
+                type="button"
+                data-hero-preset="toi_700d"
+                aria-pressed="false"
+                class="obs-preset-pill rounded-md px-2.5 py-1 text-xs font-medium"
+              >
+                TOI-700 d
+              </button>
+              <button
+                type="button"
+                data-hero-preset="eclipsing_binary_fp"
+                aria-pressed="false"
+                class="obs-preset-pill rounded-md px-2.5 py-1 text-xs font-medium"
+              >
+                Eclipsing Binary (FP)
+              </button>
+            </div>
+
+            <a
+              id="hero-open-lab-link"
+              href="/manual"
+              class="text-xs font-medium text-[#dfb255] hover:text-[#ebc572] transition-colors inline-flex items-center gap-1 whitespace-nowrap"
+            >
+              <span>Uji di Lab</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <div class="px-4 sm:px-5 py-2.5 bg-[#040812] border-t border-[#94b8e8]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#8ea5c4]">
+            <span id="hero-specimen-meta" class="font-mono">P 289.9 hari &middot; &delta; 529 ppm &middot; G-type 5516 K</span>
+            <span class="hidden sm:inline">Seret kurva untuk geser fase</span>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section ruler: hairline ticks pinned cleanly with bottom breathing room & quiet scroll cue -->
+    <div class="obs-ruler has-base mt-auto pt-4 sm:pt-6 pb-2.5 sm:pb-3.5">
+      <div class="obs-ruler-labels">
+        <span aria-hidden="true">&sect; 01 &mdash; Pengantar</span>
+        <a href="#pengantar" class="obs-scroll-cue" aria-label="Gulir ke bagian pengantar">
+          <span>Gulir</span>
+          <span class="obs-scroll-arrow" aria-hidden="true">&darr;</span>
+        </a>
+        <span class="hidden sm:inline" aria-hidden="true">NASA Exoplanet Archive</span>
+      </div>
+      <div class="obs-ruler-ticks" aria-hidden="true"></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- Act 2: Relocated Overview, Mission Statement & Direct Entry Points -->
+  <section id="pengantar" class="obs-surface-band relative w-full py-14 lg:py-20">
+    <div class="relative w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 grid gap-8 lg:gap-14 lg:grid-cols-12 items-center">
+      <!-- Hairline vertical axis joining headline to the CTA column -->
+      <div class="obs-vrule hidden lg:block" aria-hidden="true"></div>
+      <div class="lg:col-span-6 space-y-3.5 relative">
+        <p class="obs-eyebrow text-[#8ea5c4]">
+          Kepler KOI &middot; K2 &middot; TESS TOI &nbsp;&mdash;&nbsp; Team Syntropy &amp; BRIN
+        </p>
+        <h2 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-display text-[#eaf0f8]">
+          Memisahkan Planet Sejati dari Ilusi Cahaya Bintang.
+        </h2>
+        <div class="obs-dots hidden lg:block" aria-hidden="true"></div>
+      </div>
+
+      <div class="lg:col-span-6 space-y-6">
+        <p class="obs-prose text-[15.5px] sm:text-base">
+          Menyatukan <span class="font-mono text-[#eaf0f8]">19.073</span> kandidat eksoplanet lintas tiga survei NASA ke dalam satu ruang kerja: simulasi orbit semi 3D dan kurva cahaya sintetis, pemeringkatan terkalibrasi 7 algoritma, deteksi anomali OOD, serta penjelasan SHAP tingkat individu.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+          <a href="/manual" class="obs-btn-primary rounded-lg px-5 sm:px-6 py-3 text-sm">
+            <span>Buka Lab Manual</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="/batch" class="obs-btn-secondary rounded-lg px-4 sm:px-5 py-3 text-sm">
+            <span>Triage Batch CSV</span>
+          </a>
+          <a href="/search" class="inline-flex items-center gap-1.5 px-1.5 py-2 text-sm font-medium text-[#b8c8df] hover:text-[#eaf0f8] transition-colors">
+            <span>Cari ID Misi</span>
+            <span aria-hidden="true" class="text-[#8ea5c4]">&rarr;</span>
+          </a>
+        </div>
+
+        <p class="text-[13px] text-[#8ea5c4]">
+          7 algoritma terpadu &middot; Validasi bebas kebocoran bintang induk &middot; Penjelasan SHAP lokal
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 3: Swiss-Editorial Observatory Directory (Zero Uniform Rainbow Bento Cards) -->
+  <section class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-10 pb-16 lg:pt-12 lg:pb-20">
+    <div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 01.1 — Instrumen</span>
+    <span class="hidden sm:inline">Empat jalur pemeriksaan</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+    <div class="grid gap-10 lg:gap-16 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-4 space-y-3 lg:sticky lg:top-24">
+        <span class="obs-eyebrow text-[#dfb255]">Ruang Kerja</span>
+        <h2 class="text-3xl sm:text-4xl font-display text-[#eef3fa]">
+          Empat Jalur Pemeriksaan Kandidat
+        </h2>
+        <p class="text-sm sm:text-[15px] text-[#b4c6de] leading-relaxed pt-1 text-pretty">
+          Pilih instrumen sesuai skala pekerjaan Anda—dari bedah parameter satu objek hingga pemeringkatan massal ribuan kandidat.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8">
+        <a href="/manual" class="obs-ledger-row group py-7 px-3 sm:px-5 grid sm:grid-cols-12 gap-4 items-baseline">
+          <span class="sm:col-span-1 font-mono text-xs text-[#dfb255]">01</span>
+          <div class="sm:col-span-7 space-y-1.5">
+            <h3 class="text-lg sm:text-xl font-semibold text-[#eef3fa] group-hover:text-[#dfb255] transition-colors">
+              Lab Manual &amp; Simulasi Orbit
+            </h3>
+            <p class="text-sm text-[#b4c6de] leading-relaxed text-pretty">
+              Uji 10 parameter astrofisika secara langsung, amati respons piringan bintang dan kurva cahaya sintetis, lalu telaah kontribusi SHAP tiap konsep fisik.
+            </p>
+          </div>
+          <div class="sm:col-span-4 sm:text-right flex sm:flex-col items-center sm:items-end justify-between gap-2">
+            <span class="font-mono text-xs text-[#829ab8]">10 &rarr; 25 fitur fisika</span>
+            <span class="text-sm font-medium text-[#eef3fa] group-hover:text-[#dfb255] transition-colors">
+              Buka instrumen &rarr;
+            </span>
+          </div>
+        </a>
+
+        <a href="/batch" class="obs-ledger-row group py-7 px-3 sm:px-5 grid sm:grid-cols-12 gap-4 items-baseline">
+          <span class="sm:col-span-1 font-mono text-xs text-[#dfb255]">02</span>
+          <div class="sm:col-span-7 space-y-1.5">
+            <h3 class="text-lg sm:text-xl font-semibold text-[#eef3fa] group-hover:text-[#dfb255] transition-colors">
+              Triage Batch &amp; Unggah CSV
+            </h3>
+            <p class="text-sm text-[#b4c6de] leading-relaxed text-pretty">
+              Peringkatkan seluruh katalog misi NASA atau unggah berkas CSV kustom (mendukung kolom mentah Kepler, K2 dengan konversi satuan otomatis, dan TESS) beserta ekspor aman.
+            </p>
+          </div>
+          <div class="sm:col-span-4 sm:text-right flex sm:flex-col items-center sm:items-end justify-between gap-2">
+            <span class="font-mono text-xs text-[#829ab8]">8,096 kandidat siap triage</span>
+            <span class="text-sm font-medium text-[#eef3fa] group-hover:text-[#dfb255] transition-colors">
+              Jalankan batch &rarr;
+            </span>
+          </div>
+        </a>
+
+        <a href="/search" class="obs-ledger-row group py-7 px-3 sm:px-5 grid sm:grid-cols-12 gap-4 items-baseline">
+          <span class="sm:col-span-1 font-mono text-xs text-[#dfb255]">03</span>
+          <div class="sm:col-span-7 space-y-1.5">
+            <h3 class="text-lg sm:text-xl font-semibold text-[#eef3fa] group-hover:text-[#dfb255] transition-colors">
+              Pencarian Target Lintas Misi
+            </h3>
+            <p class="text-sm text-[#b4c6de] leading-relaxed text-pretty">
+              Telusuri profil <code class="text-[#eef3fa]">Kepler-1 b</code>, <code class="text-[#eef3fa]">TOI 700</code>, atau <code class="text-[#eef3fa]">K2-18 b</code> untuk melihat posisi persentil katalog, tautan bintang lintas misi, dan muat langsung ke Lab Manual.
+            </p>
+          </div>
+          <div class="sm:col-span-4 sm:text-right flex sm:flex-col items-center sm:items-end justify-between gap-2">
+            <span class="font-mono text-xs text-[#829ab8]">259 bintang lintas misi</span>
+            <span class="text-sm font-medium text-[#eef3fa] group-hover:text-[#dfb255] transition-colors">
+              Cari target &rarr;
+            </span>
+          </div>
+        </a>
+
+        <a href="/project" class="obs-ledger-row group py-7 px-3 sm:px-5 grid sm:grid-cols-12 gap-4 items-baseline">
+          <span class="sm:col-span-1 font-mono text-xs text-[#dfb255]">04</span>
+          <div class="sm:col-span-7 space-y-1.5">
+            <h3 class="text-lg sm:text-xl font-semibold text-[#eef3fa] group-hover:text-[#dfb255] transition-colors">
+              Model Card &amp; Audit Evaluasi
+            </h3>
+            <p class="text-sm text-[#b4c6de] leading-relaxed text-pretty">
+              Periksa perbandingan jujur 7 algoritma, kurva kalibrasi probabilitas, uji generalisasi <em>Leave-One-Mission-Out</em> (LOMO), dan <em>feature importance</em> berbasis fisika.
+            </p>
+          </div>
+          <div class="sm:col-span-4 sm:text-right flex sm:flex-col items-center sm:items-end justify-between gap-2">
+            <span class="font-mono text-xs text-[#829ab8]">Hold-out &amp; LOMO</span>
+            <span class="text-sm font-medium text-[#eef3fa] group-hover:text-[#dfb255] transition-colors">
+              Lihat audit model &rarr;
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 3: Elevated Deep-Blue Scientific Evidence Band (Architectural Tonal Lift) -->
+  <section class="obs-surface-band w-full pt-10 pb-16 lg:pt-12 lg:pb-20">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 01.2 — Metodologi</span>
+    <span class="hidden sm:inline">Validasi bebas kebocoran bintang induk</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+    </div>
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 grid gap-12 lg:gap-16 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-6 space-y-5">
+        <span class="obs-eyebrow text-[#7db2f0]">Fondasi Astrofisika &amp; Validasi</span>
+        <h2 class="text-3xl sm:text-4xl font-display text-[#eef3fa]">
+          Dirancang untuk Kebenaran Ilmiah, Bukan Sekadar Akurasi Semu
+        </h2>
+        <p class="obs-prose text-[15px] sm:text-base">
+          Metode transit mendeteksi redupan cahaya bintang sebesar <code class="text-[#eef3fa]">&delta; &approx; (R<sub>p</sub> / R<sub>*</sub>)<sup>2</sup></code>. Tanpa pengelompokan bintang induk yang ketat, sistem multi-planet dapat bocor antara data latih dan uji sehingga metrik tampak tinggi secara palsu.
+        </p>
+        <p class="obs-prose text-[15px] sm:text-base">
+          Seluruh model pada ExoPlanTropy v2 dilatih hanya atas label terverifikasi (<code class="text-[#eef3fa]">CONFIRMED</code> vs <code class="text-[#eef3fa]">FALSE_POSITIVE</code>) dengan split <code class="text-[#eef3fa]">StratifiedGroupKFold</code> berdasarkan grup bintang langit (<span class="font-mono text-[#eef3fa]">&lt;10&Prime;</span> lintas misi), memisahkan <span class="font-mono text-[#eef3fa]">8,096</span> kandidat aktif untuk peringkat murni.
+        </p>
+        <div class="pt-2">
+          <a href="/project" class="inline-flex items-center gap-2 text-sm font-medium text-[#dfb255] hover:text-[#ebc572] transition-colors">
+            <span>Baca laporan evaluasi &amp; kurva kalibrasi lengkap</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quiet Scientific Verification Ledger -->
+      <div class="lg:col-span-6 lg:border-l lg:border-[#94b8e8]/15 lg:pl-12">
+        <p class="obs-eyebrow text-[#829ab8] mb-5">Ringkasan Audit Hold-Out Terverifikasi</p>
+        <dl class="divide-y divide-[#94b8e8]/15">
+          <div class="py-4 first:pt-0 flex flex-wrap items-baseline justify-between gap-4">
+            <dt class="text-sm text-[#b4c6de]">Consensus Ensemble ROC-AUC / PR-AUC</dt>
+            <dd class="font-mono text-lg font-semibold text-[#eef3fa]">
+              0.9667
+              <span class="text-[#829ab8] font-normal mx-1">/</span>
+              0.9423
+            </dd>
+          </div>
+          <div class="py-4 flex flex-wrap items-baseline justify-between gap-4">
+            <dt class="text-sm text-[#b4c6de]">Kalibrasi Probabilitas (Expected Calibration Error)</dt>
+            <dd class="font-mono text-lg font-semibold text-[#58c295]">
+              0.0114
+            </dd>
+          </div>
+          <div class="py-4 flex flex-wrap items-baseline justify-between gap-4">
+            <dt class="text-sm text-[#b4c6de]">Grup Bintang Induk Unik (Nol Kebocoran Split)</dt>
+            <dd class="font-mono text-lg font-semibold text-[#eef3fa]">
+              16,675
+            </dd>
+          </div>
+          <div class="py-4 flex flex-wrap items-baseline justify-between gap-4">
+            <dt class="text-sm text-[#b8c8df]">Tautan Lintas Misi (&lt;10&Prime; Kepler &middot; K2 &middot; TESS)</dt>
+            <dd class="font-mono text-lg font-semibold text-[#7db2f0]">
+              259<span class="obs-unit">bintang</span>
+              <span class="text-xs font-sans font-normal text-[#8ea5c4] ml-1.5">(636 baris)</span>
+            </dd>
+          </div>
+          <div class="py-4 pb-0 flex flex-wrap items-baseline justify-between gap-4">
+            <dt class="text-sm text-[#b8c8df]">Cakupan Algoritma Terpadu</dt>
+            <dd class="text-sm font-medium text-[#eaf0f8]">
+              <span class="font-mono font-semibold">7</span> model + 3-GBDT Ensemble
+            </dd>
+          </div>
+        </dl>
+
+        <p class="mt-7 pt-5 border-t border-[#94b8e8]/15 text-[13px] text-[#8ea5c4] leading-relaxed text-pretty">
+          <strong class="text-[#b8c8df] font-medium">Batas Ilmiah:</strong> Skor klasifikasi membantu memprioritaskan kandidat pengamatan lanjutan (triage) dan bukan pengganti validasi kecepatan radial atau spektroskopi resolusi tinggi.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 4: Archival Promo Film (ExoPlanTropy v1 -> v2 Evolution) -->
+  <section class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pt-12 lg:pb-20">
+    <div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 01.3 — Arsip film</span>
+    <span class="hidden sm:inline">Evolusi ExoPlanTropy v1 → v2</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+    <div class="grid gap-10 lg:gap-14 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <div class="obs-frame">
+  <div class="rounded-2xl overflow-hidden bg-[#040812] border border-[#94b8e8]/20 shadow-[0_28px_64px_-38px_rgba(2,8,20,0.92)]">
+    <div
+      class="obs-video-stage relative aspect-video w-full bg-[#040812] overflow-hidden"
+      data-yt-facade="JJ_qPSpKJLM"
+      data-yt-title="Video Promosi ExoPlanTropy v1"
+    >
+      <img
+        src="https://i.ytimg.com/vi/JJ_qPSpKJLM/maxresdefault.jpg"
+        alt="Cuplikan Video Promosi ExoPlanTropy v1"
+        loading="lazy"
+        decoding="async"
+        data-yt-poster
+        class="obs-video-poster w-full h-full object-cover"
+      />
+      <div class="obs-video-scrim" aria-hidden="true"></div>
+
+      <button
+        type="button"
+        data-yt-play
+        aria-label="Putar Video Promosi ExoPlanTropy v1 di YouTube"
+        class="obs-video-play-hit group absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3.5 text-center cursor-pointer focus-visible:outline-none"
+      >
+        <span class="obs-video-play-ring">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#dfb255] translate-x-[1.5px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z" />
+          </svg>
+        </span>
+        <span class="px-3 py-1 rounded-full bg-[#040812]/80 border border-[#94b8e8]/20 text-xs font-mono tracking-[0.06em] uppercase text-[#eaf0f8] group-hover:border-[#dfb255]/60 group-hover:text-[#dfb255] transition-colors">
+          Putar Film Arsip
+        </span>
+      </button>
+    </div>
+
+    <div class="px-4 sm:px-5 py-2.5 bg-[#081021] border-t border-[#94b8e8]/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#8ea5c4]">
+      <span class="font-mono">Arsip Film · ExoPlanTropy v1.0 · YouTube</span>
+      <a
+        href="https://youtu.be/JJ_qPSpKJLM"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[#b8c8df] hover:text-[#dfb255] transition-colors inline-flex items-center gap-1"
+      >
+        <span>Tonton di YouTube</span>
+        <span aria-hidden="true">&nearr;</span>
+      </a>
+    </div>
+  </div>
+</div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-5">
+        <div>
+          <span class="obs-eyebrow text-[#dfb255]">Arsip Rilis Awal &middot; Versi 1</span>
+          <h2 class="text-2xl sm:text-3xl font-display text-[#eaf0f8] mt-2">
+            Dari Prototipe Awal Menuju Observatorium v2
+          </h2>
+        </div>
+
+        <p class="obs-prose text-[15px]">
+          Film singkat ini mendokumentasikan <strong class="text-[#eaf0f8] font-medium">ExoPlanTropy versi pertama</strong>—gagasan awal kami dalam mendemokratisasi vetting fotometri transit eksoplanet sebelum dikembangkan penuh menjadi platform v2 yang sedang Anda gunakan saat ini.
+        </p>
+
+        <dl class="border-t border-[#94b8e8]/15 divide-y divide-[#94b8e8]/15 text-[13.5px]">
+          <div class="py-3 grid grid-cols-12 gap-3 items-baseline">
+            <dt class="col-span-3 font-mono text-xs uppercase tracking-[0.06em] text-[#8ea5c4]">Versi 1</dt>
+            <dd class="col-span-9 text-[#b8c8df]">Konsep awal klasifikasi katalog transit &amp; narasi misi Team Syntropy.</dd>
+          </div>
+          <div class="py-3 grid grid-cols-12 gap-3 items-baseline">
+            <dt class="col-span-3 font-mono text-xs uppercase tracking-[0.06em] text-[#dfb255]">Versi 2</dt>
+            <dd class="col-span-9 text-[#eaf0f8]">Harmonisasi 3 misi NASA (19.073 kandidat), validasi bebas kebocoran bintang induk, simulasi orbit semi 3D + kurva cahaya sintetis, serta penjelasan SHAP lokal.</dd>
+          </div>
+        </dl>
+
+        <div class="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+          <a href="/about" class="inline-flex items-center gap-1.5 font-medium text-[#dfb255] hover:text-[#ebc572] transition-colors">
+            <span>Kisah tim &amp; dokumentasi BRIN</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 5: Official NASA Open Data Citation Strip -->
+  <section class="obs-surface-band w-full pt-10 pb-14 lg:pt-12 lg:pb-16">
+   <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
+    <div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 01.4 — Sumber data</span>
+    <span class="hidden sm:inline">NASA Exoplanet Archive</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+      <span class="obs-eyebrow text-[#8ea5c4]">Arsip Terbuka NASA</span>
+      <span class="text-xs text-[#8ea5c4]">Parameter fotometri transit resmi yang diharmonisasi</span>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 pt-2 text-sm">
+      <div>
+        <a href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener noreferrer" class="font-medium text-[#eef3fa] hover:text-[#dfb255] transition-colors">
+          NASA Exoplanet Archive &nearr;
+        </a>
+        <p class="text-xs text-[#829ab8] mt-1.5 leading-relaxed">Repositori NExScI untuk katalog planet dan bintang induk.</p>
+      </div>
+      <div>
+        <a href="https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=cumulative" target="_blank" rel="noopener noreferrer" class="font-medium text-[#eef3fa] hover:text-[#dfb255] transition-colors">
+          Kepler KOI Cumulative &nearr;
+        </a>
+        <p class="text-xs text-[#829ab8] mt-1.5 leading-relaxed">Survei bidang bintang Cygnus dengan presisi fotometri tinggi.</p>
+      </div>
+      <div>
+        <a href="https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=TOI" target="_blank" rel="noopener noreferrer" class="font-medium text-[#eef3fa] hover:text-[#dfb255] transition-colors">
+          TESS Objects of Interest &nearr;
+        </a>
+        <p class="text-xs text-[#829ab8] mt-1.5 leading-relaxed">Katalog survei seluruh langit untuk bintang terang terdekat.</p>
+      </div>
+      <div>
+        <a href="https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=k2pandc" target="_blank" rel="noopener noreferrer" class="font-medium text-[#eef3fa] hover:text-[#dfb255] transition-colors">
+          K2 Planets &amp; Candidates &nearr;
+        </a>
+        <p class="text-xs text-[#829ab8] mt-1.5 leading-relaxed">Kampanye ekliptika K2 terharmonisasi dari persen (%) ke ppm.</p>
+      </div>
+    </div>
+   </div>
+  </section>
+</main>
+
+<script id="hero-presets-json" type="application/json">[{"description": "Data asli KOI K00087.01 \u2014 Super-Earth di zona layak huni bintang tipe-G (periode 289,9 hari).", "id": "kepler_22b", "name": "Kepler-22 b (Habitable-Zone Super-Earth)", "tag": "Confirmed (Kepler)", "values": {"equilibrium_temp_k": 257.0, "insolation_flux_earth": 1.03, "magnitude": 11.664, "orbital_period_days": 289.864067, "planet_radius_rearth": 2.34, "stellar_logg_cgs": 4.446, "stellar_radius_rsun": 0.886, "stellar_teff_k": 5516.0, "transit_depth_ppm": 529.1, "transit_duration_hr": 7.565}}, {"description": "Data asli TOI 700.02 \u2014 Planet seukuran Bumi di zona layak huni bintang katai merah terang.", "id": "toi_700d", "name": "TOI-700 d (Earth-Size M-Dwarf Planet)", "tag": "Confirmed (TESS)", "values": {"equilibrium_temp_k": 247.1816698, "insolation_flux_earth": 0.8822386, "magnitude": 10.9102, "orbital_period_days": 37.4236838, "planet_radius_rearth": 1.3296571, "stellar_logg_cgs": 4.438, "stellar_radius_rsun": 0.419457, "stellar_teff_k": 3482.0, "transit_depth_ppm": 737.5519387, "transit_duration_hr": 3.3650101}}, {"description": "Data asli K2-18 b (terharmonisasi ke ppm) \u2014 kandidat dunia Hycean terkenal yang diamati JWST.", "id": "k2_18b", "name": "K2-18 b (Habitable-Zone Sub-Neptune)", "tag": "Confirmed (K2)", "values": {"equilibrium_temp_k": 284.0, "insolation_flux_earth": 1.48, "magnitude": 12.473, "orbital_period_days": 32.939623, "planet_radius_rearth": 2.37, "stellar_logg_cgs": 4.6, "stellar_radius_rsun": 0.411, "stellar_teff_k": 3457.0, "transit_depth_ppm": 3192.1429, "transit_duration_hr": 2.3059589}}, {"description": "Sinyal gerhana bintang biner dengan radius semu \u003e40 R\u2295, kedalaman ekstrem, dan durasi tak wajar.", "id": "eclipsing_binary_fp", "name": "Grazing Eclipsing Binary (False Positive)", "tag": "False Positive", "values": {"equilibrium_temp_k": 2150.0, "insolation_flux_earth": 5100.0, "magnitude": 14.3, "orbital_period_days": 1.85, "planet_radius_rearth": 48.5, "stellar_logg_cgs": 4.21, "stellar_radius_rsun": 1.25, "stellar_teff_k": 6120.0, "transit_depth_ppm": 145000.0, "transit_duration_hr": 5.8}}]</script>
+
+      </div>
+
+      <!-- Dignified Editorial Footer -->
+      <footer class="w-full border-t border-[#94b8e8]/15 bg-[#040812]">
+        <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 text-[13.5px] text-[#8ea5c4] leading-relaxed">
+          <div class="space-y-1.5 text-pretty">
+            <p class="text-[#eaf0f8] font-medium">
+              ExoPlanTropy v2 &middot; Team Syntropy (Universitas Negeri Semarang &amp; Universitas Bina Nusantara)
+            </p>
+            <p>
+              Pendampingan BRIN &middot; Arsip terbuka NASA Exoplanet Archive (Kepler KOI, K2, TESS TOI).
+            </p>
+          </div>
+          <div class="lg:text-right space-y-1.5 max-w-xl text-pretty">
+            <p>Kurva cahaya simulasi bersifat sintetis ilustratif, bukan data fotometri mentah.</p>
+            <p>Skor machine learning berfungsi untuk triage awal; konfirmasi planet memerlukan observasi lanjutan.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Contextual Glossary Slide-Over Drawer -->
+    <div id="glossary-drawer" class="fixed inset-0 z-[90] hidden" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+      <div id="glossary-backdrop" class="fixed inset-0 bg-[#040a17]/80"></div>
+      <aside class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-[#081124] border-l border-[#94b8e8]/20 shadow-2xl flex flex-col">
+        <div class="flex items-start justify-between px-7 py-6 border-b border-[#94b8e8]/15">
+          <div>
+            <h2 id="glossary-title" class="text-xl text-[#eef3fa] font-display">Glosarium Transit &amp; ML</h2>
+            <p class="text-xs text-[#829ab8] mt-1">Referensi ringkas istilah astrofisika dan metrik evaluasi</p>
+          </div>
+          <button
+            id="glossary-close"
+            type="button"
+            aria-label="Tutup glosarium"
+            class="p-2 -mr-2 rounded-lg text-[#9db2ce] hover:text-[#eef3fa] hover:bg-[#0f1d38] text-lg leading-none"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="overflow-y-auto px-7 py-7 space-y-10 text-[13px] leading-[1.7] text-[#b4c6de]">
+          <section class="space-y-4">
+            <h3 class="obs-eyebrow text-[#dfb255]">Fotometri Transit</h3>
+            <dl class="divide-y divide-[#94b8e8]/15">
+              <div class="py-3.5 first:pt-0">
+                <dt class="font-semibold text-[#eef3fa]">Kedalaman Transit (&delta;, ppm)</dt>
+                <dd class="mt-1">Penurunan kecerahan bintang saat planet melintas (<code class="text-[#eef3fa]">10.000 ppm = 1%</code>). Mendekati <code class="text-[#eef3fa]">(R_p / R_*)²</code>.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Durasi Transit (T<sub>dur</sub>) &amp; T<sub>max</sub></dt>
+                <dd class="mt-1">Lama lintasan melintasi cakram bintang. Rasio <code class="text-[#eef3fa]">T_dur / T_max &gt; 1,5</code> kerap mengindikasikan bintang ganda gerhana atau orbit sangat eksentrik.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Impact Parameter (b) &amp; Limb Darkening</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">b = 0</code> berarti transit sentral (bentuk U); <code class="text-[#eef3fa]">b &rarr; 1</code> berarti transit menyerempet tepi (bentuk V). <em>Limb darkening</em> melengkungkan dasar kurva karena tepi bintang lebih redup.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Momen Kontak (T<sub>1</sub>–T<sub>4</sub>)</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">T1</code> awal masuk, <code class="text-[#eef3fa]">T2</code> planet masuk penuh, <code class="text-[#eef3fa]">T0</code> tengah transit, <code class="text-[#eef3fa]">T3</code> awal keluar, <code class="text-[#eef3fa]">T4</code> selesai keluar.</dd>
+              </div>
+              <div class="py-3.5 pb-0">
+                <dt class="font-semibold text-[#eef3fa]">T<sub>eq</sub>, Insolasi (S<sub>&oplus;</sub>), &amp; log g</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">T_eq</code> adalah suhu kesetimbangan radiatif (K); <code class="text-[#eef3fa]">S</code> adalah fluks relatif terhadap Bumi; <code class="text-[#eef3fa]">log g</code> membedakan bintang katai (~4,4) dari raksasa (&lt;3,5).</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="space-y-4">
+            <h3 class="obs-eyebrow text-[#7db2f0]">Metrik &amp; Kepercayaan Model</h3>
+            <dl class="divide-y divide-[#94b8e8]/15">
+              <div class="py-3.5 first:pt-0">
+                <dt class="font-semibold text-[#eef3fa]">ROC-AUC &amp; PR-AUC</dt>
+                <dd class="mt-1">Mengukur kemampuan pemeringkatan memisahkan planet asli dari <em>false positive</em> di seluruh ambang probabilitas.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Brier Score &amp; ECE</dt>
+                <dd class="mt-1">Mengukur kejujuran probabilitas (mendekati <code class="text-[#eef3fa]">0</code> berarti skor 80% sungguh mencerminkan ~8 dari 10 kandidat adalah planet).</dd>
+              </div>
+              <div class="py-3.5 pb-0">
+                <dt class="font-semibold text-[#eef3fa]">OOD &amp; LOMO</dt>
+                <dd class="mt-1"><strong class="text-[#eef3fa]">OOD</strong> menandai masukan di luar wilayah distribusi latih NASA atau kurang data valid. <strong class="text-[#eef3fa]">LOMO</strong> menguji generalisasi pada misi yang tidak dilihat saat pelatihan.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <p class="pt-5 border-t border-[#94b8e8]/15 text-[#d9c08a] leading-relaxed">
+            <strong class="text-[#dfb255]">Catatan Ilmiah:</strong> Kurva cahaya pada ExoPlanTropy disintesis secara matematis (orbit melingkar + pendekatan <em>quadratic limb darkening</em>) untuk inspeksi geometri, bukan data fotometri mentah teleskop.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/static/js/ui_core.js?v=1798719014" defer></script>
+    
+<script src="/static/js/transit_physics.js" defer></script>
+<script src="/static/js/transit_scene.js?v=1798722247" defer></script>
+<script src="/static/js/home_specimen.js" defer></script>
+
+      <script src="/static/js/static_runtime.js?v=1798721072" defer></script>
+  </body>
+</html>

@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/static/img/logo.png" />
+    <title>Tentang Team Syntropy — ExoPlanTropy</title>
+    <link rel="stylesheet" href="/static/css/tailwind.min.css?v=1798720090" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/styles.css?v=1798719014" />
+    
+  </head>
+  <body class="text-[#eef3fa] antialiased overflow-x-hidden">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#dfb255] focus:text-[#071224] focus:font-semibold"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <div class="relative z-10 min-h-screen flex flex-col w-full">
+      <!-- Architectural Deep-Blue Navigation Bar (Zero Neon Glow, Quiet Brass Active Rule) -->
+      <header id="site-header" class="sticky top-0 z-50 w-full border-b border-[#94b8e8]/15 bg-[#060c1a]/95 backdrop-blur-sm">
+        <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 xl:px-10 h-16">
+          <a href="/" class="flex items-center gap-2.5 sm:gap-3 group rounded-lg pr-1 shrink-0">
+            <img
+              src="/static/img/logo.png"
+              alt="Logo ExoPlanTropy"
+              class="w-7 h-7 object-contain shrink-0"
+            />
+            <span class="text-base sm:text-[17px] font-semibold text-[#eaf0f8] tracking-tight leading-none whitespace-nowrap group-hover:text-[#dfb255] transition-colors">
+              ExoPlanTropy <span class="text-[#8ea5c4] text-xs font-mono font-medium ml-0.5">v2</span>
+            </span>
+          </a>
+
+          <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-sm" aria-label="Navigasi utama">
+            
+            
+            <a
+              href="/"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Beranda</span>
+              
+            </a>
+            
+            <a
+              href="/manual"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Lab Manual</span>
+              
+            </a>
+            
+            <a
+              href="/batch"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Triage Batch</span>
+              
+            </a>
+            
+            <a
+              href="/search"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Cari Target</span>
+              
+            </a>
+            
+            <a
+              href="/project"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Model &amp; Evaluasi</span>
+              
+            </a>
+            
+            <a
+              href="/about"
+              aria-current="page"
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#eef3fa] font-semibold"
+            >
+              <span>Tentang</span>
+              
+              <span class="absolute inset-x-2.5 xl:inset-x-3.5 bottom-0 h-[2px] bg-[#dfb255]" aria-hidden="true"></span>
+              
+            </a>
+            
+          </nav>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              data-open-glossary
+              aria-label="Buka Glosarium Astrofisika dan ML"
+              class="inline-flex items-center justify-center gap-2 px-2.5 sm:px-3 py-2 rounded-lg text-xs font-medium text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#0f1d38] whitespace-nowrap transition-colors"
+              title="Buka Glosarium Astrofisika & ML"
+            >
+              <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#dfb255] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span class="hidden sm:inline">Glosarium</span>
+            </button>
+
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              aria-label="Buka menu navigasi"
+              aria-expanded="false"
+              class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#0f1d38]"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-menu" class="lg:hidden hidden border-t border-[#94b8e8]/15 bg-[#040812]">
+          <nav class="max-w-7xl mx-auto px-5 py-4 space-y-1 text-sm" aria-label="Navigasi seluler">
+            
+            <a
+              href="/"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Beranda
+            </a>
+            
+            <a
+              href="/manual"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Lab Manual
+            </a>
+            
+            <a
+              href="/batch"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Triage Batch
+            </a>
+            
+            <a
+              href="/search"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Cari Target
+            </a>
+            
+            <a
+              href="/project"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Model &amp; Evaluasi
+            </a>
+            
+            <a
+              href="/about"
+              class="block py-2.5 px-3 rounded-lg bg-[#0f1d38] text-[#eef3fa] font-semibold border-l-2 border-[#dfb255]"
+            >
+              Tentang
+            </a>
+            
+          </nav>
+        </div>
+      </header>
+
+      <!-- Flash Messages -->
+      
+      
+      
+
+      <!-- Main Content -->
+      <div id="main-content" class="flex-grow w-full">
+        
+
+<main class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-12 pb-16 lg:pt-16 lg:pb-20">
+  <!-- Editorial Opening: Mission Narrative + Institutional Colophon -->
+  <header class="obs-page-head grid gap-10 lg:gap-16 lg:grid-cols-12 items-end pb-12">
+    <div class="lg:col-span-7">
+      <nav aria-label="Breadcrumb" class="text-[13px] text-[#8ea5c4] mb-5">
+        <a href="/" class="hover:text-[#eaf0f8] transition-colors">Beranda</a>
+        <span class="mx-2 text-[#4b6588]">/</span>
+        <span class="text-[#dfb255] font-medium">Tentang Kami</span>
+      </nav>
+      <span class="obs-eyebrow text-[#dfb255]">Misi Riset &middot; Team Syntropy</span>
+      <h1 class="text-3xl sm:text-5xl lg:text-[3.15rem] font-display-hero text-[#eaf0f8] mt-3.5">
+        Mendemokratisasi Analisis Fotometri Transit Eksoplanet
+      </h1>
+      <p class="obs-prose text-base sm:text-[17px] mt-5">
+        ExoPlanTropy dikembangkan oleh Team Syntropy (Universitas Negeri Semarang dan Universitas Bina Nusantara) bersama pendampingan BRIN. Kami membangun instrumen sains data terbuka yang transparan secara fisik dan statistik agar peneliti, mahasiswa, maupun pegiat astronomi dapat mengevaluasi kandidat eksoplanet dari arsip NASA Kepler, K2, dan TESS secara bertanggung jawab.
+      </p>
+    </div>
+
+    <dl class="lg:col-span-5 grid grid-cols-2 gap-x-8 gap-y-7 pt-8 border-t border-[#94b8e8]/15 lg:pt-0 lg:border-t-0 lg:border-l lg:pl-12 pb-1">
+      <div>
+        <dt class="obs-eyebrow text-[#829ab8]">Kolaborasi Kampus</dt>
+        <dd class="text-xl font-semibold text-[#eef3fa] mt-2">UNNES &amp; BINUS</dd>
+        <p class="text-[13px] text-[#829ab8] mt-1">6 kontributor lintas disiplin</p>
+      </div>
+      <div>
+        <dt class="obs-eyebrow text-[#829ab8]">Pendampingan</dt>
+        <dd class="text-xl font-semibold text-[#eef3fa] mt-2">BRIN</dd>
+        <p class="text-[13px] text-[#829ab8] mt-1">Pusat Riset Antariksa</p>
+      </div>
+      <div>
+        <dt class="obs-eyebrow text-[#829ab8]">Arsip Terbuka</dt>
+        <dd class="text-xl font-semibold text-[#7db2f0] mt-2">Kepler &middot; K2 &middot; TESS</dd>
+        <p class="text-[13px] text-[#829ab8] mt-1">NASA Exoplanet Archive</p>
+      </div>
+      <div>
+        <dt class="obs-eyebrow text-[#829ab8]">Keterbukaan</dt>
+        <dd class="text-xl font-semibold text-[#58c295] mt-2">Open Science</dd>
+        <p class="text-[13px] text-[#829ab8] mt-1">Reproducible &amp; MIT License</p>
+      </div>
+    </dl>
+  </header>
+
+  
+  <!-- Pembimbing Riset: Transparent White BRIN Emblem Breathing Freely on Elevated Deep-Blue Plane -->
+  <section class="mt-8 lg:mt-10">
+    <div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 06.1 — Pembimbing riset</span>
+    <span class="hidden sm:inline">Team Syntropy · BRIN</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+    
+    <div class="obs-frame rounded-2xl bg-[#0a1428] border border-[#94b8e8]/15 px-7 py-10 sm:px-12 sm:py-12 grid gap-8 lg:gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-4 flex items-center justify-start lg:justify-center">
+        
+        <a href="https://www.brin.go.id/" target="_blank" rel="noopener noreferrer" class="group inline-block">
+          <img
+            src="/static/img/partners/supervisor_brin.webp"
+            alt="Logo Badan Riset dan Inovasi Nasional (BRIN)"
+            class="h-28 sm:h-36 lg:h-44 w-auto object-contain opacity-95 group-hover:opacity-100 transition-opacity"
+          />
+        </a>
+        
+      </div>
+      <div class="lg:col-span-8 space-y-3.5">
+        <span class="obs-eyebrow text-[#dfb255]">Pendampingan Institusi &middot; Pembimbing Riset</span>
+        <h2 class="text-2xl sm:text-3xl font-display text-[#eaf0f8]">
+          Badan Riset dan Inovasi Nasional (BRIN)
+        </h2>
+        <p class="text-sm font-medium text-[#b8c8df]">Pembimbing &amp; Mitra Riset Antariksa</p>
+        <p class="obs-prose text-base pt-1">Pusat Riset Antariksa BRIN berperan penting dalam mengarahkan metodologi ilmiah, validasi astrofisika fotometri transit, serta ketelitian interpretasi kandidat eksoplanet pada ExoPlanTropy.</p>
+      </div>
+    </div>
+    
+  </section>
+  
+
+  <!-- Film Arsip Promosi v1 -->
+  <section class="mt-20 lg:mt-24">
+    <div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 06.2 — Arsip film v1</span>
+    <span class="hidden sm:inline">Rilis perdana ExoPlanTropy</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+    <div class="grid gap-10 lg:gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <div class="obs-frame">
+  <div class="rounded-2xl overflow-hidden bg-[#040812] border border-[#94b8e8]/20 shadow-[0_28px_64px_-38px_rgba(2,8,20,0.92)]">
+    <div
+      class="obs-video-stage relative aspect-video w-full bg-[#040812] overflow-hidden"
+      data-yt-facade="JJ_qPSpKJLM"
+      data-yt-title="Video Promosi ExoPlanTropy v1"
+    >
+      <img
+        src="https://i.ytimg.com/vi/JJ_qPSpKJLM/maxresdefault.jpg"
+        alt="Cuplikan Video Promosi ExoPlanTropy v1"
+        loading="lazy"
+        decoding="async"
+        data-yt-poster
+        class="obs-video-poster w-full h-full object-cover"
+      />
+      <div class="obs-video-scrim" aria-hidden="true"></div>
+
+      <button
+        type="button"
+        data-yt-play
+        aria-label="Putar Video Promosi ExoPlanTropy v1 di YouTube"
+        class="obs-video-play-hit group absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3.5 text-center cursor-pointer focus-visible:outline-none"
+      >
+        <span class="obs-video-play-ring">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#dfb255] translate-x-[1.5px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z" />
+          </svg>
+        </span>
+        <span class="px-3 py-1 rounded-full bg-[#040812]/80 border border-[#94b8e8]/20 text-xs font-mono tracking-[0.06em] uppercase text-[#eaf0f8] group-hover:border-[#dfb255]/60 group-hover:text-[#dfb255] transition-colors">
+          Putar Film Arsip
+        </span>
+      </button>
+    </div>
+
+    <div class="px-4 sm:px-5 py-2.5 bg-[#081021] border-t border-[#94b8e8]/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#8ea5c4]">
+      <span class="font-mono">Arsip Film · ExoPlanTropy v1.0 · YouTube</span>
+      <a
+        href="https://youtu.be/JJ_qPSpKJLM"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[#b8c8df] hover:text-[#dfb255] transition-colors inline-flex items-center gap-1"
+      >
+        <span>Tonton di YouTube</span>
+        <span aria-hidden="true">&nearr;</span>
+      </a>
+    </div>
+  </div>
+</div>
+      </div>
+      <div class="lg:col-span-5 space-y-4">
+        <span class="obs-eyebrow text-[#dfb255]">Film Promosi &middot; Versi Pertama</span>
+        <h2 class="text-2xl sm:text-3xl font-display text-[#eaf0f8]">
+          Arsip Perkenalan ExoPlanTropy v1
+        </h2>
+        <p class="obs-prose text-[15px]">
+          Video promosi dari versi pertama ExoPlanTropy yang memperkenalkan visi awal Team Syntropy dalam menganalisis data transit eksoplanet NASA—sebelum berevolusi menjadi arsitektur lintas misi, kalibrasi probabilitas, dan simulasi semi 3D pada v2.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- Ucapan Terima Kasih: Full-Bleed Documentary Session Photographs -->
+  <section class="mt-20 lg:mt-24">
+    <div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 06.3 — Dokumentasi</span>
+    <span class="hidden sm:inline">Sesi diskusi riset</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+      <div>
+        <span class="obs-eyebrow text-[#dfb255]">Dokumentasi &amp; Apresiasi</span>
+        <h2 class="text-3xl sm:text-4xl font-display text-[#eef3fa] mt-2.5">Ucapan Terima Kasih</h2>
+      </div>
+      <p class="text-sm sm:text-base text-[#b4c6de] max-w-md md:text-right text-pretty">
+        Rekam jejak diskusi ilmiah bersama para peneliti dan mentor yang membentuk fondasi ExoPlanTropy.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+      
+      <article class="group flex flex-col">
+        <a
+          href="https://www.brin.go.id/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block w-full aspect-video overflow-hidden rounded-xl bg-[#040812] border border-[#94b8e8]/15 shadow-[0_24px_56px_-34px_rgba(2,8,20,0.9)]"
+        >
+          <img
+            src="/static/img/partners/brin.jpg"
+            alt="Sesi Diskusi Riset bersama BRIN"
+            class="w-full h-full object-cover object-center scale-[1.16] group-hover:scale-[1.18] transition-transform duration-500"
+            loading="lazy"
+          />
+        </a>
+        <div class="mt-5 space-y-2">
+          <p class="text-[13px] font-medium text-[#7db2f0]">Badan Riset dan Inovasi Nasional — Pusat Riset Antariksa</p>
+          <h3 class="text-xl sm:text-2xl font-display text-[#eaf0f8]">
+            <a href="https://www.brin.go.id/" target="_blank" rel="noopener noreferrer" class="hover:text-[#dfb255] transition-colors">
+              Sesi Diskusi Riset bersama BRIN
+            </a>
+          </h3>
+          
+          <p class="text-[#b4c6de] text-[15px] leading-relaxed text-pretty pt-0.5">
+            Terima kasih sebesar-besarnya kepada Prof. Thomas Djamaluddin dan Bapak Immanuel Sungging Mumpuni atas bimbingan mendalam mengenai fisika transit dan pemaknaan katalog eksoplanet.
+          </p>
+          
+        </div>
+      </article>
+      
+      <article class="group flex flex-col">
+        <a
+          href="https://www.nasa.gov/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block w-full aspect-video overflow-hidden rounded-xl bg-[#040812] border border-[#94b8e8]/15 shadow-[0_24px_56px_-34px_rgba(2,8,20,0.9)]"
+        >
+          <img
+            src="/static/img/partners/nasa.jpg"
+            alt="Sesi Pendampingan NASA Space Apps"
+            class="w-full h-full object-cover object-center scale-[1.16] group-hover:scale-[1.18] transition-transform duration-500"
+            loading="lazy"
+          />
+        </a>
+        <div class="mt-5 space-y-2">
+          <p class="text-[13px] font-medium text-[#7db2f0]">NASA International Space Apps Challenge &amp; Arsip Terbuka NExScI</p>
+          <h3 class="text-xl sm:text-2xl font-display text-[#eaf0f8]">
+            <a href="https://www.nasa.gov/" target="_blank" rel="noopener noreferrer" class="hover:text-[#dfb255] transition-colors">
+              Sesi Pendampingan NASA Space Apps
+            </a>
+          </h3>
+          
+          <p class="text-[#b4c6de] text-[15px] leading-relaxed text-pretty pt-0.5">
+            Terima kasih kepada Bapak Irwan Prabowo atas masukan berharga dalam menyajikan data sains eksoplanet NASA agar jernih, interaktif, dan mudah diakses oleh peneliti maupun publik.
+          </p>
+          
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+
+  
+  <!-- Tim Pengembang: Resilient Equal-Height Deep-Blue Editorial Cards -->
+  <section class="mt-20 lg:mt-24">
+    <div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 06.4 — Tim pengembang</span>
+    <span class="hidden sm:inline">UNNES · BINUS</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="obs-eyebrow text-[#dfb255]">Kontributor</span>
+        <h2 class="text-3xl sm:text-4xl font-display text-[#eef3fa] mt-2.5">Tim Pengembang</h2>
+      </div>
+      <p class="text-sm sm:text-base text-[#b4c6de]">
+        Universitas Negeri Semarang &amp; Universitas Bina Nusantara
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+      
+      <article class="rounded-xl bg-[#0a1428] hover:bg-[#0f1d38] border border-[#94b8e8]/15 p-6 flex items-start gap-5 transition-colors h-full">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-1 ring-[#94b8e8]/25 bg-[#040812] shrink-0">
+          <img
+            src="/static/img/team/member_1.jpg"
+            alt="Muhammad Khoirul Ihsan"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div class="flex flex-col flex-1 min-w-0 min-h-[6rem]">
+          <h3 class="text-[#eef3fa] text-base font-semibold leading-snug">Muhammad Khoirul Ihsan</h3>
+          <p class="text-sm text-[#b4c6de] mt-1">Universitas Negeri Semarang</p>
+          
+          <a
+            href="https://www.linkedin.com/in/Khoirul-ihsan-syntropy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Profil LinkedIn Muhammad Khoirul Ihsan"
+            class="group mt-auto pt-3.5 inline-flex items-center gap-2 text-sm font-medium text-[#b4c6de] hover:text-[#eef3fa] transition-colors"
+          >
+            <img
+              src="/static/img/icons/linkedin.svg"
+              alt=""
+              aria-hidden="true"
+              class="w-4 h-4 rounded-[3px] shrink-0 opacity-90 group-hover:opacity-100 transition-opacity"
+            />
+            <span>LinkedIn</span>
+            <span aria-hidden="true" class="text-[#829ab8] group-hover:text-[#dfb255] transition-colors">&nearr;</span>
+          </a>
+          
+        </div>
+      </article>
+      
+      <article class="rounded-xl bg-[#0a1428] hover:bg-[#0f1d38] border border-[#94b8e8]/15 p-6 flex items-start gap-5 transition-colors h-full">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-1 ring-[#94b8e8]/25 bg-[#040812] shrink-0">
+          <img
+            src="/static/img/team/member_2.jpg"
+            alt="Riski Yuniar Pratama"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div class="flex flex-col flex-1 min-w-0 min-h-[6rem]">
+          <h3 class="text-[#eef3fa] text-base font-semibold leading-snug">Riski Yuniar Pratama</h3>
+          <p class="text-sm text-[#b4c6de] mt-1">Universitas Negeri Semarang</p>
+          
+          <a
+            href="https://www.linkedin.com/in/riski-yuniar-pratama/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Profil LinkedIn Riski Yuniar Pratama"
+            class="group mt-auto pt-3.5 inline-flex items-center gap-2 text-sm font-medium text-[#b4c6de] hover:text-[#eef3fa] transition-colors"
+          >
+            <img
+              src="/static/img/icons/linkedin.svg"
+              alt=""
+              aria-hidden="true"
+              class="w-4 h-4 rounded-[3px] shrink-0 opacity-90 group-hover:opacity-100 transition-opacity"
+            />
+            <span>LinkedIn</span>
+            <span aria-hidden="true" class="text-[#829ab8] group-hover:text-[#dfb255] transition-colors">&nearr;</span>
+          </a>
+          
+        </div>
+      </article>
+      
+      <article class="rounded-xl bg-[#0a1428] hover:bg-[#0f1d38] border border-[#94b8e8]/15 p-6 flex items-start gap-5 transition-colors h-full">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-1 ring-[#94b8e8]/25 bg-[#040812] shrink-0">
+          <img
+            src="/static/img/team/member_3.jpeg"
+            alt="Lyon Ambrosio Djuanda"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div class="flex flex-col flex-1 min-w-0 min-h-[6rem]">
+          <h3 class="text-[#eef3fa] text-base font-semibold leading-snug">Lyon Ambrosio Djuanda</h3>
+          <p class="text-sm text-[#b4c6de] mt-1">Universitas Negeri Semarang</p>
+          
+          <a
+            href="https://www.linkedin.com/in/lyon-ambrosio-djuanda/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Profil LinkedIn Lyon Ambrosio Djuanda"
+            class="group mt-auto pt-3.5 inline-flex items-center gap-2 text-sm font-medium text-[#b4c6de] hover:text-[#eef3fa] transition-colors"
+          >
+            <img
+              src="/static/img/icons/linkedin.svg"
+              alt=""
+              aria-hidden="true"
+              class="w-4 h-4 rounded-[3px] shrink-0 opacity-90 group-hover:opacity-100 transition-opacity"
+            />
+            <span>LinkedIn</span>
+            <span aria-hidden="true" class="text-[#829ab8] group-hover:text-[#dfb255] transition-colors">&nearr;</span>
+          </a>
+          
+        </div>
+      </article>
+      
+      <article class="rounded-xl bg-[#0a1428] hover:bg-[#0f1d38] border border-[#94b8e8]/15 p-6 flex items-start gap-5 transition-colors h-full">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-1 ring-[#94b8e8]/25 bg-[#040812] shrink-0">
+          <img
+            src="/static/img/team/member_4.jpg"
+            alt="Fikri Achmad Fadilah"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div class="flex flex-col flex-1 min-w-0 min-h-[6rem]">
+          <h3 class="text-[#eef3fa] text-base font-semibold leading-snug">Fikri Achmad Fadilah</h3>
+          <p class="text-sm text-[#b4c6de] mt-1">Universitas Negeri Semarang</p>
+          
+          <a
+            href="https://www.linkedin.com/in/fikri-achmad-fadilah/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Profil LinkedIn Fikri Achmad Fadilah"
+            class="group mt-auto pt-3.5 inline-flex items-center gap-2 text-sm font-medium text-[#b4c6de] hover:text-[#eef3fa] transition-colors"
+          >
+            <img
+              src="/static/img/icons/linkedin.svg"
+              alt=""
+              aria-hidden="true"
+              class="w-4 h-4 rounded-[3px] shrink-0 opacity-90 group-hover:opacity-100 transition-opacity"
+            />
+            <span>LinkedIn</span>
+            <span aria-hidden="true" class="text-[#829ab8] group-hover:text-[#dfb255] transition-colors">&nearr;</span>
+          </a>
+          
+        </div>
+      </article>
+      
+      <article class="rounded-xl bg-[#0a1428] hover:bg-[#0f1d38] border border-[#94b8e8]/15 p-6 flex items-start gap-5 transition-colors h-full">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-1 ring-[#94b8e8]/25 bg-[#040812] shrink-0">
+          <img
+            src="/static/img/team/member_5.jpg"
+            alt="Sayyid Muhammad Muslim As&#39;ad Sunarko"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div class="flex flex-col flex-1 min-w-0 min-h-[6rem]">
+          <h3 class="text-[#eef3fa] text-base font-semibold leading-snug">Sayyid Muhammad Muslim As&#39;ad Sunarko</h3>
+          <p class="text-sm text-[#b4c6de] mt-1">Universitas Bina Nusantara</p>
+          
+          <a
+            href="https://www.linkedin.com/in/sayyid-muhammad/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Profil LinkedIn Sayyid Muhammad Muslim As&#39;ad Sunarko"
+            class="group mt-auto pt-3.5 inline-flex items-center gap-2 text-sm font-medium text-[#b4c6de] hover:text-[#eef3fa] transition-colors"
+          >
+            <img
+              src="/static/img/icons/linkedin.svg"
+              alt=""
+              aria-hidden="true"
+              class="w-4 h-4 rounded-[3px] shrink-0 opacity-90 group-hover:opacity-100 transition-opacity"
+            />
+            <span>LinkedIn</span>
+            <span aria-hidden="true" class="text-[#829ab8] group-hover:text-[#dfb255] transition-colors">&nearr;</span>
+          </a>
+          
+        </div>
+      </article>
+      
+      <article class="rounded-xl bg-[#0a1428] hover:bg-[#0f1d38] border border-[#94b8e8]/15 p-6 flex items-start gap-5 transition-colors h-full">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-1 ring-[#94b8e8]/25 bg-[#040812] shrink-0">
+          <img
+            src="/static/img/team/member_6.jpg"
+            alt="Muhammad Dany Hidayat"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div class="flex flex-col flex-1 min-w-0 min-h-[6rem]">
+          <h3 class="text-[#eef3fa] text-base font-semibold leading-snug">Muhammad Dany Hidayat</h3>
+          <p class="text-sm text-[#b4c6de] mt-1">Universitas Negeri Semarang</p>
+          
+          <a
+            href="https://www.linkedin.com/in/muhammad-dany-hidayat-740091385/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Profil LinkedIn Muhammad Dany Hidayat"
+            class="group mt-auto pt-3.5 inline-flex items-center gap-2 text-sm font-medium text-[#b4c6de] hover:text-[#eef3fa] transition-colors"
+          >
+            <img
+              src="/static/img/icons/linkedin.svg"
+              alt=""
+              aria-hidden="true"
+              class="w-4 h-4 rounded-[3px] shrink-0 opacity-90 group-hover:opacity-100 transition-opacity"
+            />
+            <span>LinkedIn</span>
+            <span aria-hidden="true" class="text-[#829ab8] group-hover:text-[#dfb255] transition-colors">&nearr;</span>
+          </a>
+          
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+</main>
+
+      </div>
+
+      <!-- Dignified Editorial Footer -->
+      <footer class="w-full border-t border-[#94b8e8]/15 bg-[#040812]">
+        <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 text-[13.5px] text-[#8ea5c4] leading-relaxed">
+          <div class="space-y-1.5 text-pretty">
+            <p class="text-[#eaf0f8] font-medium">
+              ExoPlanTropy v2 &middot; Team Syntropy (Universitas Negeri Semarang &amp; Universitas Bina Nusantara)
+            </p>
+            <p>
+              Pendampingan BRIN &middot; Arsip terbuka NASA Exoplanet Archive (Kepler KOI, K2, TESS TOI).
+            </p>
+          </div>
+          <div class="lg:text-right space-y-1.5 max-w-xl text-pretty">
+            <p>Kurva cahaya simulasi bersifat sintetis ilustratif, bukan data fotometri mentah.</p>
+            <p>Skor machine learning berfungsi untuk triage awal; konfirmasi planet memerlukan observasi lanjutan.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Contextual Glossary Slide-Over Drawer -->
+    <div id="glossary-drawer" class="fixed inset-0 z-[90] hidden" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+      <div id="glossary-backdrop" class="fixed inset-0 bg-[#040a17]/80"></div>
+      <aside class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-[#081124] border-l border-[#94b8e8]/20 shadow-2xl flex flex-col">
+        <div class="flex items-start justify-between px-7 py-6 border-b border-[#94b8e8]/15">
+          <div>
+            <h2 id="glossary-title" class="text-xl text-[#eef3fa] font-display">Glosarium Transit &amp; ML</h2>
+            <p class="text-xs text-[#829ab8] mt-1">Referensi ringkas istilah astrofisika dan metrik evaluasi</p>
+          </div>
+          <button
+            id="glossary-close"
+            type="button"
+            aria-label="Tutup glosarium"
+            class="p-2 -mr-2 rounded-lg text-[#9db2ce] hover:text-[#eef3fa] hover:bg-[#0f1d38] text-lg leading-none"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="overflow-y-auto px-7 py-7 space-y-10 text-[13px] leading-[1.7] text-[#b4c6de]">
+          <section class="space-y-4">
+            <h3 class="obs-eyebrow text-[#dfb255]">Fotometri Transit</h3>
+            <dl class="divide-y divide-[#94b8e8]/15">
+              <div class="py-3.5 first:pt-0">
+                <dt class="font-semibold text-[#eef3fa]">Kedalaman Transit (&delta;, ppm)</dt>
+                <dd class="mt-1">Penurunan kecerahan bintang saat planet melintas (<code class="text-[#eef3fa]">10.000 ppm = 1%</code>). Mendekati <code class="text-[#eef3fa]">(R_p / R_*)²</code>.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Durasi Transit (T<sub>dur</sub>) &amp; T<sub>max</sub></dt>
+                <dd class="mt-1">Lama lintasan melintasi cakram bintang. Rasio <code class="text-[#eef3fa]">T_dur / T_max &gt; 1,5</code> kerap mengindikasikan bintang ganda gerhana atau orbit sangat eksentrik.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Impact Parameter (b) &amp; Limb Darkening</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">b = 0</code> berarti transit sentral (bentuk U); <code class="text-[#eef3fa]">b &rarr; 1</code> berarti transit menyerempet tepi (bentuk V). <em>Limb darkening</em> melengkungkan dasar kurva karena tepi bintang lebih redup.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Momen Kontak (T<sub>1</sub>–T<sub>4</sub>)</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">T1</code> awal masuk, <code class="text-[#eef3fa]">T2</code> planet masuk penuh, <code class="text-[#eef3fa]">T0</code> tengah transit, <code class="text-[#eef3fa]">T3</code> awal keluar, <code class="text-[#eef3fa]">T4</code> selesai keluar.</dd>
+              </div>
+              <div class="py-3.5 pb-0">
+                <dt class="font-semibold text-[#eef3fa]">T<sub>eq</sub>, Insolasi (S<sub>&oplus;</sub>), &amp; log g</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">T_eq</code> adalah suhu kesetimbangan radiatif (K); <code class="text-[#eef3fa]">S</code> adalah fluks relatif terhadap Bumi; <code class="text-[#eef3fa]">log g</code> membedakan bintang katai (~4,4) dari raksasa (&lt;3,5).</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="space-y-4">
+            <h3 class="obs-eyebrow text-[#7db2f0]">Metrik &amp; Kepercayaan Model</h3>
+            <dl class="divide-y divide-[#94b8e8]/15">
+              <div class="py-3.5 first:pt-0">
+                <dt class="font-semibold text-[#eef3fa]">ROC-AUC &amp; PR-AUC</dt>
+                <dd class="mt-1">Mengukur kemampuan pemeringkatan memisahkan planet asli dari <em>false positive</em> di seluruh ambang probabilitas.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Brier Score &amp; ECE</dt>
+                <dd class="mt-1">Mengukur kejujuran probabilitas (mendekati <code class="text-[#eef3fa]">0</code> berarti skor 80% sungguh mencerminkan ~8 dari 10 kandidat adalah planet).</dd>
+              </div>
+              <div class="py-3.5 pb-0">
+                <dt class="font-semibold text-[#eef3fa]">OOD &amp; LOMO</dt>
+                <dd class="mt-1"><strong class="text-[#eef3fa]">OOD</strong> menandai masukan di luar wilayah distribusi latih NASA atau kurang data valid. <strong class="text-[#eef3fa]">LOMO</strong> menguji generalisasi pada misi yang tidak dilihat saat pelatihan.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <p class="pt-5 border-t border-[#94b8e8]/15 text-[#d9c08a] leading-relaxed">
+            <strong class="text-[#dfb255]">Catatan Ilmiah:</strong> Kurva cahaya pada ExoPlanTropy disintesis secara matematis (orbit melingkar + pendekatan <em>quadratic limb darkening</em>) untuk inspeksi geometri, bukan data fotometri mentah teleskop.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/static/js/ui_core.js?v=1798719014" defer></script>
+    
+      <script src="/static/js/static_runtime.js?v=1798721072" defer></script>
+  </body>
+</html>

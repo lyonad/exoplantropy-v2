@@ -33,23 +33,47 @@ Agency).
   `F1 0.8932`, `ECE 0.0114`), trained strictly on vetted labels (`CONFIRMED` vs
   `FALSE_POSITIVE`) with host-star-grouped `StratifiedGroupKFold` and audited
   via **Leave-One-Mission-Out (LOMO)** cross-mission generalization.
-- **Interactive Scientific Flask Web App (`app.py`):**
+- **Interactive Scientific Observatory Web App (`app.py` + Offline Local CSS):**
+  - **Observatory Design System:** Deep nocturnal midnight-blue craft (`#060c1a`)
+    with unified **`IBM Plex Sans`** & **`IBM Plex Mono`** typography (zero
+    serif, zero `<12px` text, tabular figures), local compiled
+    `static/css/tailwind.min.css` (100% offline-capable, zero runtime CDN),
+    astronomical coordinate reticles, hairline section rulers, viewfinder
+    corner brackets, and full responsiveness across `100%`, `125%`, `150%`,
+    tablet, and mobile viewports.
+  - **Landing Observatory (`/`):** Full-viewport hero with direct NASA target
+    query console, live **Tufte proportional mission spectrum bar**, interactive
+    **Semi-3D Transit Specimen** with synced phase-folded light curve, and a
+    lightweight click-to-load (`youtube-nocookie.com`) **ExoPlanTropy v1
+    Archival Film** showcase.
   - **Manual Lab (`/manual`):** Authentic NASA presets (*Kepler-22 b*, *TOI-700 d*,
-    *K2-18 b*, *Eclipsing Binary FP*), synchronized **2D Orbital Transit +
-    Limb-Darkened Phase-Folded Light Curve**, operating-mode thresholds
-    (*Discovery / Balanced / Follow-up*), OOD & physical plausibility alerts,
-    and **local SHAP explanations**.
+    *K2-18 b*, *Eclipsing Binary FP*), interactive **Semi-3D Orbital Transit
+    Observatory + Synchronized Synthetic Light Curve** (quadratic limb
+    darkening, animated photospheric granulation, true orbital occlusion,
+    contact markers `T1–T4`, camera tilt/parallax, `1:1` vs clear scale,
+    synthetic noise), operating-mode thresholds (*Discovery / Balanced /
+    Follow-up / Standard*), OOD & physical plausibility alerts, `NaN`-preserving
+    deep-links from `/search`, and **local SHAP explanations**.
   - **Batch Analysis & Triage (`/batch`):** Mission-filtered catalogues,
-    one-click **8,096 unvetted `CANDIDATE` prioritization**, tolerant CSV uploads
-    (accepts both standard 10-feature and raw NASA Kepler/K2/TESS schemas),
-    interactive filtering, consensus/spread/OOD badges, and CSV-injection-safe export.
-  - **Cross-Mission Search (`/search`):** Cached, typo-tolerant search across
-    popular names and IDs (`Kepler-1 b`, `KOI 752`, `TOI 700`, `K2-18 b`,
-    `KIC`/`TIC`/`EPIC`) with catalog percentile bars, cross-mission sibling links,
-    and local SHAP attribution.
+    one-click **8,096 unvetted `CANDIDATE` prioritization** (also honored on
+    uploaded CSVs), tolerant CSV uploads (accepts standard 10-feature and raw
+    NASA Kepler/K2/TESS schemas with duplicate-header handling and explicit
+    `depth_unit_mode`), interactive filtering, consensus/spread/OOD badges, and
+    CSV-injection-safe export.
+  - **Cross-Mission Search (`/search`):** Cached, namespace-aware (`KOI`/`TOI`/
+    `KIC`/`TIC`/`EPIC`) and typo-tolerant search across all **19,073** NASA
+    targets with embedded Semi-3D transit simulation, catalog percentile bars,
+    cross-mission sibling links, and local SHAP attribution.
   - **Model Card & Retraining Lab (`/project`):** Live grouped-CV & LOMO
-    leaderboards, calibration/PR/LOMO charts, confusion matrices, and a working
-    leak-free custom retraining portal.
+    leaderboards, interactive 7-model feature importance tabs, confusion matrix
+    switcher, calibration/PR/LOMO charts, and a hardened leak-free custom
+    retraining sandbox (locked by default unless
+    `EXOPLANTROPY_ALLOW_WEB_RETRAIN=1`, CSRF-protected, saved to `models/custom/`).
+- **Zero-Backend Static Deployment (`scripts/build_static.py` + `vercel.json`):**
+  Exports the full site plus pre-computed 7-model predictions, OOD audits,
+  and exact **CatBoost TreeSHAP** attributions for all **19,073** NASA objects,
+  4 presets, and 8 batch leaderboards into `dist/` (`~8.6 MB`) for instant
+  static hosting on Vercel while preserving the Flask backend intact.
 
 ---
 
@@ -80,14 +104,25 @@ python scripts/prepare_data.py
 # 2. Retrain all 7 models, Consensus Ensemble, registry.json & evaluation charts
 python scripts/train_all.py
 
-# 3. Run the automated verification suite (physics, anti-leakage, security, web)
+# 3. Run the automated verification suite (36 tests: physics, anti-leakage, security, web)
 python -m pytest -v
 
-# 4. Launch the Flask web application
+# 4. Launch the Flask web application (FLASK_DEBUG defaults safely to 0)
 python app.py
 ```
 
 The web server starts at `http://127.0.0.1:5000`.
+
+### Static Deployment to Vercel (Zero Backend)
+
+To deploy ExoPlanTropy v2 as a fast, zero-backend static site on Vercel (with all 19,073 NASA catalog predictions, CatBoost TreeSHAP attributions, 4 presets, 8 batch leaderboards, and live client-side Semi-3D physics pre-bundled, while new custom ML inputs, CSV uploads, and retraining display calm static-mode notices):
+
+```powershell
+# Rebuild the static bundle in dist/ from the trained models & templates
+python scripts/build_static.py
+```
+
+`vercel.json` is pre-configured with `"outputDirectory": "dist"` and `"cleanUrls": true`. Push the repository (including `dist/`) to GitHub and import it in Vercel, or run `vercel --prod` from the project root.
 
 ---
 
@@ -95,14 +130,14 @@ The web server starts at `http://127.0.0.1:5000`.
 
 | Route | Method | Description |
 |---|---|---|
-| `/` | `GET` | Scientific landing page with live catalog telemetry & ensemble metrics |
-| `/manual` | `GET`, `POST` | Manual 10-feature scoring, NASA presets, synchronized 2D orbit + limb-darkened light curve, OOD/physics checks & local SHAP |
+| `/` | `GET` | Full-viewport observatory landing page, direct NASA ID query bar, Tufte mission spectrum, live Semi-3D specimen & v1 archival film |
+| `/manual` | `GET`, `POST` | Manual 10-feature scoring, NASA presets, interactive Semi-3D orbit + limb-darkened light curve, OOD/physics checks & local SHAP |
 | `/api/simulate` | `POST` | JSON endpoint returning live physical transit curve & plausibility checks |
 | `/batch` | `GET`, `POST` | Multi-model consensus batch ranking (bundled missions, `CANDIDATE`-only triage, or tolerant CSV upload) |
 | `/download/<token>` | `GET` | Formula-injection-safe CSV export from bounded TTL cache |
-| `/search` | `GET`, `POST` | Fast cached typo-tolerant candidate search with feature percentiles, cross-mission links & SHAP |
-| `/project` | `GET`, `POST` | Model card, grouped-CV/LOMO benchmarks, evaluation charts, and custom retraining lab |
-| `/about` | `GET` | Team Syntropy profiles, BRIN mentorship, and NASA/BRIN acknowledgements |
+| `/search` | `GET`, `POST` | Namespace-aware, typo-tolerant candidate search with embedded Semi-3D simulation, feature percentiles, cross-mission links & SHAP |
+| `/project` | `GET`, `POST` | Model card, grouped-CV/LOMO benchmarks, 7-model feature importance & confusion matrix explorer, and opt-in custom retraining sandbox |
+| `/about` | `GET` | Team Syntropy profiles, BRIN mentorship, v1 archival film, documentary sessions & NASA acknowledgements |
 
 ---
 
@@ -134,14 +169,16 @@ operating thresholds, and scientific limitations.
 
 ```text
 Exoplantropy-v2/
-├── app.py                         # Flask application factory & web routes
+├── app.py                         # Flask application factory & web routes (auto-reload + cache-busting)
+├── vercel.json                    # Zero-backend Vercel static hosting config (outputDirectory: dist)
+├── dist/                          # Generated static site bundle for Vercel (HTML, assets & precomputed JSON)
 ├── data/
 │   ├── raw/                       # Raw NASA catalogues (kepler_koi.csv, k2_candidates.csv, tess_toi.csv)
 │   ├── processed/                 # combined_exoplanets.csv, data_provenance.json, cleaned_exoplanets.csv
 │   └── schemas/                   # Column dictionaries for raw and unified catalogs
 ├── docs/
-│   ├── README.md                  # Technical architecture, physics equations & CSV contracts
-│   ├── MODEL_CARD.md              # Full scientific model card, ablations & limitations
+│   ├── README.md                  # Technical architecture, physics equations, CSV contracts & static build
+│   ├── MODEL_CARD.md              # Full scientific model card, ablations, deployment modes & limitations
 │   ├── luz_2024_ensemble_ml_exoplanet_identification.pdf
 │   └── malik_2022_exoplanet_detection_ml.pdf
 ├── models/                        # Compressed pipelines (*.joblib via Git LFS) & registry.json
@@ -157,15 +194,19 @@ Exoplantropy-v2/
 │   ├── common.py                  # Shared paths, dataset loaders, aliases & OOD detector
 │   ├── training_core.py           # Leak-free grouped-CV, LOMO & visual evaluation core
 │   ├── train_all.py               # Orchestrator for all 7 models + Consensus Ensemble + registry
-│   └── train_*.py                 # Individual CLI trainers (7 models)
+│   ├── train_*.py                 # Individual CLI trainers (7 models)
+│   └── build_static.py            # Deterministic zero-backend Vercel exporter (dist/ + precomputed JSON)
 ├── services/
 │   ├── exoplanet_service.py       # Cached inference, consensus, simulation & retraining facade
-│   ├── catalog_service.py         # Tolerant CSV mapping, search normalization & percentiles
+│   ├── catalog_service.py         # Tolerant CSV mapping, namespace-aware search & percentiles
 │   ├── explain_service.py         # Local TreeSHAP / linear / perturbation explanations
 │   └── security_utils.py          # CSV injection escaping, upload limits & TTL cache
-├── static/                        # Observatory CSS, modular transit/UI JS, logos & team assets
-├── templates/                     # Unified Jinja2 views extending base.html
-├── tests/                         # Automated pytest suite (physics, ML parity, security, Flask)
+├── static/
+│   ├── css/                       # Local compiled tailwind.min.css + observatory styles.css
+│   ├── js/                        # transit_physics/scene/instrument, home_specimen, page & static_runtime
+│   └── img/                       # Observatory logo, LinkedIn SVG, BRIN/NASA partners & team portraits
+├── templates/                     # Unified Jinja2 views extending base.html + _instrument.html macros
+├── tests/                         # Automated 36-test pytest suite (physics, ML parity, security, Flask)
 └── requirements.txt               # Reproducible Python dependencies
 ```
 

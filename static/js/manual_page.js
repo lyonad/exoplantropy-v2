@@ -125,13 +125,51 @@
       return out;
     };
 
-    // Deep-link hydration banner from /search (including transparent notice of unobserved NASA fields)
+    // Deep-link hydration from Home ("Uji di Lab") & /search (works identically on live Flask AND static Vercel!)
     const urlParams = new URLSearchParams(window.location.search);
     const loadedTarget = urlParams.get("target_label");
     const missingFromSearch = (urlParams.get("missing_features") || "")
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
+    const missingSet = new Set(missingFromSearch);
+
+    const urlDataset = urlParams.get("dataset");
+    const dsSelectInit = document.getElementById("dataset_key");
+    if (urlDataset && dsSelectInit && Array.from(dsSelectInit.options).some((o) => o.value === urlDataset)) {
+      dsSelectInit.value = urlDataset;
+    }
+
+    const urlMode = urlParams.get("mode");
+    const modeSelectInit = document.querySelector("select[name='operating_mode']");
+    if (urlMode && modeSelectInit && Array.from(modeSelectInit.options).some((o) => o.value === urlMode)) {
+      modeSelectInit.value = urlMode;
+    }
+
+    const urlModels = urlParams.getAll("models");
+    if (urlModels.length > 0) {
+      const mSet = new Set(urlModels);
+      document.querySelectorAll("input[name='models']").forEach((box) => {
+        box.checked = mSet.has(box.value);
+      });
+    }
+
+    let hydratedFromUrl = false;
+    inputs.forEach((inp) => {
+      const fname = inp.getAttribute("data-feature-name");
+      if (!fname) return;
+      if (missingSet.has(fname)) {
+        inp.value = "";
+        hydratedFromUrl = true;
+      } else {
+        const rawVal = urlParams.get(`feature_${fname}`);
+        if (rawVal !== null && rawVal.trim() !== "") {
+          inp.value = rawVal.trim();
+          hydratedFromUrl = true;
+        }
+      }
+    });
+
     if (loadedTarget) {
       const banner = document.getElementById("loaded-target-banner");
       const bannerName = document.getElementById("loaded-target-name");
@@ -143,6 +181,21 @@
           missingNote.classList.remove("hidden");
         }
         banner.classList.remove("hidden");
+      }
+    }
+
+    if (hydratedFromUrl) {
+      const featNames = Array.from(inputByName.keys());
+      const matchedPreset = presets.find((p) => {
+        if (!p || !p.values) return false;
+        return featNames.every((f) => {
+          const v = Number(inputByName.get(f)?.value);
+          const pv = Number(p.values[f]);
+          return Number.isFinite(v) && Number.isFinite(pv) && Math.abs(v - pv) <= Math.max(1e-3, Math.abs(pv) * 0.002);
+        });
+      });
+      if (matchedPreset) {
+        document.querySelector(`.preset-btn[data-preset-id="${matchedPreset.id}"]`)?.classList.add("is-active");
       }
     }
 

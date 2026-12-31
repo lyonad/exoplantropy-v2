@@ -1,0 +1,1003 @@
+/* ============================================================================
+   ExoPlanTropy v2 — Deep Nocturnal Observatory Design & Typography System
+   Type Superfamily: IBM Plex Sans (ALL display, UI, labels & prose — ZERO serif)
+                     + IBM Plex Mono (strictly data, metrics, IDs & code tokens).
+   Anchor: Deep Midnight Blue (#060c1a) · Soft Ivory Ink (#eaf0f8) · Brass (#dfb255).
+   ============================================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* Architectural Deep Nocturnal Midnight-Blue Elevation Ladder */
+  --bg-abyss: #040812;
+  --bg-canvas: #060c1a;
+  --bg-surface-1: #0a1428;
+  --bg-surface-2: #0f1d38;
+  --bg-surface-3: #15284c;
+
+  /* Structural Rules — quiet, never glowing */
+  --rule-subtle: rgba(148, 184, 232, 0.14);
+  --rule-strong: rgba(148, 184, 232, 0.28);
+
+  /* Optical Ink Hierarchy (Zero Halation on Deep Midnight Blue) */
+  --ink-primary: #eaf0f8;
+  --ink-secondary: #b8c8df;
+  --ink-muted: #8ea5c4;
+
+  /* Strictly Disciplined Functional Accents */
+  --accent-brass: #dfb255;
+  --accent-brass-hover: #ebc572;
+  --accent-brass-ink: #060c1a;
+  --telemetry-blue: #7db2f0;
+  --status-confirmed: #58c295;
+  --status-fp: #e06f78;
+
+  /* Unified Type Superfamily — Identical x-height & Stroke DNA */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  background-image: linear-gradient(180deg, #081124 0%, #060c1a 46%, #040812 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  line-height: 1.65;
+  font-feature-settings: "cv01" 1, "ss01" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Sculpted Neo-Grotesk Display Hierarchy (100% Sans-Serif — Zero Serif) */
+h1, .font-display-hero {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.07;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+h2, .font-display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.18;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+h3, h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  line-height: 1.3;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+/* Section Eyebrow — Clean Semibold Sans (NEVER fake-technical monospace) */
+.obs-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Crisp Form Field Label — Natural Sentence Case Sans at Comfortable Reading Scale */
+.obs-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #c5d4e8;
+  margin-bottom: 0.45rem;
+}
+
+/* Comfortable Reading Measure — Prevents Eye Fatigue on Wide Displays */
+.obs-prose {
+  max-width: 60ch;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+/* Subtle Unit Separation Next to Primary Numeric Readouts */
+.obs-unit {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: max(0.75rem, 0.82em);
+  color: var(--ink-muted);
+  margin-left: 0.25rem;
+}
+
+/* Strictly Technical / Tabular Data Typography */
+code, pre, .font-mono, .num-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+table td, table th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Elevated Architectural Surfaces (Opaque Deep-Blue Craft, Zero Cheap Glass Slop) */
+.obs-panel {
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--rule-subtle);
+  box-shadow: 0 24px 52px -34px rgba(2, 8, 20, 0.85), inset 0 1px 0 rgba(196, 220, 255, 0.055);
+}
+
+.obs-surface-band {
+  background-color: var(--bg-surface-1);
+  border-top: 1px solid var(--rule-subtle);
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+.obs-console {
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--rule-subtle);
+  box-shadow: 0 28px 64px -38px rgba(2, 8, 20, 0.9), inset 0 1px 0 rgba(196, 220, 255, 0.05);
+}
+
+/* Disciplined Action Hierarchy — One Unmistakable Brass Primary, Quiet Navy Secondary */
+.obs-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--accent-brass);
+  color: var(--accent-brass-ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  border: 1px solid rgba(255, 232, 180, 0.35);
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.obs-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-brass-hover);
+}
+
+.obs-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.obs-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bg-surface-2);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  border: 1px solid var(--rule-strong);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.obs-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-surface-3);
+  border-color: rgba(186, 214, 255, 0.42);
+}
+
+/* Editorial Ledger Rows (Home Directory) */
+.obs-ledger-row {
+  border-top: 1px solid var(--rule-subtle);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.obs-ledger-row:last-child {
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+.obs-ledger-row:hover {
+  background-color: rgba(15, 29, 56, 0.62);
+}
+
+/* Specimen & Preset Selectors */
+.obs-preset-pill {
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--rule-subtle);
+  color: var(--ink-secondary);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.obs-preset-pill:hover {
+  background-color: var(--bg-surface-2);
+  border-color: var(--rule-strong);
+  color: var(--ink-primary);
+}
+
+.obs-preset-pill.is-active {
+  background-color: var(--bg-surface-2);
+  border-color: rgba(223, 178, 85, 0.65);
+  color: var(--ink-primary);
+}
+
+/* Glare-softened mat for white-background scientific charts on deep-blue canvas */
+.obs-figure-mat {
+  background: #e6edf7;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--rule-subtle);
+  box-shadow: 0 18px 40px -28px rgba(2, 8, 20, 0.85);
+}
+
+.obs-figure-mat img {
+  display: block;
+  width: 100%;
+  border-radius: 0.45rem;
+  filter: brightness(0.95) contrast(1.02);
+}
+
+/* Precision Form Inputs */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent-brass);
+}
+
+.obs-input {
+  background-color: var(--bg-abyss);
+  border: 1px solid rgba(148, 184, 232, 0.24);
+  color: var(--ink-primary);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.obs-input:hover {
+  border-color: rgba(148, 184, 232, 0.42);
+}
+
+.obs-input:focus {
+  outline: none;
+  border-color: var(--accent-brass);
+  box-shadow: 0 0 0 3px rgba(223, 178, 85, 0.18);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+/* Accordion Summary Reset */
+details.obs-group > summary {
+  list-style: none;
+}
+
+details.obs-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.obs-group[open] > summary .obs-chevron {
+  transform: rotate(180deg);
+}
+
+/* Fine Parameter Slider */
+input[type="range"].obs-param-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(148, 184, 232, 0.24);
+  cursor: pointer;
+}
+
+input[type="range"].obs-param-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent-brass);
+  border: 2px solid var(--bg-abyss);
+  box-shadow: 0 0 0 1px rgba(223, 178, 85, 0.4);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].obs-param-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  background: var(--accent-brass-hover);
+}
+
+input[type="range"].obs-param-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent-brass);
+  border: 2px solid var(--bg-abyss);
+}
+
+/* Scientific Phase Scrubber */
+input[type="range"].obs-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 184, 232, 0.26);
+  cursor: pointer;
+}
+
+input[type="range"].obs-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: var(--accent-brass);
+  border: 2px solid var(--bg-abyss);
+  box-shadow: 0 0 0 2px rgba(223, 178, 85, 0.26);
+  transition: transform 120ms ease;
+}
+
+input[type="range"].obs-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* CSV Dropzone */
+.obs-dropzone {
+  border: 1.5px dashed rgba(148, 184, 232, 0.3);
+  background-color: var(--bg-abyss);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.obs-dropzone:hover {
+  border-color: rgba(148, 184, 232, 0.48);
+}
+
+.obs-dropzone.is-dragover {
+  border-color: var(--accent-brass);
+  background-color: rgba(223, 178, 85, 0.06);
+}
+
+/* Sortable Table Headers */
+th.obs-sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: color 120ms ease;
+}
+
+th.obs-sortable:hover {
+  color: var(--ink-primary);
+}
+
+th.obs-sortable::after {
+  content: " ↕";
+  opacity: 0.45;
+  font-size: 0.78em;
+}
+
+th.obs-sortable[data-sort-dir="asc"]::after {
+  content: " ↑";
+  opacity: 1;
+  color: var(--accent-brass);
+}
+
+th.obs-sortable[data-sort-dir="desc"]::after {
+  content: " ↓";
+  opacity: 1;
+  color: var(--accent-brass);
+}
+
+@keyframes obsSpin {
+  to { transform: rotate(360deg); }
+}
+
+.obs-spinner {
+  display: inline-block;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 999px;
+  animation: obsSpin 0.65s linear infinite;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-abyss);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 184, 232, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 184, 232, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .obs-spinner { animation-duration: 1.8s; }
+}
+
+
+/* ============================================================================
+   Observatory Instrument Layer — landing hero, viewfinder, telemetry, rulers
+   Principles: hairlines over boxes, ink at 4–8%, no glow/neon, calm easing only.
+   ============================================================================ */
+
+/* Physical-canvas grain: tiled fractal noise, static, sits BEHIND all content (z-index 0 < wrapper z-10) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .70 0 0 0 0 .78 0 0 0 0 .90 1.3 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Hero field: fills viewport across 100%, 125%, 150% & mobile; caps at 950px so <100% zoom reveals Act 2 */
+.obs-hero {
+  position: relative;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  min-height: min(calc(100svh - 4.0625rem), 950px);
+}
+
+.obs-hero-inner {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.obs-hero-grid {
+  margin-top: auto;
+  margin-bottom: auto;
+  padding-top: 2rem;
+  padding-bottom: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .obs-hero-grid {
+    padding-top: clamp(1.25rem, 3.5vh, 3rem);
+    padding-bottom: clamp(0.75rem, 2.5vh, 2rem);
+  }
+}
+
+@media (max-height: 680px) and (min-width: 1024px) {
+  .obs-hero-grid {
+    padding-top: 0.9rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* Astronomical reticle — centred on the specimen panel, faded radially so it never competes with the title */
+.obs-reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2000px;
+  height: 2000px;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: radial-gradient(closest-side, #000 52%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 52%, transparent 100%);
+}
+
+/* Viewfinder corner brackets (1px hairline, ink -> brass on hover / while scrubbing) */
+.obs-viewfinder {
+  position: relative;
+}
+
+.obs-bracket {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid rgba(186, 214, 255, 0.5);
+  pointer-events: none;
+  z-index: 2;
+  transition: border-color 280ms ease, transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.obs-bracket.tl { top: -7px;    left: -7px;  border-top-width: 1px;    border-left-width: 1px; }
+.obs-bracket.tr { top: -7px;    right: -7px; border-top-width: 1px;    border-right-width: 1px; }
+.obs-bracket.bl { bottom: -7px; left: -7px;  border-bottom-width: 1px; border-left-width: 1px; }
+.obs-bracket.br { bottom: -7px; right: -7px; border-bottom-width: 1px; border-right-width: 1px; }
+
+.obs-viewfinder:hover .obs-bracket,
+.obs-viewfinder.is-scrubbing .obs-bracket {
+  border-color: rgba(223, 178, 85, 0.78);
+}
+
+.obs-viewfinder:hover .obs-bracket.tl, .obs-viewfinder.is-scrubbing .obs-bracket.tl { transform: translate(-2px, -2px); }
+.obs-viewfinder:hover .obs-bracket.tr, .obs-viewfinder.is-scrubbing .obs-bracket.tr { transform: translate(2px, -2px); }
+.obs-viewfinder:hover .obs-bracket.bl, .obs-viewfinder.is-scrubbing .obs-bracket.bl { transform: translate(-2px, 2px); }
+.obs-viewfinder:hover .obs-bracket.br, .obs-viewfinder.is-scrubbing .obs-bracket.br { transform: translate(2px, 2px); }
+
+/* Direct Observatory Target Query Console (Hero left column) */
+.obs-query-bar {
+  display: flex;
+  align-items: stretch;
+  background-color: rgba(4, 8, 18, 0.88);
+  border: 1px solid rgba(148, 184, 232, 0.24);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.obs-query-bar:hover {
+  border-color: rgba(148, 184, 232, 0.42);
+}
+
+.obs-query-bar:focus-within {
+  background-color: var(--bg-abyss);
+  border-color: rgba(223, 178, 85, 0.78);
+  box-shadow: 0 0 0 3px rgba(223, 178, 85, 0.12);
+}
+
+.obs-query-icon {
+  width: 1rem;
+  height: 1rem;
+  align-self: center;
+  margin-left: 0.875rem;
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  transition: color 180ms ease;
+}
+
+.obs-query-bar:focus-within .obs-query-icon {
+  color: var(--accent-brass);
+}
+
+.obs-query-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 0.78rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--ink-primary);
+}
+
+.obs-query-input::placeholder {
+  color: rgba(142, 165, 196, 0.72);
+  font-family: var(--font-sans);
+}
+
+.obs-query-input:focus {
+  outline: none;
+}
+
+.obs-query-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 1.05rem;
+  border-left: 1px solid rgba(148, 184, 232, 0.16);
+  background-color: rgba(15, 29, 56, 0.55);
+  color: var(--accent-brass);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.obs-query-submit:hover {
+  background-color: rgba(223, 178, 85, 0.14);
+  color: var(--accent-brass-hover);
+}
+
+/* Tufte Proportional Mission Spectrum Bar (Hero left column) */
+.obs-spectrum-track {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 4px;
+  width: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.obs-spec-seg {
+  display: block;
+  height: 100%;
+  transition: opacity 200ms ease, filter 200ms ease;
+}
+
+.obs-spec-seg.is-kepler { background-color: var(--telemetry-blue); }
+.obs-spec-seg.is-tess   { background-color: var(--status-confirmed); }
+.obs-spec-seg.is-k2     { background-color: var(--accent-brass); }
+
+.obs-spectrum-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.obs-spec-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  white-space: nowrap;
+  transition: opacity 200ms ease;
+}
+
+.obs-spec-swatch {
+  display: inline-block;
+  width: 8px;
+  height: 2px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+/* Cross-highlight hovered mission segment & legend cleanly via pure CSS */
+.obs-spectrum:has(.is-kepler:hover) .obs-spec-seg:not(.is-kepler),
+.obs-spectrum:has(.is-kepler:hover) .obs-spec-item:not(.is-kepler),
+.obs-spectrum:has(.is-tess:hover) .obs-spec-seg:not(.is-tess),
+.obs-spectrum:has(.is-tess:hover) .obs-spec-item:not(.is-tess),
+.obs-spectrum:has(.is-k2:hover) .obs-spec-seg:not(.is-k2),
+.obs-spectrum:has(.is-k2:hover) .obs-spec-item:not(.is-k2) {
+  opacity: 0.34;
+}
+
+/* Section ruler — labels above, ticks resting on the next band's top rule */
+.obs-ruler {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.obs-ruler-labels {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.45rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.obs-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-muted);
+  transition: color 200ms ease;
+}
+
+.obs-scroll-cue:hover,
+.obs-scroll-cue:focus-visible {
+  color: var(--accent-brass);
+}
+
+.obs-scroll-arrow {
+  display: inline-block;
+  color: var(--accent-brass);
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.obs-scroll-cue:hover .obs-scroll-arrow,
+.obs-scroll-cue:focus-visible .obs-scroll-arrow {
+  transform: translateY(2px);
+}
+
+.obs-ruler-ticks {
+  height: 8px;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(186, 214, 255, 0.34) 0 1px, transparent 1px 80px),
+    repeating-linear-gradient(90deg, rgba(186, 214, 255, 0.2) 0 1px, transparent 1px 10px);
+  background-size: 100% 8px, 100% 4px;
+  background-position: left bottom, left bottom;
+  background-repeat: no-repeat;
+}
+
+/* Editorial band: hairline axis + matrix dots guiding the eye from headline toward the CTA column */
+.obs-vrule {
+  position: absolute;
+  top: -0.5rem;
+  bottom: -0.5rem;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent 0, rgba(148, 184, 232, 0.22) 22%, rgba(148, 184, 232, 0.22) 78%, transparent 100%);
+  pointer-events: none;
+}
+
+.obs-vrule::before {
+  content: "";
+  position: absolute;
+  top: 22%;
+  left: -3px;
+  width: 7px;
+  height: 1px;
+  background: var(--accent-brass);
+}
+
+.obs-dots {
+  height: 5.5rem;
+  margin-top: 2.25rem;
+  background-image: radial-gradient(circle, rgba(162, 196, 242, 0.6) 1px, transparent 1.5px);
+  background-size: 14px 14px;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(100deg, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+  mask-image: linear-gradient(100deg, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+}
+
+/* Navigation: hairline underline sweeps in on hover/focus (active page keeps its brass rule) */
+.obs-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.625rem;
+  right: 0.625rem;
+  bottom: 0;
+  height: 1px;
+  background: rgba(223, 178, 85, 0.75);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (min-width: 1280px) {
+  .obs-nav-link::after { left: 0.875rem; right: 0.875rem; }
+}
+
+.obs-nav-link:hover::after,
+.obs-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.obs-nav-link[aria-current="page"]::after {
+  display: none;
+}
+
+/* Target pills & model selector tabs: hairline brass highlight along top edge on hover */
+.obs-preset-pill {
+  position: relative;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.obs-tab-pill {
+  position: relative;
+}
+
+.obs-preset-pill::before,
+.obs-tab-pill::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  top: -1px;
+  height: 1px;
+  background: var(--accent-brass);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.obs-preset-pill:hover::before,
+.obs-preset-pill:focus-visible::before,
+.obs-tab-pill:hover::before,
+.obs-tab-pill:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Entrance choreography: short rise/fade, no overshoot */
+@keyframes obsRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes obsFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.obs-rise {
+  animation: obsRise 720ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.obs-fade {
+  animation: obsFade 1000ms ease-out both;
+  animation-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .obs-rise,
+  .obs-fade { animation: none; }
+  .obs-bracket,
+  .obs-nav-link::after,
+  .obs-preset-pill::before,
+  .obs-tab-pill::before,
+  .obs-scroll-arrow { transition: none; }
+}
+
+
+/* ============================================================================
+   Instrument language — site-wide propagation (page heads, frames, rulers, rows)
+   ============================================================================ */
+
+/* Reusable section ruler with a baseline (hero variant rests on the band edge instead) */
+.obs-ruler.is-section { margin-bottom: 2rem; }
+
+.obs-ruler.has-base .obs-ruler-ticks {
+  box-sizing: content-box;
+  border-bottom: 1px solid rgba(148, 184, 232, 0.16);
+}
+
+/* Hairline corner frame for any panel: 4 L-shaped brackets drawn by one pseudo-element */
+@property --frame-c {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgba(186, 214, 255, 0.46);
+}
+
+.obs-frame { position: relative; }
+
+.obs-frame::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    linear-gradient(var(--frame-c), var(--frame-c)) top left / 16px 1px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) top left / 1px 16px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) top right / 16px 1px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) top right / 1px 16px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) bottom left / 16px 1px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) bottom left / 1px 16px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) bottom right / 16px 1px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) bottom right / 1px 16px no-repeat;
+  transition: --frame-c 280ms ease;
+}
+
+.obs-frame:hover::after,
+.obs-frame.is-scrubbing::after,
+.obs-frame:focus-within::after {
+  --frame-c: rgba(223, 178, 85, 0.78);
+}
+
+/* Page head: faint polar reticle fragment behind the right side of the title block */
+.obs-page-head {
+  position: relative;
+  isolation: isolate;
+}
+
+.obs-page-head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -1.5rem;
+  bottom: -1rem;
+  right: -2rem;
+  width: min(860px, 88%);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'%3E%3Cdefs%3E%3CradialGradient id='g' cx='470' cy='150' r='240' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='.5' stop-color='white'/%3E%3Cstop offset='1' stop-color='black'/%3E%3C/radialGradient%3E%3Cmask id='m'%3E%3Crect width='600' height='300' fill='url(%23g)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23m)' fill='none' stroke='%23a2c4f2' stroke-opacity='.13'%3E%3Ccircle cx='470' cy='150' r='70'/%3E%3Ccircle cx='470' cy='150' r='110'/%3E%3Ccircle cx='470' cy='150' r='160'/%3E%3Ccircle cx='470' cy='150' r='230' stroke-dasharray='2 8'/%3E%3Cpath d='M0 150H600M470 0V300'/%3E%3Ccircle cx='470' cy='150' r='110' stroke-width='10' stroke-dasharray='1 7.64'/%3E%3Cellipse cx='470' cy='150' rx='210' ry='55' transform='rotate(-14 470 150)'/%3E%3C/g%3E%3Ccircle cx='538' cy='98' r='2.4' fill='%23dfb255' fill-opacity='.4'/%3E%3C/svg%3E") right center / contain no-repeat;
+}
+
+@media (max-width: 767px) {
+  .obs-page-head::before { opacity: 0.7; width: 100%; right: -1rem; }
+}
+
+/* Page-head entrance: breadcrumb, title, lead paragraph, aside rise in sequence */
+.obs-page-head > div > *,
+.obs-page-head > dl,
+.obs-page-head > button {
+  animation: obsRise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.obs-page-head > div > *:nth-child(1) { animation-delay: 40ms; }
+.obs-page-head > div > *:nth-child(2) { animation-delay: 110ms; }
+.obs-page-head > div > *:nth-child(3) { animation-delay: 180ms; }
+.obs-page-head > div > *:nth-child(4) { animation-delay: 250ms; }
+.obs-page-head > div + div,
+.obs-page-head > dl,
+.obs-page-head > button { animation: obsFade 900ms ease-out 220ms both; }
+
+/* Directory / ledger rows: brass hairline sweeps down the leading edge on hover */
+.obs-ledger-row { position: relative; }
+
+.obs-ledger-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--accent-brass);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.obs-ledger-row:hover::before,
+.obs-ledger-row:focus-visible::before { transform: scaleY(1); }
+
+/* Data tables: tabular figures + brass leading rule on the hovered row */
+table tbody tr td:first-child { transition: box-shadow 180ms ease; }
+table tbody tr:hover td:first-child { box-shadow: inset 2px 0 0 rgba(223, 178, 85, 0.7); }
+table tbody tr:hover { background-color: rgba(15, 29, 56, 0.45); }
+
+/* Archival Observatory Video Screening Facade (Click-to-load YouTube nocookie) */
+.obs-video-poster {
+  filter: brightness(0.76) saturate(0.92) contrast(1.04);
+  transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 320ms ease;
+}
+
+.obs-video-stage:hover .obs-video-poster {
+  transform: scale(1.025);
+  filter: brightness(0.86) saturate(0.98) contrast(1.05);
+}
+
+.obs-video-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 48%, rgba(4, 8, 18, 0.18) 0%, rgba(4, 8, 18, 0.68) 100%);
+}
+
+.obs-video-play-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 999px;
+  background-color: rgba(6, 12, 26, 0.84);
+  border: 1px solid rgba(223, 178, 85, 0.7);
+  box-shadow: 0 18px 40px -12px rgba(2, 8, 20, 0.9);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.obs-video-play-hit:hover .obs-video-play-ring,
+.obs-video-play-hit:focus-visible .obs-video-play-ring {
+  background-color: rgba(15, 29, 56, 0.95);
+  border-color: var(--accent-brass-hover);
+  transform: scale(1.06);
+}
+
+.obs-video-play-hit:focus-visible .obs-video-play-ring {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .obs-video-poster,
+  .obs-video-play-ring { transition: none; }
+  .obs-video-stage:hover .obs-video-poster,
+  .obs-video-play-hit:hover .obs-video-play-ring { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .obs-page-head > div > *,
+  .obs-page-head > dl,
+  .obs-page-head > button { animation: none; }
+  .obs-frame::after,
+  .obs-ledger-row::before { transition: none; }
+}

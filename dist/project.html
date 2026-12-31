@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/static/img/logo.png" />
+    <title>Models, Benchmarks &amp; Retraining Lab — ExoPlanTropy</title>
+    <link rel="stylesheet" href="/static/css/tailwind.min.css?v=1798720090" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/styles.css?v=1798719014" />
+    
+  </head>
+  <body class="text-[#eef3fa] antialiased overflow-x-hidden">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#dfb255] focus:text-[#071224] focus:font-semibold"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <div class="relative z-10 min-h-screen flex flex-col w-full">
+      <!-- Architectural Deep-Blue Navigation Bar (Zero Neon Glow, Quiet Brass Active Rule) -->
+      <header id="site-header" class="sticky top-0 z-50 w-full border-b border-[#94b8e8]/15 bg-[#060c1a]/95 backdrop-blur-sm">
+        <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 xl:px-10 h-16">
+          <a href="/" class="flex items-center gap-2.5 sm:gap-3 group rounded-lg pr-1 shrink-0">
+            <img
+              src="/static/img/logo.png"
+              alt="Logo ExoPlanTropy"
+              class="w-7 h-7 object-contain shrink-0"
+            />
+            <span class="text-base sm:text-[17px] font-semibold text-[#eaf0f8] tracking-tight leading-none whitespace-nowrap group-hover:text-[#dfb255] transition-colors">
+              ExoPlanTropy <span class="text-[#8ea5c4] text-xs font-mono font-medium ml-0.5">v2</span>
+            </span>
+          </a>
+
+          <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-sm" aria-label="Navigasi utama">
+            
+            
+            <a
+              href="/"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Beranda</span>
+              
+            </a>
+            
+            <a
+              href="/manual"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Lab Manual</span>
+              
+            </a>
+            
+            <a
+              href="/batch"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Triage Batch</span>
+              
+            </a>
+            
+            <a
+              href="/search"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Cari Target</span>
+              
+            </a>
+            
+            <a
+              href="/project"
+              aria-current="page"
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#eef3fa] font-semibold"
+            >
+              <span>Model &amp; Evaluasi</span>
+              
+              <span class="absolute inset-x-2.5 xl:inset-x-3.5 bottom-0 h-[2px] bg-[#dfb255]" aria-hidden="true"></span>
+              
+            </a>
+            
+            <a
+              href="/about"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Tentang</span>
+              
+            </a>
+            
+          </nav>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              data-open-glossary
+              aria-label="Buka Glosarium Astrofisika dan ML"
+              class="inline-flex items-center justify-center gap-2 px-2.5 sm:px-3 py-2 rounded-lg text-xs font-medium text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#0f1d38] whitespace-nowrap transition-colors"
+              title="Buka Glosarium Astrofisika & ML"
+            >
+              <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#dfb255] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span class="hidden sm:inline">Glosarium</span>
+            </button>
+
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              aria-label="Buka menu navigasi"
+              aria-expanded="false"
+              class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#0f1d38]"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-menu" class="lg:hidden hidden border-t border-[#94b8e8]/15 bg-[#040812]">
+          <nav class="max-w-7xl mx-auto px-5 py-4 space-y-1 text-sm" aria-label="Navigasi seluler">
+            
+            <a
+              href="/"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Beranda
+            </a>
+            
+            <a
+              href="/manual"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Lab Manual
+            </a>
+            
+            <a
+              href="/batch"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Triage Batch
+            </a>
+            
+            <a
+              href="/search"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Cari Target
+            </a>
+            
+            <a
+              href="/project"
+              class="block py-2.5 px-3 rounded-lg bg-[#0f1d38] text-[#eef3fa] font-semibold border-l-2 border-[#dfb255]"
+            >
+              Model &amp; Evaluasi
+            </a>
+            
+            <a
+              href="/about"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Tentang
+            </a>
+            
+          </nav>
+        </div>
+      </header>
+
+      <!-- Flash Messages -->
+      
+      
+      
+
+      <!-- Main Content -->
+      <div id="main-content" class="flex-grow w-full">
+        
+
+<div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
+  <!-- Header -->
+  <header class="obs-page-head flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-9">
+    <div>
+      <p class="text-[13px] text-[#8ea5c4] mb-3">
+        <a href="/" class="hover:text-[#eaf0f8] transition-colors">Beranda</a>
+        <span class="mx-2 text-[#4b6588]">/</span>
+        <span class="text-[#dfb255] font-medium">Model &amp; Evaluasi</span>
+      </p>
+      <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-display-hero text-[#eaf0f8]">
+        Model Card, Diagnostik &amp; Lab Pelatihan Ulang
+      </h1>
+      <p class="obs-prose mt-3 text-[15px] sm:text-base">
+        Audit performa terverifikasi 7 algoritma dan Consensus Ensemble dengan split bebas kebocoran bintang induk (<code class="text-[#eaf0f8]">StratifiedGroupKFold</code>), uji lintas misi (<em>Leave-One-Mission-Out</em>), penjelajah <em>feature importance</em>, serta lab pelatihan ulang kustom.
+      </p>
+    </div>
+    <button
+      type="button"
+      data-open-glossary
+      class="obs-btn-secondary self-start md:self-auto px-4 py-2.5 rounded-lg text-xs sm:text-sm shrink-0"
+    >
+      Arti Metrik Evaluasi &rarr;
+    </button>
+  </header>
+  <div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 05 — Model &amp; Evaluasi</span>
+    <span class="hidden sm:inline">Hold-out · LOMO</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+
+  <!-- Unified Open Provenance & Harmonization Strip -->
+  
+  <section class="py-9 border-b border-[#94b8e8]/15" aria-label="Provenance data dan harmonisasi">
+    <div class="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <span class="block obs-eyebrow text-[#7db2f0]">Data Latih Terverifikasi</span>
+        <p class="text-3xl font-bold text-[#eaf0f8] font-mono num-tabular mt-2.5">10,977</p>
+        <p class="text-[13px] text-[#8ea5c4] mt-2 leading-relaxed text-pretty">Hanya CONFIRMED vs FALSE_POSITIVE (8.096 CANDIDATE dipisah untuk triage)</p>
+      </div>
+      <div>
+        <span class="block obs-eyebrow text-[#58c295]">Grup Bintang Induk</span>
+        <p class="text-3xl font-bold text-[#eaf0f8] font-mono num-tabular mt-2.5">16,675</p>
+        <p class="text-[13px] text-[#8ea5c4] mt-2 leading-relaxed text-pretty">0 kebocoran bintang antara latih &amp; uji (termasuk &lt;10&Prime; lintas misi)</p>
+      </div>
+      <div>
+        <span class="block obs-eyebrow text-[#dfb255]">Keselarasan Kedalaman</span>
+        <p class="text-xl sm:text-2xl xl:text-[1.6rem] font-bold text-[#eaf0f8] font-mono num-tabular whitespace-nowrap mt-3">
+          
+          1.07&thinsp;&middot;&thinsp;1.11&thinsp;&middot;&thinsp;1.12
+        </p>
+        <p class="text-[13px] text-[#8ea5c4] mt-2 leading-relaxed text-pretty">K2 &middot; Kepler &middot; TESS — rasio &delta;<sub>obs</sub>/(R<sub>p</sub>/R<sub>*</sub>)&sup2; selaras ~1,1&times; pasca konversi %&rarr;ppm</p>
+      </div>
+      <div>
+        <span class="block obs-eyebrow text-[#8ea5c4]">Pipeline Fisika</span>
+        <p class="text-3xl font-bold text-[#eaf0f8] font-mono num-tabular mt-2.5">10 &rarr; 25<span class="obs-unit">fitur</span></p>
+        <p class="text-[13px] text-[#8ea5c4] mt-2 leading-relaxed text-pretty">TransitPhysicsTransformer tertanam di setiap pipeline (zero train-serve skew)</p>
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- Sortable Multi-Model Leaderboard (Open Editorial Data Table) -->
+  
+  <section class="mt-14 space-y-6">
+    <div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 05.1 — Peringkat model</span>
+    <span class="hidden sm:inline">Grouped hold-out</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+    <div>
+      <span class="obs-eyebrow text-sky-400">Evaluasi Hold-Out &amp; Lintas Misi</span>
+      <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Peringkat Evaluasi (Grouped Hold-Out &amp; LOMO)</h2>
+      <p class="text-[13px] sm:text-sm text-[#8ea5c4] mt-1.5">
+        Klik judul kolom untuk mengurutkan. Nilai Brier dan ECE yang lebih kecil menandakan probabilitas yang semakin terkalibrasi.
+      </p>
+    </div>
+
+    <div class="overflow-x-auto border-y border-slate-800/80">
+      <table data-sortable-table class="w-full text-[13px] sm:text-sm text-left text-[#eaf0f8]">
+        <thead class="text-xs uppercase tracking-[0.06em] text-[#8ea5c4] border-b border-[#94b8e8]/20">
+          <tr>
+            <th class="px-3 py-3.5 font-medium">Model</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="acc" data-sort-type="num">Accuracy</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="prec" data-sort-type="num">Precision</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="rec" data-sort-type="num">Recall</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="f1" data-sort-type="num">F1</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="auc" data-sort-type="num">ROC-AUC</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="pr" data-sort-type="num">PR-AUC</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="brier" data-sort-type="num">Brier &darr;</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="ece" data-sort-type="num">ECE &darr;</th>
+            <th class="obs-sortable px-3 py-3.5 text-right font-medium" data-sort-key="lomo" data-sort-type="num">LOMO AUC</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/65 font-mono">
+          
+          
+          <tr
+            data-sort-row
+            data-val-acc="0.9110907424381302"
+            data-val-prec="0.8729817007534983"
+            data-val-rec="0.9143179255918827"
+            data-val-f1="0.8931718061674009"
+            data-val-auc="0.9667161443937091"
+            data-val-pr="0.9423326465616045"
+            data-val-brier="0.06705959117714667"
+            data-val-ece="0.011397622245791616"
+            data-val-lomo="0"
+            class="bg-[#0f1d38] text-[#eef3fa] font-semibold"
+          >
+            <td class="px-3 py-3.5 font-sans">Consensus Ensemble (CatBoost+XGB+LGBM)</td>
+            <td class="px-3 py-3.5 text-right">0.9111</td>
+            <td class="px-3 py-3.5 text-right">0.8730</td>
+            <td class="px-3 py-3.5 text-right">0.9143</td>
+            <td class="px-3 py-3.5 text-right text-[#58c295]">0.8932</td>
+            <td class="px-3 py-3.5 text-right text-[#dfb255]">0.9667</td>
+            <td class="px-3 py-3.5 text-right">0.9423</td>
+            <td class="px-3 py-3.5 text-right">0.0671</td>
+            <td class="px-3 py-3.5 text-right">0.0114</td>
+            <td class="px-3 py-3.5 text-right text-slate-500">&mdash;</td>
+          </tr>
+          
+          
+          
+          
+          <tr
+            data-sort-row
+            data-val-acc="0.9106324472960586"
+            data-val-prec="0.871244635193133"
+            data-val-rec="0.915445321307779"
+            data-val-f1="0.8927982407916437"
+            data-val-auc="0.9655870075261281"
+            data-val-pr="0.9375770076931991"
+            data-val-brier="0.06723015223615778"
+            data-val-ece="0.016209843516472533"
+            data-val-lomo="0.8724"
+            class="hover:bg-white/[0.025] transition-colors"
+          >
+            <td class="px-3 py-3.5 font-sans font-medium text-white">CatBoost</td>
+            <td class="px-3 py-3.5 text-right">0.9106</td>
+            <td class="px-3 py-3.5 text-right">0.8712</td>
+            <td class="px-3 py-3.5 text-right">0.9154</td>
+            <td class="px-3 py-3.5 text-right">0.8928</td>
+            <td class="px-3 py-3.5 text-right">0.9656</td>
+            <td class="px-3 py-3.5 text-right">0.9376</td>
+            <td class="px-3 py-3.5 text-right">0.0672</td>
+            <td class="px-3 py-3.5 text-right">0.0162</td>
+            <td class="px-3 py-3.5 text-right text-amber-300">
+              0.8724
+            </td>
+          </tr>
+          
+          
+          
+          
+          <tr
+            data-sort-row
+            data-val-acc="0.9060494958753437"
+            data-val-prec="0.8650963597430407"
+            data-val-rec="0.910935738444194"
+            data-val-f1="0.8874244920373421"
+            data-val-auc="0.9655469610373782"
+            data-val-pr="0.9407970043026962"
+            data-val-brier="0.0687244799087256"
+            data-val-ece="0.017674906289005116"
+            data-val-lomo="0.8846"
+            class="hover:bg-white/[0.025] transition-colors"
+          >
+            <td class="px-3 py-3.5 font-sans font-medium text-white">XGBoost</td>
+            <td class="px-3 py-3.5 text-right">0.9060</td>
+            <td class="px-3 py-3.5 text-right">0.8651</td>
+            <td class="px-3 py-3.5 text-right">0.9109</td>
+            <td class="px-3 py-3.5 text-right">0.8874</td>
+            <td class="px-3 py-3.5 text-right">0.9655</td>
+            <td class="px-3 py-3.5 text-right">0.9408</td>
+            <td class="px-3 py-3.5 text-right">0.0687</td>
+            <td class="px-3 py-3.5 text-right">0.0177</td>
+            <td class="px-3 py-3.5 text-right text-amber-300">
+              0.8846
+            </td>
+          </tr>
+          
+          
+          
+          
+          <tr
+            data-sort-row
+            data-val-acc="0.9106324472960586"
+            data-val-prec="0.8760869565217392"
+            data-val-rec="0.9086809470124013"
+            data-val-f1="0.8920863309352518"
+            data-val-auc="0.9660231660231661"
+            data-val-pr="0.9422330305737364"
+            data-val-brier="0.06803530188946795"
+            data-val-ece="0.013099403206587833"
+            data-val-lomo="0.8813"
+            class="hover:bg-white/[0.025] transition-colors"
+          >
+            <td class="px-3 py-3.5 font-sans font-medium text-white">LightGBM</td>
+            <td class="px-3 py-3.5 text-right">0.9106</td>
+            <td class="px-3 py-3.5 text-right">0.8761</td>
+            <td class="px-3 py-3.5 text-right">0.9087</td>
+            <td class="px-3 py-3.5 text-right">0.8921</td>
+            <td class="px-3 py-3.5 text-right">0.9660</td>
+            <td class="px-3 py-3.5 text-right">0.9422</td>
+            <td class="px-3 py-3.5 text-right">0.0680</td>
+            <td class="px-3 py-3.5 text-right">0.0131</td>
+            <td class="px-3 py-3.5 text-right text-amber-300">
+              0.8813
+            </td>
+          </tr>
+          
+          
+          
+          
+          <tr
+            data-sort-row
+            data-val-acc="0.9005499541704858"
+            data-val-prec="0.8586723768736617"
+            data-val-rec="0.9041713641488163"
+            data-val-f1="0.8808347062053816"
+            data-val-auc="0.9613812556315374"
+            data-val-pr="0.9316870844186526"
+            data-val-brier="0.07226850989979162"
+            data-val-ece="0.017451719914103648"
+            data-val-lomo="0.8662"
+            class="hover:bg-white/[0.025] transition-colors"
+          >
+            <td class="px-3 py-3.5 font-sans font-medium text-white">Gradient Boosting</td>
+            <td class="px-3 py-3.5 text-right">0.9005</td>
+            <td class="px-3 py-3.5 text-right">0.8587</td>
+            <td class="px-3 py-3.5 text-right">0.9042</td>
+            <td class="px-3 py-3.5 text-right">0.8808</td>
+            <td class="px-3 py-3.5 text-right">0.9614</td>
+            <td class="px-3 py-3.5 text-right">0.9317</td>
+            <td class="px-3 py-3.5 text-right">0.0723</td>
+            <td class="px-3 py-3.5 text-right">0.0175</td>
+            <td class="px-3 py-3.5 text-right text-amber-300">
+              0.8662
+            </td>
+          </tr>
+          
+          
+          
+          
+          <tr
+            data-sort-row
+            data-val-acc="0.8973418881759854"
+            data-val-prec="0.8576051779935275"
+            data-val-rec="0.8962795941375423"
+            data-val-f1="0.87651598676957"
+            data-val-auc="0.9588213273669869"
+            data-val-pr="0.9240402132166592"
+            data-val-brier="0.07531173469296445"
+            data-val-ece="0.03318326026107331"
+            data-val-lomo="0.8751"
+            class="hover:bg-white/[0.025] transition-colors"
+          >
+            <td class="px-3 py-3.5 font-sans font-medium text-white">Random Forest</td>
+            <td class="px-3 py-3.5 text-right">0.8973</td>
+            <td class="px-3 py-3.5 text-right">0.8576</td>
+            <td class="px-3 py-3.5 text-right">0.8963</td>
+            <td class="px-3 py-3.5 text-right">0.8765</td>
+            <td class="px-3 py-3.5 text-right">0.9588</td>
+            <td class="px-3 py-3.5 text-right">0.9240</td>
+            <td class="px-3 py-3.5 text-right">0.0753</td>
+            <td class="px-3 py-3.5 text-right">0.0332</td>
+            <td class="px-3 py-3.5 text-right text-amber-300">
+              0.8751
+            </td>
+          </tr>
+          
+          
+          
+          
+          <tr
+            data-sort-row
+            data-val-acc="0.8936755270394133"
+            data-val-prec="0.8540540540540541"
+            data-val-rec="0.8906426155580609"
+            data-val-f1="0.8719646799116998"
+            data-val-auc="0.9548057962939587"
+            data-val-pr="0.9122154998423277"
+            data-val-brier="0.07928550468623759"
+            data-val-ece="0.019170634691169967"
+            data-val-lomo="0.7755"
+            class="hover:bg-white/[0.025] transition-colors"
+          >
+            <td class="px-3 py-3.5 font-sans font-medium text-white">MLP</td>
+            <td class="px-3 py-3.5 text-right">0.8937</td>
+            <td class="px-3 py-3.5 text-right">0.8541</td>
+            <td class="px-3 py-3.5 text-right">0.8906</td>
+            <td class="px-3 py-3.5 text-right">0.8720</td>
+            <td class="px-3 py-3.5 text-right">0.9548</td>
+            <td class="px-3 py-3.5 text-right">0.9122</td>
+            <td class="px-3 py-3.5 text-right">0.0793</td>
+            <td class="px-3 py-3.5 text-right">0.0192</td>
+            <td class="px-3 py-3.5 text-right text-amber-300">
+              0.7755
+            </td>
+          </tr>
+          
+          
+          
+          
+          <tr
+            data-sort-row
+            data-val-acc="0.8318056828597616"
+            data-val-prec="0.7529182879377432"
+            data-val-rec="0.8726042841037204"
+            data-val-f1="0.808355091383812"
+            data-val-auc="0.907727666464983"
+            data-val-pr="0.8327507987588251"
+            data-val-brier="0.11898445393162893"
+            data-val-ece="0.033527840720339416"
+            data-val-lomo="0.7616"
+            class="hover:bg-white/[0.025] transition-colors"
+          >
+            <td class="px-3 py-3.5 font-sans font-medium text-white">Logistic Regression</td>
+            <td class="px-3 py-3.5 text-right">0.8318</td>
+            <td class="px-3 py-3.5 text-right">0.7529</td>
+            <td class="px-3 py-3.5 text-right">0.8726</td>
+            <td class="px-3 py-3.5 text-right">0.8084</td>
+            <td class="px-3 py-3.5 text-right">0.9077</td>
+            <td class="px-3 py-3.5 text-right">0.8328</td>
+            <td class="px-3 py-3.5 text-right">0.1190</td>
+            <td class="px-3 py-3.5 text-right">0.0335</td>
+            <td class="px-3 py-3.5 text-right text-amber-300">
+              0.7616
+            </td>
+          </tr>
+          
+          
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Concise Unboxed Non-Jargon Metric Notes -->
+    <div class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4 text-xs text-slate-400 leading-relaxed pt-2">
+      <p><strong class="text-sky-300 font-medium">ROC-AUC &amp; PR-AUC:</strong> Seberapa akurat model mengurutkan planet asli di atas <em>false positive</em>.</p>
+      <p><strong class="text-emerald-300 font-medium">Precision vs Recall:</strong> Precision tinggi menghemat jam teleskop; Recall tinggi menjaga planet langka tidak terlewat.</p>
+      <p><strong class="text-amber-300 font-medium">Brier &amp; ECE:</strong> Menilai kejujuran angka probabilitas (semakin mendekati 0 semakin terkalibrasi).</p>
+      <p><strong class="text-purple-300 font-medium">LOMO AUC:</strong> Uji generalisasi zero-shot pada misi teleskop yang sepenuhnya tidak dilihat saat pelatihan.</p>
+    </div>
+  </section>
+  
+
+  <!-- Interactive Feature Importance Explorer + Confusion Matrix Switcher (Open Editorial Split) -->
+  <section class="mt-16 grid gap-12 lg:grid-cols-12 items-start">
+    <div class="lg:col-span-12 -mb-6"><div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 05.2 — Interpretabilitas</span>
+    <span class="hidden sm:inline">Kepentingan fitur · confusion matrix</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div></div>
+    
+    <div class="lg:col-span-7 space-y-5">
+      <div>
+        <span class="obs-eyebrow text-sky-400">Eksplorasi Interpretabilitas</span>
+        <h2 class="text-xl font-semibold text-[#eaf0f8] font-display mt-2">Kepentingan Fitur 7 Algoritma</h2>
+        <p class="text-[13px] text-[#8ea5c4] mt-1.5 leading-relaxed">
+          Label <span class="font-mono text-[#dfb255]">Fisika</span> menandai fitur turunan astrofisika transit yang dihitung otomatis di dalam pipeline.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Pilih model untuk melihat feature importance">
+        
+        
+        <button
+          type="button"
+          data-fi-tab="catboost"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#15284c] text-[#dfb255] border border-[#dfb255]/55 transition-colors"
+        >
+          CatBoost
+        </button>
+        
+        
+        
+        <button
+          type="button"
+          data-fi-tab="lightgbm"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors"
+        >
+          LightGBM
+        </button>
+        
+        
+        
+        <button
+          type="button"
+          data-fi-tab="xgboost"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors"
+        >
+          XGBoost
+        </button>
+        
+        
+        
+        <button
+          type="button"
+          data-fi-tab="gradient_boosting"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors"
+        >
+          Gradient Boosting
+        </button>
+        
+        
+        
+        <button
+          type="button"
+          data-fi-tab="random_forest"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors"
+        >
+          Random Forest
+        </button>
+        
+        
+        
+        <button
+          type="button"
+          data-fi-tab="mlp"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors"
+        >
+          MLP
+        </button>
+        
+        
+        
+        <button
+          type="button"
+          data-fi-tab="logistic_regression"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors"
+        >
+          LogReg
+        </button>
+        
+        
+      </div>
+
+      <div id="fi-bars-container" class="space-y-3 pt-2"></div>
+      <script id="project-fi-json" type="application/json">{"catboost": [{"feature": "duration_to_tmax_ratio", "pct": 100.0, "signed_coef": null, "value": 11.0647}, {"feature": "planet_radius_rearth", "pct": 85.3, "signed_coef": null, "value": 9.4422}, {"feature": "log10_planet_radius", "pct": 78.4, "signed_coef": null, "value": 8.6763}, {"feature": "transit_duty_cycle", "pct": 76.8, "signed_coef": null, "value": 8.503}, {"feature": "log_depth_consistency", "pct": 69.3, "signed_coef": null, "value": 7.6711}, {"feature": "magnitude", "pct": 49.9, "signed_coef": null, "value": 5.5235}, {"feature": "radius_ratio_rp_rs", "pct": 47.8, "signed_coef": null, "value": 5.2897}, {"feature": "stellar_teff_k", "pct": 43.6, "signed_coef": null, "value": 4.8288}, {"feature": "log10_transit_depth_ppm", "pct": 43.0, "signed_coef": null, "value": 4.7611}, {"feature": "log_teq_consistency", "pct": 37.7, "signed_coef": null, "value": 4.1716}, {"feature": "transit_depth_ppm", "pct": 32.9, "signed_coef": null, "value": 3.6349}, {"feature": "log10_orbital_period", "pct": 28.7, "signed_coef": null, "value": 3.1779}], "gradient_boosting": [{"feature": "transit_duty_cycle", "pct": 100.0, "signed_coef": null, "value": 0.2509}, {"feature": "log10_planet_radius", "pct": 61.7, "signed_coef": null, "value": 0.1548}, {"feature": "planet_radius_rearth", "pct": 53.8, "signed_coef": null, "value": 0.1349}, {"feature": "duration_to_tmax_ratio", "pct": 41.3, "signed_coef": null, "value": 0.1035}, {"feature": "log_depth_consistency", "pct": 17.2, "signed_coef": null, "value": 0.0432}, {"feature": "stellar_teff_k", "pct": 14.5, "signed_coef": null, "value": 0.0364}, {"feature": "radius_ratio_rp_rs", "pct": 14.4, "signed_coef": null, "value": 0.0361}, {"feature": "log10_orbital_period", "pct": 12.1, "signed_coef": null, "value": 0.0304}, {"feature": "transit_depth_ppm", "pct": 11.9, "signed_coef": null, "value": 0.0298}, {"feature": "log_teq_consistency", "pct": 9.8, "signed_coef": null, "value": 0.0245}, {"feature": "magnitude", "pct": 7.3, "signed_coef": null, "value": 0.0182}, {"feature": "log10_transit_depth_ppm", "pct": 6.5, "signed_coef": null, "value": 0.0164}], "lightgbm": [{"feature": "magnitude", "pct": 100.0, "signed_coef": null, "value": 952.0}, {"feature": "duration_to_tmax_ratio", "pct": 97.6, "signed_coef": null, "value": 929.0}, {"feature": "log_depth_consistency", "pct": 94.4, "signed_coef": null, "value": 899.0}, {"feature": "planet_radius_rearth", "pct": 89.1, "signed_coef": null, "value": 848.0}, {"feature": "log_teq_consistency", "pct": 81.8, "signed_coef": null, "value": 779.0}, {"feature": "transit_duty_cycle", "pct": 77.1, "signed_coef": null, "value": 734.0}, {"feature": "stellar_teff_k", "pct": 75.9, "signed_coef": null, "value": 723.0}, {"feature": "transit_depth_ppm", "pct": 72.8, "signed_coef": null, "value": 693.0}, {"feature": "transit_duration_hr", "pct": 65.3, "signed_coef": null, "value": 622.0}, {"feature": "radius_ratio_rp_rs", "pct": 65.3, "signed_coef": null, "value": 622.0}, {"feature": "log10_a_over_rs", "pct": 50.3, "signed_coef": null, "value": 479.0}, {"feature": "orbital_period_days", "pct": 40.1, "signed_coef": null, "value": 382.0}], "logistic_regression": [{"feature": "log10_planet_radius", "pct": 100.0, "signed_coef": 4.1643, "value": 4.1643}, {"feature": "log10_orbital_period", "pct": 71.1, "signed_coef": -2.961, "value": 2.961}, {"feature": "log10_transit_duration", "pct": 60.9, "signed_coef": 2.537, "value": 2.537}, {"feature": "log10_stellar_density_solar", "pct": 48.5, "signed_coef": -2.0181, "value": 2.0181}, {"feature": "log10_transit_depth_ppm", "pct": 43.4, "signed_coef": -1.8073, "value": 1.8073}, {"feature": "log10_stellar_luminosity", "pct": 42.0, "signed_coef": -1.7498, "value": 1.7498}, {"feature": "transit_duty_cycle", "pct": 40.9, "signed_coef": -1.7021, "value": 1.7021}, {"feature": "stellar_logg_cgs", "pct": 34.1, "signed_coef": 1.4217, "value": 1.4217}, {"feature": "radius_ratio_rp_rs", "pct": 29.4, "signed_coef": -1.2241, "value": 1.2241}, {"feature": "duration_to_tmax_ratio", "pct": 21.3, "signed_coef": -0.8858, "value": 0.8858}, {"feature": "equilibrium_temp_k", "pct": 17.4, "signed_coef": -0.7253, "value": 0.7253}, {"feature": "log10_a_over_rs", "pct": 15.7, "signed_coef": 0.6547, "value": 0.6547}], "mlp": [{"feature": "orbital_period_days", "pct": 100.0, "signed_coef": null, "value": 0.2423}, {"feature": "equilibrium_temp_k", "pct": 98.1, "signed_coef": null, "value": 0.2376}, {"feature": "stellar_teff_k", "pct": 82.8, "signed_coef": null, "value": 0.2006}, {"feature": "transit_depth_ppm", "pct": 70.8, "signed_coef": null, "value": 0.1715}, {"feature": "planet_radius_rearth", "pct": 64.5, "signed_coef": null, "value": 0.1563}, {"feature": "stellar_logg_cgs", "pct": 62.2, "signed_coef": null, "value": 0.1506}, {"feature": "stellar_radius_rsun", "pct": 54.2, "signed_coef": null, "value": 0.1312}, {"feature": "transit_duration_hr", "pct": 43.9, "signed_coef": null, "value": 0.1064}, {"feature": "insolation_flux_earth", "pct": 28.1, "signed_coef": null, "value": 0.068}, {"feature": "magnitude", "pct": 4.3, "signed_coef": null, "value": 0.0104}], "random_forest": [{"feature": "transit_duty_cycle", "pct": 100.0, "signed_coef": null, "value": 0.1127}, {"feature": "planet_radius_rearth", "pct": 85.4, "signed_coef": null, "value": 0.0963}, {"feature": "log10_planet_radius", "pct": 83.8, "signed_coef": null, "value": 0.0945}, {"feature": "duration_to_tmax_ratio", "pct": 61.9, "signed_coef": null, "value": 0.0697}, {"feature": "radius_ratio_rp_rs", "pct": 52.8, "signed_coef": null, "value": 0.0595}, {"feature": "log_depth_consistency", "pct": 46.3, "signed_coef": null, "value": 0.0522}, {"feature": "log10_orbital_period", "pct": 39.2, "signed_coef": null, "value": 0.0442}, {"feature": "orbital_period_days", "pct": 36.3, "signed_coef": null, "value": 0.0409}, {"feature": "log10_a_over_rs", "pct": 35.4, "signed_coef": null, "value": 0.0399}, {"feature": "log10_transit_depth_ppm", "pct": 29.6, "signed_coef": null, "value": 0.0334}, {"feature": "log10_insolation_flux", "pct": 29.0, "signed_coef": null, "value": 0.0327}, {"feature": "insolation_flux_earth", "pct": 28.1, "signed_coef": null, "value": 0.0316}], "xgboost": [{"feature": "transit_duty_cycle", "pct": 100.0, "signed_coef": null, "value": 0.1327}, {"feature": "log10_planet_radius", "pct": 91.2, "signed_coef": null, "value": 0.1211}, {"feature": "planet_radius_rearth", "pct": 84.4, "signed_coef": null, "value": 0.1119}, {"feature": "duration_to_tmax_ratio", "pct": 42.2, "signed_coef": null, "value": 0.056}, {"feature": "log10_equilibrium_temp", "pct": 40.5, "signed_coef": null, "value": 0.0538}, {"feature": "radius_ratio_rp_rs", "pct": 31.6, "signed_coef": null, "value": 0.042}, {"feature": "log10_orbital_period", "pct": 27.0, "signed_coef": null, "value": 0.0358}, {"feature": "log10_a_over_rs", "pct": 26.5, "signed_coef": null, "value": 0.0352}, {"feature": "orbital_period_days", "pct": 24.4, "signed_coef": null, "value": 0.0324}, {"feature": "insolation_flux_earth", "pct": 24.1, "signed_coef": null, "value": 0.032}, {"feature": "stellar_teff_k", "pct": 23.1, "signed_coef": null, "value": 0.0306}, {"feature": "log10_transit_depth_ppm", "pct": 22.6, "signed_coef": null, "value": 0.0299}]}</script>
+    </div>
+    
+
+    
+    <div class="lg:col-span-5 pt-10 border-t border-slate-800/75 lg:pt-0 lg:border-t-0 lg:border-l lg:pl-10 space-y-5">
+      <div>
+        <span class="obs-eyebrow text-sky-400">Rincian Galat</span>
+        <h2 class="text-xl font-semibold text-[#eaf0f8] font-display mt-2">Confusion Matrix Hold-Out</h2>
+        <p class="text-[13px] text-[#8ea5c4] mt-1.5">Pilih model untuk memeriksa perbandingan True/False Positive &amp; Negative.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        
+        <button
+          type="button"
+          data-cm-tab="consensus_ensemble"
+          data-cm-src="/reports/cm/consensus_ensemble.png"
+          data-cm-label="Consensus Ensemble"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#15284c] text-[#dfb255] border border-[#dfb255]/55 transition-colors"
+        >
+          Consensus Ensemble
+        </button>
+        
+        <button
+          type="button"
+          data-cm-tab="catboost"
+          data-cm-src="/reports/cm/catboost.png"
+          data-cm-label="CatBoost"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors"
+        >
+          CatBoost
+        </button>
+        
+        <button
+          type="button"
+          data-cm-tab="xgboost"
+          data-cm-src="/reports/cm/xgboost.png"
+          data-cm-label="XGBoost"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors"
+        >
+          XGBoost
+        </button>
+        
+        <button
+          type="button"
+          data-cm-tab="lightgbm"
+          data-cm-src="/reports/cm/lightgbm.png"
+          data-cm-label="LightGBM"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors"
+        >
+          LightGBM
+        </button>
+        
+        <button
+          type="button"
+          data-cm-tab="gradient_boosting"
+          data-cm-src="/reports/cm/gradient_boosting.png"
+          data-cm-label="Gradient Boosting"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors"
+        >
+          Gradient Boosting
+        </button>
+        
+        <button
+          type="button"
+          data-cm-tab="random_forest"
+          data-cm-src="/reports/cm/random_forest.png"
+          data-cm-label="Random Forest"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors"
+        >
+          Random Forest
+        </button>
+        
+        <button
+          type="button"
+          data-cm-tab="mlp"
+          data-cm-src="/reports/cm/mlp.png"
+          data-cm-label="MLP"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors"
+        >
+          MLP
+        </button>
+        
+        <button
+          type="button"
+          data-cm-tab="logistic_regression"
+          data-cm-src="/reports/cm/logistic_regression.png"
+          data-cm-label="Logistic Regression"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa] transition-colors"
+        >
+          Logistic Regression
+        </button>
+        
+      </div>
+
+      <figure class="space-y-4 pt-1">
+        <div class="obs-figure-mat">
+          <img
+            id="cm-active-img"
+            src="/reports/cm/consensus_ensemble.png"
+            alt="Consensus Ensemble confusion matrix"
+          />
+        </div>
+        <figcaption id="cm-active-caption" class="text-xs font-mono text-center text-slate-400">
+          Consensus Ensemble
+        </figcaption>
+      </figure>
+    </div>
+    
+  </section>
+
+  <!-- Publication-Grade Evaluation Charts (Glare-Softened Figures with Generous Captions) -->
+  
+  
+  <section class="mt-16 space-y-8">
+    <div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 05.3 — Evaluasi visual</span>
+    <span class="hidden sm:inline">Kalibrasi · PR · LOMO</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+    <div>
+      <span class="obs-eyebrow text-sky-400">Grafik Evaluasi Diagnostik</span>
+      <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Kalibrasi, Trade-off PR, &amp; Generalisasi LOMO</h2>
+    </div>
+    <div class="grid gap-x-8 gap-y-12 md:grid-cols-2">
+      
+      <figure class="space-y-4">
+        <div class="obs-figure-mat">
+          <img
+            src="/reports/eval/model_comparison.png"
+            alt="model_comparison.png"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="text-xs sm:text-sm text-slate-300/90 leading-relaxed max-w-[54ch]">
+          Perbandingan ROC-AUC, PR-AUC, F1, dan Accuracy seluruh model pada hold-out bebas kebocoran bintang.
+        </figcaption>
+      </figure>
+      
+      <figure class="space-y-4">
+        <div class="obs-figure-mat">
+          <img
+            src="/reports/eval/calibration_curves.png"
+            alt="calibration_curves.png"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="text-xs sm:text-sm text-slate-300/90 leading-relaxed max-w-[54ch]">
+          Diagram reliabilitas probabilitas: semakin dekat ke garis diagonal putus-putus, semakin terkalibrasi.
+        </figcaption>
+      </figure>
+      
+      <figure class="space-y-4">
+        <div class="obs-figure-mat">
+          <img
+            src="/reports/eval/precision_recall_curves.png"
+            alt="precision_recall_curves.png"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="text-xs sm:text-sm text-slate-300/90 leading-relaxed max-w-[54ch]">
+          Kurva Precision–Recall disertai 3 titik ambang astronomi: Discovery, Balanced, dan Follow-up.
+        </figcaption>
+      </figure>
+      
+      <figure class="space-y-4">
+        <div class="obs-figure-mat">
+          <img
+            src="/reports/eval/lomo_generalization.png"
+            alt="lomo_generalization.png"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="text-xs sm:text-sm text-slate-300/90 leading-relaxed max-w-[54ch]">
+          Heatmap generalisasi lintas misi (Leave-One-Mission-Out) vs hold-out in-distribution.
+        </figcaption>
+      </figure>
+      
+    </div>
+  </section>
+  
+
+  <!-- Custom Model Retraining Lab (Single Interactive Surface, Zero Inner Cages) -->
+  <section class="mt-16">
+    <div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 05.4 — Sandbox eksperimen</span>
+    <span class="hidden sm:inline">Pelatihan ulang kustom</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+    <div class="obs-frame obs-panel rounded-2xl p-6 sm:p-8 space-y-7">
+      <div>
+        <span class="obs-eyebrow text-sky-400">Sandbox Eksperimen</span>
+        <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Pelatihan Ulang Model Kustom</h2>
+        <p class="obs-prose text-[13px] sm:text-sm text-[#b8c8df] mt-2">
+          Latih ulang Random Forest, Gradient Boosting, atau MLP dengan hiperparameter kustom dan (opsional) CSV berlabel tambahan (<code class="text-[#eaf0f8]">CONFIRMED</code> / <code class="text-[#eaf0f8]">FALSE_POSITIVE</code>) memakai split <code class="text-[#eaf0f8]">StratifiedGroupKFold</code> bebas kebocoran bintang induk.
+        </p>
+      </div>
+
+      
+      <div class="border-l-2 border-[#dfb255] bg-[#dfb255]/[0.07] pl-4 pr-4 py-3 rounded-r-lg text-[13px] sm:text-sm text-[#f2dfb4] leading-relaxed">
+        <strong class="obs-eyebrow text-[#dfb255] block mb-1">Proteksi Artefak Produksi Aktif</strong>
+        Eksekusi retraining via web dikunci secara bawaan agar artefak model produksi tidak dapat ditimpa tanpa otorisasi. Untuk mengaktifkan mode eksperimen lokal (tersimpan aman di <code class="text-[#eaf0f8]">models/custom/</code>), jalankan server dengan <code class="text-[#7db2f0]">EXOPLANTROPY_ALLOW_WEB_RETRAIN=1</code>.
+      </div>
+      
+
+      <form method="post" enctype="multipart/form-data" data-loading-form class="space-y-6">
+        <input type="hidden" name="csrf_token" value="a7ce9bc3067d4cf9113ae0237c46bb548854c0c2670945de" />
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label for="retrain_dataset" class="obs-label">Cakupan Data Latih</label>
+            <select id="retrain_dataset" name="dataset_key" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
+              
+              <option value="all" selected>All Missions Unified (Kepler + K2 + TESS)</option>
+              
+              <option value="kepler" >Kepler KOI Catalogue</option>
+              
+              <option value="tess" >TESS TOI Catalogue</option>
+              
+              <option value="k2" >K2 Planet Candidate Catalogue</option>
+              
+            </select>
+          </div>
+          <div>
+            <label for="retrain_algo" class="obs-label">Algoritme</label>
+            <select id="retrain_algo" name="algorithm" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
+              
+              <option value="Random Forest" selected>Random Forest</option>
+              
+              <option value="Gradient Boosting" >Gradient Boosting</option>
+              
+              <option value="MLP" >MLP</option>
+              
+            </select>
+          </div>
+          <div>
+            <label for="cv_splits" class="obs-label">Grouped CV Folds</label>
+            <input id="cv_splits" type="number" name="cv_splits" min="2" max="5" value="5" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm font-mono" />
+          </div>
+          <div>
+            <label for="save_target" class="obs-label">Target Penyimpanan</label>
+            <select id="save_target" name="save_target" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
+              <option value="sandbox" selected>Sandbox (models/custom/ — Aman)</option>
+              
+            </select>
+          </div>
+        </div>
+
+        <!-- Dynamic Algorithm-Specific Hyperparameters (Hairline Divided, No Inner Boxes) -->
+        <div id="params-rf" class="pt-6 border-t border-slate-800/70 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">n_estimators (50&ndash;400)</label>
+            <input type="number" name="n_estimators" value="300" min="50" max="400" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">max_depth (atau auto)</label>
+            <input type="text" name="max_depth" value="22" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">min_samples_split</label>
+            <input type="number" name="min_samples_split" value="4" min="2" max="50" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">min_samples_leaf</label>
+            <input type="number" name="min_samples_leaf" value="2" min="1" max="50" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+        </div>
+
+        <div id="params-gbm" class="hidden pt-6 border-t border-slate-800/70 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">n_estimators (50&ndash;400)</label>
+            <input type="number" name="n_estimators" value="250" min="50" max="400" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">learning_rate</label>
+            <input type="number" step="0.005" name="learning_rate" value="0.05" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">max_depth</label>
+            <input type="number" name="max_depth" value="4" min="1" max="10" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">subsample</label>
+            <input type="number" step="0.05" name="subsample" value="0.85" min="0.3" max="1.0" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+        </div>
+
+        <div id="params-mlp" class="hidden pt-6 border-t border-slate-800/70 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">hidden_layer_sizes</label>
+            <input type="text" name="hidden_layer_sizes" value="128,64,32" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">activation</label>
+            <select name="activation" class="obs-input w-full rounded-lg px-3 py-2 text-sm">
+              <option value="relu" selected>relu</option>
+              <option value="tanh">tanh</option>
+              <option value="logistic">logistic</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">alpha (L2)</label>
+            <input type="number" step="0.0001" name="alpha" value="0.001" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">max_iter (50&ndash;250)</label>
+            <input type="number" name="max_iter" value="200" min="50" max="250" class="obs-input w-full rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-[#94b8e8]/15 grid gap-5 ">
+          <div>
+            <label for="extra_training" class="obs-label">
+              CSV Latih Tambahan Berlabel (Opsional)
+            </label>
+            <input id="extra_training" type="file" name="extra_training" accept=".csv" class="w-full text-xs text-[#b8c8df] file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#dfb255] file:text-[#060c1a] hover:file:bg-[#ebc572]" />
+          </div>
+          
+        </div>
+
+        <div class="pt-2">
+          <button
+            type="submit"
+            disabled
+            data-loading-text="Melatih Ulang Model (StratifiedGroupKFold)..."
+            class="obs-btn-primary rounded-lg px-7 py-3 text-sm opacity-45 cursor-not-allowed"
+          >
+            Latih Ulang &amp; Simpan Model
+          </button>
+        </div>
+      </form>
+
+      
+    </div>
+  </section>
+</div>
+
+      </div>
+
+      <!-- Dignified Editorial Footer -->
+      <footer class="w-full border-t border-[#94b8e8]/15 bg-[#040812]">
+        <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 text-[13.5px] text-[#8ea5c4] leading-relaxed">
+          <div class="space-y-1.5 text-pretty">
+            <p class="text-[#eaf0f8] font-medium">
+              ExoPlanTropy v2 &middot; Team Syntropy (Universitas Negeri Semarang &amp; Universitas Bina Nusantara)
+            </p>
+            <p>
+              Pendampingan BRIN &middot; Arsip terbuka NASA Exoplanet Archive (Kepler KOI, K2, TESS TOI).
+            </p>
+          </div>
+          <div class="lg:text-right space-y-1.5 max-w-xl text-pretty">
+            <p>Kurva cahaya simulasi bersifat sintetis ilustratif, bukan data fotometri mentah.</p>
+            <p>Skor machine learning berfungsi untuk triage awal; konfirmasi planet memerlukan observasi lanjutan.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Contextual Glossary Slide-Over Drawer -->
+    <div id="glossary-drawer" class="fixed inset-0 z-[90] hidden" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+      <div id="glossary-backdrop" class="fixed inset-0 bg-[#040a17]/80"></div>
+      <aside class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-[#081124] border-l border-[#94b8e8]/20 shadow-2xl flex flex-col">
+        <div class="flex items-start justify-between px-7 py-6 border-b border-[#94b8e8]/15">
+          <div>
+            <h2 id="glossary-title" class="text-xl text-[#eef3fa] font-display">Glosarium Transit &amp; ML</h2>
+            <p class="text-xs text-[#829ab8] mt-1">Referensi ringkas istilah astrofisika dan metrik evaluasi</p>
+          </div>
+          <button
+            id="glossary-close"
+            type="button"
+            aria-label="Tutup glosarium"
+            class="p-2 -mr-2 rounded-lg text-[#9db2ce] hover:text-[#eef3fa] hover:bg-[#0f1d38] text-lg leading-none"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="overflow-y-auto px-7 py-7 space-y-10 text-[13px] leading-[1.7] text-[#b4c6de]">
+          <section class="space-y-4">
+            <h3 class="obs-eyebrow text-[#dfb255]">Fotometri Transit</h3>
+            <dl class="divide-y divide-[#94b8e8]/15">
+              <div class="py-3.5 first:pt-0">
+                <dt class="font-semibold text-[#eef3fa]">Kedalaman Transit (&delta;, ppm)</dt>
+                <dd class="mt-1">Penurunan kecerahan bintang saat planet melintas (<code class="text-[#eef3fa]">10.000 ppm = 1%</code>). Mendekati <code class="text-[#eef3fa]">(R_p / R_*)²</code>.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Durasi Transit (T<sub>dur</sub>) &amp; T<sub>max</sub></dt>
+                <dd class="mt-1">Lama lintasan melintasi cakram bintang. Rasio <code class="text-[#eef3fa]">T_dur / T_max &gt; 1,5</code> kerap mengindikasikan bintang ganda gerhana atau orbit sangat eksentrik.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Impact Parameter (b) &amp; Limb Darkening</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">b = 0</code> berarti transit sentral (bentuk U); <code class="text-[#eef3fa]">b &rarr; 1</code> berarti transit menyerempet tepi (bentuk V). <em>Limb darkening</em> melengkungkan dasar kurva karena tepi bintang lebih redup.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Momen Kontak (T<sub>1</sub>–T<sub>4</sub>)</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">T1</code> awal masuk, <code class="text-[#eef3fa]">T2</code> planet masuk penuh, <code class="text-[#eef3fa]">T0</code> tengah transit, <code class="text-[#eef3fa]">T3</code> awal keluar, <code class="text-[#eef3fa]">T4</code> selesai keluar.</dd>
+              </div>
+              <div class="py-3.5 pb-0">
+                <dt class="font-semibold text-[#eef3fa]">T<sub>eq</sub>, Insolasi (S<sub>&oplus;</sub>), &amp; log g</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">T_eq</code> adalah suhu kesetimbangan radiatif (K); <code class="text-[#eef3fa]">S</code> adalah fluks relatif terhadap Bumi; <code class="text-[#eef3fa]">log g</code> membedakan bintang katai (~4,4) dari raksasa (&lt;3,5).</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="space-y-4">
+            <h3 class="obs-eyebrow text-[#7db2f0]">Metrik &amp; Kepercayaan Model</h3>
+            <dl class="divide-y divide-[#94b8e8]/15">
+              <div class="py-3.5 first:pt-0">
+                <dt class="font-semibold text-[#eef3fa]">ROC-AUC &amp; PR-AUC</dt>
+                <dd class="mt-1">Mengukur kemampuan pemeringkatan memisahkan planet asli dari <em>false positive</em> di seluruh ambang probabilitas.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Brier Score &amp; ECE</dt>
+                <dd class="mt-1">Mengukur kejujuran probabilitas (mendekati <code class="text-[#eef3fa]">0</code> berarti skor 80% sungguh mencerminkan ~8 dari 10 kandidat adalah planet).</dd>
+              </div>
+              <div class="py-3.5 pb-0">
+                <dt class="font-semibold text-[#eef3fa]">OOD &amp; LOMO</dt>
+                <dd class="mt-1"><strong class="text-[#eef3fa]">OOD</strong> menandai masukan di luar wilayah distribusi latih NASA atau kurang data valid. <strong class="text-[#eef3fa]">LOMO</strong> menguji generalisasi pada misi yang tidak dilihat saat pelatihan.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <p class="pt-5 border-t border-[#94b8e8]/15 text-[#d9c08a] leading-relaxed">
+            <strong class="text-[#dfb255]">Catatan Ilmiah:</strong> Kurva cahaya pada ExoPlanTropy disintesis secara matematis (orbit melingkar + pendekatan <em>quadratic limb darkening</em>) untuk inspeksi geometri, bukan data fotometri mentah teleskop.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/static/js/ui_core.js?v=1798719014" defer></script>
+    
+<script src="/static/js/project_page.js" defer></script>
+
+      <script src="/static/js/static_runtime.js?v=1798721072" defer></script>
+  </body>
+</html>

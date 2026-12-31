@@ -493,7 +493,6 @@
       this._drawCorona(ctx, view);
       this._drawStarDisc(ctx, view);
       this._drawOrbit(ctx, kap, pose.td, "front");
-      this._drawMarkers(ctx, kap, view.phase);
       this._drawTrail(ctx, pose.td, kap, pr, "front");
       if (pose.d >= 0) this._drawPlanet(ctx, pose, pr, kap, cosE, view, trueR);
       this._drawVignette(ctx);
@@ -829,63 +828,6 @@
           }
         }
         prev = { sx, sy, d: p.d };
-      }
-      ctx.restore();
-    }
-
-    _drawMarkers(ctx, kap, phase) {
-      const m = this.m;
-      const { cx, cy, R } = this;
-      const D = Math.max(m.durationFraction, 1e-4);
-      const sigma = D / 12;
-      const defs = [{ ph: 0, label: "T₀", pri: 0, c: [125, 211, 252] }];
-      defs.push({ ph: m.t1Phase, label: "T₁", pri: 1, c: [203, 213, 225] });
-      defs.push({ ph: m.t4Phase, label: "T₄", pri: 1, c: [203, 213, 225] });
-      if (!m.isGrazing && Math.abs(m.t2Phase) > 1e-6) {
-        defs.push({ ph: m.t2Phase, label: "T₂", pri: 2, c: [203, 213, 225] });
-        defs.push({ ph: m.t3Phase, label: "T₃", pri: 2, c: [203, 213, 225] });
-      }
-      const wrap = (x) => ((x + 0.5) % 1.0 + 1.0) % 1.0 - 0.5;
-      const items = defs.map((d) => {
-        const td = this._thetaToTd(TAU * wrap(d.ph));
-        const p = this._proj(td, kap);
-        const dist = Math.abs(wrap(phase - d.ph));
-        return { ...d, sx: cx + p.x * R, sy: cy + p.y * R, glow: Math.exp(-Math.pow(dist / sigma, 2)) };
-      });
-      items.sort((a, b) => a.pri - b.pri);
-
-      const drawnTicks = [];
-      const drawnLabels = [];
-      ctx.save();
-      ctx.textAlign = "center";
-      ctx.font = "11px 'IBM Plex Mono', ui-monospace, monospace";
-      for (const it of items) {
-        if (drawnTicks.some((x) => Math.abs(x - it.sx) < 3.2)) continue;
-        drawnTicks.push(it.sx);
-        const g = it.glow;
-        if (g > 0.04) {
-          const halo = ctx.createRadialGradient(it.sx, it.sy, 0, it.sx, it.sy, 16);
-          halo.addColorStop(0, rgba(it.c, 0.55 * g));
-          halo.addColorStop(1, rgba(it.c, 0));
-          ctx.fillStyle = halo;
-          ctx.fillRect(it.sx - 16, it.sy - 16, 32, 32);
-        }
-        ctx.strokeStyle = rgba(it.c, 0.3 + 0.65 * g);
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(it.sx, it.sy - 7);
-        ctx.lineTo(it.sx, it.sy + 7);
-        ctx.stroke();
-
-        if (!drawnLabels.some((x) => Math.abs(x - it.sx) < 28)) {
-          drawnLabels.push(it.sx);
-          const below = it.sy < this.h - this.reserve.bottom - 26;
-          ctx.shadowColor = "rgba(2,4,10,0.9)";
-          ctx.shadowBlur = 5;
-          ctx.fillStyle = rgba(it.c, 0.5 + 0.5 * g);
-          ctx.fillText(it.label, it.sx, below ? it.sy + 20 : it.sy - 14);
-          ctx.shadowBlur = 0;
-        }
       }
       ctx.restore();
     }

@@ -522,6 +522,6 @@
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/transit_physics.js') }}" defer></script>
-<script src="{{ url_for('static', filename='js/transit_scene.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/transit_scene.js', v=asset_version('js/transit_scene.js')) }}" defer></script>
 <script src="{{ url_for('static', filename='js/home_specimen.js') }}" defer></script>
 {% endblock %}

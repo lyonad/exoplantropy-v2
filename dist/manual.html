@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/static/img/logo.png" />
+    <title>Manual Lab &amp; Semi-3D Transit Observatory — ExoPlanTropy</title>
+    <link rel="stylesheet" href="/static/css/tailwind.min.css?v=1798720090" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/styles.css?v=1798719014" />
+    
+  </head>
+  <body class="text-[#eef3fa] antialiased overflow-x-hidden">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#dfb255] focus:text-[#071224] focus:font-semibold"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <div class="relative z-10 min-h-screen flex flex-col w-full">
+      <!-- Architectural Deep-Blue Navigation Bar (Zero Neon Glow, Quiet Brass Active Rule) -->
+      <header id="site-header" class="sticky top-0 z-50 w-full border-b border-[#94b8e8]/15 bg-[#060c1a]/95 backdrop-blur-sm">
+        <div class="w-full max-w-[1680px] mx-auto flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 xl:px-10 h-16">
+          <a href="/" class="flex items-center gap-2.5 sm:gap-3 group rounded-lg pr-1 shrink-0">
+            <img
+              src="/static/img/logo.png"
+              alt="Logo ExoPlanTropy"
+              class="w-7 h-7 object-contain shrink-0"
+            />
+            <span class="text-base sm:text-[17px] font-semibold text-[#eaf0f8] tracking-tight leading-none whitespace-nowrap group-hover:text-[#dfb255] transition-colors">
+              ExoPlanTropy <span class="text-[#8ea5c4] text-xs font-mono font-medium ml-0.5">v2</span>
+            </span>
+          </a>
+
+          <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-sm" aria-label="Navigasi utama">
+            
+            
+            <a
+              href="/"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Beranda</span>
+              
+            </a>
+            
+            <a
+              href="/manual"
+              aria-current="page"
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#eef3fa] font-semibold"
+            >
+              <span>Lab Manual</span>
+              
+              <span class="absolute inset-x-2.5 xl:inset-x-3.5 bottom-0 h-[2px] bg-[#dfb255]" aria-hidden="true"></span>
+              
+            </a>
+            
+            <a
+              href="/batch"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Triage Batch</span>
+              
+            </a>
+            
+            <a
+              href="/search"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Cari Target</span>
+              
+            </a>
+            
+            <a
+              href="/project"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Model &amp; Evaluasi</span>
+              
+            </a>
+            
+            <a
+              href="/about"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Tentang</span>
+              
+            </a>
+            
+          </nav>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              data-open-glossary
+              aria-label="Buka Glosarium Astrofisika dan ML"
+              class="inline-flex items-center justify-center gap-2 px-2.5 sm:px-3 py-2 rounded-lg text-xs font-medium text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#0f1d38] whitespace-nowrap transition-colors"
+              title="Buka Glosarium Astrofisika & ML"
+            >
+              <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#dfb255] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span class="hidden sm:inline">Glosarium</span>
+            </button>
+
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              aria-label="Buka menu navigasi"
+              aria-expanded="false"
+              class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#0f1d38]"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-menu" class="lg:hidden hidden border-t border-[#94b8e8]/15 bg-[#040812]">
+          <nav class="max-w-7xl mx-auto px-5 py-4 space-y-1 text-sm" aria-label="Navigasi seluler">
+            
+            <a
+              href="/"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Beranda
+            </a>
+            
+            <a
+              href="/manual"
+              class="block py-2.5 px-3 rounded-lg bg-[#0f1d38] text-[#eef3fa] font-semibold border-l-2 border-[#dfb255]"
+            >
+              Lab Manual
+            </a>
+            
+            <a
+              href="/batch"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Triage Batch
+            </a>
+            
+            <a
+              href="/search"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Cari Target
+            </a>
+            
+            <a
+              href="/project"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Model &amp; Evaluasi
+            </a>
+            
+            <a
+              href="/about"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Tentang
+            </a>
+            
+          </nav>
+        </div>
+      </header>
+
+      <!-- Flash Messages -->
+      
+      
+      
+
+      <!-- Main Content -->
+      <div id="main-content" class="flex-grow w-full">
+        
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+<div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-16 lg:pb-20">
+  <!-- Ultra-Slim Single-Row Observatory Top Ribbon (Stays 1 Row even at 1280px / 150% Scale) -->
+  <header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 pb-3">
+    <div class="flex items-baseline gap-2.5 min-w-0 shrink-0">
+      <h1 class="text-xl sm:text-2xl font-display text-[#eef3fa] tracking-tight whitespace-nowrap">
+        Lab Manual
+      </h1>
+      <span class="hidden 2xl:inline text-xs font-medium text-[#8ea5c4] whitespace-nowrap">
+        Observatorium Transit Semi 3D
+      </span>
+    </div>
+
+    <!-- Slim Scannable Preset Selector Strip + Parameter Drawer Toggle -->
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Preset kandidat NASA dan panel kontrol">
+      <span class="hidden 2xl:inline obs-eyebrow text-[#8ea5c4] mr-1">
+        Preset
+      </span>
+      
+      
+      
+      <button
+        type="button"
+        data-preset-id="kepler_22b"
+        title="Kepler-22 b (Habitable-Zone Super-Earth) — Data asli KOI K00087.01 — Super-Earth di zona layak huni bintang tipe-G (periode 289,9 hari)."
+        class="preset-btn obs-preset-pill inline-flex items-center gap-1.5 sm:gap-2 rounded-lg px-2.5 xl:px-3 py-1.5 text-xs font-medium whitespace-nowrap"
+      >
+        <span class="h-1.5 w-1.5 rounded-full shrink-0 bg-[#58c295]" aria-hidden="true"></span>
+        <span>Kepler-22 b</span>
+        <span class="text-xs font-normal text-[#8ea5c4]">Kepler</span>
+      </button>
+      
+      
+      
+      <button
+        type="button"
+        data-preset-id="toi_700d"
+        title="TOI-700 d (Earth-Size M-Dwarf Planet) — Data asli TOI 700.02 — Planet seukuran Bumi di zona layak huni bintang katai merah terang."
+        class="preset-btn obs-preset-pill inline-flex items-center gap-1.5 sm:gap-2 rounded-lg px-2.5 xl:px-3 py-1.5 text-xs font-medium whitespace-nowrap"
+      >
+        <span class="h-1.5 w-1.5 rounded-full shrink-0 bg-[#58c295]" aria-hidden="true"></span>
+        <span>TOI-700 d</span>
+        <span class="text-xs font-normal text-[#8ea5c4]">TESS</span>
+      </button>
+      
+      
+      
+      <button
+        type="button"
+        data-preset-id="k2_18b"
+        title="K2-18 b (Habitable-Zone Sub-Neptune) — Data asli K2-18 b (terharmonisasi ke ppm) — kandidat dunia Hycean terkenal yang diamati JWST."
+        class="preset-btn obs-preset-pill inline-flex items-center gap-1.5 sm:gap-2 rounded-lg px-2.5 xl:px-3 py-1.5 text-xs font-medium whitespace-nowrap"
+      >
+        <span class="h-1.5 w-1.5 rounded-full shrink-0 bg-[#58c295]" aria-hidden="true"></span>
+        <span>K2-18 b</span>
+        <span class="text-xs font-normal text-[#8ea5c4]">K2</span>
+      </button>
+      
+      
+      
+      <button
+        type="button"
+        data-preset-id="eclipsing_binary_fp"
+        title="Grazing Eclipsing Binary (False Positive) — Sinyal gerhana bintang biner dengan radius semu &gt;40 R⊕, kedalaman ekstrem, dan durasi tak wajar."
+        class="preset-btn obs-preset-pill inline-flex items-center gap-1.5 sm:gap-2 rounded-lg px-2.5 xl:px-3 py-1.5 text-xs font-medium whitespace-nowrap"
+      >
+        <span class="h-1.5 w-1.5 rounded-full shrink-0 bg-[#e06f78]" aria-hidden="true"></span>
+        <span>Eclipsing Binary</span>
+        <span class="text-xs font-normal text-[#e06f78]">FP</span>
+      </button>
+      
+
+      <span class="hidden sm:inline-block h-4 w-px bg-[#94b8e8]/20 mx-0.5" aria-hidden="true"></span>
+
+      <button
+        id="toggle-param-panel"
+        type="button"
+        aria-controls="param-console"
+        aria-expanded="true"
+        class="obs-btn-secondary rounded-lg px-3 py-1.5 text-xs whitespace-nowrap"
+      >
+        <svg class="w-3.5 h-3.5 text-[#dfb255] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+        </svg>
+        <span id="toggle-param-label">Sembunyikan Parameter</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Optional Calm Notice when Deep-Linked from /search -->
+  <div id="loaded-target-banner" class="hidden mb-4 border-l-2 border-[#dfb255] bg-[#0a1428] pl-4 pr-4 py-2.5 rounded-r-lg text-xs sm:text-sm text-[#eef3fa]">
+    <span class="obs-eyebrow text-[#dfb255] mr-2">Dimuat dari Pencarian</span>
+    Parameter <strong id="loaded-target-name" class="text-[#eef3fa]"></strong> telah diisikan otomatis ke simulasi &amp; panel parameter.<span id="loaded-target-missing-note" class="hidden text-[#dfb255]"></span> Klik <strong class="text-[#eef3fa]">Jalankan Prediksi</strong> untuk skor lengkap.
+  </div>
+
+  <!-- Main Widescreen Observatory Stage + Collapsible Quiet Parameter Console -->
+  <div id="manual-workspace" class="flex items-start gap-5 xl:gap-6">
+    <!-- Primary Visual Stage Column -->
+    <div class="flex-1 min-w-0 space-y-10">
+      <!-- Semi-3D Star Stage + Full-Span Synthetic Light Curve + Playback Dock -->
+      <div id="manual-transit-instrument" data-compat-id="lightcurve-canvas"></div>
+
+      
+
+      
+      <!-- Whisper-Quiet Hint Below Instrument -->
+      <p class="text-xs text-slate-400 px-1">
+        Geser langsung planet pada panggung semi 3D atau kurva cahaya, pilih preset NASA di atas, atau ubah parameter di panel samping lalu jalankan klasifikasi 7 model + SHAP lokal.
+      </p>
+      
+    </div>
+
+    <!-- Mobile Backdrop for Parameter Slide-Over -->
+    <div id="param-backdrop" class="hidden fixed inset-0 z-[65] bg-slate-950/70 backdrop-blur-sm xl:hidden"></div>
+
+    <!-- Quiet, Collapsible Parameter Side Console (Never Clips Bottom CTA at 100%, 125% & 150%) -->
+    <aside
+      id="param-console"
+      aria-label="Panel kontrol parameter astrofisika"
+      class="hidden xl:flex flex-col fixed inset-y-0 right-0 z-[70] w-full max-w-[92vw] sm:max-w-[384px] xl:static xl:z-auto xl:w-[336px] 2xl:w-[380px] xl:shrink-0 obs-console xl:rounded-2xl xl:sticky xl:top-[4.5rem] xl:max-h-[calc(100vh-8.25rem)] overflow-hidden"
+    >
+      <!-- Console Header -->
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#94b8e8]/15 shrink-0">
+        <div>
+          <span class="obs-eyebrow text-[#dfb255]">Parameter Kontrol</span>
+          <p class="text-xs text-[#8ea5c4] mt-0.5">Geser nilai — bintang &amp; kurva bereaksi seketika</p>
+        </div>
+        <button
+          id="close-param-panel"
+          type="button"
+          aria-label="Tutup panel parameter"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.08] transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Form Body + Pinned Footer -->
+      <form id="manual-form" method="post" data-loading-form class="flex flex-col flex-1 min-h-0">
+        <input type="hidden" name="_models_submitted" value="1" />
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+          <!-- Baseline & Operating Mode (Clean Sans Form Labels, Zero Microscopic Text) -->
+          <div class="space-y-3.5 pb-4 border-b border-[#94b8e8]/15">
+            <div>
+              <label for="dataset_key" class="obs-label text-xs">
+                Baseline Median Katalog
+              </label>
+              <select id="dataset_key" name="dataset_key" class="obs-input w-full rounded-lg px-2.5 py-2 text-[13px]">
+                
+                <option value="all" selected>All Missions Unified (Kepler + K2 + TESS)</option>
+                
+                <option value="kepler" >Kepler KOI Catalogue</option>
+                
+                <option value="tess" >TESS TOI Catalogue</option>
+                
+                <option value="k2" >K2 Planet Candidate Catalogue</option>
+                
+              </select>
+              <p class="text-xs text-[#8ea5c4] mt-1.5 leading-snug">
+                Mengubah distribusi referensi; seluruh katalog dinilai oleh 7 model terpadu lintas misi.
+              </p>
+            </div>
+            <div>
+              <label for="operating_mode" class="obs-label text-xs">
+                Mode Ambang Keputusan
+              </label>
+              <select id="operating_mode" name="operating_mode" class="obs-input w-full rounded-lg px-2.5 py-2 text-[13px]">
+                
+                <option value="balanced" selected>Balanced Vetting (F1-Optimal)</option>
+                
+                <option value="followup" >Follow-up Triage (Precision &gt;= 90%)</option>
+                
+                <option value="discovery" >Discovery Screening (Recall &gt;= 92%)</option>
+                
+                <option value="standard" >Standard Threshold (0.50)</option>
+                
+              </select>
+            </div>
+          </div>
+
+          <!-- Progressive Parameter Groups with Live Synced Sliders -->
+          
+          <details class="obs-group " open>
+            <summary class="flex items-center justify-between cursor-pointer select-none py-0.5 mb-3.5">
+              <span class="obs-eyebrow text-[#7db2f0] font-semibold">Orbit &amp; Sinyal Transit</span>
+              <svg class="obs-chevron w-3.5 h-3.5 text-slate-400 transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+
+            <div class="space-y-4">
+              
+              
+              
+              
+              
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <label for="feature_orbital_period_days" class="text-[13px] font-medium text-[#eaf0f8] leading-snug truncate" title="Orbital period (days) — time for one full orbit around the host star">
+                      Periode Orbit (P)
+                    </label>
+                    <span
+                      data-missing-badge-for="orbital_period_days"
+                      title="Tidak teramati — kosongkan untuk memakai imputasi median latih"
+                      class="hidden px-1.5 py-0.5 rounded text-xs font-mono bg-[#dfb255]/15 text-[#dfb255] shrink-0"
+                    >
+                      NaN
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <input
+                      id="feature_orbital_period_days"
+                      type="number"
+                      step="any"
+                      name="feature_orbital_period_days"
+                      data-feature-name="orbital_period_days"
+                      data-median="5.71543"
+                      value="5.71543"
+                      placeholder="NaN"
+                      class="feature-input obs-input w-24 rounded-md px-2 py-1 text-right text-xs font-mono"
+                    />
+                    <span class="text-xs text-[#8ea5c4] w-8">hari</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  data-slider-for="orbital_period_days"
+                  aria-label="Geser Periode Orbit (P)"
+                  class="obs-param-slider w-full"
+                />
+                <div class="flex items-center justify-between text-xs font-mono text-[#8ea5c4]">
+                  <span data-stat-med="orbital_period_days">Med 5.715</span>
+                  <span data-stat-range="orbital_period_days">P5&ndash;95: 0.738&ndash;273</span>
+                </div>
+              </div>
+              
+              
+              
+              
+              
+              
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <label for="feature_transit_duration_hr" class="text-[13px] font-medium text-[#eaf0f8] leading-snug truncate" title="Transit duration (hours) — total time the planet crosses the stellar disk">
+                      Durasi Transit (T_dur)
+                    </label>
+                    <span
+                      data-missing-badge-for="transit_duration_hr"
+                      title="Tidak teramati — kosongkan untuk memakai imputasi median latih"
+                      class="hidden px-1.5 py-0.5 rounded text-xs font-mono bg-[#dfb255]/15 text-[#dfb255] shrink-0"
+                    >
+                      NaN
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <input
+                      id="feature_transit_duration_hr"
+                      type="number"
+                      step="any"
+                      name="feature_transit_duration_hr"
+                      data-feature-name="transit_duration_hr"
+                      data-median="3.176"
+                      value="3.176"
+                      placeholder="NaN"
+                      class="feature-input obs-input w-24 rounded-md px-2 py-1 text-right text-xs font-mono"
+                    />
+                    <span class="text-xs text-[#8ea5c4] w-8">jam</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  data-slider-for="transit_duration_hr"
+                  aria-label="Geser Durasi Transit (T_dur)"
+                  class="obs-param-slider w-full"
+                />
+                <div class="flex items-center justify-between text-xs font-mono text-[#8ea5c4]">
+                  <span data-stat-med="transit_duration_hr">Med 3.176</span>
+                  <span data-stat-range="transit_duration_hr">P5&ndash;95: 1.09&ndash;12</span>
+                </div>
+              </div>
+              
+              
+              
+              
+              
+              
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <label for="feature_transit_depth_ppm" class="text-[13px] font-medium text-[#eaf0f8] leading-snug truncate" title="Transit depth (ppm) — fractional stellar brightness drop (1% = 10,000 ppm)">
+                      Kedalaman (δ)
+                    </label>
+                    <span
+                      data-missing-badge-for="transit_depth_ppm"
+                      title="Tidak teramati — kosongkan untuk memakai imputasi median latih"
+                      class="hidden px-1.5 py-0.5 rounded text-xs font-mono bg-[#dfb255]/15 text-[#dfb255] shrink-0"
+                    >
+                      NaN
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <input
+                      id="feature_transit_depth_ppm"
+                      type="number"
+                      step="any"
+                      name="feature_transit_depth_ppm"
+                      data-feature-name="transit_depth_ppm"
+                      data-median="1260"
+                      value="1260"
+                      placeholder="NaN"
+                      class="feature-input obs-input w-24 rounded-md px-2 py-1 text-right text-xs font-mono"
+                    />
+                    <span class="text-xs text-[#8ea5c4] w-8">ppm</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  data-slider-for="transit_depth_ppm"
+                  aria-label="Geser Kedalaman (δ)"
+                  class="obs-param-slider w-full"
+                />
+                <div class="flex items-center justify-between text-xs font-mono text-[#8ea5c4]">
+                  <span data-stat-med="transit_depth_ppm">Med 1260</span>
+                  <span data-stat-range="transit_depth_ppm">P5&ndash;95: 72.1&ndash;8.24e+04</span>
+                </div>
+              </div>
+              
+              
+            </div>
+          </details>
+          
+          <details class="obs-group pt-4 border-t border-white/[0.06]" open>
+            <summary class="flex items-center justify-between cursor-pointer select-none py-0.5 mb-3.5">
+              <span class="obs-eyebrow text-[#58c295] font-semibold">Properti Planet</span>
+              <svg class="obs-chevron w-3.5 h-3.5 text-slate-400 transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+
+            <div class="space-y-4">
+              
+              
+              
+              
+              
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <label for="feature_planet_radius_rearth" class="text-[13px] font-medium text-[#eaf0f8] leading-snug truncate" title="Planet radius (R⊕) — estimated planetary radius in Earth radii">
+                      Radius Planet (R_p)
+                    </label>
+                    <span
+                      data-missing-badge-for="planet_radius_rearth"
+                      title="Tidak teramati — kosongkan untuk memakai imputasi median latih"
+                      class="hidden px-1.5 py-0.5 rounded text-xs font-mono bg-[#dfb255]/15 text-[#dfb255] shrink-0"
+                    >
+                      NaN
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <input
+                      id="feature_planet_radius_rearth"
+                      type="number"
+                      step="any"
+                      name="feature_planet_radius_rearth"
+                      data-feature-name="planet_radius_rearth"
+                      data-median="4.51"
+                      value="4.51"
+                      placeholder="NaN"
+                      class="feature-input obs-input w-24 rounded-md px-2 py-1 text-right text-xs font-mono"
+                    />
+                    <span class="text-xs text-[#8ea5c4] w-8">R⊕</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  data-slider-for="planet_radius_rearth"
+                  aria-label="Geser Radius Planet (R_p)"
+                  class="obs-param-slider w-full"
+                />
+                <div class="flex items-center justify-between text-xs font-mono text-[#8ea5c4]">
+                  <span data-stat-med="planet_radius_rearth">Med 4.51</span>
+                  <span data-stat-range="planet_radius_rearth">P5&ndash;95: 0.91&ndash;57.4</span>
+                </div>
+              </div>
+              
+              
+              
+              
+              
+              
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <label for="feature_equilibrium_temp_k" class="text-[13px] font-medium text-[#eaf0f8] leading-snug truncate" title="Equilibrium temperature (K) — radiative blackbody temperature of the planet">
+                      Suhu Setimbang (T_eq)
+                    </label>
+                    <span
+                      data-missing-badge-for="equilibrium_temp_k"
+                      title="Tidak teramati — kosongkan untuk memakai imputasi median latih"
+                      class="hidden px-1.5 py-0.5 rounded text-xs font-mono bg-[#dfb255]/15 text-[#dfb255] shrink-0"
+                    >
+                      NaN
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <input
+                      id="feature_equilibrium_temp_k"
+                      type="number"
+                      step="any"
+                      name="feature_equilibrium_temp_k"
+                      data-feature-name="equilibrium_temp_k"
+                      data-median="1013"
+                      value="1013"
+                      placeholder="NaN"
+                      class="feature-input obs-input w-24 rounded-md px-2 py-1 text-right text-xs font-mono"
+                    />
+                    <span class="text-xs text-[#8ea5c4] w-8">K</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  data-slider-for="equilibrium_temp_k"
+                  aria-label="Geser Suhu Setimbang (T_eq)"
+                  class="obs-param-slider w-full"
+                />
+                <div class="flex items-center justify-between text-xs font-mono text-[#8ea5c4]">
+                  <span data-stat-med="equilibrium_temp_k">Med 1013</span>
+                  <span data-stat-range="equilibrium_temp_k">P5&ndash;95: 291&ndash;2.5e+03</span>
+                </div>
+              </div>
+              
+              
+              
+              
+              
+              
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <label for="feature_insolation_flux_earth" class="text-[13px] font-medium text-[#eaf0f8] leading-snug truncate" title="Insolation flux (S⊕) — stellar irradiance received relative to Earth">
+                      Insolasi (S)
+                    </label>
+                    <span
+                      data-missing-badge-for="insolation_flux_earth"
+                      title="Tidak teramati — kosongkan untuk memakai imputasi median latih"
+                      class="hidden px-1.5 py-0.5 rounded text-xs font-mono bg-[#dfb255]/15 text-[#dfb255] shrink-0"
+                    >
+                      NaN
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <input
+                      id="feature_insolation_flux_earth"
+                      type="number"
+                      step="any"
+                      name="feature_insolation_flux_earth"
+                      data-feature-name="insolation_flux_earth"
+                      data-median="227.724"
+                      value="227.724"
+                      placeholder="NaN"
+                      class="feature-input obs-input w-24 rounded-md px-2 py-1 text-right text-xs font-mono"
+                    />
+                    <span class="text-xs text-[#8ea5c4] w-8">S⊕</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  data-slider-for="insolation_flux_earth"
+                  aria-label="Geser Insolasi (S)"
+                  class="obs-param-slider w-full"
+                />
+                <div class="flex items-center justify-between text-xs font-mono text-[#8ea5c4]">
+                  <span data-stat-med="insolation_flux_earth">Med 227.7</span>
+                  <span data-stat-range="insolation_flux_earth">P5&ndash;95: 1.67&ndash;8.52e+03</span>
+                </div>
+              </div>
+              
+              
+            </div>
+          </details>
+          
+          <details class="obs-group pt-4 border-t border-white/[0.06]" open>
+            <summary class="flex items-center justify-between cursor-pointer select-none py-0.5 mb-3.5">
+              <span class="obs-eyebrow text-[#dfb255] font-semibold">Karakteristik Bintang Induk</span>
+              <svg class="obs-chevron w-3.5 h-3.5 text-slate-400 transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+
+            <div class="space-y-4">
+              
+              
+              
+              
+              
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <label for="feature_stellar_teff_k" class="text-[13px] font-medium text-[#eaf0f8] leading-snug truncate" title="Stellar effective temperature (K) — surface temperature of the host star">
+                      Suhu Bintang (T_eff)
+                    </label>
+                    <span
+                      data-missing-badge-for="stellar_teff_k"
+                      title="Tidak teramati — kosongkan untuk memakai imputasi median latih"
+                      class="hidden px-1.5 py-0.5 rounded text-xs font-mono bg-[#dfb255]/15 text-[#dfb255] shrink-0"
+                    >
+                      NaN
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <input
+                      id="feature_stellar_teff_k"
+                      type="number"
+                      step="any"
+                      name="feature_stellar_teff_k"
+                      data-feature-name="stellar_teff_k"
+                      data-median="5754"
+                      value="5754"
+                      placeholder="NaN"
+                      class="feature-input obs-input w-24 rounded-md px-2 py-1 text-right text-xs font-mono"
+                    />
+                    <span class="text-xs text-[#8ea5c4] w-8">K</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  data-slider-for="stellar_teff_k"
+                  aria-label="Geser Suhu Bintang (T_eff)"
+                  class="obs-param-slider w-full"
+                />
+                <div class="flex items-center justify-between text-xs font-mono text-[#8ea5c4]">
+                  <span data-stat-med="stellar_teff_k">Med 5754</span>
+                  <span data-stat-range="stellar_teff_k">P5&ndash;95: 3.81e+03&ndash;7.13e+03</span>
+                </div>
+              </div>
+              
+              
+              
+              
+              
+              
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <label for="feature_stellar_radius_rsun" class="text-[13px] font-medium text-[#eaf0f8] leading-snug truncate" title="Stellar radius (R☉) — radius of the host star in Solar radii">
+                      Radius Bintang (R_*)
+                    </label>
+                    <span
+                      data-missing-badge-for="stellar_radius_rsun"
+                      title="Tidak teramati — kosongkan untuk memakai imputasi median latih"
+                      class="hidden px-1.5 py-0.5 rounded text-xs font-mono bg-[#dfb255]/15 text-[#dfb255] shrink-0"
+                    >
+                      NaN
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <input
+                      id="feature_stellar_radius_rsun"
+                      type="number"
+                      step="any"
+                      name="feature_stellar_radius_rsun"
+                      data-feature-name="stellar_radius_rsun"
+                      data-median="1.053"
+                      value="1.053"
+                      placeholder="NaN"
+                      class="feature-input obs-input w-24 rounded-md px-2 py-1 text-right text-xs font-mono"
+                    />
+                    <span class="text-xs text-[#8ea5c4] w-8">R☉</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  data-slider-for="stellar_radius_rsun"
+                  aria-label="Geser Radius Bintang (R_*)"
+                  class="obs-param-slider w-full"
+                />
+                <div class="flex items-center justify-between text-xs font-mono text-[#8ea5c4]">
+                  <span data-stat-med="stellar_radius_rsun">Med 1.053</span>
+                  <span data-stat-range="stellar_radius_rsun">P5&ndash;95: 0.537&ndash;2.91</span>
+                </div>
+              </div>
+              
+              
+              
+              
+              
+              
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <label for="feature_stellar_logg_cgs" class="text-[13px] font-medium text-[#eaf0f8] leading-snug truncate" title="Stellar surface gravity (log g, cgs) — distinguishes dwarfs (~4.4) from giants (&lt;3.5)">
+                      Gravitasi (log g)
+                    </label>
+                    <span
+                      data-missing-badge-for="stellar_logg_cgs"
+                      title="Tidak teramati — kosongkan untuk memakai imputasi median latih"
+                      class="hidden px-1.5 py-0.5 rounded text-xs font-mono bg-[#dfb255]/15 text-[#dfb255] shrink-0"
+                    >
+                      NaN
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <input
+                      id="feature_stellar_logg_cgs"
+                      type="number"
+                      step="any"
+                      name="feature_stellar_logg_cgs"
+                      data-feature-name="stellar_logg_cgs"
+                      data-median="4.408"
+                      value="4.408"
+                      placeholder="NaN"
+                      class="feature-input obs-input w-24 rounded-md px-2 py-1 text-right text-xs font-mono"
+                    />
+                    <span class="text-xs text-[#8ea5c4] w-8">cgs</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  data-slider-for="stellar_logg_cgs"
+                  aria-label="Geser Gravitasi (log g)"
+                  class="obs-param-slider w-full"
+                />
+                <div class="flex items-center justify-between text-xs font-mono text-[#8ea5c4]">
+                  <span data-stat-med="stellar_logg_cgs">Med 4.408</span>
+                  <span data-stat-range="stellar_logg_cgs">P5&ndash;95: 3.71&ndash;4.72</span>
+                </div>
+              </div>
+              
+              
+              
+              
+              
+              
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <label for="feature_magnitude" class="text-[13px] font-medium text-[#eaf0f8] leading-snug truncate" title="Photometric magnitude (mag) — apparent brightness (smaller = brighter star)">
+                      Magnitudo
+                    </label>
+                    <span
+                      data-missing-badge-for="magnitude"
+                      title="Tidak teramati — kosongkan untuk memakai imputasi median latih"
+                      class="hidden px-1.5 py-0.5 rounded text-xs font-mono bg-[#dfb255]/15 text-[#dfb255] shrink-0"
+                    >
+                      NaN
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <input
+                      id="feature_magnitude"
+                      type="number"
+                      step="any"
+                      name="feature_magnitude"
+                      data-feature-name="magnitude"
+                      data-median="13.226"
+                      value="13.226"
+                      placeholder="NaN"
+                      class="feature-input obs-input w-24 rounded-md px-2 py-1 text-right text-xs font-mono"
+                    />
+                    <span class="text-xs text-[#8ea5c4] w-8">mag</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  data-slider-for="magnitude"
+                  aria-label="Geser Magnitudo"
+                  class="obs-param-slider w-full"
+                />
+                <div class="flex items-center justify-between text-xs font-mono text-[#8ea5c4]">
+                  <span data-stat-med="magnitude">Med 13.23</span>
+                  <span data-stat-range="magnitude">P5&ndash;95: 9.51&ndash;15.8</span>
+                </div>
+              </div>
+              
+              
+            </div>
+          </details>
+          
+
+          <!-- Classification Models Progressive Disclosure -->
+          <details id="models-disclosure" class="obs-group pt-4 border-t border-white/[0.06]">
+            <summary class="flex items-center justify-between cursor-pointer select-none py-0.5 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="obs-eyebrow text-[#b8c8df]">Model Klasifikasi</span>
+                <span id="selected-models-count" class="text-xs font-mono text-[#7db2f0]">7/7</span>
+              </div>
+              <svg class="obs-chevron w-3.5 h-3.5 text-[#8ea5c4] transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+
+            <div class="space-y-2.5 pt-1">
+              <div class="flex justify-end">
+                <button id="toggle-all-models-btn" type="button" class="text-xs font-medium text-[#dfb255] hover:text-[#ebc572] transition-colors">
+                  Kosongkan
+                </button>
+              </div>
+              <p id="models-empty-warning" class="hidden text-xs text-[#f2dfb4] bg-[#dfb255]/10 border-l-2 border-[#dfb255] px-2.5 py-1.5 rounded-r">
+                Pilih minimal 1 model untuk menjalankan klasifikasi.
+              </p>
+              <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
+                
+                <label class="flex items-center gap-2 text-slate-200 cursor-pointer py-0.5 hover:text-white transition">
+                  <input
+                    type="checkbox"
+                    name="models"
+                    value="CatBoost"
+                    class="rounded accent-[#dfb255]"
+                    checked
+                  />
+                  <span>CatBoost</span>
+                </label>
+                
+                <label class="flex items-center gap-2 text-slate-200 cursor-pointer py-0.5 hover:text-white transition">
+                  <input
+                    type="checkbox"
+                    name="models"
+                    value="XGBoost"
+                    class="rounded accent-[#dfb255]"
+                    checked
+                  />
+                  <span>XGBoost</span>
+                </label>
+                
+                <label class="flex items-center gap-2 text-slate-200 cursor-pointer py-0.5 hover:text-white transition">
+                  <input
+                    type="checkbox"
+                    name="models"
+                    value="LightGBM"
+                    class="rounded accent-[#dfb255]"
+                    checked
+                  />
+                  <span>LightGBM</span>
+                </label>
+                
+                <label class="flex items-center gap-2 text-slate-200 cursor-pointer py-0.5 hover:text-white transition">
+                  <input
+                    type="checkbox"
+                    name="models"
+                    value="Gradient Boosting"
+                    class="rounded accent-[#dfb255]"
+                    checked
+                  />
+                  <span>Gradient Boosting</span>
+                </label>
+                
+                <label class="flex items-center gap-2 text-slate-200 cursor-pointer py-0.5 hover:text-white transition">
+                  <input
+                    type="checkbox"
+                    name="models"
+                    value="Random Forest"
+                    class="rounded accent-[#dfb255]"
+                    checked
+                  />
+                  <span>Random Forest</span>
+                </label>
+                
+                <label class="flex items-center gap-2 text-slate-200 cursor-pointer py-0.5 hover:text-white transition">
+                  <input
+                    type="checkbox"
+                    name="models"
+                    value="MLP"
+                    class="rounded accent-[#dfb255]"
+                    checked
+                  />
+                  <span>MLP</span>
+                </label>
+                
+                <label class="flex items-center gap-2 text-slate-200 cursor-pointer py-0.5 hover:text-white transition">
+                  <input
+                    type="checkbox"
+                    name="models"
+                    value="Logistic Regression"
+                    class="rounded accent-[#dfb255]"
+                    checked
+                  />
+                  <span>Logistic Regression</span>
+                </label>
+                
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Pinned Quiet Action Footer -->
+        <div class="px-5 py-4 border-t border-[#94b8e8]/15 bg-[#081021] flex items-center gap-2.5 shrink-0">
+          <button
+            id="manual-submit-btn"
+            type="submit"
+            data-loading-text="Inferensi & SHAP..."
+            class="obs-btn-primary flex-1 rounded-lg px-3 py-2.5 text-[13px] whitespace-nowrap"
+          >
+            Jalankan Prediksi Multi-Model
+          </button>
+          <button
+            id="reset-medians-btn"
+            type="button"
+            class="obs-btn-secondary px-3 py-2.5 rounded-lg text-xs shrink-0"
+            title="Kembalikan seluruh parameter ke median katalog"
+          >
+            Reset
+          </button>
+        </div>
+      </form>
+    </aside>
+  </div>
+</div>
+
+<!-- Safe JSON payloads for client-side live instrument -->
+<script id="manual-presets-json" type="application/json">[{"description": "Data asli KOI K00087.01 \u2014 Super-Earth di zona layak huni bintang tipe-G (periode 289,9 hari).", "id": "kepler_22b", "name": "Kepler-22 b (Habitable-Zone Super-Earth)", "tag": "Confirmed (Kepler)", "values": {"equilibrium_temp_k": 257.0, "insolation_flux_earth": 1.03, "magnitude": 11.664, "orbital_period_days": 289.864067, "planet_radius_rearth": 2.34, "stellar_logg_cgs": 4.446, "stellar_radius_rsun": 0.886, "stellar_teff_k": 5516.0, "transit_depth_ppm": 529.1, "transit_duration_hr": 7.565}}, {"description": "Data asli TOI 700.02 \u2014 Planet seukuran Bumi di zona layak huni bintang katai merah terang.", "id": "toi_700d", "name": "TOI-700 d (Earth-Size M-Dwarf Planet)", "tag": "Confirmed (TESS)", "values": {"equilibrium_temp_k": 247.1816698, "insolation_flux_earth": 0.8822386, "magnitude": 10.9102, "orbital_period_days": 37.4236838, "planet_radius_rearth": 1.3296571, "stellar_logg_cgs": 4.438, "stellar_radius_rsun": 0.419457, "stellar_teff_k": 3482.0, "transit_depth_ppm": 737.5519387, "transit_duration_hr": 3.3650101}}, {"description": "Data asli K2-18 b (terharmonisasi ke ppm) \u2014 kandidat dunia Hycean terkenal yang diamati JWST.", "id": "k2_18b", "name": "K2-18 b (Habitable-Zone Sub-Neptune)", "tag": "Confirmed (K2)", "values": {"equilibrium_temp_k": 284.0, "insolation_flux_earth": 1.48, "magnitude": 12.473, "orbital_period_days": 32.939623, "planet_radius_rearth": 2.37, "stellar_logg_cgs": 4.6, "stellar_radius_rsun": 0.411, "stellar_teff_k": 3457.0, "transit_depth_ppm": 3192.1429, "transit_duration_hr": 2.3059589}}, {"description": "Sinyal gerhana bintang biner dengan radius semu \u003e40 R\u2295, kedalaman ekstrem, dan durasi tak wajar.", "id": "eclipsing_binary_fp", "name": "Grazing Eclipsing Binary (False Positive)", "tag": "False Positive", "values": {"equilibrium_temp_k": 2150.0, "insolation_flux_earth": 5100.0, "magnitude": 14.3, "orbital_period_days": 1.85, "planet_radius_rearth": 48.5, "stellar_logg_cgs": 4.21, "stellar_radius_rsun": 1.25, "stellar_teff_k": 6120.0, "transit_depth_ppm": 145000.0, "transit_duration_hr": 5.8}}]</script>
+<script id="manual-defaults-json" type="application/json">{"equilibrium_temp_k": 1013.0, "insolation_flux_earth": 227.72449999999998, "magnitude": 13.226, "orbital_period_days": 5.715425977, "planet_radius_rearth": 4.51, "stellar_logg_cgs": 4.408, "stellar_radius_rsun": 1.053, "stellar_teff_k": 5754.0, "transit_depth_ppm": 1260.0, "transit_duration_hr": 3.176}</script>
+<script id="manual-catalog-stats-json" type="application/json">{"all": {"equilibrium_temp_k": {"median": 1013.0, "p05": 291.0, "p95": 2502.0}, "insolation_flux_earth": {"median": 227.7245, "p05": 1.67, "p95": 8518.1275}, "magnitude": {"median": 13.226, "p05": 9.507048, "p95": 15.791}, "orbital_period_days": {"median": 5.715426, "p05": 0.737805, "p95": 273.213068}, "planet_radius_rearth": {"median": 4.51, "p05": 0.91, "p95": 57.3545}, "stellar_logg_cgs": {"median": 4.408, "p05": 3.71, "p95": 4.716245}, "stellar_radius_rsun": {"median": 1.053, "p05": 0.537, "p95": 2.909901}, "stellar_teff_k": {"median": 5754.0, "p05": 3808.0, "p95": 7131.5}, "transit_depth_ppm": {"median": 1260.0, "p05": 72.1, "p95": 82360.1}, "transit_duration_hr": {"median": 3.176, "p05": 1.086349, "p95": 11.9542}}, "k2": {"equilibrium_temp_k": {"median": 801.93, "p05": 343.715, "p95": 1751.85}, "insolation_flux_earth": {"median": 80.8, "p05": 2.3598, "p95": 1957.23021}, "magnitude": {"median": 13.097, "p05": 10.4082, "p95": 16.0108}, "orbital_period_days": {"median": 6.39916, "p05": 0.595571, "p95": 33.574303}, "planet_radius_rearth": {"median": 2.5935, "p05": 1.035213, "p95": 45.35}, "stellar_logg_cgs": {"median": 4.487, "p05": 3.808948, "p95": 4.8855}, "stellar_radius_rsun": {"median": 0.905, "p05": 0.330989, "p95": 2.6985}, "stellar_teff_k": {"median": 5278.5, "p05": 3407.35, "p95": 6551.45}, "transit_depth_ppm": {"median": 1461.0, "p05": 201.0, "p95": 217617.1}, "transit_duration_hr": {"median": 2.8, "p05": 1.0442, "p95": 7.369476}}, "kepler": {"equilibrium_temp_k": {"median": 878.0, "p05": 256.0, "p95": 2545.0}, "insolation_flux_earth": {"median": 141.615, "p05": 1.03, "p95": 10019.1725}, "magnitude": {"median": 14.52, "p05": 11.6712, "p95": 15.911}, "orbital_period_days": {"median": 9.752831, "p05": 0.705509, "p95": 371.5625}, "planet_radius_rearth": {"median": 2.39, "p05": 0.76, "p95": 87.21}, "stellar_logg_cgs": {"median": 4.438, "p05": 3.595, "p95": 4.669}, "stellar_radius_rsun": {"median": 1.0, "p05": 0.602, "p95": 3.298}, "stellar_teff_k": {"median": 5767.0, "p05": 4330.0, "p95": 6726.0}, "transit_depth_ppm": {"median": 421.1, "p05": 47.69, "p95": 172157.0}, "transit_duration_hr": {"median": 3.7926, "p05": 1.252135, "p95": 16.027}}, "tess": {"equilibrium_temp_k": {"median": 1183.013732, "p05": 432.184788, "p95": 2501.0}, "insolation_flux_earth": {"median": 363.901, "p05": 6.994813, "p95": 7232.96556}, "magnitude": {"median": 11.8371, "p05": 8.67621, "p95": 13.52933}, "orbital_period_days": {"median": 4.088722, "p05": 0.860245, "p95": 26.197086}, "planet_radius_rearth": {"median": 10.544, "p05": 1.805787, "p95": 20.0989}, "stellar_logg_cgs": {"median": 4.33, "p05": 3.79, "p95": 4.75}, "stellar_radius_rsun": {"median": 1.23434, "p05": 0.512361, "p95": 2.62}, "stellar_teff_k": {"median": 5800.55, "p05": 3619.1, "p95": 7822.95}, "transit_depth_ppm": {"median": 4750.326457, "p05": 380.041938, "p95": 24467.0}, "transit_duration_hr": {"median": 2.732, "p05": 0.984913, "p95": 6.1237}}}</script>
+
+      </div>
+
+      <!-- Dignified Editorial Footer -->
+      <footer class="w-full border-t border-[#94b8e8]/15 bg-[#040812]">
+        <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 text-[13.5px] text-[#8ea5c4] leading-relaxed">
+          <div class="space-y-1.5 text-pretty">
+            <p class="text-[#eaf0f8] font-medium">
+              ExoPlanTropy v2 &middot; Team Syntropy (Universitas Negeri Semarang &amp; Universitas Bina Nusantara)
+            </p>
+            <p>
+              Pendampingan BRIN &middot; Arsip terbuka NASA Exoplanet Archive (Kepler KOI, K2, TESS TOI).
+            </p>
+          </div>
+          <div class="lg:text-right space-y-1.5 max-w-xl text-pretty">
+            <p>Kurva cahaya simulasi bersifat sintetis ilustratif, bukan data fotometri mentah.</p>
+            <p>Skor machine learning berfungsi untuk triage awal; konfirmasi planet memerlukan observasi lanjutan.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Contextual Glossary Slide-Over Drawer -->
+    <div id="glossary-drawer" class="fixed inset-0 z-[90] hidden" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+      <div id="glossary-backdrop" class="fixed inset-0 bg-[#040a17]/80"></div>
+      <aside class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-[#081124] border-l border-[#94b8e8]/20 shadow-2xl flex flex-col">
+        <div class="flex items-start justify-between px-7 py-6 border-b border-[#94b8e8]/15">
+          <div>
+            <h2 id="glossary-title" class="text-xl text-[#eef3fa] font-display">Glosarium Transit &amp; ML</h2>
+            <p class="text-xs text-[#829ab8] mt-1">Referensi ringkas istilah astrofisika dan metrik evaluasi</p>
+          </div>
+          <button
+            id="glossary-close"
+            type="button"
+            aria-label="Tutup glosarium"
+            class="p-2 -mr-2 rounded-lg text-[#9db2ce] hover:text-[#eef3fa] hover:bg-[#0f1d38] text-lg leading-none"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="overflow-y-auto px-7 py-7 space-y-10 text-[13px] leading-[1.7] text-[#b4c6de]">
+          <section class="space-y-4">
+            <h3 class="obs-eyebrow text-[#dfb255]">Fotometri Transit</h3>
+            <dl class="divide-y divide-[#94b8e8]/15">
+              <div class="py-3.5 first:pt-0">
+                <dt class="font-semibold text-[#eef3fa]">Kedalaman Transit (&delta;, ppm)</dt>
+                <dd class="mt-1">Penurunan kecerahan bintang saat planet melintas (<code class="text-[#eef3fa]">10.000 ppm = 1%</code>). Mendekati <code class="text-[#eef3fa]">(R_p / R_*)²</code>.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Durasi Transit (T<sub>dur</sub>) &amp; T<sub>max</sub></dt>
+                <dd class="mt-1">Lama lintasan melintasi cakram bintang. Rasio <code class="text-[#eef3fa]">T_dur / T_max &gt; 1,5</code> kerap mengindikasikan bintang ganda gerhana atau orbit sangat eksentrik.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Impact Parameter (b) &amp; Limb Darkening</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">b = 0</code> berarti transit sentral (bentuk U); <code class="text-[#eef3fa]">b &rarr; 1</code> berarti transit menyerempet tepi (bentuk V). <em>Limb darkening</em> melengkungkan dasar kurva karena tepi bintang lebih redup.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Momen Kontak (T<sub>1</sub>–T<sub>4</sub>)</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">T1</code> awal masuk, <code class="text-[#eef3fa]">T2</code> planet masuk penuh, <code class="text-[#eef3fa]">T0</code> tengah transit, <code class="text-[#eef3fa]">T3</code> awal keluar, <code class="text-[#eef3fa]">T4</code> selesai keluar.</dd>
+              </div>
+              <div class="py-3.5 pb-0">
+                <dt class="font-semibold text-[#eef3fa]">T<sub>eq</sub>, Insolasi (S<sub>&oplus;</sub>), &amp; log g</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">T_eq</code> adalah suhu kesetimbangan radiatif (K); <code class="text-[#eef3fa]">S</code> adalah fluks relatif terhadap Bumi; <code class="text-[#eef3fa]">log g</code> membedakan bintang katai (~4,4) dari raksasa (&lt;3,5).</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="space-y-4">
+            <h3 class="obs-eyebrow text-[#7db2f0]">Metrik &amp; Kepercayaan Model</h3>
+            <dl class="divide-y divide-[#94b8e8]/15">
+              <div class="py-3.5 first:pt-0">
+                <dt class="font-semibold text-[#eef3fa]">ROC-AUC &amp; PR-AUC</dt>
+                <dd class="mt-1">Mengukur kemampuan pemeringkatan memisahkan planet asli dari <em>false positive</em> di seluruh ambang probabilitas.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Brier Score &amp; ECE</dt>
+                <dd class="mt-1">Mengukur kejujuran probabilitas (mendekati <code class="text-[#eef3fa]">0</code> berarti skor 80% sungguh mencerminkan ~8 dari 10 kandidat adalah planet).</dd>
+              </div>
+              <div class="py-3.5 pb-0">
+                <dt class="font-semibold text-[#eef3fa]">OOD &amp; LOMO</dt>
+                <dd class="mt-1"><strong class="text-[#eef3fa]">OOD</strong> menandai masukan di luar wilayah distribusi latih NASA atau kurang data valid. <strong class="text-[#eef3fa]">LOMO</strong> menguji generalisasi pada misi yang tidak dilihat saat pelatihan.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <p class="pt-5 border-t border-[#94b8e8]/15 text-[#d9c08a] leading-relaxed">
+            <strong class="text-[#dfb255]">Catatan Ilmiah:</strong> Kurva cahaya pada ExoPlanTropy disintesis secara matematis (orbit melingkar + pendekatan <em>quadratic limb darkening</em>) untuk inspeksi geometri, bukan data fotometri mentah teleskop.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/static/js/ui_core.js?v=1798719014" defer></script>
+    
+<script src="/static/js/transit_physics.js" defer></script>
+<script src="/static/js/transit_scene.js?v=1798722247" defer></script>
+<script src="/static/js/transit_instrument.js" defer></script>
+<script src="/static/js/manual_page.js?v=1798721072" defer></script>
+
+      <script src="/static/js/static_runtime.js?v=1798721072" defer></script>
+  </body>
+</html>

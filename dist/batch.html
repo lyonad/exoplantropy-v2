@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/static/img/logo.png" />
+    <title>Batch Prediction &amp; Candidate Triage — ExoPlanTropy</title>
+    <link rel="stylesheet" href="/static/css/tailwind.min.css?v=1798720090" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/styles.css?v=1798719014" />
+    
+  </head>
+  <body class="text-[#eef3fa] antialiased overflow-x-hidden">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#dfb255] focus:text-[#071224] focus:font-semibold"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <div class="relative z-10 min-h-screen flex flex-col w-full">
+      <!-- Architectural Deep-Blue Navigation Bar (Zero Neon Glow, Quiet Brass Active Rule) -->
+      <header id="site-header" class="sticky top-0 z-50 w-full border-b border-[#94b8e8]/15 bg-[#060c1a]/95 backdrop-blur-sm">
+        <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 xl:px-10 h-16">
+          <a href="/" class="flex items-center gap-2.5 sm:gap-3 group rounded-lg pr-1 shrink-0">
+            <img
+              src="/static/img/logo.png"
+              alt="Logo ExoPlanTropy"
+              class="w-7 h-7 object-contain shrink-0"
+            />
+            <span class="text-base sm:text-[17px] font-semibold text-[#eaf0f8] tracking-tight leading-none whitespace-nowrap group-hover:text-[#dfb255] transition-colors">
+              ExoPlanTropy <span class="text-[#8ea5c4] text-xs font-mono font-medium ml-0.5">v2</span>
+            </span>
+          </a>
+
+          <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-sm" aria-label="Navigasi utama">
+            
+            
+            <a
+              href="/"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Beranda</span>
+              
+            </a>
+            
+            <a
+              href="/manual"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Lab Manual</span>
+              
+            </a>
+            
+            <a
+              href="/batch"
+              aria-current="page"
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#eef3fa] font-semibold"
+            >
+              <span>Triage Batch</span>
+              
+              <span class="absolute inset-x-2.5 xl:inset-x-3.5 bottom-0 h-[2px] bg-[#dfb255]" aria-hidden="true"></span>
+              
+            </a>
+            
+            <a
+              href="/search"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Cari Target</span>
+              
+            </a>
+            
+            <a
+              href="/project"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Model &amp; Evaluasi</span>
+              
+            </a>
+            
+            <a
+              href="/about"
+              
+              class="obs-nav-link relative px-2.5 xl:px-3.5 h-16 inline-flex items-center whitespace-nowrap transition-colors text-[#9db2ce] hover:text-[#eef3fa]"
+            >
+              <span>Tentang</span>
+              
+            </a>
+            
+          </nav>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              data-open-glossary
+              aria-label="Buka Glosarium Astrofisika dan ML"
+              class="inline-flex items-center justify-center gap-2 px-2.5 sm:px-3 py-2 rounded-lg text-xs font-medium text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#0f1d38] whitespace-nowrap transition-colors"
+              title="Buka Glosarium Astrofisika & ML"
+            >
+              <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#dfb255] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span class="hidden sm:inline">Glosarium</span>
+            </button>
+
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              aria-label="Buka menu navigasi"
+              aria-expanded="false"
+              class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#b4c6de] hover:text-[#eef3fa] hover:bg-[#0f1d38]"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-menu" class="lg:hidden hidden border-t border-[#94b8e8]/15 bg-[#040812]">
+          <nav class="max-w-7xl mx-auto px-5 py-4 space-y-1 text-sm" aria-label="Navigasi seluler">
+            
+            <a
+              href="/"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Beranda
+            </a>
+            
+            <a
+              href="/manual"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Lab Manual
+            </a>
+            
+            <a
+              href="/batch"
+              class="block py-2.5 px-3 rounded-lg bg-[#0f1d38] text-[#eef3fa] font-semibold border-l-2 border-[#dfb255]"
+            >
+              Triage Batch
+            </a>
+            
+            <a
+              href="/search"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Cari Target
+            </a>
+            
+            <a
+              href="/project"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Model &amp; Evaluasi
+            </a>
+            
+            <a
+              href="/about"
+              class="block py-2.5 px-3 rounded-lg text-[#b4c6de] hover:bg-[#0a1428]"
+            >
+              Tentang
+            </a>
+            
+          </nav>
+        </div>
+      </header>
+
+      <!-- Flash Messages -->
+      
+      
+      
+
+      <!-- Main Content -->
+      <div id="main-content" class="flex-grow w-full">
+        
+
+<div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
+  <!-- Balanced Header -->
+  <header class="obs-page-head grid gap-6 lg:grid-cols-12 items-end pb-9">
+    <div class="lg:col-span-8">
+      <p class="text-[13px] text-[#8ea5c4] mb-3">
+        <a href="/" class="hover:text-[#eaf0f8] transition-colors">Beranda</a>
+        <span class="mx-2 text-[#4b6588]">/</span>
+        <span class="text-[#dfb255] font-medium">Triage Batch</span>
+      </p>
+      <h1 class="text-3xl sm:text-4xl lg:text-[2.7rem] font-display-hero text-[#eef3fa]">
+        Prediksi Batch &amp; Pemeringkatan Kandidat
+      </h1>
+      <p class="obs-prose mt-3 text-sm sm:text-base">
+        Peringkatkan kandidat eksoplanet secara massal dari katalog Kepler, K2, dan TESS atau unggah CSV Anda (mendukung 10 kolom standar maupun kolom mentah NASA) dengan konsensus multi-model, deteksi OOD, serta ekspor CSV aman.
+      </p>
+    </div>
+    <div class="lg:col-span-4 lg:text-right space-y-1 text-[13px] text-[#829ab8]">
+      <p class="font-mono text-[#eef3fa]">Hingga 50.000 baris &middot; Maks 15 MB</p>
+      <p>Konversi otomatis K2 %&rarr;ppm &amp; sanitasi formula CSV</p>
+    </div>
+  </header>
+  <div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 03 — Triage Batch</span>
+    <span class="hidden sm:inline">Hingga 50.000 baris</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+
+  <!-- Batch Configuration Surface (Single Clean Panel, Zero Nested Boxes) -->
+  <section class="obs-frame mt-8 obs-panel rounded-2xl p-6 sm:p-8">
+    <form class="space-y-7" method="post" enctype="multipart/form-data" data-loading-form>
+      <input type="hidden" name="_models_submitted" value="1" />
+      <div class="grid gap-5 md:grid-cols-3 items-start pb-7 border-b border-[#94b8e8]/15">
+        <div>
+          <label for="dataset_key" class="obs-label">
+            Katalog Misi Bawaan
+          </label>
+          <select id="dataset_key" name="dataset_key" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
+            
+            <option value="all" selected>All Missions Unified (Kepler + K2 + TESS)</option>
+            
+            <option value="kepler" >Kepler KOI Catalogue</option>
+            
+            <option value="tess" >TESS TOI Catalogue</option>
+            
+            <option value="k2" >K2 Planet Candidate Catalogue</option>
+            
+          </select>
+        </div>
+
+        <div>
+          <label for="operating_mode" class="obs-label">
+            Mode Ambang Keputusan
+          </label>
+          <select id="operating_mode" name="operating_mode" class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm">
+            
+            <option value="balanced" selected>Balanced Vetting (F1-Optimal)</option>
+            
+            <option value="followup" >Follow-up Triage (Precision &gt;= 90%)</option>
+            
+            <option value="discovery" >Discovery Screening (Recall &gt;= 92%)</option>
+            
+            <option value="standard" >Standard Threshold (0.50)</option>
+            
+          </select>
+        </div>
+
+        <div>
+          <label for="top_k" class="obs-label">
+            Batas Baris Tabel
+          </label>
+          <input
+            id="top_k"
+            type="number"
+            name="top_k"
+            min="0"
+            max="500"
+            value="15"
+            class="obs-input w-full rounded-lg px-3.5 py-2.5 text-sm font-mono"
+          />
+          <p class="text-xs text-[#8ea5c4] mt-1.5">0 = maks 250 di tabel; ekspor CSV selalu lengkap.</p>
+        </div>
+      </div>
+
+      <div class="grid gap-8 lg:gap-10 lg:grid-cols-12">
+        <!-- Data Source & Interactive CSV Dropzone -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="obs-eyebrow text-slate-300 font-semibold">Sumber Data</span>
+            <div class="flex items-center gap-5 text-xs sm:text-sm">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-slate-200 hover:text-white transition">
+                <input type="radio" name="data_source" value="bundled" class="accent-[#dfb255]" checked />
+                <span>Katalog NASA Bawaan</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer text-slate-200 hover:text-white transition">
+                <input type="radio" name="data_source" value="upload" class="accent-[#dfb255]"  />
+                <span>Unggah CSV Kustom</span>
+              </label>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-3 text-xs text-slate-300 border-l-2 border-sky-400/70 pl-3.5 py-1 cursor-pointer leading-relaxed">
+            <input type="checkbox" name="candidates_only" value="1" class="mt-0.5 rounded accent-[#dfb255] shrink-0"  />
+            <span>
+              <strong class="text-white font-medium">Triage Khusus Kandidat Belum Terverifikasi (<code class="text-sky-300">CANDIDATE</code> only):</strong>
+              Saring katalog bawaan maupun CSV unggahan (bila memiliki kolom <code class="text-sky-300">disposition</code>) agar hanya memeringkat objek <code class="text-sky-300">CANDIDATE</code>.
+            </span>
+          </label>
+
+          <!-- Drag-and-Drop CSV Upload Zone -->
+          <label
+            for="data_file"
+            data-dropzone
+            data-dropzone-input="data_file"
+            class="obs-dropzone block rounded-xl px-5 py-5 text-center cursor-pointer"
+          >
+            <input id="data_file" type="file" name="data_file" accept=".csv" class="sr-only" />
+            <div class="space-y-1.5">
+              <p data-dropzone-filename class="text-xs sm:text-sm text-slate-200">
+                Tarik berkas <code class="text-sky-300">.csv</code> ke sini atau klik untuk memilih berkas
+              </p>
+              <p class="text-xs text-slate-400 max-w-lg mx-auto text-balance leading-relaxed">
+                Maks 15 MB (50.000 baris) &middot; Mendukung kolom standar maupun mentah Kepler, K2 (otomatis %&rarr;ppm), dan TESS
+              </p>
+            </div>
+          </label>
+
+          <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs">
+            <label for="depth_unit_mode" class="text-[13px] font-medium text-[#b8c8df]">
+              Satuan Kedalaman CSV (<code class="text-[#eaf0f8]">pl_trandep</code>)
+            </label>
+            <select id="depth_unit_mode" name="depth_unit_mode" class="obs-input w-full sm:w-auto max-w-full rounded-lg px-3 py-2 text-xs">
+              <option value="auto" selected>Otomatis via fisika (R_p/R_*)² (Disarankan)</option>
+              <option value="ppm" >Sudah dalam ppm (tanpa konversi)</option>
+              <option value="percent" >Dalam persen % (konversi ×10.000 ke ppm)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Model Selection (Responsive Horizontal-to-Vertical Hairline Divider) -->
+        <div class="lg:col-span-5 pt-7 border-t border-slate-800/75 lg:pt-0 lg:border-t-0 lg:border-l lg:pl-8 flex flex-col justify-between space-y-5">
+          <div>
+            <span class="block obs-eyebrow text-slate-300 font-semibold mb-3.5">Model Evaluasi</span>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs sm:text-sm">
+              
+              <label class="flex items-center gap-2.5 text-slate-200 cursor-pointer hover:text-white transition">
+                <input
+                  type="checkbox"
+                  name="models"
+                  value="CatBoost"
+                  class="rounded accent-[#dfb255]"
+                  checked
+                />
+                <span>CatBoost</span>
+              </label>
+              
+              <label class="flex items-center gap-2.5 text-slate-200 cursor-pointer hover:text-white transition">
+                <input
+                  type="checkbox"
+                  name="models"
+                  value="XGBoost"
+                  class="rounded accent-[#dfb255]"
+                  checked
+                />
+                <span>XGBoost</span>
+              </label>
+              
+              <label class="flex items-center gap-2.5 text-slate-200 cursor-pointer hover:text-white transition">
+                <input
+                  type="checkbox"
+                  name="models"
+                  value="LightGBM"
+                  class="rounded accent-[#dfb255]"
+                  checked
+                />
+                <span>LightGBM</span>
+              </label>
+              
+              <label class="flex items-center gap-2.5 text-slate-200 cursor-pointer hover:text-white transition">
+                <input
+                  type="checkbox"
+                  name="models"
+                  value="Gradient Boosting"
+                  class="rounded accent-[#dfb255]"
+                  checked
+                />
+                <span>Gradient Boosting</span>
+              </label>
+              
+              <label class="flex items-center gap-2.5 text-slate-200 cursor-pointer hover:text-white transition">
+                <input
+                  type="checkbox"
+                  name="models"
+                  value="Random Forest"
+                  class="rounded accent-[#dfb255]"
+                  checked
+                />
+                <span>Random Forest</span>
+              </label>
+              
+              <label class="flex items-center gap-2.5 text-slate-200 cursor-pointer hover:text-white transition">
+                <input
+                  type="checkbox"
+                  name="models"
+                  value="MLP"
+                  class="rounded accent-[#dfb255]"
+                  checked
+                />
+                <span>MLP</span>
+              </label>
+              
+              <label class="flex items-center gap-2.5 text-slate-200 cursor-pointer hover:text-white transition">
+                <input
+                  type="checkbox"
+                  name="models"
+                  value="Logistic Regression"
+                  class="rounded accent-[#dfb255]"
+                  checked
+                />
+                <span>Logistic Regression</span>
+              </label>
+              
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 pt-4 border-t border-slate-800/65 leading-relaxed">
+            Konsensus mengutamakan 3-GBDT terkalibrasi (<strong class="text-slate-200 font-medium">CatBoost + XGBoost + LightGBM</strong>) bila terpilih.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#94b8e8]/15">
+        <button
+          type="submit"
+          data-loading-text="Menjalankan Batch & Konsensus..."
+          class="obs-btn-primary rounded-lg px-7 py-3 text-sm"
+        >
+          Jalankan Analisis Batch
+        </button>
+
+        
+      </div>
+    </form>
+
+    
+  </section>
+
+  <!-- Summary Telemetry Strip (Unified Open Typographic Band, Zero Shouting Boxes) -->
+  
+
+  <!-- Sortable & Filterable Consensus Results Table (Open Editorial Table on Canvas) -->
+  
+  <!-- Calm Grounded Empty State + Quick Guidance -->
+  <div class="mt-14"><div class="obs-ruler has-base is-section" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>§ 03.1 — Panduan cepat</span>
+    <span class="hidden sm:inline">Siap dijalankan</span>
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div></div>
+  <section class="grid gap-8 lg:grid-cols-12 items-start">
+    <div class="lg:col-span-6 space-y-2">
+      <p class="obs-eyebrow text-slate-400">Siap Dijalankan</p>
+      <p class="text-base font-semibold text-white">Belum ada hasil batch yang dijalankan</p>
+      <p class="text-sm text-slate-300/90 leading-relaxed text-pretty max-w-xl">
+        Pilih katalog NASA bawaan—coba centang <strong class="text-white">Triage Khusus CANDIDATE</strong> untuk melihat peringkat prioritas kandidat belum terverifikasi—atau unggah berkas CSV Anda pada panel di atas.
+      </p>
+    </div>
+    <div class="lg:col-span-6 lg:border-l lg:border-white/[0.08] lg:pl-10 grid sm:grid-cols-2 gap-6 text-xs sm:text-[13px] text-slate-300/90 leading-relaxed">
+      <div>
+        <p class="font-semibold text-white">Pemetaan Kolom Toleran</p>
+        <p class="text-slate-400 mt-1 text-pretty">Otomatis mengenali nama kolom KOI (<code class="text-slate-200">koi_period</code>), TOI (<code class="text-slate-200">pl_orbper</code>), maupun K2 (<code class="text-slate-200">pl_trandep</code> %&rarr;ppm).</p>
+      </div>
+      <div>
+        <p class="font-semibold text-white">Ekspor Siap Spreadsheet</p>
+        <p class="text-slate-400 mt-1 text-pretty">Sel teks yang berisiko memicu injeksi rumus Excel/Sheets otomatis disanitasi sebelum unduhan.</p>
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- Schema Reference (Open Editorial Glossary, Zero Nested Cages) -->
+  <details class="mt-16 pt-8 border-t border-slate-800/75">
+    <summary class="cursor-pointer text-sm font-semibold text-white hover:text-sky-200 transition">
+      Daftar 10 Kolom Fitur Standar &amp; Alias NASA yang Didukung Saat Unggah CSV
+    </summary>
+    <dl class="grid gap-x-10 gap-y-5 sm:grid-cols-2 mt-6">
+      
+      <div class="pb-4 border-b border-slate-800/60">
+        <dt><code class="text-xs font-semibold text-sky-300">orbital_period_days</code></dt>
+        <dd class="text-xs text-slate-400 mt-1.5 leading-relaxed">Orbital period (days) — time for one full orbit around the host star</dd>
+      </div>
+      
+      <div class="pb-4 border-b border-slate-800/60">
+        <dt><code class="text-xs font-semibold text-sky-300">transit_duration_hr</code></dt>
+        <dd class="text-xs text-slate-400 mt-1.5 leading-relaxed">Transit duration (hours) — total time the planet crosses the stellar disk</dd>
+      </div>
+      
+      <div class="pb-4 border-b border-slate-800/60">
+        <dt><code class="text-xs font-semibold text-sky-300">transit_depth_ppm</code></dt>
+        <dd class="text-xs text-slate-400 mt-1.5 leading-relaxed">Transit depth (ppm) — fractional stellar brightness drop (1% = 10,000 ppm)</dd>
+      </div>
+      
+      <div class="pb-4 border-b border-slate-800/60">
+        <dt><code class="text-xs font-semibold text-sky-300">planet_radius_rearth</code></dt>
+        <dd class="text-xs text-slate-400 mt-1.5 leading-relaxed">Planet radius (R⊕) — estimated planetary radius in Earth radii</dd>
+      </div>
+      
+      <div class="pb-4 border-b border-slate-800/60">
+        <dt><code class="text-xs font-semibold text-sky-300">equilibrium_temp_k</code></dt>
+        <dd class="text-xs text-slate-400 mt-1.5 leading-relaxed">Equilibrium temperature (K) — radiative blackbody temperature of the planet</dd>
+      </div>
+      
+      <div class="pb-4 border-b border-slate-800/60">
+        <dt><code class="text-xs font-semibold text-sky-300">insolation_flux_earth</code></dt>
+        <dd class="text-xs text-slate-400 mt-1.5 leading-relaxed">Insolation flux (S⊕) — stellar irradiance received relative to Earth</dd>
+      </div>
+      
+      <div class="pb-4 border-b border-slate-800/60">
+        <dt><code class="text-xs font-semibold text-sky-300">stellar_teff_k</code></dt>
+        <dd class="text-xs text-slate-400 mt-1.5 leading-relaxed">Stellar effective temperature (K) — surface temperature of the host star</dd>
+      </div>
+      
+      <div class="pb-4 border-b border-slate-800/60">
+        <dt><code class="text-xs font-semibold text-sky-300">stellar_radius_rsun</code></dt>
+        <dd class="text-xs text-slate-400 mt-1.5 leading-relaxed">Stellar radius (R☉) — radius of the host star in Solar radii</dd>
+      </div>
+      
+      <div class="pb-4 border-b border-slate-800/60">
+        <dt><code class="text-xs font-semibold text-sky-300">stellar_logg_cgs</code></dt>
+        <dd class="text-xs text-slate-400 mt-1.5 leading-relaxed">Stellar surface gravity (log g, cgs) — distinguishes dwarfs (~4.4) from giants (&lt;3.5)</dd>
+      </div>
+      
+      <div class="pb-4 border-b border-slate-800/60">
+        <dt><code class="text-xs font-semibold text-sky-300">magnitude</code></dt>
+        <dd class="text-xs text-slate-400 mt-1.5 leading-relaxed">Photometric magnitude (mag) — apparent brightness (smaller = brighter star)</dd>
+      </div>
+      
+    </dl>
+  </details>
+</div>
+
+      </div>
+
+      <!-- Dignified Editorial Footer -->
+      <footer class="w-full border-t border-[#94b8e8]/15 bg-[#040812]">
+        <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 text-[13.5px] text-[#8ea5c4] leading-relaxed">
+          <div class="space-y-1.5 text-pretty">
+            <p class="text-[#eaf0f8] font-medium">
+              ExoPlanTropy v2 &middot; Team Syntropy (Universitas Negeri Semarang &amp; Universitas Bina Nusantara)
+            </p>
+            <p>
+              Pendampingan BRIN &middot; Arsip terbuka NASA Exoplanet Archive (Kepler KOI, K2, TESS TOI).
+            </p>
+          </div>
+          <div class="lg:text-right space-y-1.5 max-w-xl text-pretty">
+            <p>Kurva cahaya simulasi bersifat sintetis ilustratif, bukan data fotometri mentah.</p>
+            <p>Skor machine learning berfungsi untuk triage awal; konfirmasi planet memerlukan observasi lanjutan.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Contextual Glossary Slide-Over Drawer -->
+    <div id="glossary-drawer" class="fixed inset-0 z-[90] hidden" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+      <div id="glossary-backdrop" class="fixed inset-0 bg-[#040a17]/80"></div>
+      <aside class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-[#081124] border-l border-[#94b8e8]/20 shadow-2xl flex flex-col">
+        <div class="flex items-start justify-between px-7 py-6 border-b border-[#94b8e8]/15">
+          <div>
+            <h2 id="glossary-title" class="text-xl text-[#eef3fa] font-display">Glosarium Transit &amp; ML</h2>
+            <p class="text-xs text-[#829ab8] mt-1">Referensi ringkas istilah astrofisika dan metrik evaluasi</p>
+          </div>
+          <button
+            id="glossary-close"
+            type="button"
+            aria-label="Tutup glosarium"
+            class="p-2 -mr-2 rounded-lg text-[#9db2ce] hover:text-[#eef3fa] hover:bg-[#0f1d38] text-lg leading-none"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="overflow-y-auto px-7 py-7 space-y-10 text-[13px] leading-[1.7] text-[#b4c6de]">
+          <section class="space-y-4">
+            <h3 class="obs-eyebrow text-[#dfb255]">Fotometri Transit</h3>
+            <dl class="divide-y divide-[#94b8e8]/15">
+              <div class="py-3.5 first:pt-0">
+                <dt class="font-semibold text-[#eef3fa]">Kedalaman Transit (&delta;, ppm)</dt>
+                <dd class="mt-1">Penurunan kecerahan bintang saat planet melintas (<code class="text-[#eef3fa]">10.000 ppm = 1%</code>). Mendekati <code class="text-[#eef3fa]">(R_p / R_*)²</code>.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Durasi Transit (T<sub>dur</sub>) &amp; T<sub>max</sub></dt>
+                <dd class="mt-1">Lama lintasan melintasi cakram bintang. Rasio <code class="text-[#eef3fa]">T_dur / T_max &gt; 1,5</code> kerap mengindikasikan bintang ganda gerhana atau orbit sangat eksentrik.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Impact Parameter (b) &amp; Limb Darkening</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">b = 0</code> berarti transit sentral (bentuk U); <code class="text-[#eef3fa]">b &rarr; 1</code> berarti transit menyerempet tepi (bentuk V). <em>Limb darkening</em> melengkungkan dasar kurva karena tepi bintang lebih redup.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Momen Kontak (T<sub>1</sub>–T<sub>4</sub>)</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">T1</code> awal masuk, <code class="text-[#eef3fa]">T2</code> planet masuk penuh, <code class="text-[#eef3fa]">T0</code> tengah transit, <code class="text-[#eef3fa]">T3</code> awal keluar, <code class="text-[#eef3fa]">T4</code> selesai keluar.</dd>
+              </div>
+              <div class="py-3.5 pb-0">
+                <dt class="font-semibold text-[#eef3fa]">T<sub>eq</sub>, Insolasi (S<sub>&oplus;</sub>), &amp; log g</dt>
+                <dd class="mt-1"><code class="text-[#eef3fa]">T_eq</code> adalah suhu kesetimbangan radiatif (K); <code class="text-[#eef3fa]">S</code> adalah fluks relatif terhadap Bumi; <code class="text-[#eef3fa]">log g</code> membedakan bintang katai (~4,4) dari raksasa (&lt;3,5).</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="space-y-4">
+            <h3 class="obs-eyebrow text-[#7db2f0]">Metrik &amp; Kepercayaan Model</h3>
+            <dl class="divide-y divide-[#94b8e8]/15">
+              <div class="py-3.5 first:pt-0">
+                <dt class="font-semibold text-[#eef3fa]">ROC-AUC &amp; PR-AUC</dt>
+                <dd class="mt-1">Mengukur kemampuan pemeringkatan memisahkan planet asli dari <em>false positive</em> di seluruh ambang probabilitas.</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-semibold text-[#eef3fa]">Brier Score &amp; ECE</dt>
+                <dd class="mt-1">Mengukur kejujuran probabilitas (mendekati <code class="text-[#eef3fa]">0</code> berarti skor 80% sungguh mencerminkan ~8 dari 10 kandidat adalah planet).</dd>
+              </div>
+              <div class="py-3.5 pb-0">
+                <dt class="font-semibold text-[#eef3fa]">OOD &amp; LOMO</dt>
+                <dd class="mt-1"><strong class="text-[#eef3fa]">OOD</strong> menandai masukan di luar wilayah distribusi latih NASA atau kurang data valid. <strong class="text-[#eef3fa]">LOMO</strong> menguji generalisasi pada misi yang tidak dilihat saat pelatihan.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <p class="pt-5 border-t border-[#94b8e8]/15 text-[#d9c08a] leading-relaxed">
+            <strong class="text-[#dfb255]">Catatan Ilmiah:</strong> Kurva cahaya pada ExoPlanTropy disintesis secara matematis (orbit melingkar + pendekatan <em>quadratic limb darkening</em>) untuk inspeksi geometri, bukan data fotometri mentah teleskop.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/static/js/ui_core.js?v=1798719014" defer></script>
+    
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const textInput = document.getElementById("batch-filter-input");
+  const agreeSel = document.getElementById("batch-agreement-filter");
+  const oodSel = document.getElementById("batch-ood-filter");
+  const countEl = document.getElementById("batch-visible-count");
+  const rows = Array.from(document.querySelectorAll(".batch-row"));
+
+  document.querySelectorAll("[data-toggle-detail]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.getAttribute("data-toggle-detail"));
+      if (target) target.classList.toggle("hidden");
+    });
+  });
+
+  if (!rows.length) return;
+  function applyFilters() {
+    const q = (textInput?.value || "").trim().toLowerCase();
+    const ag = agreeSel?.value || "";
+    const ood = oodSel?.value || "";
+    let visible = 0;
+    rows.forEach((tr) => {
+      const ok =
+        (!q || (tr.dataset.search || "").includes(q)) &&
+        (!ag || tr.dataset.agreement === ag) &&
+        (!ood || tr.dataset.ood === ood);
+      tr.style.display = ok ? "" : "none";
+      const detId = tr.getAttribute("data-detail-row");
+      if (!ok && detId) document.getElementById(detId)?.classList.add("hidden");
+      if (ok) visible++;
+    });
+    if (countEl) countEl.textContent = String(visible);
+  }
+
+  textInput?.addEventListener("input", applyFilters);
+  agreeSel?.addEventListener("change", applyFilters);
+  oodSel?.addEventListener("change", applyFilters);
+});
+</script>
+
+      <script src="/static/js/static_runtime.js?v=1798721072" defer></script>
+  </body>
+</html>
