@@ -381,12 +381,20 @@
   {% endif %}
   {% elif not query %}
   <!-- Calm Unboxed Empty State -->
-  <section class="mt-12 pt-8 border-t border-slate-800/75 max-w-xl space-y-2">
-    <p class="obs-eyebrow text-slate-400">Penelusuran Arsip</p>
-    <p class="text-sm font-medium text-slate-200">Masukkan nama planet atau pengenal katalog NASA</p>
-    <p class="text-xs text-slate-400 leading-relaxed">
-      Klik salah satu contoh cepat di atas (seperti <code class="text-slate-200">Kepler-1 b</code> yang juga terdeteksi oleh TESS sebagai <code class="text-slate-200">TOI 2140.01</code>) untuk melihat profil lengkap, simulasi orbit transit, dan alasan SHAP.
-    </p>
+  <section class="mt-12 pt-8 border-t border-slate-800/75 max-w-xl flex items-start gap-4">
+    <img
+      src="{{ url_for('static', filename='img/logo.png', v=asset_version('img/logo.png')) }}"
+      alt=""
+      aria-hidden="true"
+      class="w-8 h-8 object-contain shrink-0 opacity-30 mt-1"
+    />
+    <div class="space-y-2">
+      <p class="obs-eyebrow text-slate-400">Penelusuran Arsip</p>
+      <p class="text-sm font-medium text-slate-200">Masukkan nama planet atau pengenal katalog NASA</p>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        Klik salah satu contoh cepat di atas (seperti <code class="text-slate-200">Kepler-1 b</code> yang juga terdeteksi oleh TESS sebagai <code class="text-slate-200">TOI 2140.01</code>) untuk melihat profil lengkap, simulasi orbit transit, dan alasan SHAP.
+      </p>
+    </div>
   </section>
   {% endif %}
 </div>

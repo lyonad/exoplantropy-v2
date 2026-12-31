@@ -8,11 +8,18 @@
   <section class="obs-hero w-full">
    <div class="obs-hero-inner w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
     <div class="obs-hero-grid grid gap-8 lg:gap-12 xl:gap-16 lg:grid-cols-12 items-center">
-      <!-- Left: Uncluttered Authoritative Neo-Grotesk Sans Title + Concise Subtitle -->
+      <!-- Left: Authoritative Emblem + Neo-Grotesk Sans Wordmark Lockup + Direct Query + Spectrum -->
       <div class="lg:col-span-6 space-y-5">
-        <h1 class="obs-rise text-[clamp(2.75rem,4.7vw,4.6rem)] font-display-hero text-[#f1f5fb] tracking-[-0.042em] leading-[1.02]" style="--d: 60ms">
-          ExoPlanTropy <span class="text-[#dfb255] font-semibold">v2</span>
-        </h1>
+        <div class="obs-rise flex items-center gap-3.5 sm:gap-4" style="--d: 60ms">
+          <img
+            src="{{ url_for('static', filename='img/logo.png', v=asset_version('img/logo.png')) }}"
+            alt="Emblem ExoPlanTropy"
+            class="w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12 object-contain shrink-0"
+          />
+          <h1 class="text-[clamp(2.15rem,4.1vw,4.25rem)] font-display-hero text-[#f1f5fb] tracking-[-0.042em] leading-[1.02] whitespace-nowrap">
+            ExoPlanTropy <span class="text-[#dfb255] font-semibold">v2</span>
+          </h1>
+        </div>
 
         <p class="obs-rise max-w-[35rem] text-base sm:text-lg xl:text-[1.15rem] text-[#b8c8df] leading-[1.64] text-pretty" style="--d: 170ms">
           Observatorium fotometri transit dan klasifikasi kandidat eksoplanet lintas misi NASA Kepler, K2, dan TESS.
@@ -236,9 +243,15 @@
    </div>
   </section>
 
-  <!-- Act 2: Relocated Overview, Mission Statement & Direct Entry Points -->
-  <section id="pengantar" class="obs-surface-band relative w-full py-14 lg:py-20">
-    <div class="relative w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 grid gap-8 lg:gap-14 lg:grid-cols-12 items-center">
+  <!-- Act 2: Relocated Overview, Mission Statement & Direct Entry Points (with Subtle Embossed Brand Seal) -->
+  <section id="pengantar" class="obs-surface-band relative overflow-hidden w-full py-14 lg:py-20">
+    <img
+      src="{{ url_for('static', filename='img/logo.png', v=asset_version('img/logo.png')) }}"
+      alt=""
+      aria-hidden="true"
+      class="obs-logo-watermark hidden lg:block"
+    />
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 grid gap-8 lg:gap-14 lg:grid-cols-12 items-center">
       <!-- Hairline vertical axis joining headline to the CTA column -->
       <div class="obs-vrule hidden lg:block" aria-hidden="true"></div>
       <div class="lg:col-span-6 space-y-3.5 relative">

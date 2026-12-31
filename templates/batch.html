@@ -373,12 +373,20 @@
   <!-- Calm Grounded Empty State + Quick Guidance -->
   <div class="mt-14">{{ ruler('§ 03.1 — Panduan cepat', 'Siap dijalankan') }}</div>
   <section class="grid gap-8 lg:grid-cols-12 items-start">
-    <div class="lg:col-span-6 space-y-2">
-      <p class="obs-eyebrow text-slate-400">Siap Dijalankan</p>
-      <p class="text-base font-semibold text-white">Belum ada hasil batch yang dijalankan</p>
-      <p class="text-sm text-slate-300/90 leading-relaxed text-pretty max-w-xl">
-        Pilih katalog NASA bawaan—coba centang <strong class="text-white">Triage Khusus CANDIDATE</strong> untuk melihat peringkat prioritas kandidat belum terverifikasi—atau unggah berkas CSV Anda pada panel di atas.
-      </p>
+    <div class="lg:col-span-6 flex items-start gap-4">
+      <img
+        src="{{ url_for('static', filename='img/logo.png', v=asset_version('img/logo.png')) }}"
+        alt=""
+        aria-hidden="true"
+        class="w-8 h-8 object-contain shrink-0 opacity-30 mt-1"
+      />
+      <div class="space-y-2">
+        <p class="obs-eyebrow text-slate-400">Siap Dijalankan</p>
+        <p class="text-base font-semibold text-white">Belum ada hasil batch yang dijalankan</p>
+        <p class="text-sm text-slate-300/90 leading-relaxed text-pretty max-w-xl">
+          Pilih katalog NASA bawaan—coba centang <strong class="text-white">Triage Khusus CANDIDATE</strong> untuk melihat peringkat prioritas kandidat belum terverifikasi—atau unggah berkas CSV Anda pada panel di atas.
+        </p>
+      </div>
     </div>
     <div class="lg:col-span-6 lg:border-l lg:border-white/[0.08] lg:pl-10 grid sm:grid-cols-2 gap-6 text-xs sm:text-[13px] text-slate-300/90 leading-relaxed">
       <div>

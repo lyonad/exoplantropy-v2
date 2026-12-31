@@ -21,28 +21,43 @@
       </p>
     </div>
 
-    <dl class="lg:col-span-5 grid grid-cols-2 gap-x-8 gap-y-7 pt-8 border-t border-[#94b8e8]/15 lg:pt-0 lg:border-t-0 lg:border-l lg:pl-12 pb-1">
-      <div>
-        <dt class="obs-eyebrow text-[#829ab8]">Kolaborasi Kampus</dt>
-        <dd class="text-xl font-semibold text-[#eef3fa] mt-2">UNNES &amp; BINUS</dd>
-        <p class="text-[13px] text-[#829ab8] mt-1">6 kontributor lintas disiplin</p>
+    <div class="lg:col-span-5 pt-8 border-t border-[#94b8e8]/15 lg:pt-0 lg:border-t-0 lg:border-l lg:pl-12 pb-1 space-y-8">
+      <div class="flex items-center gap-4 pb-6 border-b border-[#94b8e8]/15">
+        <img
+          src="{{ url_for('static', filename='img/logo.png', v=asset_version('img/logo.png')) }}"
+          alt="Emblem Resmi ExoPlanTropy"
+          class="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0"
+        />
+        <div class="min-w-0">
+          <p class="obs-eyebrow text-[#dfb255]">Identitas Instrumen</p>
+          <p class="text-base font-semibold text-[#eaf0f8] mt-1">ExoPlanTropy v2</p>
+          <p class="text-xs text-[#8ea5c4] mt-0.5 leading-relaxed">Cakram bintang, planet melintas, dan lekukan kurva cahaya transit.</p>
+        </div>
       </div>
-      <div>
-        <dt class="obs-eyebrow text-[#829ab8]">Pendampingan</dt>
-        <dd class="text-xl font-semibold text-[#eef3fa] mt-2">BRIN</dd>
-        <p class="text-[13px] text-[#829ab8] mt-1">Pusat Riset Antariksa</p>
-      </div>
-      <div>
-        <dt class="obs-eyebrow text-[#829ab8]">Arsip Terbuka</dt>
-        <dd class="text-xl font-semibold text-[#7db2f0] mt-2">Kepler &middot; K2 &middot; TESS</dd>
-        <p class="text-[13px] text-[#829ab8] mt-1">NASA Exoplanet Archive</p>
-      </div>
-      <div>
-        <dt class="obs-eyebrow text-[#829ab8]">Keterbukaan</dt>
-        <dd class="text-xl font-semibold text-[#58c295] mt-2">Open Science</dd>
-        <p class="text-[13px] text-[#829ab8] mt-1">Reproducible &amp; MIT License</p>
-      </div>
-    </dl>
+
+      <dl class="grid grid-cols-2 gap-x-8 gap-y-7">
+        <div>
+          <dt class="obs-eyebrow text-[#8ea5c4]">Kolaborasi Kampus</dt>
+          <dd class="text-xl font-semibold text-[#eef3fa] mt-2">UNNES &amp; BINUS</dd>
+          <p class="text-[13px] text-[#8ea5c4] mt-1">6 kontributor lintas disiplin</p>
+        </div>
+        <div>
+          <dt class="obs-eyebrow text-[#8ea5c4]">Pendampingan</dt>
+          <dd class="text-xl font-semibold text-[#eef3fa] mt-2">BRIN</dd>
+          <p class="text-[13px] text-[#8ea5c4] mt-1">Pusat Riset Antariksa</p>
+        </div>
+        <div>
+          <dt class="obs-eyebrow text-[#8ea5c4]">Arsip Terbuka</dt>
+          <dd class="text-xl font-semibold text-[#7db2f0] mt-2">Kepler &middot; K2 &middot; TESS</dd>
+          <p class="text-[13px] text-[#8ea5c4] mt-1">NASA Exoplanet Archive</p>
+        </div>
+        <div>
+          <dt class="obs-eyebrow text-[#8ea5c4]">Keterbukaan</dt>
+          <dd class="text-xl font-semibold text-[#58c295] mt-2">Open Science</dd>
+          <p class="text-[13px] text-[#8ea5c4] mt-1">Reproducible &amp; MIT License</p>
+        </div>
+      </dl>
+    </div>
   </header>
 
   {% if supervisors %}

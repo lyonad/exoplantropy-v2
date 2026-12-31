@@ -746,6 +746,20 @@ body::before {
   mask-image: linear-gradient(100deg, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
 }
 
+/* Faint embossed observatory brand seal anchored in Act 2 background */
+.obs-logo-watermark {
+  position: absolute;
+  left: -2.75rem;
+  bottom: -4.25rem;
+  width: 19rem;
+  height: auto;
+  opacity: 0.036;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  transform: rotate(-8deg);
+}
+
 /* Navigation: hairline underline sweeps in on hover/focus (active page keeps its brass rule) */
 .obs-nav-link::after {
   content: "";
