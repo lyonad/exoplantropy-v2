@@ -4,17 +4,17 @@
 {% block content %}
 {% from "_instrument.html" import ruler %}
 <main class="w-full">
-  <!-- Act 1: Pure, Calm Observatory Opening — Bold Title Left, Live Semi-3D Specimen Right -->
+  <!-- Act 1: Full-Viewport Observatory Opening (100% / 125% / 150% / Mobile; reveals Act 2 below 100%) -->
   <section class="obs-hero w-full">
-   <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 sm:pt-10 lg:pt-10 xl:pt-14">
-    <div class="grid gap-8 lg:gap-12 xl:gap-16 lg:grid-cols-12 items-center">
+   <div class="obs-hero-inner w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+    <div class="obs-hero-grid grid gap-8 lg:gap-12 xl:gap-16 lg:grid-cols-12 items-center">
       <!-- Left: Uncluttered Authoritative Neo-Grotesk Sans Title + Concise Subtitle -->
       <div class="lg:col-span-6 space-y-5">
         <h1 class="obs-rise text-[clamp(2.75rem,4.7vw,4.6rem)] font-display-hero text-[#f1f5fb] tracking-[-0.042em] leading-[1.02]" style="--d: 60ms">
           ExoPlanTropy <span class="text-[#dfb255] font-semibold">v2</span>
         </h1>
 
-        <p class="obs-rise max-w-[42ch] text-base sm:text-lg xl:text-[1.15rem] text-[#b8c8df] leading-[1.64] text-pretty" style="--d: 170ms">
+        <p class="obs-rise max-w-[35rem] text-base sm:text-lg xl:text-[1.15rem] text-[#b8c8df] leading-[1.64] text-pretty" style="--d: 170ms">
           Observatorium fotometri transit dan klasifikasi kandidat eksoplanet lintas misi NASA Kepler, K2, dan TESS.
         </p>
 
@@ -99,11 +99,11 @@
             </div>
           </div>
 
-          <!-- Semi-3D Star & Planet Canvas (Responsive to 125% & 150% Short Viewports) -->
+          <!-- Semi-3D Star & Planet Canvas (Scales gracefully from 150% short viewports up to full 100% screen) -->
           <canvas
             id="hero-stage-canvas"
             class="block w-full"
-            style="height: clamp(185px, 28vh, 295px);"
+            style="height: clamp(170px, 31vh, 345px);"
             role="img"
             aria-label="Simulasi semi 3D bintang induk dan eksoplanet melintas saat transit"
           ></canvas>
@@ -113,7 +113,7 @@
             <canvas
               id="hero-curve-canvas"
               class="block w-full cursor-crosshair"
-              style="height: clamp(80px, 12.5vh, 106px);"
+              style="height: clamp(76px, 12vh, 114px);"
               role="img"
               aria-label="Kurva cahaya transit sintetis terlipat fase; klik atau seret untuk menggeser fase orbit"
             ></canvas>
@@ -166,19 +166,23 @@
       </div>
     </div>
 
-    <!-- Section ruler: hairline ticks resting on the band edge, with small instrument labels -->
-    <div class="obs-ruler mt-10 sm:mt-12" aria-hidden="true">
+    <!-- Section ruler: hairline ticks pinned cleanly with bottom breathing room & quiet scroll cue -->
+    <div class="obs-ruler has-base mt-auto pt-4 sm:pt-6 pb-2.5 sm:pb-3.5">
       <div class="obs-ruler-labels">
-        <span>&sect; 01 &mdash; Pengantar</span>
-        <span class="hidden sm:inline">NASA Exoplanet Archive</span>
+        <span aria-hidden="true">&sect; 01 &mdash; Pengantar</span>
+        <a href="#pengantar" class="obs-scroll-cue" aria-label="Gulir ke bagian pengantar">
+          <span>Gulir</span>
+          <span class="obs-scroll-arrow" aria-hidden="true">&darr;</span>
+        </a>
+        <span class="hidden sm:inline" aria-hidden="true">NASA Exoplanet Archive</span>
       </div>
-      <div class="obs-ruler-ticks"></div>
+      <div class="obs-ruler-ticks" aria-hidden="true"></div>
     </div>
    </div>
   </section>
 
   <!-- Act 2: Relocated Overview, Mission Statement & Direct Entry Points -->
-  <section class="obs-surface-band relative w-full py-14 lg:py-20">
+  <section id="pengantar" class="obs-surface-band relative w-full py-14 lg:py-20">
     <div class="relative w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 grid gap-8 lg:gap-14 lg:grid-cols-12 items-center">
       <!-- Hairline vertical axis joining headline to the CTA column -->
       <div class="obs-vrule hidden lg:block" aria-hidden="true"></div>
