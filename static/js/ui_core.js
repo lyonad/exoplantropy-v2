@@ -184,11 +184,48 @@
     });
   }
 
+  function initVideoFacades() {
+    document.querySelectorAll("[data-yt-facade]").forEach((stage) => {
+      const videoId = (stage.getAttribute("data-yt-facade") || "").trim();
+      if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) return;
+      const title = stage.getAttribute("data-yt-title") || "Video ExoPlanTropy";
+      const poster = stage.querySelector("[data-yt-poster]");
+      if (poster) {
+        poster.addEventListener("error", () => {
+          if (!poster.dataset.fallbackUsed) {
+            poster.dataset.fallbackUsed = "1";
+            poster.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+          } else {
+            poster.classList.add("hidden");
+          }
+        });
+      }
+
+      const playBtn = stage.querySelector("[data-yt-play]");
+      if (!playBtn) return;
+      playBtn.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+        iframe.title = title;
+        iframe.className = "w-full h-full border-0";
+        iframe.setAttribute(
+          "allow",
+          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        );
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        iframe.allowFullscreen = true;
+        stage.innerHTML = "";
+        stage.appendChild(iframe);
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initMobileNav();
     initGlossaryDrawer();
     initFormLoadingStates();
     initCsvDropzones();
     initSortableTables();
+    initVideoFacades();
   });
 })();

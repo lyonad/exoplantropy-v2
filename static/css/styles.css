@@ -944,6 +944,56 @@ table tbody tr td:first-child { transition: box-shadow 180ms ease; }
 table tbody tr:hover td:first-child { box-shadow: inset 2px 0 0 rgba(223, 178, 85, 0.7); }
 table tbody tr:hover { background-color: rgba(15, 29, 56, 0.45); }
 
+/* Archival Observatory Video Screening Facade (Click-to-load YouTube nocookie) */
+.obs-video-poster {
+  filter: brightness(0.76) saturate(0.92) contrast(1.04);
+  transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 320ms ease;
+}
+
+.obs-video-stage:hover .obs-video-poster {
+  transform: scale(1.025);
+  filter: brightness(0.86) saturate(0.98) contrast(1.05);
+}
+
+.obs-video-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 48%, rgba(4, 8, 18, 0.18) 0%, rgba(4, 8, 18, 0.68) 100%);
+}
+
+.obs-video-play-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 999px;
+  background-color: rgba(6, 12, 26, 0.84);
+  border: 1px solid rgba(223, 178, 85, 0.7);
+  box-shadow: 0 18px 40px -12px rgba(2, 8, 20, 0.9);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.obs-video-play-hit:hover .obs-video-play-ring,
+.obs-video-play-hit:focus-visible .obs-video-play-ring {
+  background-color: rgba(15, 29, 56, 0.95);
+  border-color: var(--accent-brass-hover);
+  transform: scale(1.06);
+}
+
+.obs-video-play-hit:focus-visible .obs-video-play-ring {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .obs-video-poster,
+  .obs-video-play-ring { transition: none; }
+  .obs-video-stage:hover .obs-video-poster,
+  .obs-video-play-hit:hover .obs-video-play-ring { transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .obs-page-head > div > *,
   .obs-page-head > dl,

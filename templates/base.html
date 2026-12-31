@@ -213,7 +213,7 @@
       </aside>
     </div>
 
-    <script src="{{ url_for('static', filename='js/ui_core.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/ui_core.js', v=asset_version('js/ui_core.js')) }}" defer></script>
     {% block scripts %}{% endblock %}
   </body>
 </html>
