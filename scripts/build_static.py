@@ -435,6 +435,28 @@ def build_static() -> None:
     print("[build_static] Rendering 6 HTML routes ...")
     _export_html_pages(rt_ver)
 
+    # 4. Write a self-contained dist/vercel.json so deploying with
+    #    Vercel Root Directory = "dist" preserves cleanUrls & headers
+    #    while keeping app.py and requirements.txt completely out of scope.
+    root_vercel_path = ROOT_DIR / "vercel.json"
+    dist_vercel_cfg: Dict[str, Any] = {
+        "$schema": "https://openapi.vercel.sh/vercel.json",
+        "framework": None,
+        "installCommand": "echo 'Static bundle ready'",
+        "buildCommand": "echo 'Static bundle ready'",
+        "outputDirectory": ".",
+        "cleanUrls": True,
+        "trailingSlash": False,
+    }
+    if root_vercel_path.exists():
+        root_cfg = json.loads(root_vercel_path.read_text(encoding="utf-8"))
+        if "headers" in root_cfg:
+            dist_vercel_cfg["headers"] = root_cfg["headers"]
+    (DIST_DIR / "vercel.json").write_text(
+        json.dumps(dist_vercel_cfg, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
     # Report sizes
     total_bytes = sum(p.stat().st_size for p in DIST_DIR.rglob("*") if p.is_file())
     for jf in sorted(data_dst.glob("*.json")):

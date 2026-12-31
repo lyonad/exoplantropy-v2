@@ -1,4 +1,8 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'Skipping Python install — deploying prebuilt static dist/'",
+  "buildCommand": "echo 'Skipping build — serving prebuilt static dist/'",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,

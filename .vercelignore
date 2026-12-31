@@ -1,0 +1,20 @@
+# Deploy only the prebuilt static site in dist/ to Vercel.
+# Exclude the Python/Flask backend, ML models, and raw datasets so Vercel
+# never auto-detects Flask or bundles requirements.txt into a Serverless Function.
+/app.py
+/requirements.txt
+/data/
+/models/
+/scripts/
+/services/
+/templates/
+/tests/
+/notebooks/
+/docs/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+*.pyc

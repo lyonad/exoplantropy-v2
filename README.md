@@ -122,7 +122,12 @@ To deploy ExoPlanTropy v2 as a fast, zero-backend static site on Vercel (with al
 python scripts/build_static.py
 ```
 
-`vercel.json` is pre-configured with `"outputDirectory": "dist"` and `"cleanUrls": true`. Push the repository (including `dist/`) to GitHub and import it in Vercel, or run `vercel --prod` from the project root.
+`vercel.json`, `.vercelignore`, and `dist/vercel.json` are pre-configured for zero-backend static hosting (`"framework": null`, `"cleanUrls": true`) so Vercel serves `dist/` directly without invoking its Python/Flask Serverless Function builder (`requirements.txt` exceeds the 500 MB AWS Lambda size limit).
+
+In **Vercel Project → Settings**:
+1. **Build and Deployment → Framework Preset**: select **`Other`** (if Vercel previously auto-detected `Flask`).
+2. **General → Root Directory**: set to **`dist`** (recommended — guarantees Vercel never scans root `app.py` or `requirements.txt` and deploys the `~8.6 MB` static bundle directly in seconds).
+3. Push the repository (including `dist/`) to GitHub and **Redeploy**, or run `vercel --prod` from the project root.
 
 ---
 

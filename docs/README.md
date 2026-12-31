@@ -174,8 +174,10 @@ physically grounded derived features (**25** total):
 ## Zero-Backend Static Deployment Architecture (`scripts/build_static.py`)
 
 `python scripts/build_static.py` freezes the Flask platform into a self-contained
-`dist/` bundle (`~8.64 MB`) configured by `vercel.json` (`outputDirectory: "dist"`,
-`cleanUrls: true`):
+`dist/` bundle (`~8.65 MB`) configured by root `vercel.json` (`framework: null`,
+`outputDirectory: "dist"`, `cleanUrls: true`), `.vercelignore` (excluding Python
+backend/ML files), and a self-contained `dist/vercel.json` (`outputDirectory: "."`)
+for direct Vercel deployments with `Root Directory = dist`:
 
 - **`dist/static/data/presets_static.json` (`~15 KB`):** Pre-computed 7-model
   probabilities, OOD scores, physics checks, CatBoost TreeSHAP attributions,
