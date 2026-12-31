@@ -3,6 +3,7 @@
 {% block shell_max_w %}max-w-[1680px]{% endblock %}
 
 {% block content %}
+{% from "_instrument.html" import ruler %}
 {% set feat_map = {} %}
 {% for f in features %}
   {% set _ = feat_map.update({f.name: f}) %}
@@ -105,6 +106,7 @@
       {% if predictions %}
       <!-- Classification Results Suite (Calm Editorial Surfaces Below Instrument) -->
       <section class="space-y-10 pt-4">
+        {{ ruler('§ 02.1 — Hasil prediksi', 'Konsensus · OOD · SHAP') }}
         <!-- Unified Consensus & OOD/Physics Readout -->
         <div class="rounded-2xl bg-[#0a1428] border border-[#94b8e8]/15 p-6 sm:p-7 grid gap-8 md:grid-cols-12">
           {% if consensus %}

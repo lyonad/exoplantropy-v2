@@ -673,7 +673,7 @@ body::before {
   display: none;
 }
 
-/* Target pills: catalog IDs in mono, hairline brass highlight along the top edge on hover */
+/* Target pills & model selector tabs: hairline brass highlight along top edge on hover */
 .obs-preset-pill {
   position: relative;
   font-family: var(--font-mono);
@@ -681,7 +681,12 @@ body::before {
   letter-spacing: -0.01em;
 }
 
-.obs-preset-pill::before {
+.obs-tab-pill {
+  position: relative;
+}
+
+.obs-preset-pill::before,
+.obs-tab-pill::before {
   content: "";
   position: absolute;
   left: 7px;
@@ -695,7 +700,9 @@ body::before {
 }
 
 .obs-preset-pill:hover::before,
-.obs-preset-pill:focus-visible::before {
+.obs-preset-pill:focus-visible::before,
+.obs-tab-pill:hover::before,
+.obs-tab-pill:focus-visible::before {
   transform: scaleX(1);
 }
 
@@ -725,5 +732,132 @@ body::before {
   .obs-fade { animation: none; }
   .obs-bracket,
   .obs-nav-link::after,
-  .obs-preset-pill::before { transition: none; }
+  .obs-preset-pill::before,
+  .obs-tab-pill::before { transition: none; }
+}
+
+
+/* ============================================================================
+   Instrument language — site-wide propagation (page heads, frames, rulers, rows)
+   ============================================================================ */
+
+/* Reusable section ruler with a baseline (hero variant rests on the band edge instead) */
+.obs-ruler.is-section { margin-bottom: 2rem; }
+
+.obs-ruler.has-base .obs-ruler-ticks {
+  box-sizing: content-box;
+  border-bottom: 1px solid rgba(148, 184, 232, 0.16);
+}
+
+/* Hairline corner frame for any panel: 4 L-shaped brackets drawn by one pseudo-element */
+@property --frame-c {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgba(186, 214, 255, 0.46);
+}
+
+.obs-frame { position: relative; }
+
+.obs-frame::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    linear-gradient(var(--frame-c), var(--frame-c)) top left / 16px 1px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) top left / 1px 16px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) top right / 16px 1px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) top right / 1px 16px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) bottom left / 16px 1px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) bottom left / 1px 16px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) bottom right / 16px 1px no-repeat,
+    linear-gradient(var(--frame-c), var(--frame-c)) bottom right / 1px 16px no-repeat;
+  transition: --frame-c 280ms ease;
+}
+
+.obs-frame:hover::after,
+.obs-frame.is-scrubbing::after,
+.obs-frame:focus-within::after {
+  --frame-c: rgba(223, 178, 85, 0.78);
+}
+
+/* Page head: faint polar reticle fragment behind the right side of the title block */
+.obs-page-head {
+  position: relative;
+  isolation: isolate;
+}
+
+.obs-page-head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -1.5rem;
+  bottom: -1rem;
+  right: -2rem;
+  width: min(860px, 88%);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'%3E%3Cdefs%3E%3CradialGradient id='g' cx='470' cy='150' r='240' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='.5' stop-color='white'/%3E%3Cstop offset='1' stop-color='black'/%3E%3C/radialGradient%3E%3Cmask id='m'%3E%3Crect width='600' height='300' fill='url(%23g)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23m)' fill='none' stroke='%23a2c4f2' stroke-opacity='.13'%3E%3Ccircle cx='470' cy='150' r='70'/%3E%3Ccircle cx='470' cy='150' r='110'/%3E%3Ccircle cx='470' cy='150' r='160'/%3E%3Ccircle cx='470' cy='150' r='230' stroke-dasharray='2 8'/%3E%3Cpath d='M0 150H600M470 0V300'/%3E%3Ccircle cx='470' cy='150' r='110' stroke-width='10' stroke-dasharray='1 7.64'/%3E%3Cellipse cx='470' cy='150' rx='210' ry='55' transform='rotate(-14 470 150)'/%3E%3C/g%3E%3Ccircle cx='538' cy='98' r='2.4' fill='%23dfb255' fill-opacity='.4'/%3E%3C/svg%3E") right center / contain no-repeat;
+}
+
+@media (max-width: 767px) {
+  .obs-page-head::before { opacity: 0.7; width: 100%; right: -1rem; }
+}
+
+/* Page-head entrance: breadcrumb, title, lead paragraph, aside rise in sequence */
+.obs-page-head > div > *,
+.obs-page-head > dl,
+.obs-page-head > button {
+  animation: obsRise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.obs-page-head > div > *:nth-child(1) { animation-delay: 40ms; }
+.obs-page-head > div > *:nth-child(2) { animation-delay: 110ms; }
+.obs-page-head > div > *:nth-child(3) { animation-delay: 180ms; }
+.obs-page-head > div > *:nth-child(4) { animation-delay: 250ms; }
+.obs-page-head > div + div,
+.obs-page-head > dl,
+.obs-page-head > button { animation: obsFade 900ms ease-out 220ms both; }
+
+/* Directory / ledger rows: brass hairline sweeps down the leading edge on hover */
+.obs-ledger-row { position: relative; }
+
+.obs-ledger-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--accent-brass);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.obs-ledger-row:hover::before,
+.obs-ledger-row:focus-visible::before { transform: scaleY(1); }
+
+/* Data tables: tabular figures + brass leading rule on the hovered row */
+table tbody tr td:first-child { transition: box-shadow 180ms ease; }
+table tbody tr:hover td:first-child { box-shadow: inset 2px 0 0 rgba(223, 178, 85, 0.7); }
+table tbody tr:hover { background-color: rgba(15, 29, 56, 0.45); }
+
+/* Footer ruler ticks hang from the footer rule */
+.obs-footer-ticks {
+  height: 8px;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(186, 214, 255, 0.34) 0 1px, transparent 1px 80px),
+    repeating-linear-gradient(90deg, rgba(186, 214, 255, 0.2) 0 1px, transparent 1px 10px);
+  background-size: 100% 8px, 100% 4px;
+  background-position: left top, left top;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .obs-page-head > div > *,
+  .obs-page-head > dl,
+  .obs-page-head > button { animation: none; }
+  .obs-frame::after,
+  .obs-ledger-row::before { transition: none; }
 }

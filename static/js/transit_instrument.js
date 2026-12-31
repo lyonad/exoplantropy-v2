@@ -76,6 +76,8 @@
       }
 
       this._buildDOM();
+      this.root.classList.add("obs-frame");
+      this._glow = 0;
       this.scene = global.ExoTransitScene.create(this.els.stageCanvas);
       this._bindEvents();
       this.updateParameters(initialFeatures || {});
@@ -664,12 +666,17 @@
       const wrapped = ((act + 0.5) % 1.0 + 1.0) % 1.0 - 0.5;
       const flux = m.fluxAtPhase(wrapped);
       const dim = clamp(1 - 2.4 * (1 - flux), 0.5, 1);
+      // Calm halo lift + brass viewfinder while the user scrubs the stage or light curve
+      const scrubbing = !this.reduced && (this.state.draggingStage || this.state.draggingCurve);
+      this._glow += ((scrubbing ? 1 : 0) - this._glow) * 0.1;
+      this.root.classList.toggle("is-scrubbing", scrubbing);
       this.scene.render({
         phase: act,
         flux,
         dim,
         tiltDeg: this.anim.tilt,
         scaleBlend: this.anim.scaleBlend,
+        glowBoost: this._glow,
         time: this.clock,
       });
 

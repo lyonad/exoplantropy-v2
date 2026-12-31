@@ -30,16 +30,11 @@
             <img
               src="{{ url_for('static', filename='img/logo.png') }}"
               alt="Logo ExoPlanTropy"
-              class="w-7 h-7 object-contain -translate-y-[1px] shrink-0"
+              class="w-7 h-7 object-contain shrink-0"
             />
-            <div class="leading-none whitespace-nowrap">
-              <span class="block text-base sm:text-[17px] font-semibold text-[#eaf0f8] tracking-tight group-hover:text-[#dfb255] transition-colors">
-                ExoPlanTropy <span class="text-[#8ea5c4] text-xs font-mono font-medium ml-0.5">v2</span>
-              </span>
-              <span class="hidden sm:block font-mono text-xs font-medium tracking-[0.04em] text-[#8ea5c4] mt-1">
-                Kepler &middot; K2 &middot; TESS
-              </span>
-            </div>
+            <span class="text-base sm:text-[17px] font-semibold text-[#eaf0f8] tracking-tight leading-none whitespace-nowrap group-hover:text-[#dfb255] transition-colors">
+              ExoPlanTropy <span class="text-[#8ea5c4] text-xs font-mono font-medium ml-0.5">v2</span>
+            </span>
           </a>
 
           <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-sm" aria-label="Navigasi utama">
@@ -130,6 +125,9 @@
 
       <!-- Dignified Editorial Footer -->
       <footer class="w-full border-t border-[#94b8e8]/15 bg-[#040812]">
+        <div class="w-full {{ self.shell_max_w() }} mx-auto px-5 sm:px-8 lg:px-10" aria-hidden="true">
+          <div class="obs-footer-ticks"></div>
+        </div>
         <div class="w-full {{ self.shell_max_w() }} mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 text-[13.5px] text-[#8ea5c4] leading-relaxed">
           <div class="space-y-1.5 text-pretty">
             <p class="text-[#eaf0f8] font-medium">

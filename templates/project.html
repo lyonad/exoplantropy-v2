@@ -2,9 +2,10 @@
 {% block title %}Models, Benchmarks &amp; Retraining Lab — ExoPlanTropy{% endblock %}
 
 {% block content %}
+{% from "_instrument.html" import ruler %}
 <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
   <!-- Header -->
-  <header class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-8 border-b border-[#94b8e8]/15">
+  <header class="obs-page-head flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-9">
     <div>
       <p class="text-[13px] text-[#8ea5c4] mb-3">
         <a href="/" class="hover:text-[#eaf0f8] transition-colors">Beranda</a>
@@ -26,6 +27,7 @@
       Arti Metrik Evaluasi &rarr;
     </button>
   </header>
+  {{ ruler('§ 05 — Model & Evaluasi', 'Hold-out · LOMO') }}
 
   <!-- Unified Open Provenance & Harmonization Strip -->
   {% if provenance %}
@@ -61,6 +63,7 @@
   <!-- Sortable Multi-Model Leaderboard (Open Editorial Data Table) -->
   {% if benchmark and benchmark.get('models') %}
   <section class="mt-14 space-y-6">
+    {{ ruler('§ 05.1 — Peringkat model', 'Grouped hold-out') }}
     <div>
       <span class="obs-eyebrow text-sky-400">Evaluasi Hold-Out &amp; Lintas Misi</span>
       <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Peringkat Evaluasi (Grouped Hold-Out &amp; LOMO)</h2>
@@ -159,14 +162,15 @@
   {% endif %}
 
   <!-- Interactive Feature Importance Explorer + Confusion Matrix Switcher (Open Editorial Split) -->
-  <section class="mt-20 pt-12 border-t border-slate-800/80 grid gap-12 lg:grid-cols-12 items-start">
+  <section class="mt-16 grid gap-12 lg:grid-cols-12 items-start">
+    <div class="lg:col-span-12 -mb-6">{{ ruler('§ 05.2 — Interpretabilitas', 'Kepentingan fitur · confusion matrix') }}</div>
     {% if feature_importances %}
     <div class="lg:col-span-7 space-y-5">
       <div>
         <span class="obs-eyebrow text-sky-400">Eksplorasi Interpretabilitas</span>
         <h2 class="text-xl font-semibold text-[#eaf0f8] font-display mt-2">Kepentingan Fitur 7 Algoritma</h2>
         <p class="text-[13px] text-[#8ea5c4] mt-1.5 leading-relaxed">
-          Label <span class="font-mono text-sky-300">PHYSICS</span> menandai fitur turunan astrofisika transit yang dihitung otomatis di dalam pipeline.
+          Label <span class="font-mono text-[#dfb255]">Fisika</span> menandai fitur turunan astrofisika transit yang dihitung otomatis di dalam pipeline.
         </p>
       </div>
 
@@ -184,7 +188,7 @@
         <button
           type="button"
           data-fi-tab="{{ slug }}"
-          class="px-3 py-1.5 rounded-lg text-xs {% if loop.first %}font-semibold bg-[#15284c] text-[#dfb255] border border-[#dfb255]/55{% else %}font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa]{% endif %} transition-colors"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs {% if loop.first %}font-semibold bg-[#15284c] text-[#dfb255] border border-[#dfb255]/55{% else %}font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa]{% endif %} transition-colors"
         >
           {{ label }}
         </button>
@@ -212,7 +216,7 @@
           data-cm-tab="{{ cm.slug }}"
           data-cm-src="{{ url_for('serve_confusion_matrix', filename=cm.file) }}"
           data-cm-label="{{ cm.name }}"
-          class="px-3 py-1.5 rounded-lg text-xs {% if loop.first %}font-semibold bg-[#15284c] text-[#dfb255] border border-[#dfb255]/55{% else %}font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa]{% endif %} transition-colors"
+          class="obs-tab-pill px-3 py-1.5 rounded-lg text-xs {% if loop.first %}font-semibold bg-[#15284c] text-[#dfb255] border border-[#dfb255]/55{% else %}font-medium bg-[#0a1428] text-[#b4c6de] border border-[#94b8e8]/20 hover:text-[#eef3fa]{% endif %} transition-colors"
         >
           {{ cm.name }}
         </button>
@@ -243,7 +247,8 @@
     'precision_recall_curves.png': 'Kurva Precision–Recall disertai 3 titik ambang astronomi: Discovery, Balanced, dan Follow-up.',
     'lomo_generalization.png': 'Heatmap generalisasi lintas misi (Leave-One-Mission-Out) vs hold-out in-distribution.'
   } %}
-  <section class="mt-20 pt-12 border-t border-slate-800/80 space-y-8">
+  <section class="mt-16 space-y-8">
+    {{ ruler('§ 05.3 — Evaluasi visual', 'Kalibrasi · PR · LOMO') }}
     <div>
       <span class="obs-eyebrow text-sky-400">Grafik Evaluasi Diagnostik</span>
       <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Kalibrasi, Trade-off PR, &amp; Generalisasi LOMO</h2>
@@ -268,8 +273,9 @@
   {% endif %}
 
   <!-- Custom Model Retraining Lab (Single Interactive Surface, Zero Inner Cages) -->
-  <section class="mt-20 pt-12 border-t border-slate-800/80">
-    <div class="obs-panel rounded-2xl p-6 sm:p-8 space-y-7">
+  <section class="mt-16">
+    {{ ruler('§ 05.4 — Sandbox eksperimen', 'Pelatihan ulang kustom') }}
+    <div class="obs-frame obs-panel rounded-2xl p-6 sm:p-8 space-y-7">
       <div>
         <span class="obs-eyebrow text-sky-400">Sandbox Eksperimen</span>
         <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Pelatihan Ulang Model Kustom</h2>

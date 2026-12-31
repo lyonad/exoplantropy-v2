@@ -1,0 +1,10 @@
+{#- Shared observatory-instrument primitives (rulers). Pure presentation; no data access. -#}
+{% macro ruler(left, right='', section=True) -%}
+<div class="obs-ruler has-base{% if section %} is-section{% endif %}" aria-hidden="true">
+  <div class="obs-ruler-labels">
+    <span>{{ left }}</span>
+    {% if right %}<span class="hidden sm:inline">{{ right }}</span>{% endif %}
+  </div>
+  <div class="obs-ruler-ticks"></div>
+</div>
+{%- endmacro %}

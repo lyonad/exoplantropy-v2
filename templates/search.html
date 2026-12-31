@@ -2,9 +2,10 @@
 {% block title %}Cross-Mission Target Search — ExoPlanTropy{% endblock %}
 
 {% block content %}
+{% from "_instrument.html" import ruler %}
 <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
   <!-- Balanced Header -->
-  <header class="grid gap-6 lg:grid-cols-12 items-end pb-8 border-b border-[#94b8e8]/15">
+  <header class="obs-page-head grid gap-6 lg:grid-cols-12 items-end pb-9">
     <div class="lg:col-span-8">
       <p class="text-[13px] text-[#8ea5c4] mb-3">
         <a href="/" class="hover:text-[#eaf0f8] transition-colors">Beranda</a>
@@ -24,9 +25,10 @@
       <p>Pencocokan tepat, normalisasi prefix, dan fuzzy typo</p>
     </div>
   </header>
+  {{ ruler('§ 04 — Cari Target', 'Kepler · K2 · TESS') }}
 
   <!-- Search Form Surface (5 / 4 / 3 Split so Full Catalog Name Never Clips) -->
-  <section class="mt-8 obs-panel rounded-2xl p-6 sm:p-7">
+  <section class="obs-frame mt-8 obs-panel rounded-2xl p-6 sm:p-7">
     <form method="post" data-loading-form class="space-y-6">
       <input type="hidden" name="_models_submitted" value="1" />
       <div class="grid gap-4 md:grid-cols-12">
@@ -124,7 +126,8 @@
     {% set _ = manual_query_params.update({'missing_features': missing_feat_list | join(',')}) %}
   {% endif %}
 
-  <article class="mt-14 space-y-10">
+  <div class="mt-14">{{ ruler('§ 04.1 — Dosir kandidat', spotlight.mission ~ ' · ' ~ spotlight.unified_id) }}</div>
+  <article class="space-y-10">
     <!-- Identity Header + Open Consensus Readout -->
     <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 pb-8 border-b border-slate-800/80">
       <div class="space-y-3">
@@ -336,7 +339,8 @@
 
   <!-- Additional Matches (Open Editorial Table on Canvas) -->
   {% if candidates and candidates|length > 1 %}
-  <section class="mt-16 pt-10 border-t border-slate-800/80 space-y-4">
+  <section class="mt-16 space-y-4">
+    {{ ruler('§ 04.2 — Kecocokan lain', candidates|length ~ ' target') }}
     <h3 class="text-lg font-bold text-white font-display">Kecocokan Lainnya ({{ candidates|length }} target ditemukan)</h3>
     <div class="overflow-x-auto">
       <table class="w-full text-xs sm:text-sm text-left text-slate-200">

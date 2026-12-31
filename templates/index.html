@@ -2,6 +2,7 @@
 {% block title %}ExoPlanTropy v2 — Observatorium Vetting &amp; Fotometri Transit{% endblock %}
 
 {% block content %}
+{% from "_instrument.html" import ruler %}
 <main class="w-full">
   <!-- Act 1: Pure, Calm Observatory Opening — Bold Title Left, Live Semi-3D Specimen Right -->
   <section class="obs-hero w-full">
@@ -218,7 +219,8 @@
   </section>
 
   <!-- Act 3: Swiss-Editorial Observatory Directory (Zero Uniform Rainbow Bento Cards) -->
-  <section class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-16 lg:py-22">
+  <section class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-10 pb-16 lg:pt-12 lg:pb-20">
+    {{ ruler('§ 01.1 — Instrumen', 'Empat jalur pemeriksaan') }}
     <div class="grid gap-10 lg:gap-16 lg:grid-cols-12 items-start">
       <div class="lg:col-span-4 space-y-3 lg:sticky lg:top-24">
         <span class="obs-eyebrow text-[#dfb255]">Ruang Kerja</span>
@@ -307,7 +309,10 @@
   </section>
 
   <!-- Act 3: Elevated Deep-Blue Scientific Evidence Band (Architectural Tonal Lift) -->
-  <section class="obs-surface-band w-full py-16 lg:py-22">
+  <section class="obs-surface-band w-full pt-10 pb-16 lg:pt-12 lg:pb-20">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
+      {{ ruler('§ 01.2 — Metodologi', 'Validasi bebas kebocoran bintang induk') }}
+    </div>
     <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 grid gap-12 lg:gap-16 lg:grid-cols-12 items-start">
       <div class="lg:col-span-6 space-y-5">
         <span class="obs-eyebrow text-[#7db2f0]">Fondasi Astrofisika &amp; Validasi</span>
@@ -375,12 +380,13 @@
   </section>
 
   <!-- Act 4: Official NASA Open Data Citation Strip -->
-  <section class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-14 lg:py-16">
-    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-7">
-      <span class="obs-eyebrow text-[#829ab8]">Sumber Data Terbuka NASA</span>
-      <span class="text-xs text-[#829ab8]">Arsip resmi parameter fotometri transit yang diharmonisasi</span>
+  <section class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-14 lg:pt-12 lg:pb-16">
+    {{ ruler('§ 01.3 — Sumber data', 'NASA Exoplanet Archive') }}
+    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+      <span class="obs-eyebrow text-[#8ea5c4]">Arsip Terbuka NASA</span>
+      <span class="text-xs text-[#8ea5c4]">Parameter fotometri transit resmi yang diharmonisasi</span>
     </div>
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 pt-6 border-t border-[#94b8e8]/15 text-sm">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 pt-2 text-sm">
       <div>
         <a href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener noreferrer" class="font-medium text-[#eef3fa] hover:text-[#dfb255] transition-colors">
           NASA Exoplanet Archive &nearr;
