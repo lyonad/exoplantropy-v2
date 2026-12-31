@@ -18,29 +18,84 @@
           Observatorium fotometri transit dan klasifikasi kandidat eksoplanet lintas misi NASA Kepler, K2, dan TESS.
         </p>
 
-        <!-- Micro-telemetry strip: live catalog counts (read from provenance, never hard-coded drift) -->
-        <div class="obs-telemetry obs-rise !mt-9 sm:!mt-11" style="--d: 290ms" role="group" aria-label="Ringkasan katalog dan model">
-          <div class="obs-telemetry-head">
-            <span>Telemetri katalog</span>
-            <span class="obs-status"><i class="obs-status-dot" aria-hidden="true"></i>Katalog lokal termuat</span>
+        <!-- Direct Observatory Target Query Console (Instant lookup across all 19,073 NASA objects) -->
+        <div class="obs-rise max-w-[35rem] !mt-8 sm:!mt-9 space-y-3" style="--d: 250ms">
+          <form action="/search" method="get" class="obs-query-bar" role="search" aria-label="Pencarian cepat target NASA">
+            <input type="hidden" name="dataset" value="all" />
+            <svg class="obs-query-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="10" cy="10" r="6.5" />
+              <path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              name="q"
+              required
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Cari ID target — Kepler-22 b, TOI 700, K2-18 b..."
+              aria-label="Masukkan ID target NASA seperti Kepler-22 b, TOI 700, atau K2-18 b"
+              class="obs-query-input"
+            />
+            <button type="submit" class="obs-query-submit">
+              <span>Telusuri</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[#8ea5c4]">
+            <span>Target contoh:</span>
+            {% for label, qval in [('Kepler-22 b', 'Kepler-22 b'), ('TOI 700', 'TOI 700'), ('K2-18 b', 'K2-18 b'), ('KOI 752', 'KOI 752')] %}
+            <a
+              href="{{ url_for('search', q=qval, dataset='all') }}"
+              class="font-mono text-[#b8c8df] hover:text-[#dfb255] transition-colors underline decoration-[#94b8e8]/25 underline-offset-4 hover:decoration-[#dfb255]/70"
+            >{{ label }}</a>
+            {% endfor %}
           </div>
-          <dl class="obs-telemetry-grid">
-            <div class="obs-telemetry-cell">
-              <dt>Kandidat</dt>
-              <dd>{{ '{:,}'.format(provenance.get('total_rows', 19073))|replace(',', '.') }}</dd>
-              <span class="obs-telemetry-sub">Terindeks lokal</span>
-            </div>
-            <div class="obs-telemetry-cell">
-              <dt>Misi NASA</dt>
-              <dd>3</dd>
-              <span class="obs-telemetry-sub">Kepler&thinsp;&middot;&thinsp;K2&thinsp;&middot;&thinsp;TESS</span>
-            </div>
-            <div class="obs-telemetry-cell">
-              <dt>Algoritma ML</dt>
-              <dd>7</dd>
-              <span class="obs-telemetry-sub">Konsensus terkalibrasi</span>
-            </div>
-          </dl>
+        </div>
+
+        <!-- Tufte Proportional Mission Spectrum Bar (Live composition from data provenance) -->
+        {% set src = provenance.get('sources', {}) %}
+        {% set n_kepler = src.get('kepler', {}).get('harmonized_rows', 9564) %}
+        {% set n_tess = src.get('tess', {}).get('harmonized_rows', 7703) %}
+        {% set n_k2 = src.get('k2', {}).get('harmonized_rows', 1806) %}
+        {% set n_total = provenance.get('total_rows', n_kepler + n_tess + n_k2) or 1 %}
+        {% set p_kepler = (n_kepler * 100.0 / n_total) %}
+        {% set p_tess = (n_tess * 100.0 / n_total) %}
+        {% set p_k2 = (n_k2 * 100.0 / n_total) %}
+        <div class="obs-spectrum obs-rise max-w-[35rem] !mt-7 sm:!mt-8 pt-4 border-t border-[#94b8e8]/15" style="--d: 340ms" aria-label="Komposisi arsip lintas misi NASA">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs mb-2.5">
+            <span class="text-[#8ea5c4] font-medium">Komposisi Arsip Terharmonisasi</span>
+            <span class="font-mono text-[#b8c8df]">
+              {{ '{:,}'.format(n_total)|replace(',', '.') }} objek &middot; {{ '{:,}'.format(provenance.get('star_grouping', {}).get('unique_star_groups', 16675))|replace(',', '.') }} bintang
+            </span>
+          </div>
+
+          <div class="obs-spectrum-track" role="img" aria-label="Proporsi katalog: Kepler {{ '%.1f'|format(p_kepler) }}%, TESS {{ '%.1f'|format(p_tess) }}%, K2 {{ '%.1f'|format(p_k2) }}%">
+            <a href="/batch?dataset=kepler" class="obs-spec-seg is-kepler" style="width: {{ '%.2f'|format(p_kepler) }}%" title="Kepler KOI: {{ '{:,}'.format(n_kepler)|replace(',', '.') }} ({{ '%.1f'|format(p_kepler) }}%)"></a>
+            <a href="/batch?dataset=tess" class="obs-spec-seg is-tess" style="width: {{ '%.2f'|format(p_tess) }}%" title="TESS TOI: {{ '{:,}'.format(n_tess)|replace(',', '.') }} ({{ '%.1f'|format(p_tess) }}%)"></a>
+            <a href="/batch?dataset=k2" class="obs-spec-seg is-k2" style="width: {{ '%.2f'|format(p_k2) }}%" title="K2: {{ '{:,}'.format(n_k2)|replace(',', '.') }} ({{ '%.1f'|format(p_k2) }}%)"></a>
+          </div>
+
+          <div class="obs-spectrum-legend mt-2.5">
+            <a href="/batch?dataset=kepler" class="obs-spec-item is-kepler">
+              <span class="obs-spec-swatch bg-[#7db2f0]" aria-hidden="true"></span>
+              <span class="text-[#eaf0f8] font-medium">Kepler</span>
+              <span class="font-mono text-[#8ea5c4]">{{ '{:,}'.format(n_kepler)|replace(',', '.') }}</span>
+              <span class="font-mono text-[#7db2f0]">{{ '%.1f'|format(p_kepler)|replace('.', ',') }}%</span>
+            </a>
+            <a href="/batch?dataset=tess" class="obs-spec-item is-tess">
+              <span class="obs-spec-swatch bg-[#58c295]" aria-hidden="true"></span>
+              <span class="text-[#eaf0f8] font-medium">TESS</span>
+              <span class="font-mono text-[#8ea5c4]">{{ '{:,}'.format(n_tess)|replace(',', '.') }}</span>
+              <span class="font-mono text-[#58c295]">{{ '%.1f'|format(p_tess)|replace('.', ',') }}%</span>
+            </a>
+            <a href="/batch?dataset=k2" class="obs-spec-item is-k2">
+              <span class="obs-spec-swatch bg-[#dfb255]" aria-hidden="true"></span>
+              <span class="text-[#eaf0f8] font-medium">K2</span>
+              <span class="font-mono text-[#8ea5c4]">{{ '{:,}'.format(n_k2)|replace(',', '.') }}</span>
+              <span class="font-mono text-[#dfb255]">{{ '%.1f'|format(p_k2)|replace('.', ',') }}%</span>
+            </a>
+          </div>
         </div>
       </div>
 
