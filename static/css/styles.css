@@ -843,17 +843,6 @@ table tbody tr td:first-child { transition: box-shadow 180ms ease; }
 table tbody tr:hover td:first-child { box-shadow: inset 2px 0 0 rgba(223, 178, 85, 0.7); }
 table tbody tr:hover { background-color: rgba(15, 29, 56, 0.45); }
 
-/* Footer ruler ticks hang from the footer rule */
-.obs-footer-ticks {
-  height: 8px;
-  background-image:
-    repeating-linear-gradient(90deg, rgba(186, 214, 255, 0.34) 0 1px, transparent 1px 80px),
-    repeating-linear-gradient(90deg, rgba(186, 214, 255, 0.2) 0 1px, transparent 1px 10px);
-  background-size: 100% 8px, 100% 4px;
-  background-position: left top, left top;
-  background-repeat: no-repeat;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .obs-page-head > div > *,
   .obs-page-head > dl,
