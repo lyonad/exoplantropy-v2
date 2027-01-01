@@ -79,7 +79,7 @@
 
   function noticeBoxHtml(eyebrow, title, body) {
     return `
-      <div class="obs-frame rounded-2xl bg-[#0a1428] border border-[#dfb255]/35 p-5 sm:p-6 space-y-2.5" role="status" aria-live="polite">
+      <div class="rounded-2xl bg-[#0a1428] border border-[#dfb255]/35 p-5 sm:p-6 space-y-2.5" role="status" aria-live="polite">
         <span class="obs-eyebrow text-[#dfb255] block">${esc(eyebrow)}</span>
         <h3 class="text-lg font-semibold text-[#eaf0f8] font-display">${esc(title)}</h3>
         <p class="text-[13.5px] sm:text-sm text-[#b8c8df] leading-relaxed max-w-[66ch]">${body}</p>
@@ -1273,7 +1273,7 @@
     const form = fileInput ? fileInput.closest("form") : null;
     if (!fileInput || !form) return;
 
-    // 1. Honor ?dataset=kepler|tess|k2|all from Home Tufte Spectrum Bar links
+    // 1. Honor ?dataset=kepler|tess|k2|all query links
     const dsSelect = document.getElementById("dataset_key");
     const urlDs = new URLSearchParams(window.location.search).get("dataset");
     if (dsSelect && urlDs && Array.from(dsSelect.options).some((o) => o.value === urlDs)) {

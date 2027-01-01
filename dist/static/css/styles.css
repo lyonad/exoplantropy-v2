@@ -506,36 +506,6 @@ body::before {
   mask-image: radial-gradient(closest-side, #000 52%, transparent 100%);
 }
 
-/* Viewfinder corner brackets (1px hairline, ink -> brass on hover / while scrubbing) */
-.obs-viewfinder {
-  position: relative;
-}
-
-.obs-bracket {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border: 0 solid rgba(186, 214, 255, 0.5);
-  pointer-events: none;
-  z-index: 2;
-  transition: border-color 280ms ease, transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.obs-bracket.tl { top: -7px;    left: -7px;  border-top-width: 1px;    border-left-width: 1px; }
-.obs-bracket.tr { top: -7px;    right: -7px; border-top-width: 1px;    border-right-width: 1px; }
-.obs-bracket.bl { bottom: -7px; left: -7px;  border-bottom-width: 1px; border-left-width: 1px; }
-.obs-bracket.br { bottom: -7px; right: -7px; border-bottom-width: 1px; border-right-width: 1px; }
-
-.obs-viewfinder:hover .obs-bracket,
-.obs-viewfinder.is-scrubbing .obs-bracket {
-  border-color: rgba(223, 178, 85, 0.78);
-}
-
-.obs-viewfinder:hover .obs-bracket.tl, .obs-viewfinder.is-scrubbing .obs-bracket.tl { transform: translate(-2px, -2px); }
-.obs-viewfinder:hover .obs-bracket.tr, .obs-viewfinder.is-scrubbing .obs-bracket.tr { transform: translate(2px, -2px); }
-.obs-viewfinder:hover .obs-bracket.bl, .obs-viewfinder.is-scrubbing .obs-bracket.bl { transform: translate(-2px, 2px); }
-.obs-viewfinder:hover .obs-bracket.br, .obs-viewfinder.is-scrubbing .obs-bracket.br { transform: translate(2px, 2px); }
-
 /* Direct Observatory Target Query Console (Hero left column) */
 .obs-query-bar {
   display: flex;
@@ -610,63 +580,6 @@ body::before {
 .obs-query-submit:hover {
   background-color: rgba(223, 178, 85, 0.14);
   color: var(--accent-brass-hover);
-}
-
-/* Tufte Proportional Mission Spectrum Bar (Hero left column) */
-.obs-spectrum-track {
-  display: flex;
-  align-items: stretch;
-  gap: 2px;
-  height: 4px;
-  width: 100%;
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.obs-spec-seg {
-  display: block;
-  height: 100%;
-  transition: opacity 200ms ease, filter 200ms ease;
-}
-
-.obs-spec-seg.is-kepler { background-color: var(--telemetry-blue); }
-.obs-spec-seg.is-tess   { background-color: var(--status-confirmed); }
-.obs-spec-seg.is-k2     { background-color: var(--accent-brass); }
-
-.obs-spectrum-legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  font-size: 0.75rem;
-  line-height: 1.35;
-}
-
-.obs-spec-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  white-space: nowrap;
-  transition: opacity 200ms ease;
-}
-
-.obs-spec-swatch {
-  display: inline-block;
-  width: 8px;
-  height: 2px;
-  border-radius: 1px;
-  flex-shrink: 0;
-}
-
-/* Cross-highlight hovered mission segment & legend cleanly via pure CSS */
-.obs-spectrum:has(.is-kepler:hover) .obs-spec-seg:not(.is-kepler),
-.obs-spectrum:has(.is-kepler:hover) .obs-spec-item:not(.is-kepler),
-.obs-spectrum:has(.is-tess:hover) .obs-spec-seg:not(.is-tess),
-.obs-spectrum:has(.is-tess:hover) .obs-spec-item:not(.is-tess),
-.obs-spectrum:has(.is-k2:hover) .obs-spec-seg:not(.is-k2),
-.obs-spectrum:has(.is-k2:hover) .obs-spec-item:not(.is-k2) {
-  opacity: 0.34;
 }
 
 /* Inline section ruler: labels sit beside vernier ticks, never stacked over them */
@@ -860,7 +773,6 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .obs-rise,
   .obs-fade { animation: none; }
-  .obs-bracket,
   .obs-nav-link::after,
   .obs-preset-pill::before,
   .obs-tab-pill::before,
@@ -869,7 +781,7 @@ body::before {
 
 
 /* ============================================================================
-   Instrument language — site-wide propagation (page heads, frames, rulers, rows)
+   Instrument language | site-wide propagation (page heads, rulers, rows)
    ============================================================================ */
 
 /* Reusable section ruler with a baseline (hero variant rests on the band edge instead) */
@@ -878,39 +790,6 @@ body::before {
 .obs-ruler.has-base .obs-ruler-ticks {
   box-sizing: content-box;
   border-bottom: 1px solid rgba(148, 184, 232, 0.16);
-}
-
-/* Hairline corner frame for any panel: 4 L-shaped brackets drawn by one pseudo-element */
-@property --frame-c {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: rgba(186, 214, 255, 0.46);
-}
-
-.obs-frame { position: relative; }
-
-.obs-frame::after {
-  content: "";
-  position: absolute;
-  inset: -7px;
-  pointer-events: none;
-  z-index: 3;
-  background:
-    linear-gradient(var(--frame-c), var(--frame-c)) top left / 16px 1px no-repeat,
-    linear-gradient(var(--frame-c), var(--frame-c)) top left / 1px 16px no-repeat,
-    linear-gradient(var(--frame-c), var(--frame-c)) top right / 16px 1px no-repeat,
-    linear-gradient(var(--frame-c), var(--frame-c)) top right / 1px 16px no-repeat,
-    linear-gradient(var(--frame-c), var(--frame-c)) bottom left / 16px 1px no-repeat,
-    linear-gradient(var(--frame-c), var(--frame-c)) bottom left / 1px 16px no-repeat,
-    linear-gradient(var(--frame-c), var(--frame-c)) bottom right / 16px 1px no-repeat,
-    linear-gradient(var(--frame-c), var(--frame-c)) bottom right / 1px 16px no-repeat;
-  transition: --frame-c 280ms ease;
-}
-
-.obs-frame:hover::after,
-.obs-frame.is-scrubbing::after,
-.obs-frame:focus-within::after {
-  --frame-c: rgba(223, 178, 85, 0.78);
 }
 
 /* Page head: faint polar reticle fragment behind the right side of the title block */
@@ -1028,6 +907,5 @@ table tbody tr:hover { background-color: rgba(15, 29, 56, 0.45); }
   .obs-page-head > div > *,
   .obs-page-head > dl,
   .obs-page-head > button { animation: none; }
-  .obs-frame::after,
   .obs-ledger-row::before { transition: none; }
 }

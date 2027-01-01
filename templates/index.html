@@ -8,7 +8,7 @@
   <section class="obs-hero w-full">
    <div class="obs-hero-inner w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
     <div class="obs-hero-grid grid gap-8 lg:gap-12 xl:gap-16 lg:grid-cols-12 items-center">
-      <!-- Left: Authoritative Emblem + Neo-Grotesk Sans Wordmark Lockup + Direct Query + Spectrum -->
+      <!-- Left: Authoritative Emblem + Wordmark Lockup + Direct Query -->
       <div class="lg:col-span-6 space-y-5">
         <div class="obs-rise flex items-center gap-3.5 sm:gap-4" style="--d: 60ms">
           <img
@@ -49,51 +49,6 @@
             </button>
           </form>
         </div>
-
-        <!-- Tufte Proportional Mission Spectrum Bar (Live composition from data provenance) -->
-        {% set src = provenance.get('sources', {}) %}
-        {% set n_kepler = src.get('kepler', {}).get('harmonized_rows', 9564) %}
-        {% set n_tess = src.get('tess', {}).get('harmonized_rows', 7703) %}
-        {% set n_k2 = src.get('k2', {}).get('harmonized_rows', 1806) %}
-        {% set n_total = provenance.get('total_rows', n_kepler + n_tess + n_k2) or 1 %}
-        {% set p_kepler = (n_kepler * 100.0 / n_total) %}
-        {% set p_tess = (n_tess * 100.0 / n_total) %}
-        {% set p_k2 = (n_k2 * 100.0 / n_total) %}
-        <div class="obs-spectrum obs-rise max-w-[35rem] !mt-7 sm:!mt-8 pt-4 border-t border-[#94b8e8]/15" style="--d: 340ms" aria-label="Komposisi arsip lintas misi NASA">
-          <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs mb-2.5">
-            <span class="text-[#8ea5c4] font-medium">Komposisi Arsip Terharmonisasi</span>
-            <span class="font-mono text-[#b8c8df]">
-              {{ '{:,}'.format(n_total)|replace(',', '.') }} objek &middot; {{ '{:,}'.format(provenance.get('star_grouping', {}).get('unique_star_groups', 16675))|replace(',', '.') }} bintang
-            </span>
-          </div>
-
-          <div class="obs-spectrum-track" role="img" aria-label="Proporsi katalog: Kepler {{ '%.1f'|format(p_kepler) }}%, TESS {{ '%.1f'|format(p_tess) }}%, K2 {{ '%.1f'|format(p_k2) }}%">
-            <a href="/batch?dataset=kepler" class="obs-spec-seg is-kepler" style="width: {{ '%.2f'|format(p_kepler) }}%" title="Kepler KOI: {{ '{:,}'.format(n_kepler)|replace(',', '.') }} ({{ '%.1f'|format(p_kepler) }}%)"></a>
-            <a href="/batch?dataset=tess" class="obs-spec-seg is-tess" style="width: {{ '%.2f'|format(p_tess) }}%" title="TESS TOI: {{ '{:,}'.format(n_tess)|replace(',', '.') }} ({{ '%.1f'|format(p_tess) }}%)"></a>
-            <a href="/batch?dataset=k2" class="obs-spec-seg is-k2" style="width: {{ '%.2f'|format(p_k2) }}%" title="K2: {{ '{:,}'.format(n_k2)|replace(',', '.') }} ({{ '%.1f'|format(p_k2) }}%)"></a>
-          </div>
-
-          <div class="obs-spectrum-legend mt-2.5">
-            <a href="/batch?dataset=kepler" class="obs-spec-item is-kepler">
-              <span class="obs-spec-swatch bg-[#7db2f0]" aria-hidden="true"></span>
-              <span class="text-[#eaf0f8] font-medium">Kepler</span>
-              <span class="font-mono text-[#8ea5c4]">{{ '{:,}'.format(n_kepler)|replace(',', '.') }}</span>
-              <span class="font-mono text-[#7db2f0]">{{ '%.1f'|format(p_kepler)|replace('.', ',') }}%</span>
-            </a>
-            <a href="/batch?dataset=tess" class="obs-spec-item is-tess">
-              <span class="obs-spec-swatch bg-[#58c295]" aria-hidden="true"></span>
-              <span class="text-[#eaf0f8] font-medium">TESS</span>
-              <span class="font-mono text-[#8ea5c4]">{{ '{:,}'.format(n_tess)|replace(',', '.') }}</span>
-              <span class="font-mono text-[#58c295]">{{ '%.1f'|format(p_tess)|replace('.', ',') }}%</span>
-            </a>
-            <a href="/batch?dataset=k2" class="obs-spec-item is-k2">
-              <span class="obs-spec-swatch bg-[#dfb255]" aria-hidden="true"></span>
-              <span class="text-[#eaf0f8] font-medium">K2</span>
-              <span class="font-mono text-[#8ea5c4]">{{ '{:,}'.format(n_k2)|replace(',', '.') }}</span>
-              <span class="font-mono text-[#dfb255]">{{ '%.1f'|format(p_k2)|replace('.', ',') }}%</span>
-            </a>
-          </div>
-        </div>
       </div>
 
       <!-- Right: Live Semi-3D Observatory Specimen (Real NASA Physics, Interactive Scrubbing) -->
@@ -132,12 +87,7 @@
           </g>
         </svg>
 
-        <!-- Viewfinder frame: hairline corner brackets, brightening while the curve is scrubbed -->
-        <div id="hero-viewfinder" class="obs-viewfinder obs-fade relative z-10" style="--d: 140ms">
-          <span class="obs-bracket tl" aria-hidden="true"></span>
-          <span class="obs-bracket tr" aria-hidden="true"></span>
-          <span class="obs-bracket bl" aria-hidden="true"></span>
-          <span class="obs-bracket br" aria-hidden="true"></span>
+        <div class="obs-fade relative z-10" style="--d: 140ms">
         <div class="rounded-2xl overflow-hidden bg-[#040812] border border-[#94b8e8]/20 shadow-[0_32px_70px_-42px_rgba(2,8,20,0.95)]">
           <!-- Quiet Specimen Top Readout (Clean >= 12px Sans Labels, Mono Only for Flux Data) -->
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4 px-4 sm:px-5 pt-3.5 pb-2.5 bg-[#040812]">

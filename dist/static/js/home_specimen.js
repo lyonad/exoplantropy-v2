@@ -18,7 +18,6 @@
     if (!presets.length) return;
 
     const buttons = Array.from(document.querySelectorAll("[data-hero-preset]"));
-    const viewfinder = document.getElementById("hero-viewfinder");
     let glow = 0;
     let scrubbing = false;
     const readoutName = document.getElementById("hero-specimen-name");
@@ -285,7 +284,6 @@
     curveCanvas.addEventListener("pointerdown", (ev) => {
       dragging = true;
       scrubbing = true;
-      if (viewfinder) viewfinder.classList.add("is-scrubbing");
       scrubFromCurve(ev);
     });
     window.addEventListener("pointermove", (ev) => {
@@ -294,7 +292,6 @@
     const endScrub = () => {
       dragging = false;
       scrubbing = false;
-      if (viewfinder) viewfinder.classList.remove("is-scrubbing");
     };
     window.addEventListener("pointerup", endScrub);
     window.addEventListener("pointercancel", endScrub);

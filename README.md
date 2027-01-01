@@ -38,14 +38,13 @@ Agency).
     with **`Syne` + `Inter`** typography (Syne for display headlines & wordmark,
     Inter for body/UI prose, zero serif, zero `<12px` text, tabular figures), local compiled
     `static/css/tailwind.min.css` (100% offline-capable, zero runtime CDN),
-    astronomical coordinate reticles, hairline section rulers, viewfinder
-    corner brackets, and full responsiveness across `100%`, `125%`, `150%`,
+    astronomical coordinate reticles, inline hairline section rulers,
+    and full responsiveness across `100%`, `125%`, `150%`,
     tablet, and mobile viewports.
   - **Landing Observatory (`/`):** Full-viewport hero with direct NASA target
-    query console, live **Tufte proportional mission spectrum bar**, interactive
-    **Semi-3D Transit Specimen** with synced phase-folded light curve, and a
-    lightweight click-to-load (`youtube-nocookie.com`) **ExoPlanTropy v1
-    Archival Film** showcase.
+    query console, interactive **Semi-3D Transit Specimen** with synced
+    phase-folded light curve, and a lightweight click-to-load
+    (`youtube-nocookie.com`) **ExoPlanTropy v1 Archival Film** showcase.
   - **Manual Lab (`/manual`):** Authentic NASA presets (*Kepler-22 b*, *TOI-700 d*,
     *K2-18 b*, *Eclipsing Binary FP*), interactive **Semi-3D Orbital Transit
     Observatory + Synchronized Synthetic Light Curve** (quadratic limb
@@ -135,7 +134,7 @@ In **Vercel Project → Settings**:
 
 | Route | Method | Description |
 |---|---|---|
-| `/` | `GET` | Full-viewport observatory landing page, direct NASA ID query bar, Tufte mission spectrum, live Semi-3D specimen & v1 archival film |
+| `/` | `GET` | Full-viewport observatory landing page, direct NASA ID query bar, live Semi-3D specimen & v1 archival film |
 | `/manual` | `GET`, `POST` | Manual 10-feature scoring, NASA presets, interactive Semi-3D orbit + limb-darkened light curve, OOD/physics checks & local SHAP |
 | `/api/simulate` | `POST` | JSON endpoint returning live physical transit curve & plausibility checks |
 | `/batch` | `GET`, `POST` | Multi-model consensus batch ranking (bundled missions, `CANDIDATE`-only triage, or tolerant CSV upload) |
