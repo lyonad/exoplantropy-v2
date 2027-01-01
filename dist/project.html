@@ -17,7 +17,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/static/css/styles.css?v=1798802094" />
+    <link rel="stylesheet" href="/static/css/styles.css?v=1798804289" />
     
   </head>
   <body class="text-[#eef3fa] antialiased overflow-x-hidden">
@@ -189,10 +189,9 @@
       <!-- Main Content -->
       <div id="main-content" class="flex-grow w-full">
         
-
 <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
   <!-- Header -->
-  <header class="obs-page-head flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-9">
+  <header class="obs-page-head flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-0">
     <div>
       <p class="text-[13px] text-[#8ea5c4] mb-3">
         <a href="/" class="hover:text-[#eaf0f8] transition-colors">Beranda</a>
@@ -214,15 +213,10 @@
       Arti Metrik Evaluasi &rarr;
     </button>
   </header>
-  <div class="obs-ruler has-base is-section" aria-hidden="true">
-  <span class="obs-ruler-label">§ 05 | Model &amp; Evaluasi</span>
-  <span class="obs-ruler-ticks"></span>
-  <span class="obs-ruler-label hidden sm:inline">Hold-out · LOMO</span>
-</div>
 
   <!-- Unified Open Provenance & Harmonization Strip -->
   
-  <section class="py-9 border-b border-[#94b8e8]/15" aria-label="Provenance data dan harmonisasi">
+  <section class="mt-8 py-9 border-y border-[#94b8e8]/15" aria-label="Provenance data dan harmonisasi">
     <div class="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
       <div>
         <span class="block obs-eyebrow text-[#7db2f0]">Data Latih Terverifikasi</span>
@@ -253,12 +247,7 @@
 
   <!-- Sortable Multi-Model Leaderboard (Open Editorial Data Table) -->
   
-  <section class="mt-14 space-y-6">
-    <div class="obs-ruler has-base is-section" aria-hidden="true">
-  <span class="obs-ruler-label">§ 05.1 | Peringkat model</span>
-  <span class="obs-ruler-ticks"></span>
-  <span class="obs-ruler-label hidden sm:inline">Grouped hold-out</span>
-</div>
+  <section class="mt-12 space-y-6">
     <div>
       <span class="obs-eyebrow text-sky-400">Evaluasi Hold-Out &amp; Lintas Misi</span>
       <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Peringkat Evaluasi (Grouped Hold-Out &amp; LOMO)</h2>
@@ -537,12 +526,7 @@
   
 
   <!-- Interactive Feature Importance Explorer + Confusion Matrix Switcher (Open Editorial Split) -->
-  <section class="mt-16 grid gap-12 lg:grid-cols-12 items-start">
-    <div class="lg:col-span-12 -mb-6"><div class="obs-ruler has-base is-section" aria-hidden="true">
-  <span class="obs-ruler-label">§ 05.2 | Interpretabilitas</span>
-  <span class="obs-ruler-ticks"></span>
-  <span class="obs-ruler-label hidden sm:inline">Kepentingan fitur · confusion matrix</span>
-</div></div>
+  <section class="mt-14 pt-12 border-t border-[#94b8e8]/15 grid gap-12 lg:grid-cols-12 items-start">
     
     <div class="lg:col-span-7 space-y-5">
       <div>
@@ -743,12 +727,7 @@
   <!-- Publication-Grade Evaluation Charts (Glare-Softened Figures with Generous Captions) -->
   
   
-  <section class="mt-16 space-y-8">
-    <div class="obs-ruler has-base is-section" aria-hidden="true">
-  <span class="obs-ruler-label">§ 05.3 | Evaluasi visual</span>
-  <span class="obs-ruler-ticks"></span>
-  <span class="obs-ruler-label hidden sm:inline">Kalibrasi · PR · LOMO</span>
-</div>
+  <section class="mt-14 pt-12 border-t border-[#94b8e8]/15 space-y-8">
     <div>
       <span class="obs-eyebrow text-sky-400">Grafik Evaluasi Diagnostik</span>
       <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Kalibrasi, Trade-off PR, &amp; Generalisasi LOMO</h2>
@@ -812,12 +791,7 @@
   
 
   <!-- Custom Model Retraining Lab (Single Interactive Surface, Zero Inner Cages) -->
-  <section class="mt-16">
-    <div class="obs-ruler has-base is-section" aria-hidden="true">
-  <span class="obs-ruler-label">§ 05.4 | Sandbox eksperimen</span>
-  <span class="obs-ruler-ticks"></span>
-  <span class="obs-ruler-label hidden sm:inline">Pelatihan ulang kustom</span>
-</div>
+  <section class="mt-14 pt-12 border-t border-[#94b8e8]/15">
     <div class="obs-panel rounded-2xl p-6 sm:p-8 space-y-7">
       <div>
         <span class="obs-eyebrow text-sky-400">Sandbox Eksperimen</span>
@@ -835,7 +809,7 @@
       
 
       <form method="post" enctype="multipart/form-data" data-loading-form class="space-y-6">
-        <input type="hidden" name="csrf_token" value="28ae135503020d9b31fd34828bf51e329bec29d47ce3f61a" />
+        <input type="hidden" name="csrf_token" value="e85a94cb007bc9ce63b8bf3b87aec8a80c6f3e1b3ce7ade6" />
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label for="retrain_dataset" class="obs-label">Cakupan Data Latih</label>
@@ -1078,6 +1052,6 @@
     
 <script src="/static/js/project_page.js" defer></script>
 
-      <script src="/static/js/static_runtime.js?v=1798802094" defer></script>
+      <script src="/static/js/static_runtime.js?v=1798803368" defer></script>
   </body>
 </html>

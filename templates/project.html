@@ -2,10 +2,9 @@
 {% block title %}Models, Benchmarks &amp; Retraining Lab | ExoPlanTropy{% endblock %}
 
 {% block content %}
-{% from "_instrument.html" import ruler %}
 <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
   <!-- Header -->
-  <header class="obs-page-head flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-9">
+  <header class="obs-page-head flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-0">
     <div>
       <p class="text-[13px] text-[#8ea5c4] mb-3">
         <a href="/" class="hover:text-[#eaf0f8] transition-colors">Beranda</a>
@@ -27,11 +26,10 @@
       Arti Metrik Evaluasi &rarr;
     </button>
   </header>
-  {{ ruler('§ 05 | Model & Evaluasi', 'Hold-out · LOMO') }}
 
   <!-- Unified Open Provenance & Harmonization Strip -->
   {% if provenance %}
-  <section class="py-9 border-b border-[#94b8e8]/15" aria-label="Provenance data dan harmonisasi">
+  <section class="mt-8 py-9 border-y border-[#94b8e8]/15" aria-label="Provenance data dan harmonisasi">
     <div class="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
       <div>
         <span class="block obs-eyebrow text-[#7db2f0]">Data Latih Terverifikasi</span>
@@ -62,8 +60,7 @@
 
   <!-- Sortable Multi-Model Leaderboard (Open Editorial Data Table) -->
   {% if benchmark and benchmark.get('models') %}
-  <section class="mt-14 space-y-6">
-    {{ ruler('§ 05.1 | Peringkat model', 'Grouped hold-out') }}
+  <section class="mt-12 space-y-6">
     <div>
       <span class="obs-eyebrow text-sky-400">Evaluasi Hold-Out &amp; Lintas Misi</span>
       <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Peringkat Evaluasi (Grouped Hold-Out &amp; LOMO)</h2>
@@ -162,8 +159,7 @@
   {% endif %}
 
   <!-- Interactive Feature Importance Explorer + Confusion Matrix Switcher (Open Editorial Split) -->
-  <section class="mt-16 grid gap-12 lg:grid-cols-12 items-start">
-    <div class="lg:col-span-12 -mb-6">{{ ruler('§ 05.2 | Interpretabilitas', 'Kepentingan fitur · confusion matrix') }}</div>
+  <section class="mt-14 pt-12 border-t border-[#94b8e8]/15 grid gap-12 lg:grid-cols-12 items-start">
     {% if feature_importances %}
     <div class="lg:col-span-7 space-y-5">
       <div>
@@ -247,8 +243,7 @@
     'precision_recall_curves.png': 'Kurva Precision–Recall disertai 3 titik ambang astronomi: Discovery, Balanced, dan Follow-up.',
     'lomo_generalization.png': 'Heatmap generalisasi lintas misi (Leave-One-Mission-Out) vs hold-out in-distribution.'
   } %}
-  <section class="mt-16 space-y-8">
-    {{ ruler('§ 05.3 | Evaluasi visual', 'Kalibrasi · PR · LOMO') }}
+  <section class="mt-14 pt-12 border-t border-[#94b8e8]/15 space-y-8">
     <div>
       <span class="obs-eyebrow text-sky-400">Grafik Evaluasi Diagnostik</span>
       <h2 class="text-2xl font-semibold text-[#eaf0f8] font-display mt-2">Kalibrasi, Trade-off PR, &amp; Generalisasi LOMO</h2>
@@ -273,8 +268,7 @@
   {% endif %}
 
   <!-- Custom Model Retraining Lab (Single Interactive Surface, Zero Inner Cages) -->
-  <section class="mt-16">
-    {{ ruler('§ 05.4 | Sandbox eksperimen', 'Pelatihan ulang kustom') }}
+  <section class="mt-14 pt-12 border-t border-[#94b8e8]/15">
     <div class="obs-panel rounded-2xl p-6 sm:p-8 space-y-7">
       <div>
         <span class="obs-eyebrow text-sky-400">Sandbox Eksperimen</span>

@@ -1,11 +1,4 @@
-{#- Shared observatory-instrument primitives (rulers & lightweight archival video screening). -#}
-{% macro ruler(left, right='', section=True) -%}
-<div class="obs-ruler has-base{% if section %} is-section{% endif %}" aria-hidden="true">
-  <span class="obs-ruler-label">{{ left }}</span>
-  <span class="obs-ruler-ticks"></span>
-  {% if right %}<span class="obs-ruler-label hidden sm:inline">{{ right }}</span>{% endif %}
-</div>
-{%- endmacro %}
+{#- Shared observatory-instrument primitives (lightweight archival video screening). -#}
 
 {% macro video_archive(video_id, title='Video Promosi ExoPlanTropy v1', badge='Arsip Film · v1.0') -%}
 <div class="rounded-2xl overflow-hidden bg-[#040812] border border-[#94b8e8]/20 shadow-[0_28px_64px_-38px_rgba(2,8,20,0.92)]">

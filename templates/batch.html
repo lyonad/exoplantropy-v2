@@ -2,10 +2,9 @@
 {% block title %}Batch Prediction &amp; Candidate Triage | ExoPlanTropy{% endblock %}
 
 {% block content %}
-{% from "_instrument.html" import ruler %}
 <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pb-20">
   <!-- Balanced Header -->
-  <header class="obs-page-head grid gap-6 lg:grid-cols-12 items-end pb-9">
+  <header class="obs-page-head grid gap-6 lg:grid-cols-12 items-end pb-0">
     <div class="lg:col-span-8">
       <p class="text-[13px] text-[#8ea5c4] mb-3">
         <a href="/" class="hover:text-[#eaf0f8] transition-colors">Beranda</a>
@@ -24,7 +23,6 @@
       <p>Konversi otomatis K2 %&rarr;ppm &amp; sanitasi formula CSV</p>
     </div>
   </header>
-  {{ ruler('§ 03 | Triage Batch', 'Hingga 50.000 baris') }}
 
   <!-- Batch Configuration Surface (Single Clean Panel, Zero Nested Boxes) -->
   <section class="mt-8 obs-panel rounded-2xl p-6 sm:p-8">
@@ -195,8 +193,7 @@
 
   <!-- Summary Telemetry Strip (Unified Open Typographic Band, Zero Shouting Boxes) -->
   {% if batch_stats %}
-  <section class="mt-14" aria-label="Ringkasan hasil batch">
-    {{ ruler('§ 03.1 | Ringkasan hasil', 'Ambang ' ~ ('%.3f'|format(batch_stats.threshold_used))) }}
+  <section class="mt-12 pt-10 border-t border-[#94b8e8]/15" aria-label="Ringkasan hasil batch">
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-6">
       <div>
         <span class="block obs-eyebrow text-[#8ea5c4]">Total Dinilai</span>
@@ -224,8 +221,7 @@
 
   <!-- Sortable & Filterable Consensus Results Table (Open Editorial Table on Canvas) -->
   {% if consensus_rows %}
-  <section class="mt-14 space-y-5">
-    {{ ruler('§ 03.2 | Peringkat konsensus', 'Multi-model · OOD') }}
+  <section class="mt-12 pt-10 border-t border-[#94b8e8]/15 space-y-5">
     <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
       <div>
         <h2 class="text-xl font-bold text-white font-display">Peringkat Konsensus Multi-Model</h2>
@@ -371,8 +367,7 @@
   </section>
   {% else %}
   <!-- Calm Grounded Empty State + Quick Guidance -->
-  <div class="mt-14">{{ ruler('§ 03.1 | Panduan cepat', 'Siap dijalankan') }}</div>
-  <section class="grid gap-8 lg:grid-cols-12 items-start">
+  <section class="mt-12 pt-10 border-t border-[#94b8e8]/15 grid gap-8 lg:grid-cols-12 items-start">
     <div class="lg:col-span-6 flex items-start gap-4">
       <img
         src="{{ url_for('static', filename='img/logo.png', v=asset_version('img/logo.png')) }}"

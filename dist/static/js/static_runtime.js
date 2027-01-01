@@ -68,15 +68,6 @@
     return Number(num.toPrecision(4)).toString();
   }
 
-  function rulerHtml(left, right) {
-    return `
-      <div class="obs-ruler has-base is-section" aria-hidden="true">
-        <span class="obs-ruler-label">${esc(left)}</span>
-        <span class="obs-ruler-ticks"></span>
-        ${right ? `<span class="obs-ruler-label hidden sm:inline">${esc(right)}</span>` : ""}
-      </div>`;
-  }
-
   function noticeBoxHtml(eyebrow, title, body) {
     return `
       <div class="rounded-2xl bg-[#0a1428] border border-[#dfb255]/35 p-5 sm:p-6 space-y-2.5" role="status" aria-live="polite">
@@ -598,8 +589,7 @@
       .join("");
 
     return `
-      <section class="space-y-10 pt-4">
-        ${rulerHtml("§ 02.1 | Hasil prediksi", sourceBadge || "Konsensus · OOD · SHAP")}
+      <section class="mt-10 pt-10 border-t border-[#94b8e8]/15 space-y-10">
         <div class="rounded-2xl bg-[#0a1428] border border-[#94b8e8]/15 p-6 sm:p-7 grid gap-8 md:grid-cols-12">
           <div class="md:col-span-6 flex flex-col justify-between">
             <div>
@@ -1005,8 +995,7 @@
         const otherMatchesHtml =
           indices.length > 1
             ? `
-              <section class="mt-16 space-y-4">
-                ${rulerHtml("§ 04.2 | Kecocokan lain", `${indices.length} target`)}
+              <section class="mt-14 pt-10 border-t border-[#94b8e8]/15 space-y-4">
                 <h3 class="text-lg font-bold text-white font-display">Kecocokan Lainnya (${indices.length} target ditemukan)</h3>
                 <div class="overflow-x-auto">
                   <table class="w-full text-xs sm:text-sm text-left text-slate-200">
@@ -1054,8 +1043,7 @@
             : "";
 
         mount.innerHTML = `
-          <div class="mt-14">${rulerHtml("§ 04.1 | Dosir kandidat", `${mission} · ${spotRow[0]}`)}</div>
-          <article class="space-y-10">
+          <article class="mt-12 pt-10 border-t border-[#94b8e8]/15 space-y-10">
             <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 pb-8 border-b border-slate-800/80">
               <div class="space-y-3">
                 <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
@@ -1063,9 +1051,9 @@
                   <span class="px-2.5 py-0.5 rounded-full font-semibold ${dispCls}">NASA: ${esc(disp)}</span>
                   <span class="text-slate-400">Match: ${esc(matchMode)}</span>
                 </div>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white font-display-hero pt-1">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white font-mono tracking-tight pt-1">
                   ${esc(spotRow[0])}
-                  ${altList.length ? `<span class="text-lg sm:text-xl font-normal text-sky-300/90 ml-2">${esc(altList[0])}</span>` : ""}
+                  ${altList.length ? `<span class="text-lg sm:text-xl font-sans font-medium text-sky-300/90 ml-2">${esc(altList[0])}</span>` : ""}
                 </h2>
                 <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs font-mono text-slate-400">
                   <span>Host <strong class="text-slate-200 font-medium">${esc(spotRow[4] || "-")}</strong></span>
@@ -1316,16 +1304,12 @@
     const emptyGuide = Array.from(pageContainer.querySelectorAll("section")).find((s) =>
       s.textContent.includes("Belum ada hasil batch")
     );
-    const guideRuler = emptyGuide?.previousElementSibling?.querySelector(".obs-ruler")
-      ? emptyGuide.previousElementSibling
-      : null;
 
     let resultsMount = document.getElementById("static-batch-results");
     if (!resultsMount) {
       resultsMount = document.createElement("div");
       resultsMount.id = "static-batch-results";
-      const anchor = guideRuler || emptyGuide;
-      if (anchor) pageContainer.insertBefore(resultsMount, anchor);
+      if (emptyGuide) pageContainer.insertBefore(resultsMount, emptyGuide);
       else pageContainer.appendChild(resultsMount);
     }
 
@@ -1346,7 +1330,6 @@
           : Array.from(form.querySelectorAll("input[name='models']")).map((b) => b.value);
 
         if (emptyGuide) emptyGuide.classList.add("hidden");
-        if (guideRuler) guideRuler.classList.add("hidden");
         resultsMount.innerHTML = `<div class="mt-10 flex items-center gap-3 text-sm text-[#8ea5c4]"><span class="obs-spinner text-[#dfb255]"></span><span>Memuat hasil pre-computed katalog NASA...</span></div>`;
 
         try {
@@ -1493,8 +1476,7 @@
             .join("");
 
           resultsMount.innerHTML = `
-            <section class="mt-14" aria-label="Ringkasan hasil batch">
-              ${rulerHtml("§ 03.1 | Ringkasan hasil", `Ambang ${thUsed.toFixed(3)}`)}
+            <section class="mt-12 pt-10 border-t border-[#94b8e8]/15" aria-label="Ringkasan hasil batch">
               <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-6">
                 <div>
                   <span class="block obs-eyebrow text-[#8ea5c4]">Total Dinilai</span>
@@ -1524,8 +1506,7 @@
               }
             </section>
 
-            <section class="mt-14 space-y-5">
-              ${rulerHtml("§ 03.2 | Peringkat konsensus", "Multi-model · OOD · Pre-computed")}
+            <section class="mt-12 pt-10 border-t border-[#94b8e8]/15 space-y-5">
               <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
                 <div>
                   <h2 class="text-xl font-bold text-white font-display">Peringkat Konsensus Multi-Model</h2>

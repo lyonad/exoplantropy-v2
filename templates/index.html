@@ -2,31 +2,31 @@
 {% block title %}ExoPlanTropy v2 | Observatorium Vetting &amp; Fotometri Transit{% endblock %}
 
 {% block content %}
-{% from "_instrument.html" import ruler, video_archive %}
+{% from "_instrument.html" import video_archive %}
 <main class="w-full">
   <!-- Act 1: Full-Viewport Observatory Opening (100% / 125% / 150% / Mobile; reveals Act 2 below 100%) -->
   <section class="obs-hero w-full">
-   <div class="obs-hero-inner w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+   <div class="obs-hero-inner w-full mx-auto">
     <div class="obs-hero-grid grid gap-8 lg:gap-12 xl:gap-16 lg:grid-cols-12 items-center">
       <!-- Left: Authoritative Emblem + Wordmark Lockup + Direct Query -->
-      <div class="lg:col-span-6 space-y-5">
-        <div class="obs-rise flex items-center gap-3.5 sm:gap-4" style="--d: 60ms">
+      <div class="lg:col-span-6 space-y-5 xl:space-y-6">
+        <div class="obs-rise flex items-center gap-3.5 sm:gap-4 xl:gap-5" style="--d: 60ms">
           <img
             src="{{ url_for('static', filename='img/logo.png', v=asset_version('img/logo.png')) }}"
             alt="Emblem ExoPlanTropy"
-            class="w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12 object-contain shrink-0"
+            class="obs-hero-emblem object-contain shrink-0"
           />
           <h1 class="obs-hero-wordmark font-display-hero text-[#f1f5fb] whitespace-nowrap">
             ExoPlanTropy <span class="text-[#dfb255] font-semibold">v2</span>
           </h1>
         </div>
 
-        <p class="obs-rise max-w-[35rem] text-base sm:text-lg xl:text-[1.15rem] text-[#b8c8df] leading-[1.64] text-pretty" style="--d: 170ms">
+        <p class="obs-hero-lead obs-rise text-[#b8c8df] leading-[1.64] text-pretty" style="--d: 170ms">
           Observatorium fotometri transit dan klasifikasi kandidat eksoplanet lintas misi NASA Kepler, K2, dan TESS.
         </p>
 
         <!-- Direct Observatory Target Query Console (Instant lookup across all 19,073 NASA objects) -->
-        <div class="obs-rise max-w-[35rem] !mt-8 sm:!mt-9" style="--d: 250ms">
+        <div class="obs-hero-query obs-rise pt-2" style="--d: 250ms">
           <form action="/search" method="get" class="obs-query-bar" role="search" aria-label="Pencarian cepat target NASA">
             <input type="hidden" name="dataset" value="all" />
             <svg class="obs-query-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -90,10 +90,10 @@
         <div class="obs-fade relative z-10" style="--d: 140ms">
         <div class="rounded-2xl overflow-hidden bg-[#040812] border border-[#94b8e8]/20 shadow-[0_32px_70px_-42px_rgba(2,8,20,0.95)]">
           <!-- Quiet Specimen Top Readout (Clean >= 12px Sans Labels, Mono Only for Flux Data) -->
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4 px-4 sm:px-5 pt-3.5 pb-2.5 bg-[#040812]">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4 px-5 sm:px-6 pt-4 pb-3 bg-[#040812]">
             <div class="min-w-0">
               <span class="block text-xs font-medium text-[#8ea5c4]">Spesimen Transit Sintetis</span>
-              <p id="hero-specimen-name" class="text-[15px] font-semibold text-[#eaf0f8] mt-0.5 truncate">Kepler-22 b</p>
+              <p id="hero-specimen-name" class="text-base font-semibold text-[#eaf0f8] mt-0.5 truncate">Kepler-22 b</p>
             </div>
             <div class="text-left sm:text-right space-y-0.5 shrink-0">
               <p id="hero-specimen-shape" class="text-xs font-medium text-[#58c295]">Planet Terkonfirmasi &middot; Profil U</p>
@@ -101,11 +101,11 @@
             </div>
           </div>
 
-          <!-- Semi-3D Star & Planet Canvas (Scales gracefully from 150% short viewports up to full 100% screen) -->
+          <!-- Semi-3D Star & Planet Canvas (Scales generously from 150% short viewports up to full 100% widescreen) -->
           <canvas
             id="hero-stage-canvas"
             class="block w-full"
-            style="height: clamp(170px, 31vh, 345px);"
+            style="height: clamp(190px, 38vh, 430px);"
             role="img"
             aria-label="Simulasi semi 3D bintang induk dan eksoplanet melintas saat transit"
           ></canvas>
@@ -115,20 +115,20 @@
             <canvas
               id="hero-curve-canvas"
               class="block w-full cursor-crosshair"
-              style="height: clamp(76px, 12vh, 114px);"
+              style="height: clamp(82px, 13.5vh, 138px);"
               role="img"
               aria-label="Kurva cahaya transit sintetis terlipat fase; klik atau seret untuk menggeser fase orbit"
             ></canvas>
           </div>
 
           <!-- Quiet Specimen Switcher & Direct Lab Handoff -->
-          <div class="px-4 sm:px-5 py-2.5 sm:py-3 bg-[#081021] border-t border-[#94b8e8]/15 flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Pilih spesimen target NASA">
+          <div class="px-5 sm:px-6 py-3 bg-[#081021] border-t border-[#94b8e8]/15 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Pilih spesimen target NASA">
               <button
                 type="button"
                 data-hero-preset="kepler_22b"
                 aria-pressed="true"
-                class="obs-preset-pill is-active rounded-md px-2.5 py-1 text-xs font-medium"
+                class="obs-preset-pill is-active rounded-md px-3 py-1.5 text-xs font-medium"
               >
                 Kepler-22 b
               </button>
@@ -136,7 +136,7 @@
                 type="button"
                 data-hero-preset="toi_700d"
                 aria-pressed="false"
-                class="obs-preset-pill rounded-md px-2.5 py-1 text-xs font-medium"
+                class="obs-preset-pill rounded-md px-3 py-1.5 text-xs font-medium"
               >
                 TOI-700 d
               </button>
@@ -144,7 +144,7 @@
                 type="button"
                 data-hero-preset="eclipsing_binary_fp"
                 aria-pressed="false"
-                class="obs-preset-pill rounded-md px-2.5 py-1 text-xs font-medium"
+                class="obs-preset-pill rounded-md px-3 py-1.5 text-xs font-medium"
               >
                 Eclipsing Binary (FP)
               </button>
@@ -153,13 +153,13 @@
             <a
               id="hero-open-lab-link"
               href="/manual"
-              class="text-xs font-medium text-[#dfb255] hover:text-[#ebc572] transition-colors inline-flex items-center gap-1 whitespace-nowrap"
+              class="text-xs sm:text-[13px] font-medium text-[#dfb255] hover:text-[#ebc572] transition-colors inline-flex items-center gap-1 whitespace-nowrap"
             >
               <span>Uji di Lab</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
-          <div class="px-4 sm:px-5 py-2.5 bg-[#040812] border-t border-[#94b8e8]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#8ea5c4]">
+          <div class="px-5 sm:px-6 py-2.5 bg-[#040812] border-t border-[#94b8e8]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#8ea5c4]">
             <span id="hero-specimen-meta" class="font-mono">P 289.9 hari &middot; &delta; 529 ppm &middot; G-type 5516 K</span>
             <span class="hidden sm:inline">Seret kurva untuk geser fase</span>
           </div>
@@ -168,16 +168,14 @@
       </div>
     </div>
 
-    <!-- Section ruler: inline vernier ticks only in gaps between text labels -->
-    <div class="obs-ruler has-base mt-auto pt-4 sm:pt-6 pb-2.5 sm:pb-3.5">
-      <span class="obs-ruler-label" aria-hidden="true">&sect; 01 | Pengantar</span>
-      <span class="obs-ruler-ticks" aria-hidden="true"></span>
-      <a href="#pengantar" class="obs-ruler-label obs-scroll-cue" aria-label="Gulir ke bagian pengantar">
-        <span>Gulir</span>
-        <span class="obs-scroll-arrow" aria-hidden="true">&darr;</span>
+    <!-- Silent vertical meridian scroll thread anchored to Act 2 axis (zero text) -->
+    <div class="obs-hero-footer flex justify-center">
+      <a href="#pengantar" class="obs-scroll-cue" aria-label="Gulir ke bagian pengantar">
+        <span class="obs-scroll-dot" aria-hidden="true"></span>
+        <span class="obs-scroll-track" aria-hidden="true">
+          <span class="obs-scroll-beam"></span>
+        </span>
       </a>
-      <span class="obs-ruler-ticks hidden sm:block" aria-hidden="true"></span>
-      <span class="obs-ruler-label hidden sm:inline" aria-hidden="true">NASA Exoplanet Archive</span>
     </div>
    </div>
   </section>
@@ -230,8 +228,7 @@
   </section>
 
   <!-- Act 3: Swiss-Editorial Observatory Directory (Zero Uniform Rainbow Bento Cards) -->
-  <section class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-10 pb-16 lg:pt-12 lg:pb-20">
-    {{ ruler('§ 01.1 | Instrumen', 'Empat jalur pemeriksaan') }}
+  <section class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-16 lg:py-20">
     <div class="grid gap-10 lg:gap-16 lg:grid-cols-12 items-start">
       <div class="lg:col-span-4 space-y-3 lg:sticky lg:top-24">
         <span class="obs-eyebrow text-[#dfb255]">Ruang Kerja</span>
@@ -320,10 +317,7 @@
   </section>
 
   <!-- Act 3: Elevated Deep-Blue Scientific Evidence Band (Architectural Tonal Lift) -->
-  <section class="obs-surface-band w-full pt-10 pb-16 lg:pt-12 lg:pb-20">
-    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-      {{ ruler('§ 01.2 | Metodologi', 'Validasi bebas kebocoran bintang induk') }}
-    </div>
+  <section class="obs-surface-band w-full py-16 lg:py-20">
     <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 grid gap-12 lg:gap-16 lg:grid-cols-12 items-start">
       <div class="lg:col-span-6 space-y-5">
         <span class="obs-eyebrow text-[#7db2f0]">Fondasi Astrofisika &amp; Validasi</span>
@@ -391,8 +385,7 @@
   </section>
 
   <!-- Act 4: Archival Promo Film (ExoPlanTropy v1 -> v2 Evolution) -->
-  <section class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pt-12 lg:pb-20">
-    {{ ruler('§ 01.3 | Arsip film', 'Evolusi ExoPlanTropy v1 → v2') }}
+  <section class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-16 lg:py-20">
     <div class="grid gap-10 lg:gap-14 lg:grid-cols-12 items-center">
       <div class="lg:col-span-7">
         {{ video_archive('JJ_qPSpKJLM', 'Video Promosi ExoPlanTropy v1', 'Arsip Film · ExoPlanTropy v1.0 · YouTube') }}
@@ -432,9 +425,8 @@
   </section>
 
   <!-- Act 5: Official NASA Open Data Citation Strip -->
-  <section class="obs-surface-band w-full pt-10 pb-14 lg:pt-12 lg:pb-16">
+  <section class="obs-surface-band w-full py-14 lg:py-16">
    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-    {{ ruler('§ 01.4 | Sumber data', 'NASA Exoplanet Archive') }}
     <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
       <span class="obs-eyebrow text-[#8ea5c4]">Arsip Terbuka NASA</span>
       <span class="text-xs text-[#8ea5c4]">Parameter fotometri transit resmi yang diharmonisasi</span>

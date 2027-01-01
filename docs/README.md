@@ -103,10 +103,9 @@ physically grounded derived features (**25** total):
     section headings, and wordmark; `Inter` for UI, labels, and body prose; zero
     serif, `>= 12px` minimum everywhere) paired with tabular system monospace strictly
     for tabular telemetry, catalog IDs, coordinates, and numeric tables.
-  - Shared presentation macros in `templates/_instrument.html` provide inline
-    hairline section rulers (`obs-ruler`) and the click-to-load
-    `youtube-nocookie.com` archival film facade (`video_archive`, wired in
-    `static/js/ui_core.js`).
+  - Shared presentation macro in `templates/_instrument.html` provides the
+    click-to-load `youtube-nocookie.com` archival film facade (`video_archive`,
+    wired in `static/js/ui_core.js`).
 - **Client-Side Transit Physics & Semi-3D Stage (`static/js/transit_*.js`):**
   - `transit_physics.js` enforces exact sky-plane contact parity with Python
     `scripts/physics.py` ($z(T_1) = z(T_4) = 1 + k$, zero out-of-transit flux

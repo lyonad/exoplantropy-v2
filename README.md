@@ -38,7 +38,7 @@ Agency).
     with **`Syne` + `Inter`** typography (Syne for display headlines & wordmark,
     Inter for body/UI prose, zero serif, zero `<12px` text, tabular figures), local compiled
     `static/css/tailwind.min.css` (100% offline-capable, zero runtime CDN),
-    astronomical coordinate reticles, inline hairline section rulers,
+    astronomical coordinate reticles,
     and full responsiveness across `100%`, `125%`, `150%`,
     tablet, and mobile viewports.
   - **Landing Observatory (`/`):** Full-viewport hero with direct NASA target
