@@ -786,7 +786,7 @@
         zones.push({ a: m.t1Phase, b: m.t4Phase, name: "Transit (V)" });
       }
       ctx.textAlign = "center";
-      ctx.font = "600 10.5px 'IBM Plex Sans', system-ui, sans-serif";
+      ctx.font = "600 10.5px 'Inter', system-ui, sans-serif";
       zones.forEach((z, i) => {
         const x0 = toX(Math.max(-hw, z.a));
         const x1 = toX(Math.min(hw, z.b));
@@ -803,7 +803,7 @@
 
       // ---- Horizontal grid & flux ticks ----
       const decimals = span < 0.001 ? 5 : span < 0.01 ? 4 : 3;
-      ctx.font = "11px 'IBM Plex Mono', ui-monospace, monospace";
+      ctx.font = "11px ui-monospace, SFMono-Regular, Consolas, Menlo, monospace";
       ctx.textAlign = "right";
       for (let i = 0; i <= 4; i++) {
         const val = yMax - (i / 4) * (yMax - yMin);
@@ -818,7 +818,7 @@
         ctx.fillText(val.toFixed(decimals), pad.left - 12, y + 3.5);
       }
       ctx.fillStyle = "#9cb3cf";
-      ctx.font = "11px 'IBM Plex Mono', ui-monospace, monospace";
+      ctx.font = "11px ui-monospace, SFMono-Regular, Consolas, Menlo, monospace";
       ctx.textAlign = "left";
       ctx.fillText("F / F₀", 14, pad.top - 16);
 
@@ -845,7 +845,7 @@
         const lineXs = [];
         const lblXs = [];
         ctx.textAlign = "center";
-        ctx.font = "11px 'IBM Plex Mono', ui-monospace, monospace";
+        ctx.font = "11px ui-monospace, SFMono-Regular, Consolas, Menlo, monospace";
         for (const ln of lines) {
           const x = toX(ln.ph);
           if (x < pad.left + 3 || x > w - pad.right - 3) continue;
@@ -981,7 +981,7 @@
 
       // ---- X axis: phase (top) + elapsed time (bottom) ----
       const ticks = plotW < 300 ? [-hw, 0, hw] : [-hw, -hw / 2, 0, hw / 2, hw];
-      ctx.font = "11px 'IBM Plex Mono', ui-monospace, monospace";
+      ctx.font = "11px ui-monospace, SFMono-Regular, Consolas, Menlo, monospace";
       ticks.forEach((t, idx) => {
         const tx = toX(t);
         ctx.textAlign = idx === 0 ? "left" : idx === ticks.length - 1 ? "right" : "center";
@@ -994,7 +994,7 @@
       });
       ctx.textAlign = "center";
       ctx.fillStyle = "#94a3b8";
-      ctx.font = "11.5px 'IBM Plex Sans', system-ui, sans-serif";
+      ctx.font = "11.5px 'Inter', system-ui, sans-serif";
       const xTitle =
         hw >= 0.49
           ? `Fase orbit penuh φ (P = ${formatCompact(m.periodDays, 2)} hari)`

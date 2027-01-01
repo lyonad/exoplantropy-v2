@@ -16,7 +16,7 @@
             alt="Emblem ExoPlanTropy"
             class="w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12 object-contain shrink-0"
           />
-          <h1 class="text-[clamp(2.15rem,4.1vw,4.25rem)] font-display-hero text-[#f1f5fb] tracking-[-0.042em] leading-[1.02] whitespace-nowrap">
+          <h1 class="obs-hero-wordmark font-display-hero text-[#f1f5fb] whitespace-nowrap">
             ExoPlanTropy <span class="text-[#dfb255] font-semibold">v2</span>
           </h1>
         </div>
@@ -218,17 +218,16 @@
       </div>
     </div>
 
-    <!-- Section ruler: hairline ticks pinned cleanly with bottom breathing room & quiet scroll cue -->
+    <!-- Section ruler: inline vernier ticks only in gaps between text labels -->
     <div class="obs-ruler has-base mt-auto pt-4 sm:pt-6 pb-2.5 sm:pb-3.5">
-      <div class="obs-ruler-labels">
-        <span aria-hidden="true">&sect; 01 | Pengantar</span>
-        <a href="#pengantar" class="obs-scroll-cue" aria-label="Gulir ke bagian pengantar">
-          <span>Gulir</span>
-          <span class="obs-scroll-arrow" aria-hidden="true">&darr;</span>
-        </a>
-        <span class="hidden sm:inline" aria-hidden="true">NASA Exoplanet Archive</span>
-      </div>
-      <div class="obs-ruler-ticks" aria-hidden="true"></div>
+      <span class="obs-ruler-label" aria-hidden="true">&sect; 01 | Pengantar</span>
+      <span class="obs-ruler-ticks" aria-hidden="true"></span>
+      <a href="#pengantar" class="obs-ruler-label obs-scroll-cue" aria-label="Gulir ke bagian pengantar">
+        <span>Gulir</span>
+        <span class="obs-scroll-arrow" aria-hidden="true">&darr;</span>
+      </a>
+      <span class="obs-ruler-ticks hidden sm:block" aria-hidden="true"></span>
+      <span class="obs-ruler-label hidden sm:inline" aria-hidden="true">NASA Exoplanet Archive</span>
     </div>
    </div>
   </section>

@@ -99,8 +99,9 @@ physically grounded derived features (**25** total):
 - **Design System & Typography (`static/css/styles.css`, `static/css/tailwind.min.css`):**
   - Pre-compiled local Tailwind v3 bundle (`tailwind.min.css`) removes runtime
     CDN dependency for 100% offline reliability.
-  - Unified `IBM Plex Sans` (all headlines, navigation, labels, prose; zero
-    serif, `>= 12px` minimum everywhere) paired with `IBM Plex Mono` strictly
+  - **`Syne` + `Inter`** typography pairing (`Syne` for display headlines,
+    section headings, and wordmark; `Inter` for UI, labels, and body prose; zero
+    serif, `>= 12px` minimum everywhere) paired with tabular system monospace strictly
     for tabular telemetry, catalog IDs, coordinates, and numeric tables.
   - Shared presentation macros in `templates/_instrument.html` provide hairline
     section rulers (`obs-ruler`), viewfinder corner brackets (`obs-frame`),

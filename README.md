@@ -35,8 +35,8 @@ Agency).
   via **Leave-One-Mission-Out (LOMO)** cross-mission generalization.
 - **Interactive Scientific Observatory Web App (`app.py` + Offline Local CSS):**
   - **Observatory Design System:** Deep nocturnal midnight-blue craft (`#060c1a`)
-    with unified **`IBM Plex Sans`** & **`IBM Plex Mono`** typography (zero
-    serif, zero `<12px` text, tabular figures), local compiled
+    with **`Syne` + `Inter`** typography (Syne for display headlines & wordmark,
+    Inter for body/UI prose, zero serif, zero `<12px` text, tabular figures), local compiled
     `static/css/tailwind.min.css` (100% offline-capable, zero runtime CDN),
     astronomical coordinate reticles, hairline section rulers, viewfinder
     corner brackets, and full responsiveness across `100%`, `125%`, `150%`,

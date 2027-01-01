@@ -71,11 +71,9 @@
   function rulerHtml(left, right) {
     return `
       <div class="obs-ruler has-base is-section" aria-hidden="true">
-        <div class="obs-ruler-labels">
-          <span>${esc(left)}</span>
-          ${right ? `<span class="hidden sm:inline">${esc(right)}</span>` : ""}
-        </div>
-        <div class="obs-ruler-ticks"></div>
+        <span class="obs-ruler-label">${esc(left)}</span>
+        <span class="obs-ruler-ticks"></span>
+        ${right ? `<span class="obs-ruler-label hidden sm:inline">${esc(right)}</span>` : ""}
       </div>`;
   }
 

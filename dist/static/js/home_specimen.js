@@ -216,9 +216,9 @@
         ctx.stroke();
       }
 
-      // Quiet T1 / T0 / T4 axis ticks (IBM Plex Mono, crisp readable contrast)
+      // Quiet T1 / T0 / T4 axis ticks (crisp monospace, readable contrast)
       ctx.fillStyle = "rgba(158, 178, 206, 0.92)";
-      ctx.font = '11px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.font = '11px ui-monospace, SFMono-Regular, Consolas, Menlo, monospace';
       ctx.textAlign = "center";
       ctx.fillText("T1", xT1, h - 5);
       ctx.fillText("T0", xOf(0), h - 5);

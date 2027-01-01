@@ -14,10 +14,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/static/css/styles.css?v=1798723943" />
+    <link rel="stylesheet" href="/static/css/styles.css?v=1798779623" />
     
   </head>
   <body class="text-[#eef3fa] antialiased overflow-x-hidden">
@@ -38,7 +38,7 @@
               alt="Logo ExoPlanTropy"
               class="w-7 h-7 object-contain shrink-0 opacity-95 group-hover:opacity-100 transition-opacity"
             />
-            <span class="text-base sm:text-[17px] font-semibold text-[#eaf0f8] tracking-tight leading-none whitespace-nowrap group-hover:text-[#dfb255] transition-colors">
+            <span class="font-display text-base sm:text-[17px] font-bold text-[#eaf0f8] tracking-tight leading-none whitespace-nowrap group-hover:text-[#dfb255] transition-colors">
               ExoPlanTropy <span class="text-[#8ea5c4] text-xs font-mono font-medium ml-0.5">v2</span>
             </span>
           </a>
@@ -215,11 +215,9 @@
     </button>
   </header>
   <div class="obs-ruler has-base is-section" aria-hidden="true">
-  <div class="obs-ruler-labels">
-    <span>§ 05 | Model &amp; Evaluasi</span>
-    <span class="hidden sm:inline">Hold-out · LOMO</span>
-  </div>
-  <div class="obs-ruler-ticks"></div>
+  <span class="obs-ruler-label">§ 05 | Model &amp; Evaluasi</span>
+  <span class="obs-ruler-ticks"></span>
+  <span class="obs-ruler-label hidden sm:inline">Hold-out · LOMO</span>
 </div>
 
   <!-- Unified Open Provenance & Harmonization Strip -->
@@ -257,11 +255,9 @@
   
   <section class="mt-14 space-y-6">
     <div class="obs-ruler has-base is-section" aria-hidden="true">
-  <div class="obs-ruler-labels">
-    <span>§ 05.1 | Peringkat model</span>
-    <span class="hidden sm:inline">Grouped hold-out</span>
-  </div>
-  <div class="obs-ruler-ticks"></div>
+  <span class="obs-ruler-label">§ 05.1 | Peringkat model</span>
+  <span class="obs-ruler-ticks"></span>
+  <span class="obs-ruler-label hidden sm:inline">Grouped hold-out</span>
 </div>
     <div>
       <span class="obs-eyebrow text-sky-400">Evaluasi Hold-Out &amp; Lintas Misi</span>
@@ -543,11 +539,9 @@
   <!-- Interactive Feature Importance Explorer + Confusion Matrix Switcher (Open Editorial Split) -->
   <section class="mt-16 grid gap-12 lg:grid-cols-12 items-start">
     <div class="lg:col-span-12 -mb-6"><div class="obs-ruler has-base is-section" aria-hidden="true">
-  <div class="obs-ruler-labels">
-    <span>§ 05.2 | Interpretabilitas</span>
-    <span class="hidden sm:inline">Kepentingan fitur · confusion matrix</span>
-  </div>
-  <div class="obs-ruler-ticks"></div>
+  <span class="obs-ruler-label">§ 05.2 | Interpretabilitas</span>
+  <span class="obs-ruler-ticks"></span>
+  <span class="obs-ruler-label hidden sm:inline">Kepentingan fitur · confusion matrix</span>
 </div></div>
     
     <div class="lg:col-span-7 space-y-5">
@@ -751,11 +745,9 @@
   
   <section class="mt-16 space-y-8">
     <div class="obs-ruler has-base is-section" aria-hidden="true">
-  <div class="obs-ruler-labels">
-    <span>§ 05.3 | Evaluasi visual</span>
-    <span class="hidden sm:inline">Kalibrasi · PR · LOMO</span>
-  </div>
-  <div class="obs-ruler-ticks"></div>
+  <span class="obs-ruler-label">§ 05.3 | Evaluasi visual</span>
+  <span class="obs-ruler-ticks"></span>
+  <span class="obs-ruler-label hidden sm:inline">Kalibrasi · PR · LOMO</span>
 </div>
     <div>
       <span class="obs-eyebrow text-sky-400">Grafik Evaluasi Diagnostik</span>
@@ -822,11 +814,9 @@
   <!-- Custom Model Retraining Lab (Single Interactive Surface, Zero Inner Cages) -->
   <section class="mt-16">
     <div class="obs-ruler has-base is-section" aria-hidden="true">
-  <div class="obs-ruler-labels">
-    <span>§ 05.4 | Sandbox eksperimen</span>
-    <span class="hidden sm:inline">Pelatihan ulang kustom</span>
-  </div>
-  <div class="obs-ruler-ticks"></div>
+  <span class="obs-ruler-label">§ 05.4 | Sandbox eksperimen</span>
+  <span class="obs-ruler-ticks"></span>
+  <span class="obs-ruler-label hidden sm:inline">Pelatihan ulang kustom</span>
 </div>
     <div class="obs-frame obs-panel rounded-2xl p-6 sm:p-8 space-y-7">
       <div>
@@ -845,7 +835,7 @@
       
 
       <form method="post" enctype="multipart/form-data" data-loading-form class="space-y-6">
-        <input type="hidden" name="csrf_token" value="c18142dc86a180f2fb908a5d74d3b101339363c313ff68ba" />
+        <input type="hidden" name="csrf_token" value="12d0919f0657ccdc9c65bdba42ce6a49537b3375a3558b50" />
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label for="retrain_dataset" class="obs-label">Cakupan Data Latih</label>
@@ -1088,6 +1078,6 @@
     
 <script src="/static/js/project_page.js" defer></script>
 
-      <script src="/static/js/static_runtime.js?v=1798724878" defer></script>
+      <script src="/static/js/static_runtime.js?v=1798779623" defer></script>
   </body>
 </html>
