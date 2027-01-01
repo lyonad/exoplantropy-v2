@@ -21,15 +21,18 @@
         type="button"
         data-yt-play
         aria-label="Putar {{ title }} di YouTube"
-        class="obs-video-play-hit group absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3.5 text-center cursor-pointer focus-visible:outline-none"
+        class="obs-video-play-hit group absolute inset-0 w-full h-full flex items-center justify-center cursor-pointer focus-visible:outline-none"
       >
         <span class="obs-video-play-ring">
-          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#dfb255] translate-x-[1.5px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z" />
+          <svg class="obs-video-play-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon
+              points="7.2,5.2 19.0,12 7.2,18.8"
+              fill="currentColor"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
           </svg>
-        </span>
-        <span class="px-3 py-1 rounded-full bg-[#040812]/80 border border-[#94b8e8]/20 text-xs font-mono tracking-[0.06em] uppercase text-[#eaf0f8] group-hover:border-[#dfb255]/60 group-hover:text-[#dfb255] transition-colors">
-          Putar Film Arsip
         </span>
       </button>
     </div>

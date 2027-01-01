@@ -30,7 +30,7 @@
     <form method="post" data-loading-form class="space-y-6">
       <input type="hidden" name="_models_submitted" value="1" />
       <div class="grid gap-4 md:grid-cols-12">
-        <div class="md:col-span-5">
+        <div class="md:col-span-5" data-target-combobox="fill">
           <label for="query" class="obs-label">
             Kata Kunci / ID Target
           </label>
@@ -397,6 +397,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/target_combobox.js', v=asset_version('js/target_combobox.js')) }}" defer></script>
 {% if spotlight %}
 <script src="{{ url_for('static', filename='js/transit_physics.js') }}" defer></script>
 <script src="{{ url_for('static', filename='js/transit_scene.js', v=asset_version('js/transit_scene.js')) }}" defer></script>

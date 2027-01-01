@@ -603,6 +603,225 @@ body::before {
   color: var(--accent-brass-hover);
 }
 
+/* Virtualized 19,073-Target Search Combobox Dropdown (Portaled on body) */
+.obs-cb-panel {
+  position: absolute;
+  z-index: 80;
+  border-radius: 0.75rem;
+  background-color: #081124;
+  border: 1px solid rgba(148, 184, 232, 0.28);
+  box-shadow: 0 30px 70px -18px rgba(2, 8, 20, 0.96), 0 0 0 1px rgba(196, 220, 255, 0.06);
+  overflow: hidden;
+}
+
+.obs-cb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  background-color: #060d1c;
+  border-bottom: 1px solid rgba(148, 184, 232, 0.15);
+}
+
+.obs-cb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.obs-cb-tab {
+  padding: 0.28rem 0.6rem;
+  border-radius: 0.375rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.obs-cb-tab:hover {
+  color: var(--ink-primary);
+  background-color: rgba(148, 184, 232, 0.08);
+}
+
+.obs-cb-tab.is-active {
+  color: var(--accent-brass-hover);
+  background-color: rgba(223, 178, 85, 0.13);
+  border-color: rgba(223, 178, 85, 0.42);
+}
+
+.obs-cb-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.obs-cb-list {
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 184, 232, 0.28) transparent;
+}
+
+.obs-cb-list::-webkit-scrollbar {
+  width: 7px;
+}
+
+.obs-cb-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.obs-cb-list::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 184, 232, 0.26);
+  border-radius: 999px;
+}
+
+.obs-cb-list::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(223, 178, 85, 0.55);
+}
+
+.obs-cb-spacer {
+  position: relative;
+  width: 100%;
+}
+
+.obs-cb-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.9rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(148, 184, 232, 0.08);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.obs-cb-row.is-active,
+.obs-cb-row:hover {
+  background-color: rgba(21, 40, 76, 0.78);
+  box-shadow: inset 2px 0 0 var(--accent-brass);
+}
+
+.obs-cb-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.obs-cb-id {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  flex-shrink: 0;
+}
+
+.obs-cb-alias {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--telemetry-blue);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.obs-cb-host {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: none;
+}
+
+@media (min-width: 540px) {
+  .obs-cb-host {
+    display: inline;
+  }
+}
+
+.obs-cb-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.obs-cb-mission {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: 0.25rem;
+  background-color: rgba(148, 184, 232, 0.1);
+  color: var(--ink-secondary);
+}
+
+.obs-cb-mission.is-m-0 { color: #9bc5f6; background-color: rgba(125, 178, 240, 0.12); }
+.obs-cb-mission.is-m-1 { color: #ebc572; background-color: rgba(223, 178, 85, 0.12); }
+.obs-cb-mission.is-m-2 { color: #78d4ac; background-color: rgba(88, 194, 149, 0.12); }
+
+.obs-cb-disp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  min-width: 4.8rem;
+  justify-content: flex-end;
+}
+
+.obs-cb-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.obs-cb-disp.is-conf { color: var(--status-confirmed); }
+.obs-cb-disp.is-conf .obs-cb-dot { background-color: var(--status-confirmed); }
+.obs-cb-disp.is-cand { color: var(--accent-brass); }
+.obs-cb-disp.is-cand .obs-cb-dot { background-color: var(--accent-brass); }
+.obs-cb-disp.is-fp { color: var(--status-fp); }
+.obs-cb-disp.is-fp .obs-cb-dot { background-color: var(--status-fp); }
+
+.obs-cb-hl {
+  background-color: rgba(223, 178, 85, 0.26);
+  color: #f8e3b2;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.obs-cb-empty {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
 /* Bold zero-text orbital scroll medallion with cascading brass chevrons */
 .obs-scroll-cue {
   position: relative;
@@ -929,19 +1148,30 @@ table tbody tr:hover { background-color: rgba(15, 29, 56, 0.45); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 3.75rem;
-  height: 3.75rem;
+  width: 4.1rem;
+  height: 4.1rem;
   border-radius: 999px;
-  background-color: rgba(6, 12, 26, 0.84);
-  border: 1px solid rgba(223, 178, 85, 0.7);
-  box-shadow: 0 18px 40px -12px rgba(2, 8, 20, 0.9);
-  transition: background-color 200ms ease, border-color 200ms ease, transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  background-color: rgba(6, 12, 26, 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(223, 178, 85, 0.74);
+  color: var(--accent-brass-hover);
+  box-shadow: 0 18px 40px -12px rgba(2, 8, 20, 0.92), 0 0 0 1px rgba(223, 178, 85, 0.14);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 220ms ease;
+}
+
+.obs-video-play-icon {
+  display: block;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex-shrink: 0;
 }
 
 .obs-video-play-hit:hover .obs-video-play-ring,
 .obs-video-play-hit:focus-visible .obs-video-play-ring {
-  background-color: rgba(15, 29, 56, 0.95);
+  background-color: rgba(15, 29, 56, 0.94);
   border-color: var(--accent-brass-hover);
+  box-shadow: 0 20px 44px -10px rgba(2, 8, 20, 0.95), 0 0 26px -6px rgba(223, 178, 85, 0.36);
   transform: scale(1.06);
 }
 

@@ -25,9 +25,9 @@
           Observatorium fotometri transit dan klasifikasi kandidat eksoplanet lintas misi NASA Kepler, K2, dan TESS.
         </p>
 
-        <!-- Direct Observatory Target Query Console (Instant lookup across all 19,073 NASA objects) -->
+        <!-- Direct Observatory Target Query Console (Instant dropdown & lookup across all 19,073 NASA objects) -->
         <div class="obs-hero-query obs-rise pt-2" style="--d: 250ms">
-          <form action="/search" method="get" class="obs-query-bar" role="search" aria-label="Pencarian cepat target NASA">
+          <form action="/search" method="get" class="obs-query-bar" role="search" aria-label="Pencarian cepat target NASA" data-target-combobox="navigate">
             <input type="hidden" name="dataset" value="all" />
             <svg class="obs-query-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <circle cx="10" cy="10" r="6.5" />
@@ -469,4 +469,5 @@
 <script src="{{ url_for('static', filename='js/transit_physics.js') }}" defer></script>
 <script src="{{ url_for('static', filename='js/transit_scene.js', v=asset_version('js/transit_scene.js')) }}" defer></script>
 <script src="{{ url_for('static', filename='js/home_specimen.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/target_combobox.js', v=asset_version('js/target_combobox.js')) }}" defer></script>
 {% endblock %}

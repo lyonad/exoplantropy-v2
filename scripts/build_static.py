@@ -80,6 +80,76 @@ for _c in FEATURE_TO_CONCEPT.values():
 CONCEPT_TO_IDX = {c: i for i, c in enumerate(CONCEPT_NAMES)}
 
 
+FLAGSHIP_IDS = [
+    ("KEPLER", "K00087.01"),  # Kepler-22 b
+    ("TESS", "700.02"),       # TOI-700 d
+    ("K2", "K2-18 b"),        # K2-18 b
+    ("KEPLER", "K00001.01"),  # Kepler-1 b (cross-mission with TESS)
+    ("KEPLER", "K00571.05"),  # Kepler-186 f
+    ("KEPLER", "K07016.01"),  # Kepler-452 b
+    ("KEPLER", "K00072.01"),  # Kepler-10 b
+    ("TESS", "700.01"),       # TOI-700 b
+    ("KEPLER", "K00752.01"),  # Kepler-227 b
+]
+FLAGSHIP_RANK = {pair: idx for idx, pair in enumerate(FLAGSHIP_IDS)}
+
+
+def build_search_index_json() -> Dict[str, Any]:
+    """Build ultra-compact 19,073-target searchable dropdown index for both Flask & static Vercel."""
+    bundle = load_dataset_bundle("all")
+    md = bundle.metadata.reset_index(drop=True)
+
+    counts = [0, 0, 0]
+    sortable_rows: List[Tuple[Tuple[int, int, int, str], List[Any]]] = []
+
+    uids = md["unified_id"].fillna("").astype(str).tolist()
+    missions_col = md["mission"].fillna("").astype(str).str.upper().tolist()
+    disps_col = md["disposition"].fillna("").astype(str).str.upper().tolist()
+    alts_col = md["alt_names"].fillna("").astype(str).tolist() if "alt_names" in md.columns else [""] * len(md)
+    sids_col = md["stellar_id"].fillna("").astype(str).tolist() if "stellar_id" in md.columns else [""] * len(md)
+
+    for i in range(len(md)):
+        uid = uids[i].strip()
+        m_str = missions_col[i].strip()
+        d_str = disps_col[i].strip()
+        m_idx = MISSION_TO_IDX.get(m_str, 0)
+        d_idx = DISP_TO_IDX.get(d_str, 1)
+        sid = sids_col[i].strip()
+        counts[m_idx] += 1
+
+        # Extract concise non-redundant planet alias (skip repeated KIC/TIC/TOI/EPIC host tokens)
+        alias = ""
+        if alts_col[i]:
+            uid_low = uid.lower()
+            sid_low = sid.lower()
+            for tok in alts_col[i].split("|"):
+                t = tok.strip()
+                tl = t.lower()
+                if not t or tl == uid_low:
+                    continue
+                if m_str == "TESS" and (tl == f"toi {uid_low}" or tl.startswith("tic ") or (sid_low and tl.startswith(sid_low + "."))):
+                    continue
+                if m_str == "KEPLER" and tl.startswith("kic "):
+                    continue
+                if m_str == "K2" and sid_low and tl == f"epic {sid_low}":
+                    continue
+                alias = t
+                break
+
+        flag_rank = FLAGSHIP_RANK.get((m_str, uid), 999)
+        has_named_alias = 0 if (alias and not alias.upper().startswith(("EPIC ", "TIC ", "KIC "))) else 1
+        sort_key = (flag_rank, d_idx, has_named_alias, (alias or uid).lower())
+        sortable_rows.append((sort_key, [uid, m_idx, d_idx, alias, sid]))
+
+    sortable_rows.sort(key=lambda pair: pair[0])
+    return {
+        "missions": MISSIONS,
+        "dispositions": DISPOSITIONS,
+        "counts": counts,
+        "rows": [row for _, row in sortable_rows],
+    }
+
+
 def _round_opt(val: Any, ndigits: int = 4) -> Optional[float]:
     if val is None or pd.isna(val):
         return None
@@ -384,6 +454,16 @@ def build_static() -> None:
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
     DIST_DIR.mkdir(parents=True, exist_ok=True)
+
+    # 0. Refresh compact searchable dropdown index in static/data/ so BOTH live Flask and dist/ share it
+    print("[build_static] Building compact 19,073-target dropdown index (static/data/search_index.json) ...")
+    src_data_dir = ROOT_DIR / "static" / "data"
+    src_data_dir.mkdir(parents=True, exist_ok=True)
+    search_index_payload = build_search_index_json()
+    (src_data_dir / "search_index.json").write_text(
+        json.dumps(search_index_payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
 
     # 1. Copy static assets & evaluation PNGs
     print("[build_static] Copying static/ and reports/ charts ...")
