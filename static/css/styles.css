@@ -609,8 +609,8 @@ body::before {
   z-index: 80;
   border-radius: 0.75rem;
   background-color: #081124;
-  border: 1px solid rgba(148, 184, 232, 0.28);
-  box-shadow: 0 30px 70px -18px rgba(2, 8, 20, 0.96), 0 0 0 1px rgba(196, 220, 255, 0.06);
+  border: 1px solid rgba(148, 184, 232, 0.13);
+  box-shadow: 0 28px 64px -18px rgba(2, 8, 20, 0.94);
   overflow: hidden;
 }
 
@@ -621,7 +621,7 @@ body::before {
   gap: 0.75rem;
   padding: 0.6rem 0.75rem;
   background-color: #060d1c;
-  border-bottom: 1px solid rgba(148, 184, 232, 0.15);
+  border-bottom: 1px solid rgba(148, 184, 232, 0.1);
 }
 
 .obs-cb-tabs {
@@ -652,8 +652,8 @@ body::before {
 
 .obs-cb-tab.is-active {
   color: var(--accent-brass-hover);
-  background-color: rgba(223, 178, 85, 0.13);
-  border-color: rgba(223, 178, 85, 0.42);
+  background-color: rgba(223, 178, 85, 0.11);
+  border-color: rgba(223, 178, 85, 0.26);
 }
 
 .obs-cb-count {
@@ -709,7 +709,7 @@ body::before {
   padding: 0 0.9rem;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgba(148, 184, 232, 0.08);
+  border-bottom: 1px solid rgba(148, 184, 232, 0.055);
   text-align: left;
   cursor: pointer;
   transition: background-color 120ms ease;
